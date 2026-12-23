@@ -1079,29 +1079,125 @@ const WorkshopBackground = ({
           drawWave(colors);
       }
 
-      // Update ripples
+      // Update ripples (time-based, so speed is the same at any frame rate)
       rippleRef.current = rippleRef.current
-        .map(r => ({ ...r, time: r.time + 0.016 }))
+        .map(r => ({ ...r, time: r.time + dt }))
         .filter(r => r.time < 3);
 
-      time += 0.016;
-      animationId = requestAnimationFrame(draw);
+      time += dt;
     };
 
+    // Perf scheduler: keep the live ambient animation, but only spend frames
+    // when they can be seen and won't fight the page.
+    //  - ambient motion at 20fps (the motion is slow; looks the same), 30fps while the mouse moves
+    //  - frozen while the page is scrolling (fixed background, so invisible) → smooth scroll
+    //  - stopped when opaque sections fully cover the canvas on screen, or the tab is hidden
+    //  - prefers-reduced-motion: one static frame
+    const AMBIENT_FRAME_MS = 1000 / 20;
+    const ACTIVE_FRAME_MS = 1000 / 30;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let dt = 0.016;
+    let last = 0;
+    let pointerUntil = 0;
+    let scrollingUntil = 0;
+    let covered = false;
+    let running = false;
+
+    const shouldRun = () => !reduceMotion && !document.hidden && !covered;
+
+    // Sleep on a timer between frames. An always-on rAF loop makes the browser
+    // produce a frame at the full 60-120Hz even when nothing is drawn.
+    let frameTimer: ReturnType<typeof setTimeout> | undefined;
+    const schedule = (ms: number) => {
+      frameTimer = setTimeout(() => { animationId = requestAnimationFrame(loop); }, ms);
+    };
+    const loop = (now: number) => {
+      if (!shouldRun()) { running = false; return; }
+      if (now < scrollingUntil) { last = now; schedule(scrollingUntil - now); return; }
+      // Aim ~8ms early so the next vsync lands on the target interval.
+      schedule((now < pointerUntil ? ACTIVE_FRAME_MS : AMBIENT_FRAME_MS) - 8);
+      dt = last ? Math.min((now - last) / 1000, 0.1) : 0.016;
+      last = now;
+      draw();
+    };
+    const start = () => {
+      if (running || !shouldRun()) return;
+      running = true;
+      last = 0;
+      animationId = requestAnimationFrame(loop);
+    };
+
+    // Is the canvas hidden behind opaque sections at every sample point?
+    const isOpaqueAt = (x: number, y: number) => {
+      let e = document.elementFromPoint(x, y) as HTMLElement | null;
+      while (e && e !== document.body && e !== document.documentElement) {
+        const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+        if (m && (m.length < 4 ? true : parseFloat(m[3]) >= 0.95)) return true;
+        e = e.parentElement;
+      }
+      return false;
+    };
+    const checkCovered = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      let all = true;
+      outer: for (const fx of [0.1, 0.5, 0.9]) {
+        for (const fy of [0.25, 0.55, 0.85]) {
+          if (!isOpaqueAt(fx * w, fy * h)) { all = false; break outer; }
+        }
+      }
+      const wasCovered = covered;
+      covered = all;
+      if (wasCovered && !covered) { draw(); }
+      start();
+    };
+
+    let coverTimer: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      scrollingUntil = performance.now() + 150;
+      clearTimeout(coverTimer);
+      coverTimer = setTimeout(checkCovered, 160);
+    };
+    const onPointer = () => {
+      pointerUntil = performance.now() + 600;
+      start();
+    };
+    const onVisibility = () => { if (!document.hidden) start(); };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("mousemove", onPointer, { passive: true });
+    window.addEventListener("click", onPointer, { passive: true });
+    document.addEventListener("visibilitychange", onVisibility);
+    // Page content can change without scrolling (client-side navigation, accordions).
+    const coverInterval = setInterval(() => { if (!document.hidden) checkCovered(); }, 2000);
+
+    const onResize = () => { resize(); draw(); checkCovered(); };
     resize();
     draw();
+    checkCovered();
 
-    window.addEventListener("resize", resize);
+    window.addEventListener("resize", onResize);
+    // Redraw once when the light/dark theme switches (body class change).
+    const themeObserver = new MutationObserver(() => draw());
+    themeObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 
     return () => {
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("mousemove", onPointer);
+      window.removeEventListener("click", onPointer);
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onVisibility);
+      clearInterval(coverInterval);
+      clearTimeout(coverTimer);
+      clearTimeout(frameTimer);
+      themeObserver.disconnect();
       cancelAnimationFrame(animationId);
     };
   }, [style, intensity, hoverEffect, hoverRadius, hoverStrength, glowEnabled, glowIntensity]);
 
   return (
     <>
-      <canvas ref={canvasRef} className="grid-canvas" />
+      <canvas ref={canvasRef} className="grid-canvas" aria-hidden="true" />
     </>
   );
 };

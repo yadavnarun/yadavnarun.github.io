@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "hire-narun-yadav",
+      "type": "skill-md",
+      "description": "Look up Narun Yadav's AI engineering services and track record, and book a call for a user.",
+      "url": "/.well-known/agent-skills/hire-narun-yadav/SKILL.md",
+      "digest": "sha256:8f3c7a31bfcd3058d429f0afc75466dfe760f72a6a09f5614125fb7d8d6af0b2"
+    }
+  ]
+}

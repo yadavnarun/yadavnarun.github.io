@@ -1,0 +1,45 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "narun-in",
+    "title": "Narun Yadav: services & booking",
+    "version": "2026-12-23"
+  },
+  "description": "Read-only information about Narun Yadav, an AI agents and automation engineer for hire: services, case studies and how to book a call.",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://narun.in/api/mcp"
+  },
+  "authentication": {
+    "required": false
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_services",
+      "description": "List services with summary and URL"
+    },
+    {
+      "name": "get_service",
+      "description": "Full details of one service (slug)"
+    },
+    {
+      "name": "list_case_studies",
+      "description": "List production case studies with key numbers"
+    },
+    {
+      "name": "get_case_study",
+      "description": "Full text of one case study (slug)"
+    },
+    {
+      "name": "get_contact",
+      "description": "Booking link, email and how engagements work"
+    }
+  ]
+}

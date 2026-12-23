@@ -1,0 +1,204 @@
+{
+  "updated": "2026-12-23",
+  "business": "Narun Yadav (sole proprietorship)",
+  "policies": [
+    {
+      "slug": "terms",
+      "nav": "Terms",
+      "title": "Terms and Conditions | Narun Yadav",
+      "description": "The terms for using narun.in, the tools on its subdomains, and hiring Narun Yadav for consulting work.",
+      "h1": "Terms and conditions",
+      "intro": "The deal when you use narun.in, one of my tools, or hire me. I kept it short so you can actually read it.",
+      "sections": [
+        {
+          "h": "Who this is with",
+          "p": [
+            "narun.in and the tools on its subdomains (for example vellix.narun.in) are run by Narun Yadav, a sole proprietorship registered in India. \"I\" and \"me\" mean that business. \"You\" means whoever is using the site or a tool.",
+            "By using the site or a tool, or by paying for one, you agree to these terms and to the [privacy policy](/privacy), [refund policy](/refund-policy) and [delivery policy](/delivery-policy)."
+          ]
+        },
+        {
+          "h": "Using the tools",
+          "p": ["You need to be 18 or older. Keep your login to yourself, and give me correct details when you sign up or pay. Don't use a tool to:"],
+          "list": [
+            "break the law, or someone else's rights",
+            "send spam, scams, malware or anything meant to deceive people",
+            "make sexual content involving minors, or content that threatens or harasses anyone",
+            "get into other people's data, or get around limits, security or payment",
+            "resell access, unless we've agreed on it in writing"
+          ],
+          "after": ["If you do, I can pause or close your access. If it was a mistake on my side, email me and I'll fix it."]
+        },
+        {
+          "h": "AI makes mistakes",
+          "p": ["Many of my tools use AI models. Their output can be wrong, incomplete or out of date. Check anything important before you rely on it. It isn't legal, medical, tax or financial advice."]
+        },
+        {
+          "h": "Prices and payment",
+          "p": [
+            "Some tools are free or invite-only. If a tool is paid, its page shows the price in Indian rupees, and whether tax is included, before you pay.",
+            "Online payments go through a licensed payment gateway. I never see or store your full card number, CVV or UPI PIN. If a price changes, the new price applies from your next purchase or renewal, never to something you've already paid for."
+          ]
+        },
+        {
+          "h": "Your content and mine",
+          "p": [
+            "What you put into a tool, and what it makes for you, is yours. You let me process it only to run the tool for you. You're responsible for having the right to use what you upload.",
+            "The tools, the site and their code are mine, except open-source parts, which stay under their own licences."
+          ]
+        },
+        {
+          "h": "Consulting work",
+          "p": ["If you hire me, we agree the scope, price and milestones in writing first. That written scope wins wherever it says something different from this page."]
+        },
+        {
+          "h": "If something goes wrong",
+          "p": [
+            "I work to keep things running, but I can't promise a tool will always be up or free of bugs. Tools can change or shut down. If I shut down something you've paid for, I refund the part you haven't used.",
+            "As far as the law allows, I'm not liable for indirect losses such as lost profit or lost data, and my total liability for a tool is limited to what you paid me for it in the last 12 months. Nothing here takes away rights you have as a consumer."
+          ]
+        },
+        {
+          "h": "Law and complaints",
+          "p": [
+            "Indian law applies to these terms. Courts where my business is registered have jurisdiction, unless consumer law lets you go somewhere else.",
+            "Got a complaint? Email me first. The [contact page](/contact) says who handles it and how fast."
+          ]
+        },
+        {
+          "h": "Changes",
+          "p": ["If I change these terms, I update this page and the date at the top. If a change really affects something you've paid for, I'll email you."]
+        }
+      ]
+    },
+    {
+      "slug": "privacy",
+      "nav": "Privacy",
+      "title": "Privacy Policy | Narun Yadav",
+      "description": "What narun.in and the tools on its subdomains collect, why, who else sees it, and how to get it deleted.",
+      "h1": "Privacy policy",
+      "intro": "What I collect, why, who else touches it, and how to get it deleted. Short version: I don't sell your data and I don't run ads.",
+      "sections": [
+        {
+          "h": "Who's responsible",
+          "p": ["Narun Yadav (sole proprietorship) decides how your data is used on narun.in and the tools on its subdomains. Questions or requests: [mail@narun.in](mailto:mail@narun.in)."]
+        },
+        {
+          "h": "When you visit narun.in",
+          "list": [
+            "Analytics: PostHog and Google Analytics record the pages you open, what you click, your device, browser, rough location from your IP address, and how you got here. They use cookies and browser storage.",
+            "Session replay: PostHog can record how a visit looked, such as scrolling and clicks, so I can find what's broken. Anything typed into a field is masked.",
+            "Your light or dark mode choice is saved in your own browser.",
+            "Hosting: Vercel serves the site and handles standard server logs, including IP addresses. Visits from AI and search crawlers are logged too."
+          ],
+          "after": ["You can block cookies and analytics in your browser or with an ad blocker. The site still works."]
+        },
+        {
+          "h": "When you book a call or email me",
+          "p": ["Bookings run on Cal.com, which collects your name, email, time zone and anything you add to the booking. If you email me, I get your email and what's in it. I use both to talk to you and do the work, nothing else."]
+        },
+        {
+          "h": "When you use a tool",
+          "p": [
+            "A tool collects what it needs to work: your account or chat ID, what you send it, and what it makes for you. If a tool handles data differently, its own page says so.",
+            "Vellix: your files are kept on my own computer, not a cloud drive, in a workspace only you can reach. Your messages go to a hosted AI service that writes the reply. Send /reset wipe in the chat to delete your conversation and files. More on [its security page](https://vellix.narun.in/security).",
+            "Scrollback: you host it yourself, so I don't get your data."
+          ]
+        },
+        {
+          "h": "When you pay",
+          "p": ["Payments go through a payment gateway such as Cashfree Payments. The gateway collects your card, UPI or bank details directly. I get your name, contact details, the amount and whether it went through, which I need for support, refunds and tax records."]
+        },
+        {
+          "h": "Who else sees it",
+          "p": ["Only the companies that make this work: hosting, analytics, booking, email, AI model providers and the payment gateway. Some of them store data outside India, including in the US. I share data with authorities only when the law requires it. I don't sell it."]
+        },
+        {
+          "h": "How long I keep it",
+          "p": ["I keep your data while you use a tool or we're working together, then delete it when it's no longer needed. Invoices and payment records stay as long as tax law requires."]
+        },
+        {
+          "h": "Your rights",
+          "p": ["Email [mail@narun.in](mailto:mail@narun.in) and you can:"],
+          "list": [
+            "get a copy or a summary of the data I have about you",
+            "fix it if it's wrong",
+            "have it deleted, unless the law makes me keep it",
+            "take back a consent you gave",
+            "complain, and get an answer within one month"
+          ],
+          "after": ["If you're in India and I don't sort it out, you can take it to the Data Protection Board of India."]
+        },
+        {
+          "h": "Security and children",
+          "p": ["I limit access and encrypt data in transit. No system is perfectly safe. If a breach affects you, I'll tell you. The site and tools aren't for anyone under 18."]
+        },
+        {
+          "h": "Changes",
+          "p": ["If this policy changes, I update this page and the date at the top."]
+        }
+      ]
+    },
+    {
+      "slug": "refund-policy",
+      "nav": "Refunds",
+      "title": "Refund and Cancellation Policy | Narun Yadav",
+      "description": "When you get your money back for a paid tool on narun.in, how to ask, and how long it takes.",
+      "h1": "Refunds and cancellations",
+      "intro": "If a tool didn't do what its page said, you get your money back. Here's how.",
+      "sections": [
+        {
+          "h": "You get a full refund if",
+          "list": [
+            "you were charged twice, or charged by mistake",
+            "you paid but never got access",
+            "the tool didn't do what its page said and I couldn't fix it"
+          ],
+          "after": ["Ask within 7 days of paying. For a double or mistaken charge, there's no deadline."]
+        },
+        {
+          "h": "What I don't refund",
+          "p": ["Credits or time you've already used, or a change of mind after you've used the paid part. If you're not sure, ask anyway."]
+        },
+        {
+          "h": "Cancelling a subscription",
+          "p": ["Cancel any time. You keep access until the end of the period you paid for, and you're not charged again."]
+        },
+        {
+          "h": "How to ask",
+          "p": ["Email [mail@narun.in](mailto:mail@narun.in) from the address you paid with. Include the tool's name, the payment ID or date, and what went wrong. I reply within 48 hours."]
+        },
+        {
+          "h": "When the money arrives",
+          "p": ["Once I approve it, the refund goes back to the card, UPI or account you paid with, usually in 5 to 7 working days. Your bank can take a little longer."]
+        },
+        {
+          "h": "Consulting work",
+          "p": ["Consulting is billed per milestone. The written scope we agree before starting covers cancellation and refunds for that work."]
+        }
+      ]
+    },
+    {
+      "slug": "delivery-policy",
+      "nav": "Delivery",
+      "title": "Shipping and Delivery Policy | Narun Yadav",
+      "description": "Everything sold on narun.in and its subdomains is digital. How and when you get access after paying.",
+      "h1": "Shipping and delivery",
+      "intro": "Everything I sell is digital. Nothing gets shipped, so there are no shipping charges.",
+      "sections": [
+        {
+          "h": "Tools and subscriptions",
+          "p": ["You get access in the tool, or by email, as soon as your payment is confirmed. That's usually instant, and at most 24 hours."]
+        },
+        {
+          "h": "Consulting work",
+          "p": ["Work is delivered by the milestone dates in the written scope we agree before starting. You get the code, accounts and docs online."]
+        },
+        {
+          "h": "Didn't get access?",
+          "p": ["Check your spam folder, then email [mail@narun.in](mailto:mail@narun.in) with your payment ID. If I can't get you in, you get a [full refund](/refund-policy)."]
+        }
+      ]
+    }
+  ]
+}

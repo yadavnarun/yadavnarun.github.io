@@ -5,17 +5,18 @@ import AnimateIn from "../components/AnimateIn";
 const metrics = [
   { target: 500, prefix: "$", suffix: "K+", label: "monthly debt recovery" },
   { target: 100, prefix: "", suffix: "K+", label: "monthly calls & chats" },
-  { target: 70, prefix: "", suffix: "%", label: "latency reduction" },
+  { target: 70, prefix: "", suffix: "%", label: "TTS latency cut" },
   { value: "arXiv", label: "2410.17950", accent: true },
 ];
 
 function useCounter(target: number, isInView: boolean, duration = 1200) {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(target);
 
   useEffect(() => {
     if (!isInView || !target) return;
 
-    let start = 0;
+    let shown = target;
+    let rafId = 0;
     const startTime = performance.now();
 
     function step(now: number) {
@@ -25,15 +26,16 @@ function useCounter(target: number, isInView: boolean, duration = 1200) {
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(eased * target);
 
-      if (current !== start) {
-        start = current;
+      if (current !== shown) {
+        shown = current;
         setCount(current);
       }
 
-      if (progress < 1) requestAnimationFrame(step);
+      if (progress < 1) rafId = requestAnimationFrame(step);
     }
 
-    requestAnimationFrame(step);
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
   }, [isInView, target, duration]);
 
   return count;

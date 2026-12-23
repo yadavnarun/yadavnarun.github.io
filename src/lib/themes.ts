@@ -4,7 +4,6 @@ export interface Theme {
   id: string;
   name: string;
   className: string;
-  fontUrl: string;
   baseVariables: Record<string, string>;
   light: Record<string, string>;
   dark: Record<string, string>;
@@ -16,11 +15,10 @@ export const themes: Theme[] = [
     id: "brutalist",
     name: "Brutalist",
     className: "theme-brutalist",
-    fontUrl: "Space+Grotesk:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600",
     baseVariables: {
-      "--font-display": "'Space Grotesk', sans-serif",
-      "--font-body": "'JetBrains Mono', monospace",
-      "--font-mono": "'JetBrains Mono', monospace",
+      "--font-display": "var(--ff-display), sans-serif",
+      "--font-body": "var(--ff-mono), monospace",
+      "--font-mono": "var(--ff-mono), monospace",
       "--letter-spacing": "0em",
       "--line-height": "1.6",
       "--border-width": "2px",
@@ -34,8 +32,9 @@ export const themes: Theme[] = [
       "--text": "#0a0a0a",
       "--text-muted": "#444444",
       "--accent": "#00cc6a",
+      "--accent-text": "#007a3e",
       "--accent-2": "#e62650",
-      "--accent-3": "#d9a800",
+      "--accent-3": "#a67c00",
       "--accent-4": "#0099cc",
       "--border": "#0a0a0a",
       "--shadow": "#0a0a0a",
@@ -47,6 +46,7 @@ export const themes: Theme[] = [
       "--text": "#ffffff",
       "--text-muted": "#999999",
       "--accent": "#00ff88",
+      "--accent-text": "#00ff88",
       "--accent-2": "#ff3366",
       "--accent-3": "#ffcc00",
       "--accent-4": "#00ccff",
@@ -61,25 +61,6 @@ export const getRandomTheme = (): Theme => {
   return themes[0];
 };
 
-export const loadThemeFonts = (fontUrl: string) => {
-  const existingLink = document.getElementById("theme-fonts") as HTMLLinkElement;
-  const newHref = `https://fonts.googleapis.com/css2?family=${fontUrl}&display=swap`;
-
-  if (existingLink && existingLink.href === newHref) {
-    return;
-  }
-
-  if (existingLink) {
-    existingLink.remove();
-  }
-
-  const link = document.createElement("link");
-  link.id = "theme-fonts";
-  link.rel = "stylesheet";
-  link.href = newHref;
-  document.head.appendChild(link);
-};
-
 export const applyTheme = (theme: Theme, mode: ColorMode = "dark") => {
   const root = document.documentElement;
 
@@ -91,8 +72,6 @@ export const applyTheme = (theme: Theme, mode: ColorMode = "dark") => {
   Object.entries(colorVariables).forEach(([key, value]) => {
     root.style.setProperty(key, value);
   });
-
-  loadThemeFonts(theme.fontUrl);
 
   document.body.className = `${theme.className} mode-${mode}`;
 };

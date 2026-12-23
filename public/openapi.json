@@ -1,0 +1,54 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Narun Yadav MCP endpoint",
+    "version": "2026-12-23",
+    "description": "JSON-RPC 2.0 Model Context Protocol endpoint (Streamable HTTP, stateless, read-only)."
+  },
+  "servers": [
+    {
+      "url": "https://narun.in"
+    }
+  ],
+  "paths": {
+    "/api/mcp": {
+      "post": {
+        "summary": "MCP JSON-RPC request (initialize, tools/list, tools/call)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "jsonrpc",
+                  "method"
+                ],
+                "properties": {
+                  "jsonrpc": {
+                    "const": "2.0"
+                  },
+                  "id": {},
+                  "method": {
+                    "type": "string"
+                  },
+                  "params": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC response"
+          },
+          "202": {
+            "description": "Notification accepted"
+          }
+        }
+      }
+    }
+  }
+}

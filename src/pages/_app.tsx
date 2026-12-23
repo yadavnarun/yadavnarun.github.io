@@ -2,14 +2,18 @@ import "../styles/globals.scss";
 import type { AppProps } from "next/app";
 import { useEffect, useState } from "react";
 import Script from "next/script";
-import { useRouter } from "next/router";
 import Lenis from "lenis";
-import posthog from "posthog-js";
-import { PostHogProvider } from "posthog-js/react";
+import { isLocalHost, loadPostHog } from "../lib/posthog";
 import * as gtag from "../lib/gtag";
 import { themes, ColorMode, applyTheme } from "../lib/themes";
+import { Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import WorkshopBackground from "../components/WorkshopBackground";
 import { HiViewGrid, HiAdjustments } from "react-icons/hi";
+
+// Self-hosted at build time: no render-blocking request to Google Fonts.
+const displayFont = Space_Grotesk({ subsets: ["latin"], display: "swap" });
+// No adjusted fallback for mono: it would redraw the → ✓ □ glyphs in Arial.
+const monoFont = JetBrains_Mono({ subsets: ["latin"], display: "swap", adjustFontFallback: false });
 
 const MODE_STORAGE_KEY = "narun-mode";
 const GRID_STORAGE_KEY = "narun-grid";
@@ -40,7 +44,6 @@ const DEFAULT_SETTINGS: GridSettings = {
 };
 
 const App = ({ Component, pageProps }: AppProps) => {
-  const router = useRouter();
   const [colorMode, setColorMode] = useState<ColorMode>("dark");
   const [gridStyle, setGridStyle] = useState<GridStyle>("wave");
   const [gridSettings, setGridSettings] = useState<GridSettings>(DEFAULT_SETTINGS);
@@ -48,15 +51,16 @@ const App = ({ Component, pageProps }: AppProps) => {
   const [mounted, setMounted] = useState(false);
   const [isLocal, setIsLocal] = useState(false);
 
-  // PostHog analytics
+  // PostHog analytics, once the page has settled
   useEffect(() => {
-    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN as string, {
-      api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
-      defaults: "2026-01-30",
-      loaded: (posthog) => {
-        if (process.env.NODE_ENV === "development") posthog.debug();
-      },
-    });
+    const start = () => { loadPostHog()?.catch(() => {}); };
+    // Safari has no requestIdleCallback.
+    if (!window.requestIdleCallback) {
+      const timer = setTimeout(start, 1000);
+      return () => clearTimeout(timer);
+    }
+    const id = requestIdleCallback(start, { timeout: 3000 });
+    return () => cancelIdleCallback(id);
   }, []);
 
   // Console easter egg
@@ -99,6 +103,8 @@ const App = ({ Component, pageProps }: AppProps) => {
 
     const gridToApply = savedGrid || defaultGrid;
 
+    // Browser-only preference: set after hydration so the first render matches the server.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setColorMode(modeToApply);
     setGridStyle(gridToApply);
     if (savedSettings) {
@@ -109,53 +115,57 @@ const App = ({ Component, pageProps }: AppProps) => {
       setGridSettings(defaultSettings);
     }
     applyTheme(themes[0], modeToApply);
-    setIsLocal(window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1");
+    setIsLocal(isLocalHost());
     setMounted(true);
   }, []);
-
-  useEffect(() => {
-    const handleRouteChange = (url: string) => {
-      gtag.pageview(url);
-    };
-    router.events.on("routeChangeComplete", handleRouteChange);
-    router.events.on("hashChangeComplete", handleRouteChange);
-    return () => {
-      router.events.off("routeChangeComplete", handleRouteChange);
-      router.events.off("hashChangeComplete", handleRouteChange);
-    };
-  }, [router.events]);
 
   // Smooth scroll with Lenis
   useEffect(() => {
     const isMobile = window.innerWidth <= 768;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenis = new Lenis({
       duration: isMobile ? 0.8 : 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
+      // Firefox already smooths wheel scrolling; layering Lenis on top makes it judder.
+      smoothWheel: !reduceMotion && !/firefox/i.test(navigator.userAgent),
       touchMultiplier: isMobile ? 1.5 : 2,
     });
 
     // Expose globally for nav links
     (window as any).lenis = lenis;
 
-    function raf(time: number) {
+    // Run frames only while a scroll is in progress. An always-on loop keeps the
+    // browser producing 60-120 frames a second on an idle page.
+    let rafId = 0;
+    let awakeUntil = 0;
+    const raf = (time: number) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    requestAnimationFrame(raf);
+      rafId = lenis.isScrolling === "smooth" || time < awakeUntil ? requestAnimationFrame(raf) : 0;
+    };
+    const wake = () => {
+      awakeUntil = performance.now() + 200;
+      if (rafId) return;
+      lenis.time = 0; // forget the idle gap, or the animation would jump to its end
+      rafId = requestAnimationFrame(raf);
+    };
+    window.addEventListener("wheel", wake, { passive: true, capture: true });
 
     // Handle anchor link clicks
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement;
-      const anchor = target.closest('a[href^="#"]');
+      const anchor = target.closest('a[href^="#"], a[href^="/#"]');
       if (anchor) {
-        const href = anchor.getAttribute("href");
+        let href = anchor.getAttribute("href");
+        if (href && href.startsWith("/#")) {
+          if (window.location.pathname !== "/") return; // let Next navigate home
+          href = href.slice(1);
+        }
         if (href && href !== "#") {
           e.preventDefault();
           const element = document.querySelector(href);
           if (element) {
-            lenis.scrollTo(element as HTMLElement, { offset: -80 });
+            lenis.scrollTo(element as HTMLElement, { offset: -80, immediate: reduceMotion });
+            wake();
           }
         }
       }
@@ -165,6 +175,8 @@ const App = ({ Component, pageProps }: AppProps) => {
 
     return () => {
       document.removeEventListener("click", handleAnchorClick);
+      window.removeEventListener("wheel", wake, { capture: true });
+      cancelAnimationFrame(rafId);
       lenis.destroy();
     };
   }, []);
@@ -185,12 +197,19 @@ const App = ({ Component, pageProps }: AppProps) => {
 
   return (
     <>
+      <style jsx global>{`
+        :root {
+          --ff-display: ${displayFont.style.fontFamily};
+          --ff-mono: ${monoFont.style.fontFamily};
+        }
+      `}</style>
+
       {/* Global Site Tag (gtag.js) - Google Analytics */}
-      <Script
+      {mounted && !isLocal && <Script
         strategy="afterInteractive"
         src={`https://www.googletagmanager.com/gtag/js?id=${gtag.GA_TRACKING_ID}`}
-      />
-      <Script
+      />}
+      {mounted && !isLocal && <Script
         id="gtag-init"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
@@ -198,12 +217,12 @@ const App = ({ Component, pageProps }: AppProps) => {
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', '${gtag.GA_TRACKING_ID}', {
-              page_path: window.location.pathname,
-            });
+            // GA4 enhanced measurement already sends a page_view on in-app
+            // navigation, so sending one by hand would count every page twice.
+            gtag('config', '${gtag.GA_TRACKING_ID}');
           `,
         }}
-      />
+      />}
 
       {/* Workshop Background */}
       {mounted && (
@@ -218,9 +237,7 @@ const App = ({ Component, pageProps }: AppProps) => {
         />
       )}
 
-      <PostHogProvider client={posthog}>
-        <Component {...pageProps} />
-      </PostHogProvider>
+      <Component {...pageProps} />
 
       {/* Control Panel - only on localhost */}
       {mounted && isLocal && (

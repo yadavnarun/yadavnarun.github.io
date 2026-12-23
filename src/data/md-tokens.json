@@ -1,0 +1,18 @@
+{
+  "/": 978,
+  "/services": 403,
+  "/industries": 75,
+  "/work": 199,
+  "/about": 190,
+  "/services/ai-automation": 683,
+  "/services/voice-ai-agents": 714,
+  "/services/ai-sales-outreach-agents": 593,
+  "/services/whatsapp-telegram-bots": 533,
+  "/services/llm-application-development": 607,
+  "/services/mvp-development": 506,
+  "/services/pci-dss-soc2-compliance": 559,
+  "/services/architecture-review": 456,
+  "/industries/debt-collection-ai": 510,
+  "/work/rifa-voice-ai": 403,
+  "/work/floworks-function-calling": 322
+}

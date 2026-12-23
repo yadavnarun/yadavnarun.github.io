@@ -1,0 +1,522 @@
+{
+  "site": "https://narun.in",
+  "name": "Narun Yadav",
+  "tagline": "AI agents, voice bots and automations that run in production",
+  "bio": "Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he built voice AI agents handling 100K+ calls a month for debt collection, and as founding engineer at Floworks (YC W23) he built a function calling engine (arXiv 2410.17950), a WhatsApp platform and autonomous cold email and LinkedIn outreach agents. He helps startups and businesses plan, build and integrate AI agents, automations, MVPs and PCI/SOC2-ready infrastructure.",
+  "faqs": [
+    {
+      "q": "I'm not a tech company. Can you still help?",
+      "a": "Yes. If someone on your team does the same thing over and over (answering calls, chasing leads, copying data between tools, rebuilding the same report), it can probably be automated. Tell me the process and I'll tell you if it's worth it."
+    },
+    {
+      "q": "How do you price?",
+      "a": "Fixed price per milestone, agreed before I start. You know the full cost upfront, and nothing changes unless we both agree."
+    },
+    {
+      "q": "Who owns the code?",
+      "a": "You do. It lives in your repo and runs on your cloud. No lock-in to me or some platform I resell."
+    },
+    {
+      "q": "Is it just you, or an agency?",
+      "a": "Just me. The person on the first call is the person who builds and ships it. Nothing gets passed to a junior team."
+    },
+    {
+      "q": "We already have developers. Can you work with them?",
+      "a": "Yes. I can build alongside your team in your repo, or design the architecture and review their work. Everything's documented so they can run it after I'm done."
+    },
+    {
+      "q": "Can you just advise, without building?",
+      "a": "Yes. The architecture and infrastructure review is a fixed-scope look at what'll break as you grow, plus a written plan to fix it. Good first step if you're not sure what to build yet."
+    },
+    {
+      "q": "What tools and models do you use?",
+      "a": "Whatever fits the job and your budget: OpenAI, Anthropic, open-source models, your existing CRM and tools. When the choice matters I benchmark models instead of defaulting to the priciest one."
+    },
+    {
+      "q": "What if you're not the right fit?",
+      "a": "I'll say so on the first call, and point you to someone better if I know one."
+    }
+  ],
+  "email": "mail@narun.in",
+  "meet": "https://l.narun.in/meet",
+  "sameAs": [
+    "https://github.com/yadavnarun",
+    "https://www.linkedin.com/in/narunyadav/",
+    "https://twitter.com/NarunYadav",
+    "https://arxiv.org/abs/2410.17950"
+  ],
+  "updated": "2026-12-23",
+  "photo": null,
+  "services": [
+    {
+      "slug": "ai-automation",
+      "topic": "automation",
+      "name": "AI Automation for Businesses",
+      "short": "Turn the repetitive work your team does every week into agents and workflows that run on their own.",
+      "metaTitle": "AI Automation Consultant | Agents That Run in Production",
+      "metaDesc": "Automate calls, lead follow-ups, data entry, reports and documents with AI agents built on your tools. Fixed scope, and you own the code.",
+      "h1": "AI automation consultant for the work your team repeats every week",
+      "answer": "AI automation means handing a repeatable process (answering calls, following up leads, moving data between tools, making the same report) to software that uses an LLM where judgement is needed and plain code everywhere else. I scope the process, build the agent or workflow on your existing tools, and hand over code you own.",
+      "problems": [
+        "Someone on your team copies data between your CRM, sheets and email every day.",
+        "Leads go cold because nobody follows up within the hour.",
+        "The same report, deck or document gets rebuilt by hand every week.",
+        "You tried a no-code automation and it breaks whenever the input changes."
+      ],
+      "deliverables": [
+        "A written map of the process and which steps are worth automating",
+        "Agents and workflows built on your stack (CRM, email, WhatsApp, Sheets, databases)",
+        "Human review steps where a mistake would be costly",
+        "Logging, alerts and a dashboard so you can see what the automation did",
+        "Handover docs and a walkthrough for your team"
+      ],
+      "proof": [
+        "Built autonomous cold email and LinkedIn agents at Floworks with lead enrichment and follow-up sequencing, booking meetings at a >2% rate at scale",
+        "Built voice agents at Rifa handling 100K+ calls and chats a month",
+        "Built Vellix, a Telegram agent that researches a topic and returns slide decks and documents with sources cited"
+      ],
+      "faqs": [
+        {
+          "q": "What kinds of processes can be automated with AI?",
+          "a": "Anything with a clear input and output that a person repeats: answering and qualifying calls, replying to common messages, following up leads, extracting data from PDFs and emails, updating a CRM, and producing recurring reports or documents."
+        },
+        {
+          "q": "Do I need to change the tools my team uses?",
+          "a": "Usually not. Automations are built on top of the tools you already use through their APIs, so your team keeps working the same way."
+        },
+        {
+          "q": "How long does an AI automation project take?",
+          "a": "A single well-defined process typically takes 2 to 4 weeks from scope to handover. Larger multi-step systems are split into milestones."
+        }
+      ],
+      "related": [
+        "voice-ai-agents",
+        "ai-sales-outreach-agents",
+        "whatsapp-telegram-bots"
+      ]
+    },
+    {
+      "slug": "voice-ai-agents",
+      "topic": "voice",
+      "name": "Voice AI Agents",
+      "short": "Inbound and outbound voice agents with low latency, real telephony and compliance built in.",
+      "metaTitle": "Voice AI Agent Developer | 100K+ Calls a Month in Production",
+      "metaDesc": "Production voice AI agents: streaming ASR and TTS, 250ms responses, state-machine dialogue and PCI-safe payments. Built at 100K+ calls a month.",
+      "h1": "Voice AI agent development for real phone calls at scale",
+      "answer": "A production voice agent needs more than an LLM and a TTS voice: streaming speech-to-text, a dialogue layer that keeps the call on track, sub-second response times, telephony integration, and compliance for anything sensitive said on the call. I've built and run that stack at 100K+ calls a month.",
+      "problems": [
+        "Your voice bot demo sounds good, but callers talk over it and it loses the thread.",
+        "Latency is over a second and calls feel robotic.",
+        "You need to take card payments or personal data on calls and can't put an LLM in that path.",
+        "You can't tell why calls fail because there's no testing or observability."
+      ],
+      "deliverables": [
+        "Inbound or outbound voice agent on your telephony provider",
+        "Streaming ASR and TTS chosen by benchmark for your language and accent mix",
+        "State-machine dialogue design so calls stay on script where they must",
+        "PCI DSS-safe card capture and redaction where needed",
+        "Test suite generated from real conversations, plus call analytics"
+      ],
+      "proof": [
+        "Rebuilt Rifa's voice bot from scratch on state machines and WebSockets: 50% lower latency, 100K+ calls a month",
+        "Evaluated 10+ TTS models; a streaming model cut response latency from 800ms to 250ms",
+        "Built in-house ASR that transcribes 25K calls a day, human and AI",
+        "Designed PCI DSS card capture with a BERT classifier, with no generative model in the card data path",
+        "Graph-based testing framework that generates test cases from production conversations"
+      ],
+      "faqs": [
+        {
+          "q": "How fast should a voice AI agent respond?",
+          "a": "Callers notice gaps above roughly 500 to 800 milliseconds. With streaming ASR, a fast LLM call and streaming TTS, responses around 250 to 500 milliseconds are achievable in production."
+        },
+        {
+          "q": "Can a voice AI agent take card payments?",
+          "a": "Yes, if the card data never reaches a generative model. The pattern I use detects the payment step with a classifier and routes card digits through a PCI-scoped path with redaction in recordings and transcripts."
+        },
+        {
+          "q": "Which voice AI stack do you use?",
+          "a": "It depends on language, latency and cost targets. I benchmark ASR, LLM and TTS options for your calls rather than defaulting to one vendor."
+        }
+      ],
+      "related": [
+        "debt-collection-ai",
+        "pci-dss-soc2-compliance",
+        "ai-automation"
+      ]
+    },
+    {
+      "slug": "ai-sales-outreach-agents",
+      "topic": "outreach",
+      "name": "AI Sales Outreach Agents",
+      "short": "Cold email and LinkedIn agents that enrich leads, personalise, follow up and book meetings.",
+      "metaTitle": "AI Sales Outreach Agents | Cold Email & LinkedIn Automation",
+      "metaDesc": "Autonomous outbound agents that enrich leads, personalise cold email and LinkedIn, follow up and book meetings. Built at Floworks (YC W23).",
+      "h1": "AI sales outreach agents that book meetings from cold email and LinkedIn",
+      "answer": "An AI outreach agent finds and enriches leads, writes a personalised first message, follows up on a schedule, handles replies and books meetings into your calendar. I built this system end to end at Floworks (YC W23), where it booked meetings at more than 2% of leads contacted at scale.",
+      "problems": [
+        "Your SDRs spend most of their day researching leads instead of talking to them.",
+        "Sequencing tools send generic templates and reply rates are dropping.",
+        "Lead data is spread across several databases and none of it is complete.",
+        "Replies sit unanswered and interested leads go cold."
+      ],
+      "deliverables": [
+        "Lead sourcing and enrichment across multiple data providers",
+        "Personalised email and LinkedIn messages grounded in real lead data",
+        "Follow-up sequencing, reply classification and meeting booking",
+        "Sending infrastructure set up for deliverability",
+        "CRM sync and a dashboard of sends, replies and meetings"
+      ],
+      "proof": [
+        "Built Floworks' autonomous cold email and LinkedIn agent: campaign execution, multi-database lead enrichment and follow-up sequencing",
+        "Booked meetings at a >2% rate at scale",
+        "Led the technical pivot from WhatsApp to cold outreach, including the meeting-booking infrastructure"
+      ],
+      "faqs": [
+        {
+          "q": "Will AI-written cold emails hurt my domain reputation?",
+          "a": "Not if sending is set up properly: separate sending domains, warm-up, volume limits and authentication (SPF, DKIM, DMARC). Personalisation also improves reply rates, which helps reputation."
+        },
+        {
+          "q": "Can the agent work with my CRM?",
+          "a": "Yes. Leads, messages, replies and meetings are synced to your CRM so your team sees everything in one place."
+        }
+      ],
+      "related": [
+        "ai-automation",
+        "whatsapp-telegram-bots",
+        "llm-application-development"
+      ]
+    },
+    {
+      "slug": "whatsapp-telegram-bots",
+      "topic": "chatbots",
+      "name": "WhatsApp & Telegram AI Bots",
+      "short": "Chat agents on the apps your customers already use, with tool calling into your systems.",
+      "metaTitle": "WhatsApp & Telegram AI Bot Developer | LLM Tool Calling",
+      "metaDesc": "WhatsApp Business and Telegram AI bots that answer, take actions in your systems and hand off to humans. From the builder of Floworks' WhatsApp platform.",
+      "h1": "WhatsApp and Telegram AI bots that call your systems and finish the task",
+      "answer": "A useful chat bot does more than answer FAQs: it looks things up and takes actions in your systems through tool calling, remembers the conversation, and hands off to a person when it should. I've built WhatsApp and Telegram agents used in production.",
+      "problems": [
+        "Customers message you on WhatsApp and wait hours for an answer.",
+        "Your current bot is a menu tree that frustrates people.",
+        "You want customers to book, pay, check status or get documents inside the chat."
+      ],
+      "deliverables": [
+        "WhatsApp Business API or Telegram bot setup",
+        "LLM agent with tool calling into your booking, CRM, order or support systems",
+        "Human handoff and conversation history",
+        "Guardrails, rate limits and per-user isolation",
+        "Analytics on conversations and outcomes"
+      ],
+      "proof": [
+        "Built the WhatsApp platform at Floworks that attracted $250K in LOIs and contributed to YC W23 acceptance",
+        "Built Vellix, a Telegram agent that gives each person their own sandboxed AI agent to make decks and documents"
+      ],
+      "faqs": [
+        {
+          "q": "Do I need the official WhatsApp Business API?",
+          "a": "For a business bot, yes. It's the supported way to automate WhatsApp messaging and avoids number bans. I handle setup through a provider or Meta directly."
+        },
+        {
+          "q": "Can the bot hand over to a human?",
+          "a": "Yes. The bot can escalate based on rules or the customer's request, and your team replies from a shared inbox with the full conversation."
+        }
+      ],
+      "related": [
+        "ai-automation",
+        "llm-application-development",
+        "voice-ai-agents"
+      ]
+    },
+    {
+      "slug": "llm-application-development",
+      "topic": "ai",
+      "name": "LLM Application Development",
+      "short": "Tool calling, RAG over your documents and model evals, built to work with real users.",
+      "metaTitle": "LLM Application Developer | Function Calling, RAG & Evals",
+      "metaDesc": "Take your LLM feature from demo to production: tool calling, RAG, evals and model benchmarks. Co-author of arXiv 2410.17950 on function calling.",
+      "h1": "LLM application development: tool calling, RAG and evals for real users",
+      "answer": "Most LLM features fail in production for the same reasons: unreliable tool calls, retrieval that misses the right document, no evals to catch regressions, and the wrong model for the cost. I fix those with tested tool orchestration, measured retrieval, eval suites and model benchmarks.",
+      "problems": [
+        "Your agent calls the wrong tool or the right tool with wrong arguments.",
+        "RAG answers confidently from the wrong document.",
+        "Every prompt change breaks something else and you only find out from users.",
+        "You're paying for the biggest model because nobody has measured the alternatives."
+      ],
+      "deliverables": [
+        "Tool calling and agent orchestration, including parallel and async calls",
+        "RAG pipelines with measured retrieval quality",
+        "Eval suites built from real usage so changes are tested before release",
+        "Model benchmarks across providers and open models for cost and quality",
+        "Logging and tracing of every LLM and tool call"
+      ],
+      "proof": [
+        "Built Floworks' function calling execution engine, benchmarked against OpenAI and Anthropic (arXiv 2410.17950)",
+        "Built semantic search over thousands of company filing PDFs",
+        "Structured LLM tool call logging and graph-based flow testing at Rifa"
+      ],
+      "faqs": [
+        {
+          "q": "How do you test an LLM application?",
+          "a": "With an eval suite: a set of real inputs with expected behaviour, scored automatically on every change. For agents, I also test tool choice and arguments, and generate test cases from production conversations."
+        },
+        {
+          "q": "Should we fine-tune or use RAG?",
+          "a": "Use RAG when the model needs your facts, and fine-tuning when it needs a behaviour or format it can't learn from a prompt. Most teams need good retrieval and evals before fine-tuning."
+        }
+      ],
+      "related": [
+        "ai-automation",
+        "voice-ai-agents",
+        "architecture-review"
+      ]
+    },
+    {
+      "slug": "mvp-development",
+      "topic": "mvp",
+      "name": "MVP Development",
+      "short": "6 to 8 weeks from idea to a deployed product, on a stack that scales.",
+      "metaTitle": "MVP Development for Startups | Founding Engineer, 6-8 Weeks",
+      "metaDesc": "A two-time founding engineer builds your MVP in 6-8 weeks: scope, AI features, cloud infra and CI/CD. Fixed price per milestone; you own it all.",
+      "h1": "MVP development for startups, by a two-time founding engineer",
+      "answer": "An MVP sprint takes a funded idea to a deployed product in 6 to 8 weeks: scope cut to what proves the business, a stack your future team can grow, and infrastructure that won't need rewriting at the first customer. You own the code, accounts and docs.",
+      "problems": [
+        "You raised money but don't have a technical co-founder yet.",
+        "Agencies quoted months and you need users in weeks.",
+        "Your prototype was built fast and can't take real customers."
+      ],
+      "deliverables": [
+        "Scope workshop that cuts the MVP to what proves the business",
+        "Web app, API and AI features as needed",
+        "Cloud infrastructure as code with CI/CD",
+        "Analytics and error monitoring from day one",
+        "Handover to your first hire"
+      ],
+      "proof": [
+        "Founding engineer at Floworks (YC W23): built the WhatsApp platform that attracted $250K in LOIs before YC",
+        "Founding engineer at Rifa: voice AI platform that grew to 100K+ calls a month",
+        "AWS infrastructure at 99.95% uptime with Terraform and GitHub Actions"
+      ],
+      "faqs": [
+        {
+          "q": "How much does an MVP cost?",
+          "a": "It depends on scope. After a 30-minute call you get a written scope with a fixed price per milestone, so you know the total before work starts."
+        },
+        {
+          "q": "What happens after the MVP?",
+          "a": "You keep everything. I can help hire and onboard your first engineer, or stay on for the next milestone."
+        }
+      ],
+      "related": [
+        "llm-application-development",
+        "architecture-review",
+        "ai-automation"
+      ]
+    },
+    {
+      "slug": "pci-dss-soc2-compliance",
+      "topic": "compliance",
+      "name": "PCI DSS & SOC2 Engineering",
+      "short": "The engineering work behind PCI DSS and SOC2, so compliance stops blocking enterprise deals.",
+      "metaTitle": "PCI DSS & SOC2 Engineering for Startups With AI",
+      "metaDesc": "The engineering behind PCI DSS and SOC2: keep card data out of LLMs, lock down access, add audit logging. For startups blocked on enterprise deals.",
+      "h1": "PCI DSS and SOC2 engineering for startups with AI in the stack",
+      "answer": "Compliance frameworks are mostly paperwork until they meet your architecture. The engineering part is keeping sensitive data out of systems that shouldn't touch it (especially LLMs), locking down access, and producing logs an auditor will accept. I've done this for a voice AI system that takes card payments.",
+      "problems": [
+        "An enterprise prospect sent a security questionnaire you can't answer.",
+        "Your AI system touches card or personal data and nobody knows the PCI scope.",
+        "You had a security incident and need the architecture fixed at the root."
+      ],
+      "deliverables": [
+        "Data-flow map and PCI scope reduction",
+        "Access control, VPN-gated admin and secrets management",
+        "Audit logging and monitoring",
+        "Infra hardening and policies mapped to SOC2 controls",
+        "Evidence package for your auditor or compliance platform"
+      ],
+      "proof": [
+        "PCI DSS card capture in a voice AI system with no generative model in the card data path",
+        "Locked down production after a security incident: VPN-gated access, a hardened perimeter and no further incidents",
+        "AWS infrastructure under SOC compliance at Floworks"
+      ],
+      "faqs": [
+        {
+          "q": "Can an LLM be part of a PCI DSS compliant system?",
+          "a": "Yes, as long as card data never reaches it. Detect the payment step, route card data through a separate PCI-scoped component, and redact it from transcripts, logs and recordings."
+        },
+        {
+          "q": "Do you replace a compliance platform like Vanta or Drata?",
+          "a": "No. Those platforms track controls and evidence. I do the engineering those controls require."
+        }
+      ],
+      "related": [
+        "voice-ai-agents",
+        "architecture-review",
+        "debt-collection-ai"
+      ]
+    },
+    {
+      "slug": "architecture-review",
+      "topic": "review",
+      "name": "Architecture & Infrastructure Review",
+      "short": "An outside review of what breaks at scale, and a plan to fix it.",
+      "metaTitle": "Architecture Review for Kubernetes, Infra & AI Systems",
+      "metaDesc": "An outside review of your code and infra before a big bet: scaling, reliability, security and observability. Written findings and a fix plan.",
+      "h1": "Software architecture review before your next big technical bet",
+      "answer": "An architecture review is a short, fixed-scope engagement: I read the code and infra, talk to the team, and deliver written findings ranked by risk with a concrete fix plan. Useful before fundraising diligence, a rewrite, a migration or an enterprise launch.",
+      "problems": [
+        "You're about to raise and expect technical due diligence.",
+        "The system falls over at peaks and nobody knows why.",
+        "You're debating a rewrite or migration and want an outside view."
+      ],
+      "deliverables": [
+        "Code and infrastructure review",
+        "Findings ranked by risk and cost to fix",
+        "Observability gaps and a monitoring plan",
+        "Migration or scaling plan with milestones"
+      ],
+      "proof": [
+        "Migrated Rifa to GCP and Kubernetes with full observability (OpenTelemetry, SigNoz), reducing downtime",
+        "Rebuilt a production voice system on state machines and WebSockets for 50% lower latency",
+        "99.95% uptime AWS infrastructure with Terraform at Floworks"
+      ],
+      "faqs": [
+        {
+          "q": "How long does an architecture review take?",
+          "a": "Typically one to two weeks, depending on the size of the codebase, ending with a written report and a walkthrough."
+        }
+      ],
+      "related": [
+        "pci-dss-soc2-compliance",
+        "mvp-development",
+        "llm-application-development"
+      ]
+    }
+  ],
+  "industries": [
+    {
+      "slug": "debt-collection-ai",
+      "topic": "collections",
+      "name": "AI for Debt Collection",
+      "short": "Voice and chat agents for collections, built and run at 100K+ calls a month.",
+      "metaTitle": "AI for Debt Collection | Voice Agents for Collections",
+      "metaDesc": "AI voice and chat agents for collections: compliant calls, payment plans and PCI-safe card capture. Built the Rifa system recovering $500K+ a month.",
+      "h1": "AI voice agents for debt collection",
+      "answer": "AI debt collection agents call and message customers, verify identity, explain the balance, negotiate a payment plan within your rules, and take payment securely, at a scale and consistency a human team can't match. As founding engineer at Rifa I built such a system, which handles 100K+ calls and chats a month and recovers $500K+ a month.",
+      "problems": [
+        "Your agents spend most of their time on calls that don't connect or don't pay.",
+        "Scripts and disclosures aren't followed consistently.",
+        "Taking card payments over the phone puts your call recordings in PCI scope."
+      ],
+      "deliverables": [
+        "Outbound and inbound voice agents for collections",
+        "Chat and SMS follow-ups",
+        "Payment plans negotiated within your rules",
+        "PCI DSS-safe payment capture",
+        "Call quality monitoring and compliance auditing"
+      ],
+      "proof": [
+        "$500K+ a month recovered through the voice and chat system at Rifa",
+        "100K+ AI calls and chats a month; in-house ASR transcribes 25K calls a day, human and AI",
+        "PCI DSS card capture with no generative model in the card data path"
+      ],
+      "faqs": [
+        {
+          "q": "Is it legal to use AI agents for debt collection?",
+          "a": "In many jurisdictions yes, with the same rules human collectors follow (disclosures, call times, consent) plus any AI-specific disclosure rules. The agent design should enforce those rules rather than rely on the model."
+        }
+      ],
+      "related": [
+        "voice-ai-agents",
+        "pci-dss-soc2-compliance"
+      ]
+    }
+  ],
+  "work": [
+    {
+      "slug": "rifa-voice-ai",
+      "name": "Rifa: voice AI for debt collection at 100K+ calls a month",
+      "metaTitle": "Case Study: Rifa Voice AI at 100K+ Calls a Month",
+      "metaDesc": "How the Rifa voice bot was rebuilt: 50% lower latency, 800ms to 250ms TTS, in-house ASR for 25K human and AI calls a day, PCI-safe card capture.",
+      "role": "Founding Engineer",
+      "published": "2026-12-18",
+      "answer": "At Rifa I rebuilt the voice bot from scratch, built in-house speech recognition and designed a PCI-compliant payment flow. The system handles 100K+ calls and chats a month and recovers $500K+ a month.",
+      "metrics": [
+        "$500K+/mo recovered",
+        "100K+ calls/mo",
+        "800ms → 250ms TTS latency",
+        "25K calls/day ASR (human + AI)"
+      ],
+      "sections": [
+        {
+          "h": "The problem",
+          "p": "The first voice bot worked in demos but was slow and hard to change. Long pauses made calls feel robotic, and there was no reliable way to test conversation flows before release."
+        },
+        {
+          "h": "What I built",
+          "list": [
+            "A new voice bot on state machines and WebSockets: 50% lower latency and predictable call flows",
+            "In-house ASR that transcribes 25K calls a day: human agents' calls as well as the AI's",
+            "A TTS evaluation across 10+ models; the chosen streaming model removed buffering and cut latency from 800ms to 250ms",
+            "PCI DSS card capture using a BERT classifier, with no generative model in the card data path",
+            "A graph-based testing framework that clusters production conversations with HDBSCAN to generate test cases, plus structured logging of LLM tool calls",
+            "GCP migration and Kubernetes deployment with OpenTelemetry and SigNoz observability",
+            "VPN-gated access and a hardened perimeter around production"
+          ]
+        },
+        {
+          "h": "Result",
+          "p": "100K+ calls and chats a month, $500K+ a month recovered, and a platform the team can change and test with confidence."
+        }
+      ],
+      "services": [
+        "voice-ai-agents",
+        "debt-collection-ai",
+        "pci-dss-soc2-compliance"
+      ]
+    },
+    {
+      "slug": "floworks-function-calling",
+      "name": "Floworks (YC W23): function calling engine, WhatsApp platform and outreach agents",
+      "metaTitle": "Case Study: Floworks (YC W23) Function Calling & AI Agents",
+      "metaDesc": "Function calling engine benchmarked against OpenAI and Anthropic (arXiv 2410.17950), a WhatsApp platform with $250K LOIs and outreach agents.",
+      "role": "Founding Engineer",
+      "published": "2026-12-18",
+      "answer": "At Floworks I built a function calling execution engine published on arXiv, the WhatsApp platform that helped the company get into YC W23, and the autonomous cold email and LinkedIn agent the company pivoted to.",
+      "metrics": [
+        "arXiv 2410.17950",
+        "YC W23",
+        "$250K LOI pipeline",
+        ">2% meeting rate",
+        "99.95% uptime"
+      ],
+      "sections": [
+        {
+          "h": "Function calling engine",
+          "p": "A parallel and async tool orchestration engine, benchmarked against OpenAI and Anthropic function calling and published as arXiv 2410.17950."
+        },
+        {
+          "h": "WhatsApp platform",
+          "p": "The first product: a WhatsApp platform that attracted $250K in letters of intent and contributed to the YC W23 acceptance."
+        },
+        {
+          "h": "Outreach agents",
+          "list": [
+            "Led the technical pivot from WhatsApp to cold outreach",
+            "Autonomous cold email and LinkedIn agent with campaign execution, multi-database lead enrichment and follow-up sequencing",
+            "Meeting booking infrastructure; >2% meeting booking rate at scale"
+          ]
+        },
+        {
+          "h": "Infrastructure",
+          "p": "AWS at 99.95% uptime under SOC compliance, with Terraform and GitHub Actions CI/CD."
+        }
+      ],
+      "services": [
+        "llm-application-development",
+        "ai-sales-outreach-agents",
+        "whatsapp-telegram-bots"
+      ]
+    }
+  ]
+}

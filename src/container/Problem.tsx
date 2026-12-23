@@ -3,6 +3,7 @@ import { useInView } from "../hooks/useInView";
 import AnimateIn from "../components/AnimateIn";
 
 const problems = [
+  "Your team spends hours every week on work a bot could do.",
   "Your MVP needs to ship in 6 weeks. Your team is 8 weeks away.",
   "You raised a round. Now you need to actually build the thing.",
   'Your "AI feature" is a demo. It needs to ship.',

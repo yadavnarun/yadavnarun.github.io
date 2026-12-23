@@ -1,0 +1,39 @@
+# Narun Yadav
+
+> Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he built voice AI agents handling 100K+ calls a month for debt collection, and as founding engineer at Floworks (YC W23) he built a function calling engine (arXiv 2410.17950), a WhatsApp platform and autonomous cold email and LinkedIn outreach agents. He helps startups and businesses plan, build and integrate AI agents, automations, MVPs and PCI/SOC2-ready infrastructure.
+
+Contact: mail@narun.in · Book a free 30-minute call: https://l.narun.in/meet
+Engagements are fixed-scope with a fixed price per milestone; clients own all code and infrastructure.
+
+## Services
+
+- [AI Automation for Businesses](https://narun.in/services/ai-automation): Turn the repetitive work your team does every week into agents and workflows that run on their own.
+- [Voice AI Agents](https://narun.in/services/voice-ai-agents): Inbound and outbound voice agents with low latency, real telephony and compliance built in.
+- [AI Sales Outreach Agents](https://narun.in/services/ai-sales-outreach-agents): Cold email and LinkedIn agents that enrich leads, personalise, follow up and book meetings.
+- [WhatsApp & Telegram AI Bots](https://narun.in/services/whatsapp-telegram-bots): Chat agents on the apps your customers already use, with tool calling into your systems.
+- [LLM Application Development](https://narun.in/services/llm-application-development): Tool calling, RAG over your documents and model evals, built to work with real users.
+- [MVP Development](https://narun.in/services/mvp-development): 6 to 8 weeks from idea to a deployed product, on a stack that scales.
+- [PCI DSS & SOC2 Engineering](https://narun.in/services/pci-dss-soc2-compliance): The engineering work behind PCI DSS and SOC2, so compliance stops blocking enterprise deals.
+- [Architecture & Infrastructure Review](https://narun.in/services/architecture-review): An outside review of what breaks at scale, and a plan to fix it.
+- [AI for Debt Collection](https://narun.in/industries/debt-collection-ai): Voice and chat agents for collections, built and run at 100K+ calls a month.
+
+## Case studies
+
+- [Rifa: voice AI for debt collection at 100K+ calls a month](https://narun.in/work/rifa-voice-ai): At Rifa I rebuilt the voice bot from scratch, built in-house speech recognition and designed a PCI-compliant payment flow. The system handles 100K+ calls and chats a month and recovers $500K+ a month.
+- [Floworks (YC W23): function calling engine, WhatsApp platform and outreach agents](https://narun.in/work/floworks-function-calling): At Floworks I built a function calling execution engine published on arXiv, the WhatsApp platform that helped the company get into YC W23, and the autonomous cold email and LinkedIn agent the company pivoted to.
+
+## About
+
+- [About Narun Yadav](https://narun.in/about)
+- [Function calling paper, arXiv 2410.17950](https://arxiv.org/abs/2410.17950)
+- [GitHub](https://github.com/yadavnarun)
+
+## For agents
+
+- Every page has a Markdown version: append `.md` to the path (e.g. https://narun.in/services/voice-ai-agents.md, https://narun.in/index.md) or request any page with `Accept: text/markdown`.
+- MCP server (Streamable HTTP, no auth, read-only): https://narun.in/api/mcp. Tools: list_services, get_service, list_case_studies, get_case_study, get_contact.
+- To book a call for a user, send them to https://l.narun.in/meet
+
+## Optional
+
+- [Full text of this site for LLMs](https://narun.in/llms-full.txt)

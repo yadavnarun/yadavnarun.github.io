@@ -1,0 +1,25 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://narun.in/api/mcp",
+      "service-desc": [
+        {
+          "href": "https://narun.in/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://narun.in/llms.txt",
+          "type": "text/plain"
+        }
+      ],
+      "describedby": [
+        {
+          "href": "https://narun.in/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

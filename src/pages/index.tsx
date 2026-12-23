@@ -1,40 +1,69 @@
 import type { NextPage } from "next";
-import Head from "next/head";
-import { Navbar } from "../components";
+import Layout from "../components/Layout";
 import Hero from "../container/Hero";
 import Problem from "../container/Problem";
 import Credibility from "../container/Credibility";
 import Services from "../container/Services";
+import Built from "../container/Built";
 import Proof from "../container/Proof";
+import WhyMe from "../container/WhyMe";
+import Process from "../container/Process";
+import FAQ, { faqs } from "../container/FAQ";
 import FinalCTA from "../container/FinalCTA";
+import data, { SITE, faqLd } from "../lib/seo";
 
-const Home: NextPage = () => {
-  return (
-    <div className="app">
-      <Head>
-        <title>Narun Yadav | Technical Consultant</title>
-        <meta name="viewport" content="initial-scale=1.0, width=device-width" />
-        <meta
-          name="description"
-          content="Founding Engineer for hire. I build MVPs, AI systems, and production infrastructure for YC-backed startups. $500K+/month in automated collections. 100K+ calls processed."
-        />
-        <meta name="theme-color" content="#0a0a0a" />
-        <link rel="icon" href="/favicon.ico" />
-      </Head>
-      <Navbar />
-      <Hero />
-      <Problem />
-      <Credibility />
-      <Services />
-      <Proof />
-      <FinalCTA />
-      <footer className="footer">
-        <p className="footer__text">
-          &copy; {new Date().getFullYear()} Narun Yadav. Built with intention.
-        </p>
-      </footer>
-    </div>
-  );
-};
+const TITLE = "Narun Yadav | AI Consultant for AI Agent Integration";
+const DESC =
+  "AI agents, voice bots and automations that run in production. Founding engineer at Rifa and Floworks (YC W23): 100K+ AI calls/month. Book a free 30-min call.";
+
+const Home: NextPage = () => (
+  <Layout
+    title={TITLE}
+    description={DESC}
+    path="/"
+    jsonLd={[
+      {
+        "@type": "ProfessionalService",
+        "@id": `${SITE}/#service`,
+        name: "Narun Yadav: AI agents, automation and production engineering",
+        url: `${SITE}/`,
+        image: `${SITE}/og.png`,
+        founder: { "@id": `${SITE}/#person` },
+        areaServed: "Worldwide",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Services",
+          itemListElement: data.services.map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.name, url: `${SITE}/services/${s.slug}` },
+          })),
+        },
+      },
+      {
+        "@type": "ScholarlyArticle",
+        name: "Benchmarking Floworks against OpenAI & Anthropic: A Novel Framework for Enhanced LLM Function Calling",
+        url: "https://arxiv.org/abs/2410.17950",
+        datePublished: "2024-10-23",
+        author: [
+          ...["Nirav Bhan", "Shival Gupta", "Sai Manaswini", "Ritik Baba"].map((name) => ({ "@type": "Person", name })),
+          { "@id": `${SITE}/#person` },
+          ...["Hillori Desai", "Yash Choudhary", "Aman Pawar", "Sarthak Shrivastava", "Sudipta Biswas"].map((name) => ({ "@type": "Person", name })),
+        ],
+      },
+      faqLd(faqs),
+    ]}
+  >
+    <Hero />
+    <Credibility />
+    <Problem />
+    <Services />
+    <Built />
+    <Proof />
+    <WhyMe />
+    <Process />
+    <FAQ />
+    <FinalCTA />
+  </Layout>
+);
 
 export default Home;
