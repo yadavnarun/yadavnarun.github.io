@@ -3,6 +3,7 @@
 // directly instead of scraping HTML. Spec: modelcontextprotocol.io
 import type { NextApiRequest, NextApiResponse } from "next";
 import data from "../../data/site.json";
+import { fullNotes as notes } from "../../lib/notes";
 
 const S = data.site;
 const offers = [
@@ -16,6 +17,7 @@ const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, o
 const noArgs = { type: "object", properties: {}, additionalProperties: false };
 const serviceSlugs = offers.map((o) => o.slug);
 const workSlugs = data.work.map((w) => w.slug);
+const noteSlugs = notes.map((n) => n.slug);
 
 const tools = [
   {
@@ -57,6 +59,25 @@ const tools = [
     annotations: { title: "Get case study", ...RO },
   },
   {
+    name: "list_notes",
+    title: "List notes",
+    description: "List notes by Narun Yadav: experiments with numbers, how-tos and sourced rules summaries about building and buying AI agents. Returns slug, title, short answer, date and URL. For the full text use get_note.",
+    inputSchema: noArgs,
+    annotations: { title: "List notes", ...RO },
+  },
+  {
+    name: "get_note",
+    title: "Get note",
+    description: "Full content of one note: short answer, sections, tables, FAQ and sources. Text is Markdown. Get valid slugs from list_notes.",
+    inputSchema: {
+      type: "object",
+      properties: { slug: { type: "string", enum: noteSlugs, description: "Note slug from list_notes." } },
+      required: ["slug"],
+      additionalProperties: false,
+    },
+    annotations: { title: "Get note", ...RO },
+  },
+  {
     name: "get_contact",
     title: "Get contact and booking",
     description: `Contact details for ${data.name}: booking link for a free 30-minute call, email, profiles and how engagements are priced and scoped.`,
@@ -87,6 +108,13 @@ function callTool(name: string, args: Record<string, unknown>) {
       const w = data.work.find((x) => x.slug === args.slug);
       if (!w) return fail(`Unknown case study "${args.slug}". Valid slugs: ${workSlugs.join(", ")}.`);
       return out({ ...w, url: `${S}/work/${w.slug}` });
+    }
+    case "list_notes":
+      return out({ notes: notes.map((n) => ({ slug: n.slug, title: n.h1, answer: n.answer, updated: n.updated, url: `${S}/notes/${n.slug}` })) });
+    case "get_note": {
+      const n = notes.find((x) => x.slug === String(args.slug));
+      if (!n) return fail(`Unknown note "${args.slug}". Valid slugs: ${noteSlugs.join(", ")}.`);
+      return out({ title: n.h1, url: `${S}/notes/${n.slug}`, published: n.published, updated: n.updated, answer: n.answer, sections: n.sections, faqs: n.faqs, sources: n.sources });
     }
     case "get_contact":
       return out({

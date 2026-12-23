@@ -19,6 +19,23 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [Rifa: voice AI for debt collection at 100K+ calls a month](https://narun.in/work/rifa-voice-ai)
 - [Floworks (YC W23): function calling engine, WhatsApp platform and outreach agents](https://narun.in/work/floworks-function-calling)
 
+## Notes
+
+- [One agent fixes the ticket, another one tries to prove it wrong](https://narun.in/notes/ticket-to-pr-agents): One agent fixes the ticket, a second one attacks the fix. What that catches, what gets past it, and what the 2026 papers say about AI reviewing AI.
+- [25 clean runs can hide a bug that hits 1 call in 10](https://narun.in/notes/how-many-eval-runs): A bug that hits 3% of calls sails through 25 clean runs almost half the time. The maths, a small script, and when to stop.
+- [I broke a toy agent eleven ways and the tests stayed green](https://narun.in/notes/agent-tests-that-pass-without-testing): Eleven broken agents, one green test suite. The checks that turned them all red, and what got through when I removed them one by one.
+- [The failover worked, and lost every tool call](https://narun.in/notes/llm-failover-lost-tool-calls): The backup model answered, the text read fine, and every tool call was gone. One made-up deployment name was enough.
+- [Your voice agent's latency dashboard starts the clock too late](https://narun.in/notes/voice-agent-latency-wrong-span): Same calls, two stopwatches: the dashboard says 585 ms, the caller waited 877. Where the clock starts, and how to catch it.
+- [Name the function that froze your asyncio event loop](https://narun.in/notes/asyncio-event-loop-blocked): How to get the name of the function blocking asyncio, why a thread often doesn't fix it, and why another process sometimes doesn't either.
+- [My search needed a 570 MB model to say "nothing found". Then I tested that](https://narun.in/notes/search-that-says-nothing): I gave my search a 570 MB model just to say "nothing found". On fresh queries, one plain number did about as well.
+- [Ten coding agents, one laptop, one lock](https://narun.in/notes/coding-agents-one-laptop): Around ten coding agents share one Mac. My lock grew to nine rules, then I found the operating system already had three of them.
+- [The render took most of an hour. The renderer needed seconds](https://narun.in/notes/blender-python-slow-bmesh): A 3D still took most of an hour. The renderer needed seconds. The rest was a Python loop that got four times slower each time the scene doubled.
+- [My extractor scored 90%. On documents it had never seen, about half](https://narun.in/notes/extraction-accuracy-fresh-samples): On my test set the new extractor crushed the old one. On files neither had seen, they tied. How test sets wear out.
+- [How to pick test cases for an AI agent from real conversations](https://narun.in/notes/ai-agent-test-cases): Random picks against HDBSCAN and k-means on 10,042 public chats. Grouping covers more topics. It's the wrong tool for measuring a failure rate.
+- [How an AI voice agent takes card payments without the LLM getting the card number](https://narun.in/notes/ai-voice-agent-card-payments): Keep the card number away from the model, the transcript and the recording. The flow, the PCI rules and a leak checker.
+- [AI debt collection calls: the US and India rules your agent has to follow](https://narun.in/notes/ai-debt-collection-call-rules): Call hours, call limits, consent, recording and caller ID for AI collections calls in the US and India, from the official texts.
+- [14 questions to ask an AI consultant before you hire one](https://narun.in/notes/questions-to-ask-ai-consultant): 14 questions, what a good answer sounds like, when to walk away, and how I'd answer each one myself.
+
 ## FAQ
 
 ### I'm not a tech company. Can you still help?

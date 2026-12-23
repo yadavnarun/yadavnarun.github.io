@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Layout from "../components/Layout";
 import FinalCTA from "../container/FinalCTA";
-import data, { SITE, breadcrumbLd } from "../lib/seo";
+import data, { breadcrumbLd, notes } from "../lib/seo";
 
 // Entity page: one plain, factual description that search engines and AI
 // assistants can quote. Keep it consistent with GitHub, LinkedIn and other bios.
@@ -60,6 +60,14 @@ const About = () => (
       </div>
     </section>
     <section className="page-section page-section--alt">
+      <div className="container">
+        <h2 className="page-section__title">Things I&apos;ve written up</h2>
+        <ul className="page-list">
+          {notes.map((n) => <li key={n.slug}><Link href={`/notes/${n.slug}`}>{n.name}</Link>: {n.short}</li>)}
+        </ul>
+      </div>
+    </section>
+    <section className="page-section">
       <div className="container">
         <h2 className="page-section__title">Elsewhere</h2>
         <ul className="page-list">

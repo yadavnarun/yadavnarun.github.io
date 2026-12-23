@@ -44,6 +44,15 @@
       ]
     },
     {
+      "source": "/notes/(.*).(py|sh)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
       "source": "/(llms.txt|llms-full.txt|robots.txt)",
       "headers": [
         {

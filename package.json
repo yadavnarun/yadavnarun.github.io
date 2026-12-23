@@ -6,7 +6,7 @@
     "node": "24.x"
   },
   "scripts": {
-    "prebuild": "node scripts/gen-seo.mjs",
+    "prebuild": "node scripts/build-notes.mjs && node scripts/gen-seo.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

@@ -39,7 +39,15 @@ Narun Yadav, AI consultant and engineer: founding engineer at Rifa (voice agents
 
 ### Is it legal to use AI agents for debt collection?
 
-In many jurisdictions yes, with the same rules human collectors follow (disclosures, call times, consent) plus any AI-specific disclosure rules. The agent design should enforce those rules rather than rely on the model.
+In the US and India, none of the collections rules I've checked ban it. The usual rules still apply: consent, call hours, call limits, disclosures and recording. I put those in code, so the model never decides whether a call is allowed. My note on AI debt collection rules lists them with official sources. Check with a lawyer for your case.
+
+### What changes for collections calls in India in 2027?
+
+From 1 January 2027, RBI's directions for commercial banks and NBFCs allow recovery calls only between 8am and 7pm unless the borrower expressly asked for another time. Calls have to be recorded, and the records kept for six months.
+
+### Can the AI agent take the payment on the call?
+
+Yes. A separate payment step collects the card on the keypad and the agent only hears back that it was paid and the last four digits. The card number never reaches the LLM.
 
 ---
 Narun Yadav · mail@narun.in · Book a free 30-min call: https://l.narun.in/meet · https://narun.in

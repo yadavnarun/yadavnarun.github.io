@@ -1,0 +1,218 @@
+[
+ {
+  "slug": "ticket-to-pr-agents",
+  "name": "Ticket to pull request, with an auditor",
+  "kind": "Build log",
+  "short": "One agent fixes the ticket, a second one attacks the fix. What that catches, what gets past it, and what the 2026 papers say about AI reviewing AI.",
+  "h1": "One agent fixes the ticket, another one tries to prove it wrong",
+  "updated": "2026-12-23",
+  "minutes": 13,
+  "order": 1,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "llm-application-development"
+  ]
+ },
+ {
+  "slug": "how-many-eval-runs",
+  "name": "How many eval runs you need",
+  "kind": "Method",
+  "short": "A bug that hits 3% of calls sails through 25 clean runs almost half the time. The maths, a small script, and when to stop.",
+  "h1": "25 clean runs can hide a bug that hits 1 call in 10",
+  "updated": "2026-12-23",
+  "minutes": 11,
+  "order": 2,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "agent-tests-that-pass-without-testing",
+  "name": "Agent tests that can't fail",
+  "kind": "Method",
+  "short": "Eleven broken agents, one green test suite. The checks that turned them all red, and what got through when I removed them one by one.",
+  "h1": "I broke a toy agent eleven ways and the tests stayed green",
+  "updated": "2026-12-23",
+  "minutes": 9,
+  "order": 3,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation",
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "llm-failover-lost-tool-calls",
+  "name": "Failover that loses tool calls",
+  "kind": "Debugging",
+  "short": "The backup model answered, the text read fine, and every tool call was gone. One made-up deployment name was enough.",
+  "h1": "The failover worked, and lost every tool call",
+  "updated": "2026-12-23",
+  "minutes": 9,
+  "order": 4,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "voice-ai-agents",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "voice-agent-latency-wrong-span",
+  "name": "Voice agent latency, measured right",
+  "kind": "Debugging",
+  "short": "Same calls, two stopwatches: the dashboard says 585 ms, the caller waited 877. Where the clock starts, and how to catch it.",
+  "h1": "Your voice agent's latency dashboard starts the clock too late",
+  "updated": "2026-12-23",
+  "minutes": 8,
+  "order": 5,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "asyncio-event-loop-blocked",
+  "name": "What froze my event loop",
+  "kind": "Tool",
+  "short": "How to get the name of the function blocking asyncio, why a thread often doesn't fix it, and why another process sometimes doesn't either.",
+  "h1": "Name the function that froze your asyncio event loop",
+  "updated": "2026-12-23",
+  "minutes": 9,
+  "order": 6,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "llm-application-development"
+  ]
+ },
+ {
+  "slug": "search-that-says-nothing",
+  "name": "A search that can say nothing",
+  "kind": "Experiment",
+  "short": "I gave my search a 570 MB model just to say \"nothing found\". On fresh queries, one plain number did about as well.",
+  "h1": "My search needed a 570 MB model to say \"nothing found\". Then I tested that",
+  "updated": "2026-12-23",
+  "minutes": 11,
+  "order": 7,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "coding-agents-one-laptop",
+  "name": "Many coding agents, one laptop",
+  "kind": "Build log",
+  "short": "Around ten coding agents share one Mac. My lock grew to nine rules, then I found the operating system already had three of them.",
+  "h1": "Ten coding agents, one laptop, one lock",
+  "updated": "2026-12-23",
+  "minutes": 9,
+  "order": 8,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "mvp-development"
+  ]
+ },
+ {
+  "slug": "blender-python-slow-bmesh",
+  "name": "The renderer was never slow",
+  "kind": "Debugging",
+  "short": "A 3D still took most of an hour. The renderer needed seconds. The rest was a Python loop that got four times slower each time the scene doubled.",
+  "h1": "The render took most of an hour. The renderer needed seconds",
+  "updated": "2026-12-23",
+  "minutes": 6,
+  "order": 9,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "mvp-development"
+  ]
+ },
+ {
+  "slug": "extraction-accuracy-fresh-samples",
+  "name": "90% on my test set, half on new files",
+  "kind": "Experiment",
+  "short": "On my test set the new extractor crushed the old one. On files neither had seen, they tied. How test sets wear out.",
+  "h1": "My extractor scored 90%. On documents it had never seen, about half",
+  "updated": "2026-12-23",
+  "minutes": 10,
+  "order": 10,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "ai-agent-test-cases",
+  "name": "Picking AI agent test cases",
+  "kind": "Experiment",
+  "short": "Random picks against HDBSCAN and k-means on 10,042 public chats. Grouping covers more topics. It's the wrong tool for measuring a failure rate.",
+  "h1": "How to pick test cases for an AI agent from real conversations",
+  "updated": "2026-12-23",
+  "minutes": 8,
+  "order": 11,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "voice-ai-agents",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "ai-voice-agent-card-payments",
+  "name": "Card payments with an AI voice agent",
+  "kind": "How-to",
+  "short": "Keep the card number away from the model, the transcript and the recording. The flow, the PCI rules and a leak checker.",
+  "h1": "How an AI voice agent takes card payments without the LLM getting the card number",
+  "updated": "2026-12-23",
+  "minutes": 5,
+  "order": 12,
+  "group": "Reference",
+  "services": [
+   "pci-dss-soc2-compliance",
+   "voice-ai-agents",
+   "debt-collection-ai"
+  ]
+ },
+ {
+  "slug": "ai-debt-collection-call-rules",
+  "name": "Rules for AI debt collection calls",
+  "kind": "Rules",
+  "short": "Call hours, call limits, consent, recording and caller ID for AI collections calls in the US and India, from the official texts.",
+  "h1": "AI debt collection calls: the US and India rules your agent has to follow",
+  "updated": "2026-12-23",
+  "minutes": 6,
+  "order": 13,
+  "group": "Reference",
+  "services": [
+   "debt-collection-ai",
+   "voice-ai-agents",
+   "pci-dss-soc2-compliance"
+  ]
+ },
+ {
+  "slug": "questions-to-ask-ai-consultant",
+  "name": "Questions to ask an AI consultant",
+  "kind": "Hiring",
+  "short": "14 questions, what a good answer sounds like, when to walk away, and how I'd answer each one myself.",
+  "h1": "14 questions to ask an AI consultant before you hire one",
+  "updated": "2026-12-23",
+  "minutes": 5,
+  "order": 14,
+  "group": "Reference",
+  "services": [
+   "ai-automation",
+   "architecture-review",
+   "llm-application-development",
+   "mvp-development"
+  ]
+ }
+]

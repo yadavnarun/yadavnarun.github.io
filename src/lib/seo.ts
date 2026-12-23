@@ -1,4 +1,5 @@
 import data from "../data/site.json";
+import notesIndex from "../data/notes-index.json";
 
 export const SITE = data.site;
 export type Service = (typeof data.services)[number];
@@ -10,6 +11,21 @@ export const allOffers = [
   ...data.industries.map((s) => ({ ...s, path: `/industries/${s.slug}` })),
 ];
 export const offerBySlug = (slug: string) => allOffers.find((o) => o.slug === slug);
+
+/** What cards, the footer and the hub need. Full articles are in lib/notes.ts, for build time and the API only. */
+export interface NoteCard {
+  slug: string; name: string; kind: string; short: string; h1: string; updated: string; minutes: number; order: number;
+  group: "Engineering" | "Reference"; services: string[];
+}
+export const notes = notesIndex as NoteCard[];
+export const noteBySlug = (slug: string) => notes.find((n) => n.slug === slug);
+
+/** Notes for a service, best match first: a note lists its services in order of relevance. */
+export const notesFor = (offerSlugs: string[], max = 4) => {
+  const rank = (n: NoteCard) => Math.min(...offerSlugs.map((s) => n.services.indexOf(s)).map((i) => (i < 0 ? 99 : i)));
+  return notes.filter((n) => rank(n) < 99).sort((a, b) => rank(a) - rank(b) || a.order - b.order).slice(0, max);
+};
+export const topNotes = notes.slice(0, 5);
 
 export const personLd = {
   "@type": "Person",
@@ -51,12 +67,14 @@ export const breadcrumbLd = (items: { name: string; path: string }[]) => ({
   })),
 });
 
+/** Structured data takes plain text, so drop inline Markdown. */
+export const plain = (s: string) => s.replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\*\*|`/g, "").replace(/\*(\S[^*]*)\*/g, "$1");
 export const faqLd = (faqs: { q: string; a: string }[]) => ({
   "@type": "FAQPage",
   mainEntity: faqs.map((f) => ({
     "@type": "Question",
     name: f.q,
-    acceptedAnswer: { "@type": "Answer", text: f.a },
+    acceptedAnswer: { "@type": "Answer", text: plain(f.a) },
   })),
 });
 

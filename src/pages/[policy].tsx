@@ -1,7 +1,7 @@
 import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 import Layout from "../components/Layout";
-import LegalText from "../components/LegalText";
+import RichText from "../components/RichText";
 import legal from "../data/legal.json";
 
 type Section = { h: string; p?: string[]; list?: string[]; after?: string[] };
@@ -25,9 +25,9 @@ const Policy = ({ slug }: { slug: string }) => {
           {(d.sections as Section[]).map((s) => (
             <div key={s.h} className="legal__section">
               <h2 className="page-section__title">{s.h}</h2>
-              {s.p?.map((t) => <p key={t} className="page-section__p"><LegalText>{t}</LegalText></p>)}
-              {s.list && <ul className="page-list">{s.list.map((t) => <li key={t}><LegalText>{t}</LegalText></li>)}</ul>}
-              {s.after?.map((t) => <p key={t} className="page-section__p"><LegalText>{t}</LegalText></p>)}
+              {s.p?.map((t) => <p key={t} className="page-section__p"><RichText>{t}</RichText></p>)}
+              {s.list && <ul className="page-list">{s.list.map((t) => <li key={t}><RichText>{t}</RichText></li>)}</ul>}
+              {s.after?.map((t) => <p key={t} className="page-section__p"><RichText>{t}</RichText></p>)}
             </div>
           ))}
         </div>

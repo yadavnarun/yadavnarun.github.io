@@ -14,7 +14,7 @@ import data, { SITE, faqLd } from "../lib/seo";
 
 const TITLE = "Narun Yadav | AI Consultant for AI Agent Integration";
 const DESC =
-  "AI agents, voice bots and automations that run in production. Founding engineer at Rifa and Floworks (YC W23): 100K+ AI calls/month. Book a free 30-min call.";
+  "AI agents, voice bots and automations that run in production. Founding engineer at Rifa and Floworks (YC W23): 100K+ AI calls a month. Free 30-min call.";
 
 const Home: NextPage = () => (
   <Layout

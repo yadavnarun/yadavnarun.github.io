@@ -33,3 +33,7 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+
+# Python caches (scripts in public/notes)
+__pycache__/
+*.pyc

@@ -3,10 +3,26 @@ import Layout from "./Layout";
 import FinalCTA from "../container/FinalCTA";
 import { breadcrumbLd, SITE } from "../lib/seo";
 
-interface Item { path: string; name: string; short: string }
+interface Item { path: string; name: string; short: string; cta?: string }
 
-const HubPage = ({ title, description, path, h1, intro, items, crumb }: {
+const Cards = ({ items, as: H }: { items: Item[]; as: "h2" | "h3" }) => (
+  <div className="built__grid">
+    {items.map((it) => (
+      <Link key={it.path} href={it.path} className="built__card">
+        <H className="built__name">{it.name}</H>
+        <p className="built__desc">{it.short}</p>
+        <span className="built__link">{it.cta || "Learn more →"}</span>
+      </Link>
+    ))}
+  </div>
+);
+
+const HubPage = ({ title, description, path, h1, intro, items, crumb, groups, children }: {
   title: string; description: string; path: string; h1: string; intro: string; items: Item[]; crumb: string;
+  /** Split the cards under headings. Every group item must also be in `items`. */
+  groups?: { h: string; p: string; items: Item[] }[];
+  /** Extra sections between the cards and the call to action. */
+  children?: React.ReactNode;
 }) => (
   <Layout
     title={title}
@@ -27,19 +43,18 @@ const HubPage = ({ title, description, path, h1, intro, items, crumb }: {
         <p className="page-hero__answer">{intro}</p>
       </div>
     </section>
-    <section className="page-section">
-      <div className="container">
-        <div className="built__grid">
-          {items.map((it) => (
-            <Link key={it.path} href={it.path} className="built__card">
-              <h2 className="built__name">{it.name}</h2>
-              <p className="built__desc">{it.short}</p>
-              <span className="built__link">Learn more →</span>
-            </Link>
-          ))}
+    {groups ? groups.map((g, i) => (
+      <section key={g.h} className={`page-section ${i % 2 ? "page-section--alt" : ""}`}>
+        <div className="container">
+          <h2 className="page-section__title">{g.h}</h2>
+          <p className="page-section__p">{g.p}</p>
+          <Cards items={g.items} as="h3" />
         </div>
-      </div>
-    </section>
+      </section>
+    )) : (
+      <section className="page-section"><div className="container"><Cards items={items} as="h2" /></div></section>
+    )}
+    {children}
     <FinalCTA />
   </Layout>
 );

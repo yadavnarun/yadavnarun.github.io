@@ -24,6 +24,14 @@ The first voice bot worked in demos but was slow and hard to change. Long pauses
 
 100K+ calls and chats a month, $500K+ a month recovered, and a platform the team can change and test with confidence.
 
+## What I'd do the same way again
+
+- **Let a state machine run the call and let the model fill in the words.** The steps that must happen always happen, whatever the caller says.
+- **Pick the voice by testing it.** I tried 10+ text-to-speech models. The winner started streaming audio in 250ms, where the old one took 800ms.
+- **Keep card data out from day one.** Here's [how the card step works without the LLM](https://narun.in/notes/ai-voice-agent-card-payments).
+- **Get your tests from real calls.** I later [measured that idea on 10,042 public chats](https://narun.in/notes/ai-agent-test-cases).
+- **Put the calling rules in code.** Call hours, call limits and stop requests [shouldn't be up to a model](https://narun.in/notes/ai-debt-collection-call-rules).
+
 ---
 Narun Yadav · mail@narun.in · Book a free 30-min call: https://l.narun.in/meet · https://narun.in
 _Last updated 2026-12-23._

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { HiArrowRight } from "react-icons/hi";
 import Layout from "./Layout";
 import FinalCTA from "../container/FinalCTA";
-import data, { SITE, offerBySlug, breadcrumbLd, faqLd } from "../lib/seo";
+import data, { SITE, offerBySlug, breadcrumbLd, faqLd, notesFor } from "../lib/seo";
 import { meetUrl, bookCall, preloadBooking } from "../lib/track";
 
 type Offer = NonNullable<ReturnType<typeof offerBySlug>>;
@@ -10,6 +10,7 @@ type Offer = NonNullable<ReturnType<typeof offerBySlug>>;
 const OfferPage = ({ offer, section }: { offer: Offer; section: "Services" | "Industries" }) => {
   const base = section === "Services" ? "/services" : "/industries";
   const related = offer.related.map(offerBySlug).filter(Boolean) as Offer[];
+  const notes = notesFor([offer.slug]);
   const caseStudies = data.work.filter((w) => w.services.includes(offer.slug));
   const ld = [
     {
@@ -136,8 +137,25 @@ const OfferPage = ({ offer, section }: { offer: Offer; section: "Services" | "In
         </div>
       </section>
 
-      {related.length > 0 && (
+      {notes.length > 0 && (
         <section className="page-section page-section--alt">
+          <div className="container">
+            <h2 className="page-section__title">Notes on this</h2>
+            <div className="built__grid">
+              {notes.map((n) => (
+                <Link key={n.slug} href={`/notes/${n.slug}`} className="built__card">
+                  <h3 className="built__name">{n.name}</h3>
+                  <p className="built__desc">{n.short}</p>
+                  <span className="built__link">Read the note →</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {related.length > 0 && (
+        <section className={`page-section ${notes.length ? "" : "page-section--alt"}`}>
           <div className="container">
             <h2 className="page-section__title">Related</h2>
             <div className="built__grid">

@@ -38,6 +38,14 @@
       "description": "Full text of one case study (slug)"
     },
     {
+      "name": "list_notes",
+      "description": "List notes: experiments, how-tos and rules summaries, with URLs"
+    },
+    {
+      "name": "get_note",
+      "description": "Full Markdown text of one note (slug)"
+    },
+    {
       "name": "get_contact",
       "description": "Booking link, email and how engagements work"
     }

@@ -1,8 +1,9 @@
 import type { GetStaticPaths, GetStaticProps } from "next";
 import Link from "next/link";
 import Layout from "../../components/Layout";
+import RichText from "../../components/RichText";
 import FinalCTA from "../../container/FinalCTA";
-import data, { SITE, breadcrumbLd, offerBySlug } from "../../lib/seo";
+import data, { SITE, breadcrumbLd, notesFor, offerBySlug } from "../../lib/seo";
 
 const Page = ({ slug }: { slug: string }) => {
   const w = data.work.find((x) => x.slug === slug)!;
@@ -21,7 +22,7 @@ const Page = ({ slug }: { slug: string }) => {
     breadcrumbLd([{ name: "Home", path: "/" }, { name: "Work", path: "/work" }, { name: w.name, path }]),
   ];
   return (
-    <Layout title={w.metaTitle} description={w.metaDesc} path={path} jsonLd={ld} ogType="article">
+    <Layout title={w.metaTitle} description={w.metaDesc} path={path} jsonLd={ld} ogType="article" published={w.published}>
       <section className="page-hero">
         <div className="container">
           <nav className="crumbs" aria-label="Breadcrumb">
@@ -36,11 +37,11 @@ const Page = ({ slug }: { slug: string }) => {
         </div>
       </section>
       {w.sections.map((s, i) => (
-        <section key={s.h} className={`page-section ${i % 2 ? "page-section--alt" : ""}`}>
+        <section key={s.h} className={`page-section note ${i % 2 ? "page-section--alt" : ""}`}>
           <div className="container">
             <h2 className="page-section__title">{s.h}</h2>
-            {"p" in s && s.p && <p className="page-section__p">{s.p}</p>}
-            {"list" in s && s.list && <ul className="page-list">{s.list.map((l) => <li key={l}>{l}</li>)}</ul>}
+            {"p" in s && s.p && <p className="page-section__p"><RichText>{s.p}</RichText></p>}
+            {"list" in s && s.list && <ul className="page-list">{s.list.map((l) => <li key={l}><RichText>{l}</RichText></li>)}</ul>}
           </div>
         </section>
       ))}
@@ -53,6 +54,13 @@ const Page = ({ slug }: { slug: string }) => {
                 <h3 className="built__name">{o!.name}</h3>
                 <p className="built__desc">{o!.short}</p>
                 <span className="built__link">Learn more →</span>
+              </Link>
+            ))}
+            {notesFor(w.services).slice(0, 3).map((n) => (
+              <Link key={n.slug} href={`/notes/${n.slug}`} className="built__card">
+                <h3 className="built__name">{n.name}</h3>
+                <p className="built__desc">{n.short}</p>
+                <span className="built__link">Read the note →</span>
               </Link>
             ))}
           </div>

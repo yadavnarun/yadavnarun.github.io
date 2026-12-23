@@ -9,6 +9,7 @@ const MODE_STORAGE_KEY = "narun-mode";
 const navLinks = [
   { name: "Services", href: "/services" },
   { name: "Work", href: "/work" },
+  { name: "Notes", href: "/notes" },
   { name: "About", href: "/about" },
   { name: "FAQ", href: "/#faq" },
   { name: "Resume", href: RESUME_URL, external: true },

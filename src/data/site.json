@@ -193,7 +193,7 @@
       "name": "WhatsApp & Telegram AI Bots",
       "short": "Chat agents on the apps your customers already use, with tool calling into your systems.",
       "metaTitle": "WhatsApp & Telegram AI Bot Developer | LLM Tool Calling",
-      "metaDesc": "WhatsApp Business and Telegram AI bots that answer, take actions in your systems and hand off to humans. From the builder of Floworks' WhatsApp platform.",
+      "metaDesc": "WhatsApp Business and Telegram AI bots that answer, take action in your systems and hand off to people. By the builder of Floworks' WhatsApp platform.",
       "h1": "WhatsApp and Telegram AI bots that call your systems and finish the task",
       "answer": "A useful chat bot does more than answer FAQs: it looks things up and takes actions in your systems through tool calling, remembers the conversation, and hands off to a person when it should. I've built WhatsApp and Telegram agents used in production.",
       "problems": [
@@ -423,7 +423,15 @@
       "faqs": [
         {
           "q": "Is it legal to use AI agents for debt collection?",
-          "a": "In many jurisdictions yes, with the same rules human collectors follow (disclosures, call times, consent) plus any AI-specific disclosure rules. The agent design should enforce those rules rather than rely on the model."
+          "a": "In the US and India, none of the collections rules I've checked ban it. The usual rules still apply: consent, call hours, call limits, disclosures and recording. I put those in code, so the model never decides whether a call is allowed. My note on AI debt collection rules lists them with official sources. Check with a lawyer for your case."
+        },
+        {
+          "q": "What changes for collections calls in India in 2027?",
+          "a": "From 1 January 2027, RBI's directions for commercial banks and NBFCs allow recovery calls only between 8am and 7pm unless the borrower expressly asked for another time. Calls have to be recorded, and the records kept for six months."
+        },
+        {
+          "q": "Can the AI agent take the payment on the call?",
+          "a": "Yes. A separate payment step collects the card on the keypad and the agent only hears back that it was paid and the last four digits. The card number never reaches the LLM."
         }
       ],
       "related": [
@@ -467,6 +475,16 @@
         {
           "h": "Result",
           "p": "100K+ calls and chats a month, $500K+ a month recovered, and a platform the team can change and test with confidence."
+        },
+        {
+          "h": "What I'd do the same way again",
+          "list": [
+            "**Let a state machine run the call and let the model fill in the words.** The steps that must happen always happen, whatever the caller says.",
+            "**Pick the voice by testing it.** I tried 10+ text-to-speech models. The winner started streaming audio in 250ms, where the old one took 800ms.",
+            "**Keep card data out from day one.** Here's [how the card step works without the LLM](/notes/ai-voice-agent-card-payments).",
+            "**Get your tests from real calls.** I later [measured that idea on 10,042 public chats](/notes/ai-agent-test-cases).",
+            "**Put the calling rules in code.** Call hours, call limits and stop requests [shouldn't be up to a model](/notes/ai-debt-collection-call-rules)."
+          ]
         }
       ],
       "services": [
@@ -493,7 +511,18 @@
       "sections": [
         {
           "h": "Function calling engine",
-          "p": "A parallel and async tool orchestration engine, benchmarked against OpenAI and Anthropic function calling and published as arXiv 2410.17950."
+          "p": "Function calling is how an LLM uses your software: it has to pick the right API and fill in every field correctly. Our engine gave the model short instructions, then checked every call with validators written in plain code. If something was wrong, the validator said exactly what, and the model tried again. It could also plan several calls in one go. The work is published as [arXiv 2410.17950](https://arxiv.org/abs/2410.17950). I'm one of its ten authors."
+        },
+        {
+          "h": "What the benchmark showed",
+          "list": [
+            "**The test:** 200 CRM tasks on the HubSpot API. 142 needed one API call, 58 needed two.",
+            "**One call:** 90.1% of tasks fully correct, against 78.2% for Claude 3 Opus and 51.4% for GPT-4o.",
+            "**Two calls:** 96.6%, against 87.9% and 48.3%.",
+            "**Speed:** 2.29 seconds per call, against 2.92 for GPT-4o and 15.3 for Claude 3 Opus.",
+            "**Cost:** $1.60 per 1,000 queries, against $4.14 for GPT-4o and $46.70 for Claude 3 Opus.",
+            "**The fine print:** it's our own benchmark, on one CRM, from October 2024. Models have moved on since. Checking the model's work with plain code is the part worth copying."
+          ]
         },
         {
           "h": "WhatsApp platform",

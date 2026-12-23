@@ -2,7 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import Navbar from "./Navbar";
 import StickyCTA from "./StickyCTA";
-import data, { SITE, personLd, websiteLd } from "../lib/seo";
+import data, { SITE, topNotes, personLd, websiteLd } from "../lib/seo";
 import legal from "../data/legal.json";
 import { EMAIL, GITHUB_URL, RESUME_URL } from "../lib/track";
 
@@ -17,10 +17,13 @@ interface Props {
   /** Keep the page out of search and AI files: 404, contact and policies. These
    *  have no Markdown twin and aren't in the sitemap. */
   noindex?: boolean;
+  /** Dates for articles and case studies; other pages use the site-wide date. */
+  published?: string;
+  modified?: string;
   children: React.ReactNode;
 }
 
-const Layout = ({ title, description, path, jsonLd = [], ogType = "website", pageType = "WebPage", noindex = false, children }: Props) => {
+const Layout = ({ title, description, path, jsonLd = [], ogType = "website", pageType = "WebPage", noindex = false, published, modified = data.updated, children }: Props) => {
   const url = `${SITE}${path === "/" ? "/" : path}`;
   const mdPath = path === "/" ? "/index.md" : `${path}.md`;
   const webPage = {
@@ -30,7 +33,7 @@ const Layout = ({ title, description, path, jsonLd = [], ogType = "website", pag
     url,
     name: title,
     description,
-    dateModified: data.updated,
+    dateModified: modified,
     inLanguage: "en",
     isPartOf: { "@id": `${SITE}/#website` },
     about: { "@id": `${SITE}/#person` },
@@ -61,6 +64,8 @@ const Layout = ({ title, description, path, jsonLd = [], ogType = "website", pag
           <style>{`.animate-out{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <meta property="og:type" content={ogType} />
+        {published && <meta property="article:published_time" content={published} />}
+        {published && <meta property="article:modified_time" content={modified} />}
         <meta property="og:site_name" content={data.name} />
         <meta property="og:locale" content="en_US" />
         <meta property="og:url" content={url} />
@@ -95,6 +100,11 @@ const Layout = ({ title, description, path, jsonLd = [], ogType = "website", pag
             {data.work.map((w) => (
               <Link key={w.slug} href={`/work/${w.slug}`}>{w.name.split(":")[0]} case study</Link>
             ))}
+            <p className="site-footer__head site-footer__head--gap">Notes</p>
+            {topNotes.map((n) => (
+              <Link key={n.slug} href={`/notes/${n.slug}`}>{n.name}</Link>
+            ))}
+            <Link href="/notes">All notes</Link>
           </div>
           <div>
             <p className="site-footer__head">Narun Yadav</p>
@@ -112,7 +122,7 @@ const Layout = ({ title, description, path, jsonLd = [], ogType = "website", pag
         </div>
         <p className="footer__text">
           &copy; {data.updated.slice(0, 4)} Narun Yadav · Last updated{" "}
-          <time dateTime={data.updated}>{data.updated}</time> ·{" "}
+          <time dateTime={modified}>{modified}</time> ·{" "}
           {!noindex && (<><a href={mdPath}>Markdown</a> · </>)}<a href="/llms.txt">llms.txt</a>
         </p>
       </footer>
