@@ -529,4 +529,112 @@ Ask what they have running with real users, who writes the code, how you'll both
 
 Full text: https://narun.in/notes/questions-to-ask-ai-consultant.md
 
+## Note: Your LLM call can hang for 30 minutes, or forever, on default settings
+
+URL: https://narun.in/notes/llm-sdk-default-timeouts-retries
+Updated: 2026-12-25
+
+The OpenAI and Anthropic Python SDKs default to a 600 second read timeout and 2 retries, so a server that never answers holds your call for about 30 minutes. LangChain's wrappers for both switch that timeout off, and Google's `google-genai` never sets one, so those can wait forever. And that 600 seconds only limits the silence between bytes. A server that keeps sending pings never triggers it.
+
+Full text: https://narun.in/notes/llm-sdk-default-timeouts-retries.md
+
+## Note: Your LLM stream got cut off and nothing raised an error
+
+URL: https://narun.in/notes/llm-stream-cut-off-no-error
+Updated: 2026-12-25
+
+It depends on how the stream dies. When the connection broke in the middle of a chunked response, every SDK call I tested raised an error. When the HTTP response ended cleanly but too early, most stayed quiet and handed me half an answer. With a tool call in flight that's dangerous: a streamed LangChain agent ran `refund(amount=12)` when the model was still writing `1250`. Before you run a tool, check for the finish signal and parse the arguments strictly.
+
+Full text: https://narun.in/notes/llm-stream-cut-off-no-error.md
+
+## Note: MCP tool timeouts: the default per client, and what keeps running after
+
+URL: https://narun.in/notes/mcp-tool-timeout
+Updated: 2026-12-25
+
+There is no standard MCP tool timeout. The TypeScript SDK gives up after 60 seconds, the OpenAI Agents SDK after 5, Codex after 300, Gemini CLI after 10 minutes. Progress messages usually don't extend it. And the tool can keep running after the client has left: in my tests with the Python SDK, sync tools finished their work as long as the server stayed up, and async tools stopped halfway whenever the cancel reached them.
+
+Full text: https://narun.in/notes/mcp-tool-timeout.md
+
+## Note: Why Python search libraries break Hindi text, and one fix for each
+
+URL: https://narun.in/notes/hindi-text-breaks-python-search-libraries
+Updated: 2026-12-25
+
+Python's `\w` doesn't match Hindi vowel signs, so any tokenizer built on it cuts words apart at every matra. With default settings, scikit-learn and bm25s kept 4 of 33 words whole in a Hindi paragraph, SQLite FTS5 kept 4, and rouge_score kept none. Gujarati, Kannada, Malayalam, Tamil and Telugu got zero. The fix is one setting per library: a token pattern that includes the vowel signs, or two extra categories in FTS5.
+
+Full text: https://narun.in/notes/hindi-text-breaks-python-search-libraries.md
+
+## Note: json.dumps makes non-English tool results up to 7x bigger
+
+URL: https://narun.in/notes/json-dumps-unicode-tool-result-tokens
+Updated: 2026-12-25
+
+If your tool returns `json.dumps(result)`, every non-ASCII character (Hindi, Cyrillic, é, emoji) reaches the model as an escape code like `\u0915`. In OpenAI's `o200k_base` tokenizer, the same search result cost 5.8x more tokens in Hindi, 6.9x in Russian, 4.8x in Arabic and 2.8x in Chinese. English barely moved. The fix is `json.dumps(result, ensure_ascii=False)`. Some agent frameworks also escape for you, so check those paths too.
+
+Full text: https://narun.in/notes/json-dumps-unicode-tool-result-tokens.md
+
+## Note: Voice agent call drops after exactly 15, 30, 32 or 60 seconds: find the timer
+
+URL: https://narun.in/notes/voice-agent-call-drops-after-exact-seconds
+Updated: 2026-12-25
+
+A call that dies 32 seconds after the answer usually means the side that picked up never got the SIP ACK. 30 seconds with no audio is LiveKit's media timeout, or 15 once audio has flowed. 60 seconds without audio matches the timeout at Plivo or Twilio. Exactly 10 minutes is the default maximum on Vapi and ElevenLabs. Some clocks start at the answer and others at the last packet, so check that first.
+
+Full text: https://narun.in/notes/voice-agent-call-drops-after-exact-seconds.md
+
+## Note: What date does "next Friday" become? I asked six date parsers
+
+URL: https://narun.in/notes/next-friday-date-parser-test
+Updated: 2026-12-25
+
+Say "next Friday" on a Wednesday, and dateparser and timefhuman book you in two days. chrono-node, compromise-dates, parsedatetime and Sugar book you in nine. Both are fair readings, so your bot has to ask. Other answers are plain wrong: dateparser 1.5.1 turns "two weeks from today" into two weeks ago, even with its future setting on. Three of the six put "day after tomorrow" on tomorrow.
+
+Full text: https://narun.in/notes/next-friday-date-parser-test.md
+
+## Note: Your voice agent's phone audio sounds wrong. Which bug is it?
+
+URL: https://narun.in/notes/phone-audio-sounds-wrong-voice-agent
+Updated: 2026-12-25
+
+Listen to the pauses. If they're as loud as the speech, the encoding is wrong, like PCM16 bytes played as mu-law. If the pauses are quiet but the voice is a chipmunk or a slow giant, the sample rate is wrong. Pops come from file headers or zero padding. Clicks and drift come from restarting the resampler on every chunk. Harsh "s" sounds point to downsampling without a filter, which is what `audioop.ratecv` does by default.
+
+Full text: https://narun.in/notes/phone-audio-sounds-wrong-voice-agent.md
+
+## Note: AI voice calls in India: what TRAI's A2P declaration rule actually says
+
+URL: https://narun.in/notes/ai-voice-calls-india-trai-a2p-declaration
+Updated: 2026-12-25
+
+Yes, if your software places the call. Since November 2026, regulation 4 of TRAI's commercial communications rules says every sender must tell its telecom operator in advance that it uses A2P (application-to-person) calls, and which numbers they come from. Undeclared calls are treated as spam. Having a live human on the line doesn't get you out of it. The 5 paise per minute charge that came with the rule is on hold.
+
+Full text: https://narun.in/notes/ai-voice-calls-india-trai-a2p-declaration.md
+
+## Note: Do people really reply within 200 milliseconds? Where voice AI's latency numbers come from
+
+URL: https://narun.in/notes/200ms-human-response-time-voice-ai-source
+Updated: 2026-12-25
+
+The 200 ms figure comes from Stivers et al., PNAS 2009. It's a mean of 208 ms for how fast people responded to yes/no questions in informal chat, across ten languages. The median was 100 ms. Nobody in it talked to a machine. Nothing I could read backs 300 or 500 ms as a limit for voice agents. 800 ms has a real experiment near it, about people judging people.
+
+Full text: https://narun.in/notes/200ms-human-response-time-voice-ai-source.md
+
+## Note: You rolled back the voice agent. Who is still talking to the bad one?
+
+URL: https://narun.in/notes/voice-agent-rollback-calls-in-progress
+Updated: 2026-12-25
+
+Plan for calls already in progress to stay on the bad version until they end. Cartesia, Lyzr and Salesforce say so outright, Retell and Vapi say it about a closely related change, and LiveKit Cloud gives old instances up to an hour to finish. For Bland and ElevenLabs I found no statement either way. A rollback protects the next caller. People already on the line need a second move: transfer them, end the call, or block the harmful tool.
+
+Full text: https://narun.in/notes/voice-agent-rollback-calls-in-progress.md
+
+## Note: Taking over an AI agent from an agency or freelancer: what you can transfer and what you rebuild
+
+URL: https://narun.in/notes/ai-agent-handover-what-can-be-transferred
+Updated: 2026-12-25
+
+Code repos, Vercel and Supabase projects and Telegram bots change owner cleanly. Voice agents and workflows move as copies, usually without their saved logins. Twilio numbers go through support if the two accounts aren't related. A WhatsApp number can't move to another Meta business portfolio at all, and OpenAI files can't move between projects. So before anything else, find out whose Meta portfolio holds your WhatsApp number.
+
+Full text: https://narun.in/notes/ai-agent-handover-what-can-be-transferred.md
+
 _Last updated 2026-12-23._

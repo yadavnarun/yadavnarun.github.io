@@ -214,5 +214,187 @@
    "llm-application-development",
    "mvp-development"
   ]
+ },
+ {
+  "slug": "llm-sdk-default-timeouts-retries",
+  "name": "LLM SDK timeouts and retries",
+  "kind": "Experiment",
+  "short": "What each LLM SDK really does when the API hangs or fails. Some wait 30 minutes, some wait forever, and a ping every second gets past most of them.",
+  "h1": "Your LLM call can hang for 30 minutes, or forever, on default settings",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 15,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "architecture-review",
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "llm-stream-cut-off-no-error",
+  "name": "The stream that stopped halfway",
+  "kind": "Experiment",
+  "short": "I cut LLM streams in the middle of a tool call and wrote down which SDK calls raise, which stay quiet, and which agent loop refunds 12 instead of 1250.",
+  "h1": "Your LLM stream got cut off and nothing raised an error",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 16,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "mcp-tool-timeout",
+  "name": "MCP tool timeouts",
+  "kind": "Debugging",
+  "short": "The default tool-call timeout in each MCP client and SDK, what progress does to it, and what your tool keeps doing after the client has left.",
+  "h1": "MCP tool timeouts: the default per client, and what keeps running after",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 17,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "hindi-text-breaks-python-search-libraries",
+  "name": "Search that shreds Hindi",
+  "kind": "Debugging",
+  "short": "Default tokenizers in scikit-learn, bm25s, SQLite and rouge_score cut Hindi words at every vowel sign or drop them. What breaks, and the one setting that fixes each.",
+  "h1": "Why Python search libraries break Hindi text, and one fix for each",
+  "updated": "2026-12-25",
+  "minutes": 8,
+  "order": 18,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "json-dumps-unicode-tool-result-tokens",
+  "name": "Escaped tool results",
+  "kind": "Experiment",
+  "short": "Python's json.dumps turns non-English text into escape codes, and the model pays for every one. Measured in 21 languages, with the framework code paths that still do it.",
+  "h1": "json.dumps makes non-English tool results up to 7x bigger",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 19,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "voice-agent-call-drops-after-exact-seconds",
+  "name": "Which second did the call die?",
+  "kind": "Debugging",
+  "short": "A lookup table from the second a voice call dropped to the timer that probably did it, each row read in a spec, a docs page or source code.",
+  "h1": "Voice agent call drops after exactly 15, 30, 32 or 60 seconds: find the timer",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 20,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "next-friday-date-parser-test",
+  "name": "What date is \"next Friday\"?",
+  "kind": "Experiment",
+  "short": "Six date parsers, 53 things callers say, every day of the week. Where they disagree for good reasons, where they're wrong, and what to read back.",
+  "h1": "What date does \"next Friday\" become? I asked six date parsers",
+  "updated": "2026-12-25",
+  "minutes": 8,
+  "order": 21,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "phone-audio-sounds-wrong-voice-agent",
+  "name": "Phone audio that sounds wrong",
+  "kind": "Debugging",
+  "short": "Static, pops, chipmunk, slow, clicks, drift, harsh. What each one says about the bytes, and a script that tells you what format they really are.",
+  "h1": "Your voice agent's phone audio sounds wrong. Which bug is it?",
+  "updated": "2026-12-25",
+  "minutes": 12,
+  "order": 22,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "ai-voice-calls-india-trai-a2p-declaration",
+  "name": "India's A2P rule for AI voice calls",
+  "kind": "Rules",
+  "short": "Outbound AI calls in India have to be declared to your telecom operator first. The clauses, the dates, and the ten-day gap in the Gazette.",
+  "h1": "AI voice calls in India: what TRAI's A2P declaration rule actually says",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 23,
+  "group": "Reference",
+  "services": [
+   "voice-ai-agents",
+   "debt-collection-ai"
+  ]
+ },
+ {
+  "slug": "200ms-human-response-time-voice-ai-source",
+  "name": "Where the 200 ms number comes from",
+  "kind": "Method",
+  "short": "The 200, 300, 500 and 800 ms claims in voice AI, traced to the paper, the sample and the statistic. Plus one sentence you can safely copy.",
+  "h1": "Do people really reply within 200 milliseconds? Where voice AI's latency numbers come from",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 24,
+  "group": "Reference",
+  "services": [
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "voice-agent-rollback-calls-in-progress",
+  "name": "Rolling back a voice agent mid-call",
+  "kind": "Checklist",
+  "short": "A rollback protects the next caller. The ones already on the line are a separate job. What eight platforms document, and a one-page runbook.",
+  "h1": "You rolled back the voice agent. Who is still talking to the bad one?",
+  "updated": "2026-12-25",
+  "minutes": 11,
+  "order": 25,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "architecture-review",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "ai-agent-handover-what-can-be-transferred",
+  "name": "Taking over an AI agent: what transfers",
+  "kind": "Checklist",
+  "short": "Which accounts, numbers and workflows really move when you take over an AI agent, which you rebuild, and a sheet to fill in.",
+  "h1": "Taking over an AI agent from an agency or freelancer: what you can transfer and what you rebuild",
+  "updated": "2026-12-25",
+  "minutes": 11,
+  "order": 26,
+  "group": "Reference",
+  "services": [
+   "ai-automation",
+   "voice-ai-agents",
+   "whatsapp-telegram-bots",
+   "mvp-development"
+  ]
  }
 ]

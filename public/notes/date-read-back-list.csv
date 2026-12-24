@@ -1,0 +1,41 @@
+phrase,why,two_dates_when_today_is,example_today,example_dates,parsers_wrong_with_future_setting
+the day after tomorrow,parsers get it wrong,,,,parsedatetime timefhuman
+day after tomorrow,parsers get it wrong,,,,chrono-node parsedatetime timefhuman
+3 days from today,parsers get it wrong,,,,dateparser
+a week from today,parsers get it wrong,,,,dateparser
+a week from tomorrow,parsers get it wrong,,,,chrono-node sugar timefhuman
+two weeks from today,parsers get it wrong,,,,dateparser
+Friday,more than one fair date,Fri,2027-01-15,2027-01-15 or 2027-01-22,
+on Friday,more than one fair date,Fri,2027-01-15,2027-01-15 or 2027-01-22,
+this Friday,more than one fair date; parsers get it wrong,Fri,2027-01-15,2027-01-15 or 2027-01-22,parsedatetime sugar
+coming Friday,more than one fair date; parsers get it wrong,Fri,2027-01-15,2027-01-15 or 2027-01-22,compromise-dates
+this coming Friday,more than one fair date; parsers get it wrong,Fri,2027-01-15,2027-01-15 or 2027-01-22,compromise-dates
+next Friday,more than one fair date; parsers get it wrong,Mon Tue Wed Thu Sat Sun,2027-01-11,2027-01-15 or 2027-01-22,timefhuman
+Friday next week,more than one fair date; parsers get it wrong,Sun,2027-01-17,2027-01-22 or 2027-01-29,parsedatetime timefhuman
+next week Friday,more than one fair date; parsers get it wrong,Sun,2027-01-17,2027-01-22 or 2027-01-29,chrono-node parsedatetime timefhuman
+Friday of next week,more than one fair date; parsers get it wrong,Sun,2027-01-17,2027-01-22 or 2027-01-29,compromise-dates parsedatetime timefhuman
+a week from Friday,more than one fair date; parsers get it wrong,Fri,2027-01-15,2027-01-22 or 2027-01-29,chrono-node parsedatetime sugar timefhuman
+a week on Friday,more than one fair date; parsers get it wrong,Fri,2027-01-15,2027-01-22 or 2027-01-29,chrono-node compromise-dates parsedatetime timefhuman
+Friday week,more than one fair date; parsers get it wrong,Fri,2027-01-15,2027-01-22 or 2027-01-29,chrono-node compromise-dates parsedatetime timefhuman
+last Friday,parsers get it wrong,,,,chrono-node timefhuman
+the 5th,parsers get it wrong,,,,dateparser timefhuman
+the 20th of January,parsers get it wrong,,,,parsedatetime
+the first of next month,parsers get it wrong,,,,chrono-node
+the first Monday of next month,parsers get it wrong,,,,chrono-node timefhuman
+the last day of the month,parsers get it wrong,,,,parsedatetime
+5/6,more than one fair date,Mon Tue Wed Thu Fri Sat Sun,2027-01-11,2027-05-06 or 2027-06-05,
+tomorrow at 3,am or pm was not said; parsers get it wrong,,,,dateparser parsedatetime sugar
+tomorrow at half past 2,am or pm was not said; parsers get it wrong,,,,chrono-node parsedatetime sugar timefhuman
+quarter to five tomorrow,am or pm was not said; parsers get it wrong,,,,chrono-node parsedatetime
+Friday at noon,more than one fair date,Fri,2027-01-15,2027-01-15 or 2027-01-22,
+Friday at 3pm,more than one fair date,Fri,2027-01-15,2027-01-15 or 2027-01-22,
+Friday afternoon,more than one fair date,Fri,2027-01-15,2027-01-15 or 2027-01-22,
+tonight,parsers get it wrong,,,,compromise-dates sugar
+in half an hour,parsers get it wrong,,,,parsedatetime timefhuman
+this weekend,no single day was said,,,,
+next weekend,no single day was said,,,,
+next week,no single day was said,,,,
+early next week,no single day was said,,,,
+end of the week,no single day was said,,,,
+end of the month,no single day was said,,,,
+in a couple of days,no single day was said,,,,

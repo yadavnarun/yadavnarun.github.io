@@ -18,6 +18,18 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [Card payments with an AI voice agent](https://narun.in/notes/ai-voice-agent-card-payments): Keep the card number away from the model, the transcript and the recording. The flow, the PCI rules and a leak checker.
 - [Rules for AI debt collection calls](https://narun.in/notes/ai-debt-collection-call-rules): Call hours, call limits, consent, recording and caller ID for AI collections calls in the US and India, from the official texts.
 - [Questions to ask an AI consultant](https://narun.in/notes/questions-to-ask-ai-consultant): 14 questions, what a good answer sounds like, when to walk away, and how I'd answer each one myself.
+- [LLM SDK timeouts and retries](https://narun.in/notes/llm-sdk-default-timeouts-retries): What each LLM SDK really does when the API hangs or fails. Some wait 30 minutes, some wait forever, and a ping every second gets past most of them.
+- [The stream that stopped halfway](https://narun.in/notes/llm-stream-cut-off-no-error): I cut LLM streams in the middle of a tool call and wrote down which SDK calls raise, which stay quiet, and which agent loop refunds 12 instead of 1250.
+- [MCP tool timeouts](https://narun.in/notes/mcp-tool-timeout): The default tool-call timeout in each MCP client and SDK, what progress does to it, and what your tool keeps doing after the client has left.
+- [Search that shreds Hindi](https://narun.in/notes/hindi-text-breaks-python-search-libraries): Default tokenizers in scikit-learn, bm25s, SQLite and rouge_score cut Hindi words at every vowel sign or drop them. What breaks, and the one setting that fixes each.
+- [Escaped tool results](https://narun.in/notes/json-dumps-unicode-tool-result-tokens): Python's json.dumps turns non-English text into escape codes, and the model pays for every one. Measured in 21 languages, with the framework code paths that still do it.
+- [Which second did the call die?](https://narun.in/notes/voice-agent-call-drops-after-exact-seconds): A lookup table from the second a voice call dropped to the timer that probably did it, each row read in a spec, a docs page or source code.
+- [What date is "next Friday"?](https://narun.in/notes/next-friday-date-parser-test): Six date parsers, 53 things callers say, every day of the week. Where they disagree for good reasons, where they're wrong, and what to read back.
+- [Phone audio that sounds wrong](https://narun.in/notes/phone-audio-sounds-wrong-voice-agent): Static, pops, chipmunk, slow, clicks, drift, harsh. What each one says about the bytes, and a script that tells you what format they really are.
+- [India's A2P rule for AI voice calls](https://narun.in/notes/ai-voice-calls-india-trai-a2p-declaration): Outbound AI calls in India have to be declared to your telecom operator first. The clauses, the dates, and the ten-day gap in the Gazette.
+- [Where the 200 ms number comes from](https://narun.in/notes/200ms-human-response-time-voice-ai-source): The 200, 300, 500 and 800 ms claims in voice AI, traced to the paper, the sample and the statistic. Plus one sentence you can safely copy.
+- [Rolling back a voice agent mid-call](https://narun.in/notes/voice-agent-rollback-calls-in-progress): A rollback protects the next caller. The ones already on the line are a separate job. What eight platforms document, and a one-page runbook.
+- [Taking over an AI agent: what transfers](https://narun.in/notes/ai-agent-handover-what-can-be-transferred): Which accounts, numbers and workflows really move when you take over an AI agent, which you rebuild, and a sheet to fill in.
 
 ## Profiles
 

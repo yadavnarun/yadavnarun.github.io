@@ -63,7 +63,8 @@ const About = () => (
       <div className="container">
         <h2 className="page-section__title">Things I&apos;ve written up</h2>
         <ul className="page-list">
-          {notes.map((n) => <li key={n.slug}><Link href={`/notes/${n.slug}`}>{n.name}</Link>: {n.short}</li>)}
+          {notes.slice(0, 8).map((n) => <li key={n.slug}><Link href={`/notes/${n.slug}`}>{n.name}</Link>: {n.short}</li>)}
+          <li><Link href="/notes">All {notes.length} notes</Link></li>
         </ul>
       </div>
     </section>

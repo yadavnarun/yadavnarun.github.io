@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 13
 group: Reference
 services: debt-collection-ai, voice-ai-agents, pci-dss-soc2-compliance
-related: ai-voice-agent-card-payments, ai-agent-test-cases
+related: ai-voice-calls-india-trai-a2p-declaration, ai-voice-agent-card-payments, ai-agent-test-cases
 ---
 
 Using AI doesn't get you out of any collections rule. In the US, an AI voice counts as an artificial voice, so you generally need consent first, and Regulation F puts limits on when and how often you call. In India, RBI's new recovery rules start on 1 January 2027: calls only between 8am and 7pm, every call recorded, and records kept for six months.

@@ -15,7 +15,7 @@
   <url><loc>https://narun.in/work</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
   <url><loc>https://narun.in/work/rifa-voice-ai</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/work/floworks-function-calling</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
-  <url><loc>https://narun.in/notes</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
+  <url><loc>https://narun.in/notes</loc><lastmod>2026-12-25</lastmod><priority>0.7</priority></url>
   <url><loc>https://narun.in/notes/ticket-to-pr-agents</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/how-many-eval-runs</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/agent-tests-that-pass-without-testing</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
@@ -30,5 +30,17 @@
   <url><loc>https://narun.in/notes/ai-voice-agent-card-payments</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/ai-debt-collection-call-rules</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/questions-to-ask-ai-consultant</loc><lastmod>2026-12-23</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/llm-sdk-default-timeouts-retries</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/llm-stream-cut-off-no-error</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/mcp-tool-timeout</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/hindi-text-breaks-python-search-libraries</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/json-dumps-unicode-tool-result-tokens</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/voice-agent-call-drops-after-exact-seconds</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/next-friday-date-parser-test</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/phone-audio-sounds-wrong-voice-agent</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/ai-voice-calls-india-trai-a2p-declaration</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/200ms-human-response-time-voice-ai-source</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/voice-agent-rollback-calls-in-progress</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/ai-agent-handover-what-can-be-transferred</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/about</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
 </urlset>

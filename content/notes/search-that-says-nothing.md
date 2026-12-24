@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 7
 group: Engineering
 services: llm-application-development, architecture-review
-related: extraction-accuracy-fresh-samples, how-many-eval-runs, ai-agent-test-cases
+related: extraction-accuracy-fresh-samples, hindi-text-breaks-python-search-libraries, how-many-eval-runs, ai-agent-test-cases
 ---
 
 Plain nearest-neighbour search can't come back empty. It returns the closest items even when nothing is close, so you need a separate rule for "no results". In Scrollback, my open-source app for saved links, I used a second, bigger model for that: it reads the query and the note together and scores the match (a cross-encoder). Then I tested it on 80 queries it had never seen. It was right about as often as a plain cut-off on the similarity score the search already gives you (cosine), and roughly 50 times slower on my laptop's CPU. Where you put the cut-off turned out to matter more than which model gives the score, and the right place depends on how often your users search for something you don't have.

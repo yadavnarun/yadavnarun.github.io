@@ -44,7 +44,7 @@
       ]
     },
     {
-      "source": "/notes/(.*).(py|sh)",
+      "source": "/notes/(.*).(py|sh|mjs)",
       "headers": [
         {
           "key": "Content-Type",

@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 4
 group: Engineering
 services: llm-application-development, voice-ai-agents, architecture-review
-related: voice-agent-latency-wrong-span, agent-tests-that-pass-without-testing, asyncio-event-loop-blocked
+related: llm-sdk-default-timeouts-retries, llm-stream-cut-off-no-error, voice-agent-latency-wrong-span, agent-tests-that-pass-without-testing
 ---
 
 Give LiteLLM a deployment name it doesn't know, and `stream=True` on the Responses API quietly becomes one big non-streaming request that gets chopped into a fake stream. Backups are where those names live. On versions up to 1.83 the fake stream carried the text and dropped every tool call. From 1.84 the tool calls are back, but the reply still arrives all at once at the end. One line, `register_model()`, fixes both.

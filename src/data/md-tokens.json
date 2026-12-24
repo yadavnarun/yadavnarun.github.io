@@ -1,10 +1,10 @@
 {
-  "/": 1838,
+  "/": 2685,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 1866,
-  "/about": 948,
+  "/notes": 3530,
+  "/about": 1672,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -29,5 +29,17 @@
   "/notes/ai-agent-test-cases": 2632,
   "/notes/ai-voice-agent-card-payments": 1690,
   "/notes/ai-debt-collection-call-rules": 2631,
-  "/notes/questions-to-ask-ai-consultant": 1653
+  "/notes/questions-to-ask-ai-consultant": 1653,
+  "/notes/llm-sdk-default-timeouts-retries": 4205,
+  "/notes/llm-stream-cut-off-no-error": 4287,
+  "/notes/mcp-tool-timeout": 4068,
+  "/notes/hindi-text-breaks-python-search-libraries": 3740,
+  "/notes/json-dumps-unicode-tool-result-tokens": 3697,
+  "/notes/voice-agent-call-drops-after-exact-seconds": 4062,
+  "/notes/next-friday-date-parser-test": 3008,
+  "/notes/phone-audio-sounds-wrong-voice-agent": 3903,
+  "/notes/ai-voice-calls-india-trai-a2p-declaration": 3537,
+  "/notes/200ms-human-response-time-voice-ai-source": 3778,
+  "/notes/voice-agent-rollback-calls-in-progress": 4673,
+  "/notes/ai-agent-handover-what-can-be-transferred": 4904
 }
