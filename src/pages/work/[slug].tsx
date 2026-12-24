@@ -3,7 +3,7 @@ import Link from "next/link";
 import Layout from "../../components/Layout";
 import RichText from "../../components/RichText";
 import FinalCTA from "../../container/FinalCTA";
-import data, { SITE, breadcrumbLd, notesFor, offerBySlug } from "../../lib/seo";
+import data, { SITE, breadcrumbLd, isoDateTime, notesFor, offerBySlug } from "../../lib/seo";
 
 const Page = ({ slug }: { slug: string }) => {
   const w = data.work.find((x) => x.slug === slug)!;
@@ -14,8 +14,8 @@ const Page = ({ slug }: { slug: string }) => {
       headline: w.name,
       description: w.metaDesc,
       author: { "@id": `${SITE}/#person` },
-      datePublished: w.published,
-      dateModified: data.updated,
+      datePublished: isoDateTime(w.published),
+      dateModified: isoDateTime(data.updated),
       mainEntityOfPage: `${SITE}${path}`,
       image: `${SITE}/og.png`,
     },

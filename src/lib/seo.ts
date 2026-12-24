@@ -27,6 +27,13 @@ export const notesFor = (offerSlugs: string[], max = 4) => {
 };
 export const topNotes = notes.slice(0, 5);
 
+/** Google needs a full date and time with a time zone in structured data and flags a bare "2026-12-23" as invalid.
+ *  Our data only holds days, so this uses noon UTC, which is the same calendar day almost everywhere. */
+export const isoDateTime = (day: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error(`Expected a YYYY-MM-DD date, got "${day}"`);
+  return `${day}T12:00:00Z`;
+};
+
 export const personLd = {
   "@type": "Person",
   "@id": `${SITE}/#person`,

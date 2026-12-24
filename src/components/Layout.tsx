@@ -2,7 +2,7 @@ import Head from "next/head";
 import Link from "next/link";
 import Navbar from "./Navbar";
 import StickyCTA from "./StickyCTA";
-import data, { SITE, topNotes, personLd, websiteLd } from "../lib/seo";
+import data, { SITE, topNotes, personLd, websiteLd, isoDateTime } from "../lib/seo";
 import legal from "../data/legal.json";
 import { EMAIL, GITHUB_URL, RESUME_URL } from "../lib/track";
 
@@ -33,7 +33,7 @@ const Layout = ({ title, description, path, jsonLd = [], ogType = "website", pag
     url,
     name: title,
     description,
-    dateModified: modified,
+    dateModified: isoDateTime(modified),
     inLanguage: "en",
     isPartOf: { "@id": `${SITE}/#website` },
     about: { "@id": `${SITE}/#person` },
@@ -64,8 +64,8 @@ const Layout = ({ title, description, path, jsonLd = [], ogType = "website", pag
           <style>{`.animate-out{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <meta property="og:type" content={ogType} />
-        {published && <meta property="article:published_time" content={published} />}
-        {published && <meta property="article:modified_time" content={modified} />}
+        {published && <meta property="article:published_time" content={isoDateTime(published)} />}
+        {published && <meta property="article:modified_time" content={isoDateTime(modified)} />}
         <meta property="og:site_name" content={data.name} />
         <meta property="og:locale" content="en_US" />
         <meta property="og:url" content={url} />

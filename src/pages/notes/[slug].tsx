@@ -4,7 +4,7 @@ import Layout from "../../components/Layout";
 import CodeBlock from "../../components/CodeBlock";
 import RichText from "../../components/RichText";
 import FinalCTA from "../../container/FinalCTA";
-import data, { SITE, breadcrumbLd, faqLd, noteBySlug, notes, offerBySlug, plain } from "../../lib/seo";
+import data, { SITE, breadcrumbLd, isoDateTime, faqLd, noteBySlug, notes, offerBySlug, plain } from "../../lib/seo";
 import { fullNotes, type Note, type NoteBlock } from "../../lib/notes";
 
 const Block = ({ b }: { b: NoteBlock }) => {
@@ -67,8 +67,8 @@ const Page = ({ note: n }: { note: Note }) => {
       description: n.metaDesc,
       author: { "@id": `${SITE}/#person` },
       publisher: { "@id": `${SITE}/#person` },
-      datePublished: n.published,
-      dateModified: n.updated,
+      datePublished: isoDateTime(n.published),
+      dateModified: isoDateTime(n.updated),
       mainEntityOfPage: `${SITE}${path}`,
       image: `${SITE}/og.png`,
       ...(n.sources.length ? { citation: n.sources.map(([, url]) => url) } : {}),

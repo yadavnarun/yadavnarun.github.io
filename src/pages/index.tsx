@@ -10,7 +10,7 @@ import WhyMe from "../container/WhyMe";
 import Process from "../container/Process";
 import FAQ, { faqs } from "../container/FAQ";
 import FinalCTA from "../container/FinalCTA";
-import data, { SITE, faqLd } from "../lib/seo";
+import data, { isoDateTime, SITE, faqLd } from "../lib/seo";
 
 const TITLE = "Narun Yadav | AI Consultant for AI Agent Integration";
 const DESC =
@@ -43,7 +43,7 @@ const Home: NextPage = () => (
         "@type": "ScholarlyArticle",
         name: "Benchmarking Floworks against OpenAI & Anthropic: A Novel Framework for Enhanced LLM Function Calling",
         url: "https://arxiv.org/abs/2410.17950",
-        datePublished: "2024-10-23",
+        datePublished: isoDateTime("2024-10-23"),
         author: [
           ...["Nirav Bhan", "Shival Gupta", "Sai Manaswini", "Ritik Baba"].map((name) => ({ "@type": "Person", name })),
           { "@id": `${SITE}/#person` },
