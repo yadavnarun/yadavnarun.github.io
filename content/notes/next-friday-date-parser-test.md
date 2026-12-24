@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 21
 group: Engineering
 services: voice-ai-agents, ai-automation
-related: phone-audio-sounds-wrong-voice-agent, ai-agent-test-cases, agent-tests-that-pass-without-testing
+related: phone-audio-sounds-wrong-voice-agent, parse-spoken-phone-number-double-triple-hindi, ai-agent-test-cases, agent-tests-that-pass-without-testing
 ---
 
 Say "next Friday" on a Wednesday, and dateparser and timefhuman book you in two days. chrono-node, compromise-dates, parsedatetime and Sugar book you in nine. Both are fair readings, so your bot has to ask. Other answers are plain wrong: dateparser 1.5.1 turns "two weeks from today" into two weeks ago, even with its future setting on. Three of the six put "day after tomorrow" on tomorrow.

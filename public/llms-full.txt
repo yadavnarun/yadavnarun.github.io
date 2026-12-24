@@ -637,4 +637,40 @@ Code repos, Vercel and Supabase projects and Telegram bots change owner cleanly.
 
 Full text: https://narun.in/notes/ai-agent-handover-what-can-be-transferred.md
 
+## Note: Repairing cut-off JSON gives you valid JSON with wrong values
+
+URL: https://narun.in/notes/json-repair-truncated-output-wrong-values
+Updated: 2026-12-25
+
+Don't run a tool on JSON that was cut off and then repaired. If the model was halfway through writing `12500`, `json_repair`, `jsonrepair`, `partial-json`, `partial_json_parser` and `jiter` in partial mode all hand you a normal-looking `125`. When I cut sample JSON inside its numbers, they returned a wrong number 80% to 100% of the time. Check the finish signal first. If you have to use a cut document, keep only the fields whose end arrived.
+
+Full text: https://narun.in/notes/json-repair-truncated-output-wrong-values.md
+
+## Note: Turning "oh double seven" into a phone number, in English and Hindi
+
+URL: https://narun.in/notes/parse-spoken-phone-number-double-triple-hindi
+Updated: 2026-12-25
+
+Work out every number the words could mean, keep the ones that match a real phone number pattern, and accept only if exactly one is left. Otherwise ask again. [spoken_phone_number.py](https://narun.in/notes/spoken_phone_number.py) does that for English and Hindi, in Devanagari or Latin script, with only the standard library. On 48 phrases I held back while building it, it read 35 of 37 numbers and asked again on the other two. Even then, read the number back.
+
+Full text: https://narun.in/notes/parse-spoken-phone-number-double-triple-hindi.md
+
+## Note: Your voice agent pauses mid-sentence because of a full stop
+
+URL: https://narun.in/notes/voice-agent-sentence-splitter-test
+Updated: 2026-12-25
+
+If your voice agent pauses inside a name, an address or an amount, look at the sentence splitter between the LLM and the TTS. It can take the full stop in "Shri." or "Opp." for the end of a sentence and send the two halves separately. All the framework splitters I tested do this on some Indian English and Hindi short forms. A small rule on top of the splitter removes most of those cuts.
+
+Full text: https://narun.in/notes/voice-agent-sentence-splitter-test.md
+
+## Note: Why your Pydantic dict field always comes back empty
+
+URL: https://narun.in/notes/pydantic-dict-field-empty-structured-output
+Updated: 2026-12-25
+
+A `dict` field has no fixed keys, and strict structured output only allows keys your schema lists. Anthropic's Python helper sends it as an object with no properties and `additionalProperties: false`, so `{}` is the only legal answer. OpenAI's helper sends the open dict, which its docs say is rejected. Gemini depends on the parameter you use. The fix: ask for key/value pairs and turn them back into a dict.
+
+Full text: https://narun.in/notes/pydantic-dict-field-empty-structured-output.md
+
 _Last updated 2026-12-23._

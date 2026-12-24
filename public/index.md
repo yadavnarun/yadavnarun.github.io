@@ -47,6 +47,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [Do people really reply within 200 milliseconds? Where voice AI's latency numbers come from](https://narun.in/notes/200ms-human-response-time-voice-ai-source): The 200, 300, 500 and 800 ms claims in voice AI, traced to the paper, the sample and the statistic. Plus one sentence you can safely copy.
 - [You rolled back the voice agent. Who is still talking to the bad one?](https://narun.in/notes/voice-agent-rollback-calls-in-progress): A rollback protects the next caller. The ones already on the line are a separate job. What eight platforms document, and a one-page runbook.
 - [Taking over an AI agent from an agency or freelancer: what you can transfer and what you rebuild](https://narun.in/notes/ai-agent-handover-what-can-be-transferred): Which accounts, numbers and workflows really move when you take over an AI agent, which you rebuild, and a sheet to fill in.
+- [Repairing cut-off JSON gives you valid JSON with wrong values](https://narun.in/notes/json-repair-truncated-output-wrong-values): I cut JSON after every character and gave the pieces to five repair and partial-JSON libraries. A half-written 12500 comes back as 125, and nothing complains.
+- [Turning "oh double seven" into a phone number, in English and Hindi](https://narun.in/notes/parse-spoken-phone-number-double-triple-hindi): One Python file that reads "oh double seven" and "शून्य डबल सात" out of a transcript, and asks again when it can't be sure. With 96 test phrases as a CSV.
+- [Your voice agent pauses mid-sentence because of a full stop](https://narun.in/notes/voice-agent-sentence-splitter-test): I fed 72 phone replies to the sentence splitters in LiveKit, OpenAI's voice SDK and Pipecat, token by token, and counted every cut in the wrong place.
+- [Why your Pydantic dict field always comes back empty](https://narun.in/notes/pydantic-dict-field-empty-structured-output): One Pydantic model, six Python libraries, and the schema each one really sends. In some of them a dict field can only be {}.
 
 ## FAQ
 

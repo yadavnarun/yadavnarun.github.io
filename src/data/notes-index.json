@@ -396,5 +396,63 @@
    "whatsapp-telegram-bots",
    "mvp-development"
   ]
+ },
+ {
+  "slug": "json-repair-truncated-output-wrong-values",
+  "name": "Repaired, valid and wrong",
+  "kind": "Experiment",
+  "short": "I cut JSON after every character and gave the pieces to five repair and partial-JSON libraries. A half-written 12500 comes back as 125, and nothing complains.",
+  "h1": "Repairing cut-off JSON gives you valid JSON with wrong values",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 27,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "parse-spoken-phone-number-double-triple-hindi",
+  "name": "Spoken digits to a phone number",
+  "kind": "Tool",
+  "short": "One Python file that reads \"oh double seven\" and \"शून्य डबल सात\" out of a transcript, and asks again when it can't be sure. With 96 test phrases as a CSV.",
+  "h1": "Turning \"oh double seven\" into a phone number, in English and Hindi",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 28,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "voice-agent-sentence-splitter-test",
+  "name": "The splitter that pauses at \"Shri.\"",
+  "kind": "Experiment",
+  "short": "I fed 72 phone replies to the sentence splitters in LiveKit, OpenAI's voice SDK and Pipecat, token by token, and counted every cut in the wrong place.",
+  "h1": "Your voice agent pauses mid-sentence because of a full stop",
+  "updated": "2026-12-25",
+  "minutes": 11,
+  "order": 29,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "pydantic-dict-field-empty-structured-output",
+  "name": "The dict field that's always empty",
+  "kind": "Debugging",
+  "short": "One Pydantic model, six Python libraries, and the schema each one really sends. In some of them a dict field can only be {}.",
+  "h1": "Why your Pydantic dict field always comes back empty",
+  "updated": "2026-12-25",
+  "minutes": 8,
+  "order": 30,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
  }
 ]

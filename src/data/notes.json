@@ -1855,8 +1855,8 @@
   ],
   "related": [
    "200ms-human-response-time-voice-ai-source",
+   "voice-agent-sentence-splitter-test",
    "asyncio-event-loop-blocked",
-   "llm-failover-lost-tool-calls",
    "voice-agent-call-drops-after-exact-seconds"
   ]
  },
@@ -3600,6 +3600,7 @@
   ],
   "related": [
    "how-many-eval-runs",
+   "pydantic-dict-field-empty-structured-output",
    "search-that-says-nothing",
    "ai-agent-test-cases"
   ]
@@ -5552,6 +5553,7 @@
   ],
   "related": [
    "llm-sdk-default-timeouts-retries",
+   "json-repair-truncated-output-wrong-values",
    "llm-failover-lost-tool-calls",
    "agent-tests-that-pass-without-testing"
   ]
@@ -6404,6 +6406,7 @@
   ],
   "related": [
    "json-dumps-unicode-tool-result-tokens",
+   "parse-spoken-phone-number-double-triple-hindi",
    "search-that-says-nothing",
    "extraction-accuracy-fresh-samples"
   ]
@@ -7873,6 +7876,7 @@
   ],
   "related": [
    "phone-audio-sounds-wrong-voice-agent",
+   "parse-spoken-phone-number-double-triple-hindi",
    "ai-agent-test-cases",
    "agent-tests-that-pass-without-testing"
   ]
@@ -8383,6 +8387,7 @@
   ],
   "related": [
    "voice-agent-call-drops-after-exact-seconds",
+   "voice-agent-sentence-splitter-test",
    "voice-agent-latency-wrong-span",
    "asyncio-event-loop-blocked"
   ]
@@ -10036,6 +10041,1780 @@
    "questions-to-ask-ai-consultant",
    "voice-agent-rollback-calls-in-progress",
    "ai-agent-test-cases"
+  ]
+ },
+ {
+  "slug": "json-repair-truncated-output-wrong-values",
+  "name": "Repaired, valid and wrong",
+  "kind": "Experiment",
+  "short": "I cut JSON after every character and gave the pieces to five repair and partial-JSON libraries. A half-written 12500 comes back as 125, and nothing complains.",
+  "metaTitle": "json_repair on Truncated LLM JSON: Valid but Wrong",
+  "metaDesc": "I cut JSON at every character and tested json_repair, jsonrepair, jiter and partial-json. What comes back wrong, and a guard that doesn't guess.",
+  "h1": "Repairing cut-off JSON gives you valid JSON with wrong values",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 27,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "Don't run a tool on JSON that was cut off and then repaired. If the model was halfway through writing `12500`, `json_repair`, `jsonrepair`, `partial-json`, `partial_json_parser` and `jiter` in partial mode all hand you a normal-looking `125`. When I cut sample JSON inside its numbers, they returned a wrong number 80% to 100% of the time. Check the finish signal first. If you have to use a cut document, keep only the fields whose end arrived.",
+  "sections": [
+   {
+    "id": "what-i-tested",
+    "h": "What I tested",
+    "blocks": [
+     {
+      "p": "Eight made-up documents: four tool calls (refund, booking, email, stock change) and four extraction results (invoice, people, call summary, sensor). I cut each one after every character, which gives 1,390 pieces, and compared what came back with the full document."
+     },
+     {
+      "p": "**What counts as wrong:** a value that differs from the one in the full document. Missing fields don't count, because after a cut something is always missing. A half string gets its own column, since it's exactly what you want for a live preview and a problem only if you treat it as final."
+     },
+     {
+      "table": {
+       "caption": "What came back from 1,390 cuts. Synthetic documents, default settings unless the row says otherwise. jiter raises unless you turn partial mode on",
+       "head": [
+        "Parser",
+        "Raises",
+        "Right so far",
+        "Half a string",
+        "Wrong number",
+        "Made up or garbled"
+       ],
+       "rows": [
+        [
+         "[finished_fields.py](/notes/finished_fields.py), my guard",
+         "0",
+         "1,390",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "`jiter`, `partial_mode=True`",
+         "0",
+         "1,322",
+         "0",
+         "**68**",
+         "0"
+        ],
+        [
+         "`jiter`, `'trailing-strings'`",
+         "0",
+         "919",
+         "403",
+         "**68**",
+         "0"
+        ],
+        [
+         "`json_repair`",
+         "0",
+         "669",
+         "386",
+         "**80**",
+         "255"
+        ],
+        [
+         "`json_repair`, `strict=True`",
+         "213",
+         "653",
+         "386",
+         "**80**",
+         "58"
+        ],
+        [
+         "`jsonrepair`",
+         "8",
+         "304",
+         "394",
+         "**85**",
+         "599"
+        ],
+        [
+         "`partial-json`",
+         "0",
+         "917",
+         "403",
+         "**70**",
+         "0"
+        ],
+        [
+         "`partial-json`, `OBJ | ARR`",
+         "0",
+         "1,390",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "`partial_json_parser`",
+         "0",
+         "906",
+         "403",
+         "**81**",
+         "0"
+        ],
+        [
+         "`partial_json_parser`, `OBJ | ARR`",
+         "0",
+         "1,390",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "`json.loads` raised on all 1,390."
+     },
+     {
+      "p": "These counts belong to my documents. Longer strings mean more half strings, more numbers mean more wrong numbers. So look at what happens in each spot, because that part carries over:"
+     },
+     {
+      "table": {
+       "caption": "What you get, by what the model was writing when it got cut",
+       "head": [
+        "Cut inside",
+        "`json_repair`",
+        "`jsonrepair`",
+        "`jiter`, `partial-json`, `partial_json_parser`"
+       ],
+       "rows": [
+        [
+         "a number, `12500` at `125`",
+         "`125`",
+         "`125`",
+         "`125`"
+        ],
+        [
+         "a number, `18.5` at `18.`",
+         "`18.0`",
+         "`18.0`",
+         "field dropped, or `18` in `partial_json_parser`"
+        ],
+        [
+         "a number, `1.5e-4` at `1.5`",
+         "`1.5`, ten thousand times too big",
+         "same",
+         "same"
+        ],
+        [
+         "a string",
+         "the half string",
+         "the half string",
+         "the half string. `jiter` drops it with `partial_mode=True`"
+        ],
+        [
+         "`false`, at `fal`",
+         "the string `'fal'`",
+         "the string `\"fal\"`",
+         "`false`. `jiter` drops it"
+        ],
+        [
+         "right after `\"amount\":`",
+         "`''`",
+         "`null`",
+         "field dropped"
+        ],
+        [
+         "a key, `\"amount\"` at `\"amo\"`",
+         "nothing, or `['amo']` if it's the first key",
+         "`\"amo\": null`",
+         "nothing"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "`false` from `fal` is fair. Only one JSON word starts that way, so it isn't a guess."
+     }
+    ]
+   },
+   {
+    "id": "the-loud-mistakes-are-fine-the-quiet-one-isnt",
+    "h": "The loud mistakes are fine, the quiet one isn't",
+    "blocks": [
+     {
+      "p": "The last column of the first table looks scary, but it's mostly harmless. A field called `amo`, or the string `'fal'` where a boolean should be, dies at any decent schema check. A shortened number has the right name and the right type. The exception is the `''` that `json_repair` makes up for a field that hasn't started: if that field is a string, it fits."
+     },
+     {
+      "p": "So I ran a strict check on every result: all fields required, types must match. Of the wrong numbers, only four per library got through. All four were in the refund call, where `amount` is the last field. Everywhere else a required field was missing. So a schema with required fields is a really good filter with one hole in it, and the hole is the last field. Optional fields make it bigger."
+     },
+     {
+      "p": "Half strings go through the same hole. None of my eight documents ends in a string, so that count doesn't show it. When I moved `reason` to the end of the refund call, `\"Arr\"` and even `\"\"` passed the strict check."
+     },
+     {
+      "p": "The second thing a schema lets through is a short list. Cut a list of three people after the first one and you have a perfectly valid list of one person. My guard does this more than the others when the whole document is a list (192 cuts, against 9 to 16), because it leaves out the record that's still open. That's why it also tells you that something was still open."
+     },
+     {
+      "p": "`json_repair` can return a log of its repairs with `logging=True`. That catches the half strings: all 386 had something in the log. For the wrong numbers, 44 of 80 came with an empty log. The other 36 logged something else, like a missing `]`. `strict=True` didn't help with numbers either, and to be fair, its README promises errors for structural problems like missing colons, not for cuts."
+     }
+    ]
+   },
+   {
+    "id": "this-isnt-a-bug-in-the-parsers",
+    "h": "This isn't a bug in the parsers",
+    "blocks": [
+     {
+      "p": "Three of the five say what they're doing, and the other two were built for something else:"
+     },
+     {
+      "list": [
+       "**`jiter`** spells it out in [its docs](https://pydantic.dev/docs/jiter/python/partial/): \"A number at the very end is kept\", so it \"may be the first digits of a longer one\". They also tell you to parse a last time with `partial_mode` off once the stream has ended.",
+       "**`partial-json` and `partial_json_parser`** are made for streaming to a screen, and have a switch for exactly this. The [README](https://github.com/promplate/partial-json-parser-js) says types you don't allow only appear \"after its completion can be ensured\". Pass `Allow.OBJ | Allow.ARR` and both had zero wrong values in my test. It's just not the default.",
+       "**`json_repair`** is for JSON the model wrote badly. Its [README](https://github.com/mangiucugna/json_repair) lists \"truncated values\" as something it fixes, and says it fills in missing values with defaults like `\"\"` or null.",
+       "**`jsonrepair`** lists \"Repair truncated JSON\" in [its README](https://github.com/josdejong/jsonrepair), next to missing quotes and trailing commas."
+      ]
+     },
+     {
+      "p": "The trouble starts when the preview or the typo fixer ends up in front of a tool. Agent frameworks had this in the last two months: [Langroid](https://github.com/langroid/langroid/issues/1291) could refund 10 instead of 1000, and [BeeAI](https://github.com/i-am-bee/beeai-framework/issues/2149) could write half a report to a file. In both reports the finish reason said `length`, the tool call went through `json_repair` anyway, and the tool ran. Both were found with fake servers, and both are closed now."
+     },
+     {
+      "p": "The idea that \"a half number is a lie\" isn't mine. [This post](https://dev.to/stepinto/a-partial-json-parser-you-can-npm-install-39no) about a small npm parser makes the point well, for streaming UIs. And OpenAI's Node SDK carries its own copy of `partial-json` with [partial numbers switched off](https://github.com/openai/openai-node/blob/master/src/_vendor/partial-json-parser/parser.ts)."
+     }
+    ]
+   },
+   {
+    "id": "the-safe-order",
+    "h": "The safe order",
+    "blocks": [
+     {
+      "diagram": {
+       "caption": "Repair comes last, and only for typos",
+       "text": " finish signal says done?  ── no ──►  don't act. ask again, or keep finished fields\n        │ yes\n        ▼\n json.loads works?         ── yes ─►  schema check, then run\n        │ no\n        ▼\n every { [ \" closed?       ── no ──►  it was cut after all. same as above\n        │ yes\n        ▼\n repair, schema check, then run"
+      }
+     },
+     {
+      "p": "The finish signal has a different name in every API. I have [a table and a stream guard](/notes/llm-stream-cut-off-no-error) for that in another note, so here it's just a string."
+     },
+     {
+      "p": "The third box is there because the signal can be wrong. [One vLLM report](https://github.com/vllm-project/vllm/issues/53269) from August, on 0.27.0, shows streamed calls cut by `max_tokens` coming out as `finish_reason: \"tool_calls\"`."
+     },
+     {
+      "p": "[finished_fields.py](/notes/finished_fields.py) has both halves, standard library only:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "for anything that acts",
+       "text": "import json_repair\nfrom finished_fields import read_args, finished\n\nargs = read_args(text, finish_reason, repair=json_repair.loads)"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "what it says to a cut, an honest one and a lying one, and to a typo",
+       "text": "Unfinished: the model didn't finish: 'length'\nUnfinished: finish says 'stop', but the JSON is cut: ...'2\",\"notify\":false,\"amount\":125'\n{'order_id': 'A-10442', 'amount': 12500}        # had a trailing comma, repaired"
+      }
+     },
+     {
+      "p": "I gave it all 1,390 cuts with a finish signal that lied. It refused every one. Then I broke the documents first (trailing comma, Python's `True` and `None`, a code fence, keys without quotes) and cut those everywhere too, with `json_repair` as the fixer. None of the cut ones came out wrong."
+     }
+    ]
+   },
+   {
+    "id": "keep-the-finished-part",
+    "h": "Keep the finished part",
+    "blocks": [
+     {
+      "p": "Throwing everything away hurts when it's a long extraction and 40 of 50 records are fine. A value is finished when you've seen what comes after it. A comma or a closing bracket is proof. The end of the text isn't."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "for extraction, drafts and previews",
+       "text": ">>> cut = '{\"invoice\": \"INV-7\", \"lines\": [{\"item\": \"beans\", \"qty\": 24}, {\"item\": \"filters\", \"qty\": 10'\n>>> fields, open_at = finished(cut)\n>>> fields, open_at\n({'invoice': 'INV-7'}, 30)\n>>> finished(cut, open_at)                    # look inside the list that's still open\n([{'item': 'beans', 'qty': 24}], 61)"
+      }
+     },
+     {
+      "p": "`open_at` is where the first unfinished value starts. If it isn't `None`, the document isn't complete, and that has to travel with the data: save the record as partial, or ask the model for the rest. In JavaScript, `parse(text, Allow.OBJ | Allow.ARR)` gives you nearly the same, but the last record can come back with fields missing, and it doesn't tell you that anything was open."
+     },
+     {
+      "p": "Don't run a tool on finished fields, not even if all the required ones are there. The missing one could be `dry_run`."
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "Eight synthetic documents. No model wrote them, and I don't know how often your model gets cut.",
+       "Models stop between tokens, not characters. I ran it again with cuts only at token boundaries (`o200k_base`, 503 cuts). Same pattern: 36 fell inside a number, and the libraries without `OBJ | ARR` got 19 to 36 of those wrong, so 53% to 100%. `12500` is two tokens there, `125` and `00`.",
+       "One version each, on Python 3.12 and Node 24: `jiter` 0.21.0, `json-repair` 0.63.5, `jsonrepair` 3.15.0, `partial-json` 0.1.7, `partial-json-parser` 0.2.1.1.post7. All are the latest today except `json-repair`, which is at 0.64.10. I read its new number code: half exponents like `1e` are handled better, and `125` at the end still takes the same path. I didn't run it.",
+       "`stream_stable=True` in `json_repair` changed nothing for numbers.",
+       "**Repair can also get a whole document wrong.** With keys without quotes, `json_repair` 0.63.5 turned `{lat:-33.8688,lon:151.2}` into `{'lat': '33.8688', 'lon': 151.2}`. The minus is gone and the number is a string. In my test with unquoted keys, 3 of the 8 uncut documents came back with numbers turned into strings, two of them without the minus. A schema that quietly converts strings to numbers would accept that, so keep the types strict after a repair.",
+       "The bracket check only understands clean double-quoted strings. A `}` inside a single-quoted string, a comment or a string with unescaped quotes can fool it, and then a cut document gets repaired. That needs a wrong finish signal too.",
+       "If a key appears twice, `finished()` gives you the one that arrived so far."
+      ]
+     },
+     {
+      "p": "[json-cut-test.py](/notes/json-cut-test.py) prints the tables, and you should put your own payloads in it. [json-cut-results.csv](/notes/json-cut-results.csv) has every cut and what each parser did with it."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "",
+       "text": "pip install json-repair jiter partial-json-parser\nnpm install jsonrepair partial-json\npython json-cut-test.py --csv my-results.csv     # needs finished_fields.py next to it"
+      }
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is json_repair safe to use on LLM output?",
+    "a": "For typos in a finished answer, yes, with a strict schema check behind it. For an answer that was cut off, only if you treat the result as a preview. It returns a shortened last number or string without raising."
+   },
+   {
+    "q": "Does a JSON schema or Pydantic catch truncated values?",
+    "a": "Mostly. It catches missing required fields and wrong types. It can't catch a last number that lost some digits, a last string that stops early, or a list with fewer items than there should be."
+   },
+   {
+    "q": "Should I just raise max_tokens?",
+    "a": "It makes cuts rarer. It doesn't change what happens when one comes, so check the finish signal anyway."
+   }
+  ],
+  "sources": [
+   [
+    "jiter docs: partial JSON",
+    "https://pydantic.dev/docs/jiter/python/partial/"
+   ],
+   [
+    "json_repair README",
+    "https://github.com/mangiucugna/json_repair"
+   ],
+   [
+    "jsonrepair README",
+    "https://github.com/josdejong/jsonrepair"
+   ],
+   [
+    "partial-json README, JavaScript",
+    "https://github.com/promplate/partial-json-parser-js"
+   ],
+   [
+    "partial-json-parser README, Python",
+    "https://github.com/promplate/partial-json-parser"
+   ],
+   [
+    "openai-node: vendored partial JSON parser",
+    "https://github.com/openai/openai-node/blob/master/src/_vendor/partial-json-parser/parser.ts"
+   ],
+   [
+    "langroid issue 1291: cut-off tool call still executed",
+    "https://github.com/langroid/langroid/issues/1291"
+   ],
+   [
+    "beeai-framework issue 2149: cut-off tool call repaired and executed",
+    "https://github.com/i-am-bee/beeai-framework/issues/2149"
+   ],
+   [
+    "vLLM issue 53269: truncated tool call reported as finished",
+    "https://github.com/vllm-project/vllm/issues/53269"
+   ],
+   [
+    "A partial JSON parser you can npm install",
+    "https://dev.to/stepinto/a-partial-json-parser-you-can-npm-install-39no"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ],
+  "related": [
+   "llm-stream-cut-off-no-error",
+   "extraction-accuracy-fresh-samples",
+   "llm-failover-lost-tool-calls"
+  ]
+ },
+ {
+  "slug": "parse-spoken-phone-number-double-triple-hindi",
+  "name": "Spoken digits to a phone number",
+  "kind": "Tool",
+  "short": "One Python file that reads \"oh double seven\" and \"शून्य डबल सात\" out of a transcript, and asks again when it can't be sure. With 96 test phrases as a CSV.",
+  "metaTitle": "Parse Spoken Phone Numbers: Double, Triple, Hindi (Python)",
+  "metaDesc": "Turn \"oh double seven triple zero\" or its Hindi version into a phone number. One stdlib Python parser, 96 test phrases and a read-back script.",
+  "h1": "Turning \"oh double seven\" into a phone number, in English and Hindi",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 28,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "Work out every number the words could mean, keep the ones that match a real phone number pattern, and accept only if exactly one is left. Otherwise ask again. [spoken_phone_number.py](/notes/spoken_phone_number.py) does that for English and Hindi, in Devanagari or Latin script, with only the standard library. On 48 phrases I held back while building it, it read 35 of 37 numbers and asked again on the other two. Even then, read the number back.",
+  "sections": [
+   {
+    "id": "what-it-got-right-next-to-the-usual-options",
+    "h": "What it got right, next to the usual options",
+    "blocks": [
+     {
+      "p": "The regex is the quick version many of us would write: ten English digit words plus \"oh\", then double and triple. compromise is a JavaScript language library that turns number words into numerals. Every tool's output went through the same finder and the same phone number pattern, so nobody lost points for spaces."
+     },
+     {
+      "table": {
+       "caption": "Phrases handled correctly, out of 96 made-up ones. For the last row, correct means giving no number. compromise 14.22.0, Python 3.15, Node 24, 25 December 2026.",
+       "head": [
+        "Kind of phrase",
+        "Phrases",
+        "compromise",
+        "Digits already in the text",
+        "Short regex",
+        "This parser"
+       ],
+       "rows": [
+        [
+         "Plain digit words",
+         "8",
+         "3",
+         "0",
+         "8",
+         "8"
+        ],
+        [
+         "Double or triple",
+         "13",
+         "0",
+         "0",
+         "10",
+         "13"
+        ],
+        [
+         "Tens, hundreds, thousands",
+         "13",
+         "0",
+         "0",
+         "0",
+         "12"
+        ],
+        [
+         "Words mixed with numerals",
+         "11",
+         "4",
+         "4",
+         "9",
+         "11"
+        ],
+        [
+         "Hindi in Devanagari",
+         "13",
+         "1",
+         "1",
+         "1",
+         "13"
+        ],
+        [
+         "Hindi in Latin script",
+         "9",
+         "0",
+         "0",
+         "0",
+         "9"
+        ],
+        [
+         "Chatter around the number",
+         "9",
+         "1",
+         "1",
+         "6",
+         "8"
+        ],
+        [
+         "Should ask again",
+         "20",
+         "20",
+         "20",
+         "15",
+         "19"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "compromise isn't built for phone numbers, so read its column as \"what you get if you reach for a general library\". It doesn't know \"oh\" or \"double\", and it adds things up: \"eight hundred five fifty five\" became 1355."
+     },
+     {
+      "p": "The regex gave a number on five phrases that should have been a question. It ignored \"no sorry, four eight\" at the end, for example. One of the five only lost an extension, which you may not mind."
+     }
+    ]
+   },
+   {
+    "id": "dont-trust-my-96-phrases-too-much",
+    "h": "Don't trust my 96 phrases too much",
+    "blocks": [
+     {
+      "p": "They're made up, not call recordings. No speech engine was involved, and the parser was written to pass half of them. So I split them:"
+     },
+     {
+      "table": {
+       "caption": "The two halves. I wrote and hashed both before the first line of the parser, and didn't open the held-back half until the other one passed.",
+       "head": [
+        "Set",
+        "Numbers read",
+        "Asked, but it was readable",
+        "Rightly asked",
+        "Wrong number"
+       ],
+       "rows": [
+        [
+         "Built against",
+         "39 of 39",
+         "0",
+         "8 of 9",
+         "1"
+        ],
+        [
+         "Held back",
+         "35 of 37",
+         "2",
+         "11 of 11",
+         "0"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Since seeing the held-back score I've made one change to the parsing: more than 40 number words in a row now gets a question, because a long enough string of \"one thousand two hundred three\" froze it. The longest run in the CSV is 13 words, so the scores didn't move. Both halves come from the same head though, so this shows the logic holds together. It says nothing about accuracy on your calls. For that, [pull phrases from your own transcripts](/notes/ai-agent-test-cases) and add them to the CSV."
+     },
+     {
+      "p": "The three misses:"
+     },
+     {
+      "list": [
+       "**\"after nine two one two five five five oh one four\"** came back as a number, and it's wrong. A digit is missing at the end, and the \"nine\" from \"after nine\" filled the gap. Nothing in the text gives it away. Only the read-back catches this one.",
+       "**\"nine sixty five hundred\"** can be 9, 60, 500. The parser reads \"sixty five hundred\" as 6500, ends up one digit short, and asks.",
+       "**\"I'm free from two to four, ring...\"** looks like 2, 2, 4, three stray digits. It asks."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "the-rules-it-follows",
+    "h": "The rules it follows",
+    "blocks": [
+     {
+      "diagram": {
+       "caption": "From words to one number, or a question",
+       "text": " \"it's for two one two triple five oh one forty seven\"\n        │\n        ▼\n cut into runs of number words      \"it's\" ends a run, \"um\" doesn't\n        │\n        ▼\n list every reading of each run     42125550147\n        │\n        ▼\n keep what matches the plan         none, too long\n        │\n        ▼\n drop an edge word like \"for\"       2125550147\n        │\n        ▼\n exactly one left?  ── no ──►  ask again\n        │ yes\n        ▼\n read it back, digit by digit"
+      }
+     },
+     {
+      "list": [
+       "**Double and triple take one digit.** \"Double seven\" is 77. \"Double twenty three\" gets a question. So does \"double 77\", because the speech engine may have expanded it already.",
+       "**Hundreds stay open.** \"Nine hundred one\" is 901 or 900 and 1, and both are kept until the end. \"Twenty five\" is always 25.",
+       "**Some digits are ordinary words.** \"For\", \"to\" and \"oh\" count as digits inside a number and can be dropped at its edges. Hindi \"do\" (दो) is both \"two\" and \"give\", so \"likh do zero double saat\" (write down: zero...) works too.",
+       "**Corrections it knows cancel everything.** \"Sorry\", \"no\", \"actually\", \"नहीं\", \"galat\" or \"extension\" after the first digit means ask again. I don't try to patch a number. It only knows the words on its list, though: \"one two four, oops, three\" keeps the 4, so add what your callers say.",
+       "**Hindi \"nau\" (9) can show up as \"no\".** That becomes a question, never a nine.",
+       "**Hindi needs a full table.** The numbers up to 99 each have their own word, so 25 is पच्चीस, and you can't build it from 20 and 5. The file has all of them in both scripts. I checked the Devanagari values against the tables in number-parser and hindi-normalize, and none disagreed. hindi-normalize knows 60 spellings that mine doesn't. An unknown spelling breaks the run, which usually ends in a question, so add the ones your engine writes."
+      ]
+     },
+     {
+      "p": "If you write your own, don't split Hindi with `\\w+`. Python [cuts the words at the vowel signs](/notes/hindi-text-breaks-python-search-libraries)."
+     }
+    ]
+   },
+   {
+    "id": "the-phone-number-pattern-does-most-of-the-work",
+    "h": "The phone number pattern does most of the work",
+    "blocks": [
+     {
+      "p": "The parser needs to know what a complete number looks like. I damaged each of the 76 readable phrases by losing or repeating one word at a time, the way a bad line would:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 spoken_phone_number.py --damage spoken-phone-fixtures.csv",
+       "text": "one word lost, with the plan: 758 phrases, 676 asked again, 64 still correct, 15 WRONG NUMBER, 3 WRONG but marked inferred\none word repeated, with the plan: 758 phrases, 640 asked again, 70 still correct, 42 WRONG but marked inferred, 6 WRONG NUMBER\none word lost, any 7 to 15 digits: 758 phrases, 560 WRONG NUMBER, 137 asked again, 61 still correct\none word repeated, any 7 to 15 digits: 758 phrases, 509 WRONG NUMBER, 196 asked again, 53 still correct"
+      }
+     },
+     {
+      "p": "With a real pattern, 66 of 1,516 damaged phrases became a wrong number. With \"any 7 to 15 digits\", 1,069 did. If your check is only a loose length range, a lost digit can go straight into your CRM."
+     },
+     {
+      "p": "45 of those 66 were marked `inferred`. A repeated digit plus \"nine hundred one\" can land on the right length by accident. If a wrong number is expensive for you, treat `inferred` as \"ask again\". On my phrases that means asking on 10 numbers it had read correctly."
+     },
+     {
+      "p": "The patterns are one line each, so swap in yours:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "in spoken_phone_number.py",
+       "text": "PLANS = {\n    \"UK\": r\"(0|\\+?44)[1-9]\\d{9}\",\n    \"US\": r\"(\\+?1)?[2-9]\\d\\d[2-9]\\d{6}\",\n    \"IN\": r\"(\\+?91|0)?[6-9]\\d{9}\",\n    \"ANY\": r\"\\+?\\d{7,15}\",\n}"
+      }
+     },
+     {
+      "list": [
+       "The UK line only accepts numbers with ten digits after the 0.",
+       "The India line follows a [2019 TRAI paper](https://www.trai.gov.in/sites/default/files/2024-09/CP_20092019.pdf) that puts mobiles on 9, 8, 7 and parts of 6. It covers mobiles only, and **no test phrase uses it**. I didn't find an Indian range reserved for fiction, so the Hindi phrases read out UK and US test numbers.",
+       "A pattern can't catch a swapped digit. A 5 heard as a 9 is still a perfectly good phone number."
+      ]
+     },
+     {
+      "p": "LiveKit users: `GetPhoneNumberTask` in livekit-agents 1.9.7 checks the model's answer with `^\\+?[1-9]\\d{6,14}$`. I ran that step alone. It rejects 07700900123 because of the leading zero and accepts +447700900123. Its prompt covers \"oh\" and \"plus\" and doesn't mention double or triple. Use `extra_instructions` to explain double and triple and to ask for the international form."
+     }
+    ]
+   },
+   {
+    "id": "read-it-back-from-the-parsed-digits",
+    "h": "Read it back from the parsed digits",
+    "blocks": [
+     {
+      "p": "Build the sentence from the saved number, never from the transcript, and say single digits. \"Double\" is how you got here."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the whole loop",
+       "text": "from spoken_phone_number import parse, read_back\n\nYES = {\"yes\", \"yeah\", \"correct\", \"that's right\", \"haan\", \"haan ji\", \"हाँ\", \"हां\", \"जी हाँ\", \"जी हां\"}\n\ndef collect_number(say, listen, plan, tries=2):\n    say(\"What's the best number to reach you on?\")\n    while True:\n        heard = parse(listen(), plan)\n        again = read_back(heard)\n        if heard.status == \"ok\":\n            say(again)\n            if listen().lower().strip(\" .!।\") in YES:\n                return heard.number\n            again = \"Okay, I've dropped that one. From the first digit, please.\"\n        tries -= 1\n        if tries < 1:\n            return None  # out of tries: keypad, or a person\n        say(again)"
+      }
+     },
+     {
+      "p": "I ran it with typed answers:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "a caller who changes their mind",
+       "text": "agent:  What's the best number to reach you on?\ncaller: oh double seven double oh nine double oh one two three\nagent:  I have zero seven seven zero zero, nine zero zero, one two three. Is every digit right?\ncaller: yes but the last one is four\nagent:  Okay, I've dropped that one. From the first digit, please.\ncaller: oh double seven double oh nine double oh one two four\nagent:  I have zero seven seven zero zero, nine zero zero, one two four. Is every digit right?\ncaller: yeah\nsaved:  07700900124"
+      }
+     },
+     {
+      "list": [
+       "Only a clean yes counts. \"Yes but the last one is four\" is a no.",
+       "After a no, throw the whole number away. Merging a correction into old digits is one more place to guess.",
+       "After two tries, switch to the keypad or a person.",
+       "`read_back(heard, \"hi\")` says it in Hindi: \"मैंने लिखा है: शून्य सात सात शून्य शून्य...\"",
+       "If callers pause between groups, wait for the whole number before parsing. Half a number just triggers \"ask again\"."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "what-other-tools-do-from-their-source",
+    "h": "What other tools do, from their source",
+    "blocks": [
+     {
+      "p": "I didn't have these installed, so I read the code on 25 December 2026 and ran none of it. Only one of the nine pairs Hindi with double, and it has no triple."
+     },
+     {
+      "table": {
+       "caption": "Read at source, not run. Rows are alphabetical.",
+       "head": [
+        "Tool",
+        "Double and triple",
+        "\"oh\" as zero",
+        "Hindi number words",
+        "Worth knowing"
+       ],
+       "rows": [
+        [
+         "[Glen Robertson's gist](https://gist.github.com/glenrobertson/0ad29536ac050d86d739214541c4701b)",
+         "yes",
+         "yes",
+         "no",
+         "Its command line keeps letters only, so numerals in the text disappear"
+        ],
+        [
+         "[Hindi_ASR demo](https://huggingface.co/spaces/cdactvm/Hindi_ASR/blob/main/processDoubles.py)",
+         "double only",
+         "no",
+         "Devanagari",
+         "Repeats whatever word comes after डबल"
+        ],
+        [
+         "[hindi-normalize](https://github.com/Tushar-9802/hindi-normalize/blob/main/src/hindi_normalize/numbers.py) 0.1.0",
+         "no",
+         "no",
+         "Devanagari, up to 999",
+         "Never adds up neighbours like दो तीन"
+        ],
+        [
+         "[NeMo, English](https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/inverse_text_normalization/en/taggers/telephone.py)",
+         "yes",
+         "yes",
+         "no",
+         "Phone numbers are shaped 3-3-4"
+        ],
+        [
+         "[NeMo, Hindi](https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/inverse_text_normalization/hi/taggers/telephone.py)",
+         "no",
+         "no",
+         "Devanagari",
+         "Phone digits have to come one at a time"
+        ],
+        [
+         "[number-parser](https://github.com/scrapinghub/number-parser) 0.3.2",
+         "no",
+         "no",
+         "Devanagari",
+         "General numbers in five languages"
+        ],
+        [
+         "[spokenTowritten](https://github.com/Raman-Raje/spokenTowritten/blob/master/spokenTowritten/text2digits.py) 1.1",
+         "yes",
+         "partly",
+         "no",
+         "\"oh\" is added, not appended. By my trace \"nine oh one\" gives 10"
+        ],
+        [
+         "[text2digits](https://github.com/careless25/text2digits) 0.1.2",
+         "no",
+         "yes",
+         "no",
+         "Knows lakh and crore"
+        ],
+        [
+         "[Whisper's English normalizer](https://github.com/openai/whisper/blob/main/whisper/normalizers/english.py)",
+         "yes",
+         "yes",
+         "no",
+         "Doesn't expand \"double 7\", and \"hundred\" after a leading zero drops the zero"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "when-you-dont-need-this",
+    "h": "When you don't need this",
+    "blocks": [
+     {
+      "p": "If your speech engine already writes `07700 900123` for your language, keep the pattern check and the read-back and skip the parser. Look at real transcripts first, because it varies by language. Deepgram's docs say its numerals feature [leaves numbers as words in Hindi](https://developers.deepgram.com/docs/numerals), even with a multilingual model."
+     },
+     {
+      "p": "You could also let the LLM do it. I didn't test that. If you do, run the same pattern check on what it returns."
+     }
+    ]
+   },
+   {
+    "id": "files",
+    "h": "Files",
+    "blocks": [
+     {
+      "list": [
+       "[spoken_phone_number.py](/notes/spoken_phone_number.py): the parser, the read-back and both tests. Python 3.9 or newer.",
+       "[spoken-phone-fixtures.csv](/notes/spoken-phone-fixtures.csv): 96 phrases with the expected number, or `ASK`. Numbers come from [Ofcom's drama ranges](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama) and the [555-0100 to 555-0199 block](https://cnac.ca/other_codes/555/555_line_numbers.htm) set aside for film and TV. A wrong parse can land outside those ranges, so never dial the output."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "How do I convert \"double seven triple zero\" to digits in Python?",
+    "a": "Turn digit words into digits first, then repeat the digit after \"double\" twice and after \"triple\" three times: 77000. That's enough for clean English. For \"nine hundred\", corrections, Hindi or missing digits, use a parser that keeps every reading and checks them against a phone number pattern."
+   },
+   {
+    "q": "What does \"nine hundred one two three\" mean in a phone number?",
+    "a": "It could be 900123, or 901 followed by 23. The words alone don't tell you. If only one of them gives a complete number, use that one and read it back slowly. If both or neither do, ask the caller again."
+   }
+  ],
+  "sources": [
+   [
+    "Ofcom: telephone numbers for use in TV and radio drama",
+    "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama"
+   ],
+   [
+    "Canadian Numbering Administrator: 555 line numbers",
+    "https://cnac.ca/other_codes/555/555_line_numbers.htm"
+   ],
+   [
+    "TRAI consultation paper on numbering resources, 20 September 2019",
+    "https://www.trai.gov.in/sites/default/files/2024-09/CP_20092019.pdf"
+   ],
+   [
+    "Deepgram docs: numerals",
+    "https://developers.deepgram.com/docs/numerals"
+   ],
+   [
+    "LiveKit docs: GetPhoneNumberTask",
+    "https://docs.livekit.io/agents/prebuilt/tasks/get-phone-number/"
+   ],
+   [
+    "compromise on GitHub",
+    "https://github.com/spencermountain/compromise"
+   ],
+   [
+    "Whisper: English text normalizer",
+    "https://github.com/openai/whisper/blob/main/whisper/normalizers/english.py"
+   ],
+   [
+    "NeMo text processing: Hindi telephone grammar",
+    "https://github.com/NVIDIA/NeMo-text-processing/blob/main/nemo_text_processing/inverse_text_normalization/hi/taggers/telephone.py"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "ai-automation"
+  ],
+  "related": [
+   "hindi-text-breaks-python-search-libraries",
+   "next-friday-date-parser-test",
+   "ai-voice-agent-card-payments"
+  ]
+ },
+ {
+  "slug": "voice-agent-sentence-splitter-test",
+  "name": "The splitter that pauses at \"Shri.\"",
+  "kind": "Experiment",
+  "short": "I fed 72 phone replies to the sentence splitters in LiveKit, OpenAI's voice SDK and Pipecat, token by token, and counted every cut in the wrong place.",
+  "metaTitle": "Voice Agent Pauses Mid-Sentence: Sentence Splitter Test",
+  "metaDesc": "Pass/fail test of the sentence splitters in LiveKit, OpenAI Agents voice and Pipecat on prices, names, addresses, Hindi and Hinglish, plus a small patch.",
+  "h1": "Your voice agent pauses mid-sentence because of a full stop",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 29,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "If your voice agent pauses inside a name, an address or an amount, look at the sentence splitter between the LLM and the TTS. It can take the full stop in \"Shri.\" or \"Opp.\" for the end of a sentence and send the two halves separately. All the framework splitters I tested do this on some Indian English and Hindi short forms. A small rule on top of the splitter removes most of those cuts.",
+  "sections": [
+   {
+    "id": "the-result",
+    "h": "The result",
+    "blocks": [
+     {
+      "p": "I made up 72 short replies a phone agent might say, marked where each sentence really ends, and streamed them through each splitter token by token."
+     },
+     {
+      "table": {
+       "caption": "72 replies with 78 sentence ends inside them, fed as o200k_base tokens. Rows are alphabetical. The Pipecat rows are my copy of its logic, with sentencex 1.0.42 instead of the 1.0.38 it pins. Wait is how many characters arrive after a real sentence end before the chunk goes out.",
+       "head": [
+        "Splitter",
+        "Replies cut perfectly",
+        "Wrong cuts",
+        "Missed ends",
+        "Wait, median",
+        "Wait, longest"
+       ],
+       "rows": [
+        [
+         "LiveKit basic, 1.9.7",
+         "42",
+         "27",
+         "19",
+         "8",
+         "14"
+        ],
+        [
+         "LiveKit blingfire, 1.9.7",
+         "64",
+         "6",
+         "5",
+         "8",
+         "17"
+        ],
+        [
+         "OpenAI Agents voice, 0.30.0",
+         "30",
+         "37",
+         "25",
+         "4",
+         "9"
+        ],
+        [
+         "Pipecat 1.19.0 logic, set to English",
+         "58",
+         "13",
+         "3",
+         "2",
+         "6"
+        ],
+        [
+         "Pipecat 1.19.0 logic, set to Hindi",
+         "61",
+         "8",
+         "5",
+         "2",
+         "3"
+        ],
+        [
+         "pySBD 0.3.4 in English, inside LiveKit's stream",
+         "51",
+         "16",
+         "13",
+         "8",
+         "13"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "**Don't read these as error rates.** The set is small, made up, and packed with traps on purpose. Normal replies should have far fewer. It tells you which kind of text breaks which splitter."
+     },
+     {
+      "p": "A wrong cut is the one people hear. A missed end only means the next chunk goes out later. Some missed ends are also knock-on damage: after a wrong cut, the leftover is too short to go out alone, so it gets glued to the next sentence."
+     },
+     {
+      "table": {
+       "caption": "Replies with at least one wrong cut, out of 6 per row",
+       "head": [
+        "Text",
+        "LiveKit basic",
+        "LiveKit blingfire",
+        "OpenAI voice",
+        "Pipecat, English",
+        "Pipecat, Hindi",
+        "pySBD, English"
+       ],
+       "rows": [
+        [
+         "Money: Rs. 4,500, $29.99",
+         "4",
+         "0",
+         "4",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "Time: 5 p.m., 10.30",
+         "0",
+         "0",
+         "4",
+         "2",
+         "0",
+         "2"
+        ],
+        [
+         "Titles: Dr., Shri., Smt., Adv.",
+         "4",
+         "2",
+         "6",
+         "3",
+         "3",
+         "4"
+        ],
+        [
+         "Initials: R.K. Menon",
+         "0",
+         "0",
+         "5",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "Address: Opp., Nr., Plot No.",
+         "4",
+         "1",
+         "6",
+         "1",
+         "1",
+         "2"
+        ],
+        [
+         "Short forms: Pvt. Ltd., approx.",
+         "5",
+         "0",
+         "5",
+         "1",
+         "1",
+         "2"
+        ],
+        [
+         "Email, web, version numbers",
+         "4",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1"
+        ],
+        [
+         "Decimals",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "Lists",
+         "0",
+         "0",
+         "0",
+         "1",
+         "1",
+         "0"
+        ],
+        [
+         "Plain English",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0",
+         "1"
+        ],
+        [
+         "Hindi",
+         "3",
+         "2",
+         "3",
+         "3",
+         "0",
+         "3"
+        ],
+        [
+         "Hinglish",
+         "2",
+         "1",
+         "4",
+         "1",
+         "1",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Here's what the TTS actually gets. `|` is where a new chunk starts:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "real output, one per splitter",
+       "text": "LiveKit basic      The shop is on the main road, Opp. | City Mall in Sector 9. | Parking is at the back.\nLiveKit blingfire  The meeting will be chaired by Shri. | Sharma from the trust. | It starts at eleven.\nOpenAI voice       I have booked you with Dr. | Rao for Tuesday. Please bring your old reports.\nPipecat, English   The shop is about, let me see, approx. | 3 km from the station. | A cab takes ten minutes.\nPipecat, Hindi     Yeh account hamare record mein Shri. | Gupta ji ke naam par hai. | Kya aap wahi hain ji?\npySBD, English     Your case was assigned to Adv. | Mehta this morning. | She will call you today."
+      }
+     },
+     {
+      "p": "I checked the text, I didn't listen to audio. How bad the gap sounds depends on your TTS. The effect itself is reported: a [LiveKit issue from 4 December](https://github.com/livekit/agents/issues/8931) describes the same pause in the middle of Turkish, Spanish, Dutch and Polish names and addresses."
+     }
+    ]
+   },
+   {
+    "id": "which-splitter-are-you-running",
+    "h": "Which splitter are you running?",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Read in the source of each version",
+       "head": [
+        "Framework",
+        "What cuts the text",
+        "When"
+       ],
+       "rows": [
+        [
+         "LiveKit Agents 1.9.7",
+         "[blingfire](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/tokenize/blingfire.py) plus rules for the danda and line breaks, chunks of at least 20 characters",
+         "Default around any TTS that can't stream, and in many TTS plugins"
+        ],
+        [
+         "LiveKit Agents 1.9.7",
+         "[basic](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/tokenize/_basic_sent.py), a set of regexes, at least 20 characters",
+         "Some plugins, for example [Sarvam](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-plugins/livekit-plugins-sarvam/livekit/plugins/sarvam/tts.py)"
+        ],
+        [
+         "OpenAI Agents SDK 0.30.0",
+         "[One regex](https://github.com/openai/openai-agents-python/blob/v0.30.0/src/agents/voice/utils.py): `.`, `!` or `?` followed by a space, or a Chinese or Japanese full stop, at least 20 characters",
+         "Default in the voice pipeline"
+        ],
+        [
+         "Pipecat 1.19.0",
+         "[sentencex](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/utils/string.py) plus rules for list numbers and quotes, no minimum",
+         "Default when it aggregates by sentence"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Not every setup uses one. LiveKit's Deepgram plugin sends words by default, and Pipecat has a token mode that skips splitting. If you're on one of those, this note isn't your bug."
+     },
+     {
+      "p": "pySBD isn't a default in these three. I added it because it's a common answer to \"which library should I use\", and [Coqui's TTS](https://github.com/idiap/coqui-ai-TTS/blob/main/TTS/utils/synthesizer.py) uses it."
+     },
+     {
+      "p": "NLTK isn't in the table because I couldn't run it fairly. It needs a separate model download, `punkt_tab`, that I didn't have. LiveKit has [a plugin for it](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-plugins/livekit-plugins-nltk/livekit/plugins/nltk/sentence_tokenizer.py), and Pipecat [dropped it in 1.12.0](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/CHANGELOG.md) in September. Old advice about Pipecat and NLTK no longer applies."
+     }
+    ]
+   },
+   {
+    "id": "turn-off-livekits-text-filters-and-rs-4-500-breaks",
+    "h": "Turn off LiveKit's text filters and \"Rs. 4,500\" breaks",
+    "blocks": [
+     {
+      "p": "Blingfire knows \"Rs.\" and keeps the whole amount together. Until I sent it real tokens straight into the stream:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "same splitter, same text, StreamAdapter with a fake TTS behind it",
+       "text": "all at once      Your pending bill is Rs. 4,500 for this month. | Would you like to pay it now?\ntoken by token   Your pending bill is Rs. | 4,500 for this month. | Would you like to pay it now?"
+      }
+     },
+     {
+      "p": "Two things have to meet for that. First, the tokenizer: in o200k_base, the space before a number is a token of its own."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "o200k_base",
+       "text": "\"is\" \" Rs\" \".\" \" \" \"4\" \",\" \"500\""
+      }
+     },
+     {
+      "p": "cl100k_base and DeepSeek's tokenizer do the same. Second, `StreamAdapter` runs blingfire with `retain_format=True`, which keeps spaces. So at the moment the text ends in \"Rs. \", the splitter returns two pieces: the sentence and one lonely space. The stream sees two pieces, decides the first one is finished and sends it."
+     },
+     {
+      "p": "You normally don't notice, because `AgentSession` puts [a Markdown filter](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/voice/transcription/filters.py) in front of the TTS and that filter glues the space back to the number. My main table includes it. Set `tts_text_transforms=None`, or use `StreamAdapter` on its own, and wrong cuts in my set go from 6 to 12. All the money ones come back."
+     },
+     {
+      "p": "The Node package has the same code. Without the filters, `@livekit/agents` 1.12.1 gave me the same chunks as Python on all 72 replies. I found no report of this one, so if you use the adapter alone, check yours."
+     }
+    ]
+   },
+   {
+    "id": "hindi-and-hinglish",
+    "h": "Hindi and Hinglish",
+    "blocks": [
+     {
+      "list": [
+       "**The danda is fine if a space follows it.** LiveKit and Pipecat both end the sentence at `।`. Without a space, as in `है।रसीद`, blingfire in LiveKit holds both sentences together.",
+       "**OpenAI's splitter doesn't know the danda.** A Hindi reply that only uses `।` is held to the end and goes out as one block.",
+       "**`डॉ.`, `श्री.` and `रु.` get cut** by every splitter here except Pipecat set to Hindi. LiveKit's default gets `रु. 4500` right with the filters on and cuts the other two.",
+       "**Tell Pipecat the language.** It takes it from the TTS settings and falls back to English. Set to Hindi, it got all six Hindi replies right.",
+       "**But check your version.** I ran sentencex 1.0.42. Pipecat 1.19.0 [pins 1.0.38](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/pyproject.toml), and those Hindi titles were [added on 15 December](https://github.com/wikimedia/sentencex/commit/f2762563), for 1.0.39. So 1.19.0 as installed should still cut all three. I read that in its word list, I didn't run 1.0.38. Pipecat's main branch already pins 1.0.39.",
+       "**Hinglish belongs to nobody.** \"Shri.\" in Latin letters is on no list, in either setting."
+      ]
+     },
+     {
+      "p": "pySBD's Hindi mode only ends a sentence at `।`, `!` or `?`. It missed 58 of the 78 ends, because most of my sentences end in a full stop. Don't use it for a mixed bot."
+     }
+    ]
+   },
+   {
+    "id": "how-much-text-each-one-waits-for",
+    "h": "How much text each one waits for",
+    "blocks": [
+     {
+      "p": "A full stop alone proves nothing. \"Rs.\" could be the end, so every splitter waits for what comes next. That's the lookahead, and you pay for it in time to first audio."
+     },
+     {
+      "p": "Fed one character at a time, the smallest step there is:"
+     },
+     {
+      "table": {
+       "caption": "Characters after the real sentence end, fed one by one",
+       "head": [
+        "Splitter",
+        "Median",
+        "Longest",
+        "What it's waiting for"
+       ],
+       "rows": [
+        [
+         "LiveKit basic",
+         "5",
+         "10",
+         "The next word, because the Markdown filter holds it"
+        ],
+        [
+         "LiveKit blingfire",
+         "5",
+         "13",
+         "The same, and longer after \"p.m.\""
+        ],
+        [
+         "OpenAI Agents voice",
+         "2",
+         "2",
+         "A space and one more character"
+        ],
+        [
+         "Pipecat, English",
+         "2",
+         "6",
+         "One more character, or the whole next word if unsure"
+        ],
+        [
+         "Pipecat, Hindi",
+         "2",
+         "3",
+         "The same"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The minimum length costs more than that. For \"Sure. Let me check that for you. It will only take a moment.\", LiveKit needed 40 characters before the first chunk went out and OpenAI's 35, because \"Sure.\" is under 20. Pipecat sent \"Sure.\" after 7."
+     },
+     {
+      "p": "The minimum also hides mistakes. \"Shri. Sharma will call you in the evening.\" survives LiveKit and OpenAI, because \"Shri.\" is too short to go out alone. Pipecat cuts it. So if the pause only shows up in long sentences, that's why. In the main set I put every trap about 20 characters in or later (the earliest full stop is character 19), otherwise the test would have flattered the splitters with a minimum."
+     }
+    ]
+   },
+   {
+    "id": "the-patch",
+    "h": "The patch",
+    "blocks": [
+     {
+      "p": "You don't need a new splitter. Let yours decide, then veto the cuts you know are wrong:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the rule, from phone_splitter_guard.py",
+       "text": "def joins(left: str, right: str) -> bool:\n    \"\"\"True if the full stop at the end of `left` is part of the sentence going on in `right`.\"\"\"\n    word = LAST_WORD.search(left)\n    if not word or not right.strip():\n        return False\n    word = word.group(1).lower()\n    first = right.lstrip()[0]\n    if word in ABBR or first.islower() or (word in BEFORE_DIGIT and first.isdigit()):\n        return True\n    if re.fullmatch(r\"(?:[^\\W\\d_]\\.)*[^\\W\\d_]\", word) and word not in (\"i\", \"a.m\", \"p.m\"):\n        return True                                      # initials: \"K.\", \"R.K.\"\n    return bool(LIST_NUMBER.search(left))                # \"1.\" or \"Step 1.\" opening a sentence"
+      }
+     },
+     {
+      "p": "It only says no to cuts the splitter proposes. With one false cut gone, the next real end often gets its own cut again, because the leftover is no longer too short. The price is some longer chunks: \"The driver today is called Suresh K. He will call you\" now stays together. And if your LLM writes everything in lowercase, take out the `first.islower()` check, or no full stop will end a sentence. With OpenAI's splitter that brings back four wrong cuts in my main set, after \"a.m.\", \"p.m.\" and \"etc.\"."
+     },
+     {
+      "p": "Where it plugs in:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "one hook per framework",
+       "text": "# LiveKit: wrap the TTS yourself\nfrom livekit.agents import tts\nfrom phone_splitter_guard import livekit_tokenizer\nmy_tts = tts.StreamAdapter(tts=my_tts, sentence_tokenizer=livekit_tokenizer())\n\n# OpenAI Agents SDK: it's a plain setting\nfrom agents.voice import TTSModelSettings, VoicePipelineConfig\nfrom phone_splitter_guard import openai_splitter\nconfig = VoicePipelineConfig(tts_settings=TTSModelSettings(text_splitter=openai_splitter()))\n\n# Pipecat: once, at startup\nfrom phone_splitter_guard import patch_pipecat\npatch_pipecat()"
+      }
+     },
+     {
+      "list": [
+       "**LiveKit:** the adapter is for a TTS that doesn't stream. For streaming plugins, pass the tokenizer to the plugin: `tokenizer=` in Cartesia and Google, `word_tokenizer=` in ElevenLabs. The Sarvam plugin creates its own, and I found no constructor argument for it.",
+       "**OpenAI:** `text_splitter` is any function that takes the buffer and returns what's ready and what's left.",
+       "**Pipecat:** I found no argument for a custom splitter in the TTS service, so this replaces a function inside a module. It can break with any update. The cleaner way in is `LLMTextProcessor(text_aggregator=...)` in front of the TTS, with your own aggregator. I read that one in [the 1.19.0 source](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/processors/aggregators/llm_text_processor.py) and didn't run it. The TTS service's `text_transforms` won't help here, since they run after the cut."
+      ]
+     },
+     {
+      "table": {
+       "caption": "Wrong cuts, before and after. The guard was tuned on the first set. After seeing the second I only made its word list stricter, which changed no score.",
+       "head": [
+        "Splitter",
+        "72 replies, before",
+        "after",
+        "36 new replies, before",
+        "after"
+       ],
+       "rows": [
+        [
+         "LiveKit blingfire",
+         "6",
+         "0",
+         "5",
+         "2"
+        ],
+        [
+         "OpenAI Agents voice",
+         "37",
+         "2",
+         "23",
+         "5"
+        ],
+        [
+         "Pipecat, English",
+         "13",
+         "2",
+         "12",
+         "4"
+        ],
+        [
+         "Pipecat, Hindi",
+         "8",
+         "0",
+         "7",
+         "3"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The right half is the honest one. A list only knows what's on it, and the new replies had \"Soc.\", \"Late.\" and `इंजी.`, which weren't. Yours will have others. Collect them from your own transcripts."
+     }
+    ]
+   },
+   {
+    "id": "without-touching-the-splitter",
+    "h": "Without touching the splitter",
+    "blocks": [
+     {
+      "p": "**Ask the LLM for words.** \"Say Doctor, never Dr.\" in the prompt removes the full stop at the source. It won't obey every time, so keep the guard."
+     },
+     {
+      "p": "**In LiveKit, rewrite before the cut.** `tts_text_transforms` runs ahead of the splitter, so this works for plugins without a tokenizer argument too:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "LiveKit, tried with blingfire",
+       "text": "from livekit.agents.voice import text_transforms\n\nsession = AgentSession(\n    tts_text_transforms=[\n        \"filter_markdown\", \"filter_emoji\",\n        text_transforms.replace({\" shri.\": \" Shri\", \" er.\": \" Engineer\", \" nr.\": \" near\"}),\n    ],\n)"
+      }
+     },
+     {
+      "p": "Keep the space at the start of each key. `replace` matches inside words. With `er.` as the key, my \"a bit later.\" became \"a bit latEngineer\"."
+     },
+     {
+      "p": "**Watch the open fixes.** On LiveKit there are pull requests for [Rs. and No.](https://github.com/livekit/agents/pull/8355) and for [host and file names](https://github.com/livekit/agents/pull/8353) in the basic splitter, and for [other languages' short forms](https://github.com/livekit/agents/pull/8932) in blingfire. All open on 25 December 2026. None of their lists has Shri., Er. or `डॉ.`."
+     }
+    ]
+   },
+   {
+    "id": "run-it-on-your-own-replies",
+    "h": "Run it on your own replies",
+    "blocks": [
+     {
+      "p": "[phone_splitter_test.py](/notes/phone_splitter_test.py) has all 108 replies with my labels and prints both tables. Put [phone_splitter_guard.py](/notes/phone_splitter_guard.py) next to it to get the patched rows. The commands are at the top of the file, and `--failures` prints every bad cut. Paste twenty real replies from your own logs into the list, mark the sentence ends with `|`, and trust that over my numbers."
+     },
+     {
+      "p": "What to know before you quote it:"
+     },
+     {
+      "list": [
+       "I labelled the main set before running anything on it. Other people would label a few differently, like the line that ends in a colon before a list.",
+       "LiveKit, OpenAI's SDK and pySBD ran as installed. Pipecat wasn't installed, so I copied its splitting logic from the 1.19.0 source without the Markdown and tag handling. The copy agrees with the 40 expectations I took from Pipecat's own tests. I haven't run `patch_pipecat()` inside a real Pipecat bot.",
+       "LiveKit's `StreamAdapter`, without a session, and OpenAI's voice pipeline also ran end to end with a fake TTS, one reply each. The TTS got the broken halves.",
+       "Token boundaries come from o200k_base. Your provider may bundle several tokens into one message.",
+       "One version of each. Splitters change every few weeks, so rerun it after an upgrade."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Why does my voice agent say \"one\" and then pause before each list item?",
+    "a": "The splitter took \"1.\" for a sentence. Pipecat [fixed that in November 2026](https://github.com/pipecat-ai/pipecat/issues/6561) for numbers at the start of a line. In my run it still cut after \"Step 1.\"."
+   },
+   {
+    "q": "Should I just raise the minimum chunk length?",
+    "a": "It hides cuts near the start of a sentence and does nothing for the ones further in. The first audio also comes later, because the first chunk has to be longer."
+   }
+  ],
+  "sources": [
+   [
+    "LiveKit Agents 1.9.7: blingfire tokenizer",
+    "https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/tokenize/blingfire.py"
+   ],
+   [
+    "LiveKit Agents 1.9.7: basic tokenizer",
+    "https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/tokenize/_basic_sent.py"
+   ],
+   [
+    "LiveKit issue 8931: cuts after non-English short forms",
+    "https://github.com/livekit/agents/issues/8931"
+   ],
+   [
+    "OpenAI Agents SDK 0.30.0: voice splitter",
+    "https://github.com/openai/openai-agents-python/blob/v0.30.0/src/agents/voice/utils.py"
+   ],
+   [
+    "Pipecat 1.19.0: sentence detection",
+    "https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/utils/string.py"
+   ],
+   [
+    "Pipecat 1.19.0: text aggregator",
+    "https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/utils/text/simple_text_aggregator.py"
+   ],
+   [
+    "sentencex: Indian titles and currency, 15 December 2026",
+    "https://github.com/wikimedia/sentencex/commit/f2762563"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents"
+  ],
+  "related": [
+   "voice-agent-latency-wrong-span",
+   "phone-audio-sounds-wrong-voice-agent",
+   "hindi-text-breaks-python-search-libraries"
+  ]
+ },
+ {
+  "slug": "pydantic-dict-field-empty-structured-output",
+  "name": "The dict field that's always empty",
+  "kind": "Debugging",
+  "short": "One Pydantic model, six Python libraries, and the schema each one really sends. In some of them a dict field can only be {}.",
+  "metaTitle": "Pydantic dict Field Always Empty in LLM Structured Output",
+  "metaDesc": "A dict field in LLM structured output can be sent as an object that only allows {}. The real schema from six Python libraries, and a tested fix.",
+  "h1": "Why your Pydantic dict field always comes back empty",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 30,
+  "group": "Engineering",
+  "minutes": 8,
+  "answer": "A `dict` field has no fixed keys, and strict structured output only allows keys your schema lists. Anthropic's Python helper sends it as an object with no properties and `additionalProperties: false`, so `{}` is the only legal answer. OpenAI's helper sends the open dict, which its docs say is rejected. Gemini depends on the parameter you use. The fix: ask for key/value pairs and turn them back into a dict.",
+  "sections": [
+   {
+    "id": "what-each-library-sends-for-a-dict",
+    "h": "What each library sends for a dict",
+    "blocks": [
+     {
+      "p": "I pointed each library at a fake provider on my laptop, with a dummy key, and printed the request. The field is `scores: dict[str, int]`. The last column is a plain JSON Schema check: is `{\"scores\": {\"math\": 3}}` allowed by what was sent?"
+     },
+     {
+      "table": {
+       "caption": "One dict field, latest releases on 25 December 2026. \"Default\" means no mode or method chosen",
+       "head": [
+        "Call",
+        "What went out for the field",
+        "Filled dict allowed?"
+       ],
+       "rows": [
+        [
+         "anthropic `messages.parse`",
+         "`\"properties\": {}, \"additionalProperties\": false`",
+         "**No, only `{}`**"
+        ],
+        [
+         "google-genai `response_json_schema`",
+         "`\"additionalProperties\": {\"type\": \"integer\"}`",
+         "Yes"
+        ],
+        [
+         "google-genai `response_schema`, Developer API",
+         "Nothing, `ValueError`",
+         "Not sent"
+        ],
+        [
+         "google-genai `response_schema`, Vertex",
+         "`\"additional_properties\": {\"type\": \"integer\"}`",
+         "Yes, but read on"
+        ],
+        [
+         "instructor + Anthropic, default",
+         "Open dict, in a tool",
+         "Yes"
+        ],
+        [
+         "instructor + Anthropic, `JSON_SCHEMA`",
+         "Same as anthropic `messages.parse`",
+         "**No, only `{}`**"
+        ],
+        [
+         "instructor + OpenAI, default",
+         "Open dict, in a tool, no `strict`",
+         "Yes"
+        ],
+        [
+         "instructor + OpenAI, `JSON_SCHEMA`",
+         "Nothing, `ValueError`",
+         "Not sent"
+        ],
+        [
+         "langchain-anthropic, default",
+         "Open dict, in a tool",
+         "Yes"
+        ],
+        [
+         "langchain-anthropic, `json_schema`",
+         "Same as anthropic `messages.parse`",
+         "**No, only `{}`**"
+        ],
+        [
+         "langchain-openai, default",
+         "Open dict with `strict: true`",
+         "Yes, but read on"
+        ],
+        [
+         "openai `chat.completions.parse` and `responses.parse`",
+         "Open dict with `strict: true`",
+         "Yes, but read on"
+        ],
+        [
+         "pydantic-ai + Anthropic, default",
+         "Open dict, in a tool",
+         "Yes"
+        ],
+        [
+         "pydantic-ai + Anthropic, `NativeOutput`",
+         "Same as anthropic `messages.parse`, plus a warning",
+         "**No, only `{}`**"
+        ],
+        [
+         "pydantic-ai + Google, default and `NativeOutput`",
+         "Open dict",
+         "Yes"
+        ],
+        [
+         "pydantic-ai + OpenAI, default and `NativeOutput`",
+         "Open dict, strict mode off",
+         "Yes"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "\"Allowed\" is about the schema only. I made no real API calls, so I can't tell you what any model answered. \"The schema only allows `{}`\" is something I can prove. \"The model returned `{}`\" is something you have to see in your own logs."
+     },
+     {
+      "p": "`dict[str, Any]`, a bare `dict`, `dict[str, SomeModel]` and `list[dict[str, int]]` behaved the same way as `dict[str, int]` in every row."
+     },
+     {
+      "p": "Versions: anthropic 2.25.0, google-genai 3.12.0, instructor 1.18.0, langchain-anthropic 1.9.3, langchain-openai 1.8.11, openai 3.76.1, pydantic 2.14.4, pydantic-ai 2.84.0. I didn't have LangChain's Google package."
+     }
+    ]
+   },
+   {
+    "id": "why-provider-by-provider",
+    "h": "Why, provider by provider",
+    "blocks": [
+     {
+      "h3": "Anthropic: accepted, and empty"
+     },
+     {
+      "p": "The helper [removes the dict's value type and sets `additionalProperties` to false](https://github.com/anthropics/anthropic-sdk-python/blob/v2.25.0/src/anthropic/lib/_parse/_transform.py). Anthropic [documents the result](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules): \"The API accepts an object with empty or missing `properties`, but Claude can only return `{}` for it.\""
+     },
+     {
+      "p": "You get no error from the SDK, LangChain or instructor. Only pydantic-ai warned me, and only in `NativeOutput`. There's an [open issue](https://github.com/anthropics/anthropic-sdk-python/issues/1817) asking for something louder. It was filed for dicts with a key pattern, and a comment adds plain ones."
+     },
+     {
+      "p": "The three Anthropic defaults that go through a tool don't have this problem, because they don't set `strict`. Switch the same model to `json_schema` or `NativeOutput` and the dict closes."
+     },
+     {
+      "h3": "OpenAI: rejected, not empty"
+     },
+     {
+      "p": "OpenAI's docs say `additionalProperties: false` [\"must always be set in objects\"](https://developers.openai.com/api/docs/guides/structured-outputs), and that `strict: true` with an unsupported schema gets you an error. The Python helper only adds `false` [when the key is missing](https://github.com/openai/openai-python/blob/v3.76.1/src/openai/lib/_pydantic.py). A Pydantic dict already has the key, so it goes out open. By the docs that's a 400. I read that, I didn't trigger it."
+     },
+     {
+      "p": "If you do get a silent `{}` here, check your Pydantic version. A user in [issue 2004](https://github.com/openai/openai-python/issues/2004) reports that before 2.11 a `dict[str, Any]` had no `additionalProperties` at all. I gave the current helper that old shape, and it closed it to `{}`. The reply that closed the issue: arbitrary-key dicts \"cannot be represented this way\", use explicit fields or \"typed key/value entries\"."
+     },
+     {
+      "p": "pydantic-ai goes another way. One dict field and it stops sending `strict: true` for the **whole** request. Your other fields lose the guarantee too. A plain default like `priority: str = \"normal\"` does the same."
+     },
+     {
+      "h3": "Gemini: depends on the parameter"
+     },
+     {
+      "list": [
+       "**`response_json_schema`** sends the dict untouched, and the [Gemini API docs](https://ai.google.dev/gemini-api/docs/structured-output) list `additionalProperties` as supported, \"a boolean or a schema\".",
+       "**`response_schema` on the Developer API** raises a `ValueError` before anything is sent. A contributor to the SDK [recommends `response_json_schema`](https://github.com/googleapis/python-genai/issues/1815#issuecomment-3627457125) instead.",
+       "**`response_schema` on Vertex** sends it, but the [supported fields list](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output) (updated 23 December 2026) doesn't include `additionalProperties`, and says an unsupported field is ignored. An object with no named keys is all that's left. That's my reading, and it fits an [open issue](https://github.com/googleapis/python-genai/issues/2889) where a user got `{}` every time and didn't notice for weeks."
+      ]
+     },
+     {
+      "p": "There's also a hole in the `ValueError`. Write `Optional[dict[str, int]] = None` and [the check](https://github.com/googleapis/python-genai/blob/v3.12.0/google/genai/_transformers.py) misses it, because it runs before the `Optional` is unwrapped. The request then goes out with `additional_properties` in it."
+     },
+     {
+      "p": "instructor's Gemini modes need a package I didn't have (`jsonref`). With a small stand-in for it, its default tool mode sent just `{\"type\": \"OBJECT\"}`: no value type, and none of the limits either. [The source](https://github.com/567-labs/instructor/blob/v1.18.0/instructor/v2/providers/gemini/utils.py) agrees."
+     }
+    ]
+   },
+   {
+    "id": "the-fix-ask-for-pairs-keep-your-dict",
+    "h": "The fix: ask for pairs, keep your dict",
+    "blocks": [
+     {
+      "p": "If you know the keys, use a nested model with real fields. That includes `dict[Literal[\"a\", \"b\"], int]`, which the Anthropic helper closes like any other dict."
+     },
+     {
+      "p": "If you don't, use a list of `key` and `value`. You don't have to change the rest of your code, because Pydantic can [show one type in the schema and store another](https://docs.pydantic.dev/latest/concepts/validators/) (version 2.9 or newer):"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the core of pairs-to-dict.py",
+       "text": "def pairs_to_dict(value: Any) -> Any:\n    if isinstance(value, dict):          # your own code and tests can still pass a dict\n        return value\n    out = {}\n    for pair in value if isinstance(value, list) else [value]:\n        if not isinstance(pair, dict) or pair.keys() != {\"key\", \"value\"} or not isinstance(pair[\"key\"], str):\n            raise ValueError('expected a list of {\"key\": ..., \"value\": ...}')\n        if pair[\"key\"] in out:           # a dict would silently keep only the last one\n            raise ValueError(f\"key {pair['key']!r} appears twice\")\n        out[pair[\"key\"]] = pair[\"value\"]\n    return out\n\n\nclass IntPair(BaseModel):\n    key: str\n    value: int\n\n\nclass Report(BaseModel):\n    scores: Annotated[dict[str, int], BeforeValidator(pairs_to_dict, json_schema_input_type=list[IntPair])]"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "what the model sees, and what you get",
+       "text": "schema: {\"items\": {\"$ref\": \"#/$defs/IntPair\"}, \"title\": \"Scores\", \"type\": \"array\"}\nparsed: {'math': 3, 'art': 5}"
+      }
+     },
+     {
+      "p": "I ran `Report` through every call in the table, with the fake provider answering in pairs. All of them sent a schema that allows the answer, and all of them gave me back `{'math': 3, 'art': 5}`. pydantic-ai turned OpenAI's strict mode back on by itself."
+     },
+     {
+      "p": "The duplicate check matters. A list can hold the same key twice and a dict can't, so without it you lose a value and never know."
+     },
+     {
+      "p": "Until you've changed the field, `Field(min_length=1)` on the dict makes an empty one fail validation. It doesn't fix anything, but the bug gets loud. Only do it where empty is always wrong."
+     }
+    ]
+   },
+   {
+    "id": "limits-defaults-and-optionals",
+    "h": "Limits, defaults and optionals",
+    "blocks": [
+     {
+      "p": "Same method, other fields. These are the three provider SDKs:"
+     },
+     {
+      "table": {
+       "caption": "What happens to the rest of your model on the way out",
+       "head": [
+        "Field",
+        "anthropic `messages.parse`",
+        "google-genai `response_schema`",
+        "openai `parse`"
+       ],
+       "rows": [
+        [
+         "`ge=1, le=5`",
+         "Moved into the description as text",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "`gt=0, lt=1`",
+         "Moved into the description",
+         "`ValidationError`, nothing sent",
+         "Sent"
+        ],
+        [
+         "String `min_length`, `max_length`",
+         "Moved into the description",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "List of 2 to 4 items",
+         "Moved into the description",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "`priority: str = \"normal\"`",
+         "Default moved into the description, field stays optional",
+         "Default sent, field stays optional",
+         "Default sent, but the field becomes **required**"
+        ],
+        [
+         "`note: Optional[str] = None`",
+         "`null` allowed, field stays optional",
+         "`nullable`, field stays optional",
+         "`null` allowed, field becomes required"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Three things to take from it:"
+     },
+     {
+      "list": [
+       "**Sent doesn't mean enforced.** Google says `minLength` and `maxLength` [are ignored by the server](https://ai.google.dev/gemini-api/docs/structured-output). OpenAI lists number, string and array limits [as supported](https://developers.openai.com/api/docs/guides/structured-outputs), with fewer on fine-tuned models.",
+       "**Text is a hint.** On Anthropic, `ge=1, le=5` arrives as the words `{maximum: 5, minimum: 1}`. The SDK still checks the answer against your real model. When my fake provider answered 9, I got a `ValidationError`.",
+       "**With OpenAI's strict mode, your default isn't used for a missing field.** The field is required, so the model has to write something. If \"not found\" is a real answer, allow `None` and say so in the description."
+      ]
+     },
+     {
+      "p": "pydantic-ai with Gemini drops `gt` and `lt` from the schema without a word, so use `ge` and `le` there too."
+     }
+    ]
+   },
+   {
+    "id": "check-your-own-model",
+    "h": "Check your own model",
+    "blocks": [
+     {
+      "p": "[flag-schema-fields.py](/notes/flag-schema-fields.py) needs only Pydantic. It reads your model and lists the risky fields, nested ones included:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "",
+       "text": "python flag-schema-fields.py mymodels.py:Ticket"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output for the built-in example",
+       "text": "DICT    scores              open-ended keys: use a key/value list, or a model if you know the keys\nDICT    history[]           open-ended keys: use a key/value list, or a model if you know the keys\nlimit   rating              minimum=1, maximum=5: may be text or ignored, validate the answer\nlimit   share               exclusiveMinimum=0, exclusiveMaximum=1: use ge/le for Gemini's response_schema\nlimit   code                minLength=3, maxLength=8: may be text or ignored, validate the answer\ndefault priority            default='normal': some send it as text, OpenAI strict requires the field"
+      }
+     },
+     {
+      "p": "It exits with 1 when it finds a dict or an object with no fields, so you can put it in CI."
+     },
+     {
+      "p": "[schema-on-the-wire.py](/notes/schema-on-the-wire.py) shows the real thing: it starts the fake provider and prints what your installed libraries send for your model. It skips what isn't installed and blocks connections to any other address. Rerun it after an upgrade, because this behaviour changes between versions."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "",
+       "text": "python schema-on-the-wire.py mymodels.py:Ticket --only anthropic"
+      }
+     },
+     {
+      "p": "[pairs-to-dict.py](/notes/pairs-to-dict.py) is the converter with its checks."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-test",
+    "h": "What I didn't test",
+    "blocks": [
+     {
+      "list": [
+       "Real models and real servers. Everything about how a provider reacts comes from its docs or from a linked issue.",
+       "Streaming partial objects, async clients, and the TypeScript SDKs.",
+       "Your settings. Turning on thinking or picking another model can make a framework choose another mode, so check the request you actually send."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Why does my dict field return {} with no error?",
+    "a": "Because `{}` is valid for a dict, and in some libraries the schema that was sent allows nothing else. Print the outgoing schema. If the field says `\"properties\": {}` and `\"additionalProperties\": false`, the model had no legal way to fill it."
+   },
+   {
+    "q": "Can OpenAI structured outputs return a dict with arbitrary keys?",
+    "a": "Not in strict mode. OpenAI requires `additionalProperties: false` on every object. Keys that follow a pattern are a gray area: the docs only mention `patternProperties` as unsupported on fine-tuned models, and I didn't test it on a real model. Use named fields or a list of key/value pairs. JSON mode with your own validation also works, but without the schema guarantee."
+   },
+   {
+    "q": "Does dict[str, str] work better than dict[str, Any]?",
+    "a": "It made no difference to whether the dict was closed, rejected or sent open in any library I ran. The problem is the open keys, not the value type."
+   }
+  ],
+  "sources": [
+   [
+    "Anthropic: structured outputs schema rules",
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
+   ],
+   [
+    "Anthropic: how the SDK helpers transform schemas",
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers"
+   ],
+   [
+    "OpenAI: structured outputs",
+    "https://developers.openai.com/api/docs/guides/structured-outputs"
+   ],
+   [
+    "Google: Gemini API structured outputs",
+    "https://ai.google.dev/gemini-api/docs/structured-output"
+   ],
+   [
+    "Google Cloud: structured output, supported schema fields",
+    "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output"
+   ],
+   [
+    "Pydantic: validators and json_schema_input_type",
+    "https://docs.pydantic.dev/latest/concepts/validators/"
+   ],
+   [
+    "anthropic-sdk-python issue 1817",
+    "https://github.com/anthropics/anthropic-sdk-python/issues/1817"
+   ],
+   [
+    "openai-python issue 2004",
+    "https://github.com/openai/openai-python/issues/2004"
+   ],
+   [
+    "python-genai issue 2889",
+    "https://github.com/googleapis/python-genai/issues/2889"
+   ],
+   [
+    "python-genai issue 1815",
+    "https://github.com/googleapis/python-genai/issues/1815"
+   ]
+  ],
+  "services": [
+   "llm-application-development"
+  ],
+  "related": [
+   "extraction-accuracy-fresh-samples",
+   "llm-stream-cut-off-no-error",
+   "agent-tests-that-pass-without-testing"
   ]
  }
 ]

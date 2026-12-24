@@ -1,0 +1,97 @@
+id,set,group,plan,text,expected
+d01,dev,plain,UK,oh seven seven oh oh nine oh oh one two three,07700900123
+d02,dev,plain,US,two one two five five five oh one four seven,2125550147
+d03,dev,plain,US,"My number is four one five, five five five, zero one nine nine.",4155550199
+d04,dev,plain,UK,zero two zero seven nine four six zero nine five eight,02079460958
+d05,dev,double or triple,UK,oh double seven double oh nine double oh one two three,07700900123
+d06,dev,double or triple,UK,zero double seven double zero nine double zero triple five,07700900555
+d07,dev,double or triple,US,three one two triple five zero one double eight,3125550188
+d08,dev,double or triple,US,two one two five double five zero one four seven,2125550147
+d09,dev,double or triple,UK,oh one six three two nine six oh triple four,01632960444
+d10,dev,double or triple,UK,oh double seven double oh nine double oh double one eight,07700900118
+d11,dev,tens and hundreds,UK,oh seven seven double oh nine hundred one two three,07700900123
+d12,dev,tens and hundreds,US,eight hundred five five five oh one ninety nine,8005550199
+d13,dev,tens and hundreds,UK,oh seven seven hundred nine hundred four five six,07700900456
+d14,dev,tens and hundreds,US,two one two triple five oh one forty seven,2125550147
+d15,dev,tens and hundreds,US,four fifteen five fifty five oh one twenty three,4155550123
+d16,dev,tens and hundreds,US,six one seven five five five oh one hundred,6175550100
+d17,dev,must ask,US,six one seven five five five one hundred,ASK
+d18,dev,tens and hundreds,UK,oh one six three two nine sixty thousand,01632960000
+d19,dev,words and numerals,UK,07700 900 123,07700900123
+d20,dev,words and numerals,UK,0 double 7 double 0 9 double 0 1 2 3,07700900123
+d21,dev,words and numerals,US,212 triple 5 0147,2125550147
+d22,dev,words and numerals,UK,07700 nine hundred 123,07700900123
+d23,dev,words and numerals,US,+1 (212) 555-0147,+12125550147
+d24,dev,plain,US,plus one two one two five five five oh one four seven,+12125550147
+d25,dev,double or triple,UK,plus four four double seven double oh nine double oh one two three,+447700900123
+d26,dev,Hindi in Devanagari,UK,शून्य सात सात शून्य शून्य नौ शून्य शून्य एक दो तीन,07700900123
+d27,dev,Hindi in Devanagari,UK,शून्य डबल सात डबल शून्य नौ डबल शून्य चार पाँच छह,07700900456
+d28,dev,Hindi in Devanagari,US,दो एक दो ट्रिपल पाँच शून्य एक चार सात,2125550147
+d29,dev,Hindi in Devanagari,UK,मेरा नंबर है ज़ीरो डबल सेवन डबल ज़ीरो नाइन डबल ज़ीरो वन टू थ्री,07700900123
+d30,dev,Hindi in Devanagari,UK,०७७०० ९०० १२३,07700900123
+d31,dev,Hindi in Devanagari,UK,शून्य सतहत्तर शून्य शून्य नौ सौ पच्चीस छह,07700900256
+d32,dev,Hindi in Latin script,UK,shunya saat saat shunya shunya nau shunya shunya ek do teen,07700900123
+d33,dev,Hindi in Latin script,UK,zero double saat double zero nau double zero char paanch chhe,07700900456
+d34,dev,Hindi in Latin script,US,mera number hai do ek do triple paanch zero ek chaar saat,2125550147
+d35,dev,Hindi in Latin script,UK,likh do zero double saat double zero nau double zero ek do teen,07700900123
+d36,dev,chatter,UK,yeah sure so it's oh seven seven double oh um nine double oh uh one two three thanks,07700900123
+d37,dev,chatter,US,call me after nine on two one two five five five oh one four seven,2125550147
+d38,dev,chatter,UK,you can reach me on 07700 900123 that's 07700 900123,07700900123
+d39,dev,chatter,US,it's for two one two five five five oh one four seven,2125550147
+d40,dev,chatter,US,two one too five five five oh one for seven,2125550147
+d41,dev,must ask,UK,oh double seven double oh nine double oh one two,ASK
+d42,dev,must ask,US,two one two five five five oh one four seven no sorry four eight,ASK
+d43,dev,must ask,US,two one two five five five oh one four seven or two one two five five five oh one four eight,ASK
+d44,dev,must ask,UK,oh double seven double oh nine double,ASK
+d45,dev,must ask,UK,oh double seven double twenty three one two three,ASK
+d46,dev,must ask,UK,शून्य डबल सात डबल शून्य नौ डबल शून्य एक दो,ASK
+d47,dev,must ask,US,call me back tomorrow,ASK
+d48,dev,must ask,US,after nine two one two five five five oh one four,ASK
+h01,held back,plain,US,six four six five five five oh one one nine,6465550119
+h02,held back,plain,UK,zero one one three four nine six zero seven two eight,01134960728
+h03,held back,plain,US,"it is seven oh two, five five five, oh one three six",7025550136
+h04,held back,double or triple,UK,oh double seven double oh nine double oh triple nine,07700900999
+h05,held back,double or triple,UK,naught double seven double naught nine double naught six seven eight,07700900678
+h06,held back,double or triple,US,seven seven three triple five oh one double six,7735550166
+h07,held back,double or triple,UK,oh one one four four nine six oh double three one,01144960331
+h08,held back,double or triple,US,nine one seven treble five oh one two two,9175550122
+h09,held back,tens and hundreds,UK,oh seven seven hundred nine hundred eight double one,07700900811
+h10,held back,tens and hundreds,US,eight hundred five fifty five oh one seventy two,8005550172
+h11,held back,tens and hundreds,US,three oh five five fifty five oh one eleven,3055550111
+h12,held back,tens and hundreds,UK,zero seven seven double zero nine hundred and two hundred,07700900200
+h13,held back,tens and hundreds,US,two oh six triple five oh one hundred,2065550100
+h14,held back,tens and hundreds,UK,oh one six three two nine sixty five hundred,01632960500
+h15,held back,words and numerals,UK,07700 9 double 0 triple 7,07700900777
+h16,held back,words and numerals,US,4 1 5 triple five 01 double 4,4155550144
+h17,held back,words and numerals,US,(646) 555-0183,6465550183
+h18,held back,words and numerals,UK,0 7 7 0 0 nine hundred 3 2 1,07700900321
+h19,held back,words and numerals,UK,+44 7700 900 double 8 1,+447700900881
+h20,held back,words and numerals,US,1 800 555 0199,18005550199
+h21,held back,double or triple,UK,plus forty four seven seven double oh nine double oh two four six,+447700900246
+h22,held back,Hindi in Devanagari,UK,शून्य सात सात शून्य शून्य नौ शून्य शून्य सात आठ नौ,07700900789
+h23,held back,Hindi in Devanagari,UK,जीरो डबल सात डबल जीरो नौ डबल जीरो ट्रिपल छः,07700900666
+h24,held back,Hindi in Devanagari,US,छह चार छह ट्रिपल पांच जीरो एक डबल नौ,6465550199
+h25,held back,Hindi in Devanagari,US,"चार एक पाँच, पाँच पाँच पाँच, शून्य एक सत्तर",4155550170
+h26,held back,Hindi in Devanagari,UK,नोट करो ज़ीरो सेवन सेवन ज़ीरो ज़ीरो नाइन ज़ीरो ज़ीरो फोर फाइव सिक्स,07700900456
+h27,held back,Hindi in Devanagari,UK,०७७०० नौ सौ ३४५,07700900345
+h28,held back,Hindi in Devanagari,UK,शून्य एक एक तीन चार नौ छः शून्य एक सौ पच्चीस,01134960125
+h29,held back,Hindi in Latin script,UK,jiro saat saat jiro jiro nau jiro jiro paanch chhah saat,07700900567
+h30,held back,must ask,UK,zero double saat double zero no double zero aath aath ek,ASK
+h31,held back,Hindi in Latin script,US,char ek panch triple panch zero ek tees,4155550130
+h32,held back,Hindi in Latin script,UK,mera number hai shunya double saat double shunya nau sau teen sau,07700900300
+h33,held back,Hindi in Latin script,US,do ek do paanch paanch paanch zero ek pachaas,2125550150
+h34,held back,Hindi in Latin script,UK,haan ji likhiye zero double seven double zero nine double zero teen do ek,07700900321
+h35,held back,chatter,US,so the best number is uh two one two um five five five like oh one six eight okay,2125550168
+h36,held back,chatter,UK,"I'm free from two to four, ring oh double seven double oh nine double oh five one two",07700900512
+h37,held back,chatter,US,you want to dial six one seven five five five oh one four four,6175550144
+h38,held back,chatter,UK,"oh, it's oh double seven double oh nine double oh one one one",07700900111
+h39,held back,must ask,UK,oh double seven triple oh,ASK
+h40,held back,must ask,US,two one two five five five oh one four,ASK
+h41,held back,must ask,US,two one two five five five oh one four seven actually make that three one two,ASK
+h42,held back,must ask,UK,oh double seven double oh nine double oh one double,ASK
+h43,held back,must ask,US,the office is six four six five five five oh one one nine and my cell is nine one seven five five five oh one two two,ASK
+h44,held back,must ask,UK,zero double saat double zero nau double zero ek do nahi teen,ASK
+h45,held back,must ask,UK,सात सौ रुपये का बिल है,ASK
+h46,held back,must ask,US,two one two five five five oh one four seven extension three two,ASK
+h47,held back,must ask,UK,oh seven seven double oh nine double oh one two three four,ASK
+h48,held back,must ask,US,between five and nine two one two triple five oh one four,ASK

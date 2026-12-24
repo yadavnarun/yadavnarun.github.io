@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 18
 group: Engineering
 services: llm-application-development, ai-automation
-related: json-dumps-unicode-tool-result-tokens, search-that-says-nothing, extraction-accuracy-fresh-samples
+related: json-dumps-unicode-tool-result-tokens, parse-spoken-phone-number-double-triple-hindi, search-that-says-nothing, extraction-accuracy-fresh-samples
 ---
 
 Python's `\w` doesn't match Hindi vowel signs, so any tokenizer built on it cuts words apart at every matra. With default settings, scikit-learn and bm25s kept 4 of 33 words whole in a Hindi paragraph, SQLite FTS5 kept 4, and rouge_score kept none. Gujarati, Kannada, Malayalam, Tamil and Telugu got zero. The fix is one setting per library: a token pattern that includes the vowel signs, or two extra categories in FTS5.
