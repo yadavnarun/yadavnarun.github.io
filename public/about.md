@@ -66,6 +66,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [Calls at once for a phone agent](https://narun.in/notes/ai-phone-agent-how-many-simultaneous-calls-buffer): Common advice is your average plus 20%. At 5 calls at once that turns away 19% of callers. The table, the real number, and a script for your own call log.
 - [When a tool argument arrives as a JSON string](https://narun.in/notes/mcp-input-should-be-a-valid-list-json-string): The model sent a list, your tool got the text of a list. I sent the same bad arguments to nine Python and three Node setups. One repairs them, and that repair has traps of its own.
 - [The MCP client that won't close](https://narun.in/notes/mcp-attempted-to-exit-cancel-scope-different-task): Why closing an MCP client raises "Attempted to exit cancel scope in a different task", why the same mistake sometimes hangs with no error, and a small class that fixes both.
+- [Deleted, but still there](https://narun.in/notes/delete-customer-data-from-ai-agent-what-stays): I hid a marker word in a chat, deleted the chat with each library's own method, and searched for the word again. It survived most of them.
+- [The wrong customer's data](https://narun.in/notes/ai-agent-shows-wrong-customer-data): A fake model asked five agent setups for somebody else's orders. What the tools received, five routes that need no bad model, and five questions for your builder.
+- [Bookings at the wrong hour](https://narun.in/notes/ai-booking-agent-wrong-hour-timezone-clock-change): How far off the booking is tells you what broke. Nine payloads that cause it, how many bookings a clock change ruins, and a checker to run before launch.
+- [Event loop is closed, and the request was sent](https://narun.in/notes/event-loop-is-closed-asyncopenai-asyncanthropic-second-call): One async LLM client, several asyncio.run calls, and a server that counts. OpenAI fails every second call, Anthropic quietly sends almost every call twice.
 
 ## Profiles
 

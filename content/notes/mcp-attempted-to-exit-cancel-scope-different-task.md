@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 62
 group: Engineering
 services: llm-application-development
-related: mcp-tool-timeout, opentelemetry-failed-to-detach-context-llm-streaming, asyncio-event-loop-blocked
+related: mcp-tool-timeout, opentelemetry-failed-to-detach-context-llm-streaming, asyncio-event-loop-blocked, event-loop-is-closed-asyncopenai-asyncanthropic-second-call
 ---
 
 You get this error when one asyncio task opens an MCP client and another task closes it. The fix is to open and close each client in the same task: `async with` around the code that uses it, the lifespan function in a web app, or one small task per client that opens it, waits, and closes it. Don't catch the error and move on. And over stdio, the same mistake can hang your program with no error at all.

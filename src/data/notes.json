@@ -1204,7 +1204,8 @@
    "ticket-to-pr-agents",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
    "ai-agent-traces-customer-data-default-settings",
-   "pydantic-serializer-warnings-unexpected-value-data-lost"
+   "pydantic-serializer-warnings-unexpected-value-data-lost",
+   "ai-agent-shows-wrong-customer-data"
   ]
  },
  {
@@ -2313,7 +2314,8 @@
    "llm-failover-lost-tool-calls",
    "coding-agents-one-laptop",
    "opentelemetry-failed-to-detach-context-llm-streaming",
-   "mcp-attempted-to-exit-cancel-scope-different-task"
+   "mcp-attempted-to-exit-cancel-scope-different-task",
+   "event-loop-is-closed-asyncopenai-asyncanthropic-second-call"
   ]
  },
  {
@@ -3960,7 +3962,8 @@
    "what-counts-as-resolved-ai-agent-same-logs",
    "how-many-past-tickets-to-scope-ai-agent",
    "legal-right-to-human-instead-of-ai-agent",
-   "ai-agent-acceptance-criteria-pass-mark-contract"
+   "ai-agent-acceptance-criteria-pass-mark-contract",
+   "ai-booking-agent-wrong-hour-timezone-clock-change"
   ]
  },
  {
@@ -5133,7 +5136,8 @@
    "llm-failover-lost-tool-calls",
    "mcp-tool-timeout",
    "asyncio-event-loop-blocked",
-   "langgraph-retry-policy-default-errors-tool-runs-twice"
+   "langgraph-retry-policy-default-errors-tool-runs-twice",
+   "event-loop-is-closed-asyncopenai-asyncanthropic-second-call"
   ]
  },
  {
@@ -7920,7 +7924,8 @@
    "phone-audio-sounds-wrong-voice-agent",
    "parse-spoken-phone-number-double-triple-hindi",
    "ai-agent-test-cases",
-   "agent-tests-that-pass-without-testing"
+   "agent-tests-that-pass-without-testing",
+   "ai-booking-agent-wrong-hour-timezone-clock-change"
   ]
  },
  {
@@ -10907,7 +10912,8 @@
    "ai-voice-agent-card-payments",
    "voice-agent-tts-text-filter-removes-words",
    "mask-customer-data-before-llm-what-gets-through",
-   "ai-phone-agent-last-four-digits-identify-caller"
+   "ai-phone-agent-last-four-digits-identify-caller",
+   "ai-booking-agent-wrong-hour-timezone-clock-change"
   ]
  },
  {
@@ -14431,7 +14437,8 @@
    "llm-stream-cut-off-no-error",
    "agent-tool-approval-unlisted-tools-run",
    "agent-tool-raises-exception-crash-or-message",
-   "ai-agent-infinite-loop-default-step-limits"
+   "ai-agent-infinite-loop-default-step-limits",
+   "event-loop-is-closed-asyncopenai-asyncanthropic-second-call"
   ]
  },
  {
@@ -16761,7 +16768,8 @@
    "agent-tests-that-pass-without-testing",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
    "agent-tool-raises-exception-crash-or-message",
-   "ai-agent-infinite-loop-default-step-limits"
+   "ai-agent-infinite-loop-default-step-limits",
+   "ai-agent-shows-wrong-customer-data"
   ]
  },
  {
@@ -19488,7 +19496,9 @@
    "opentelemetry-failed-to-detach-context-llm-streaming",
    "questions-to-ask-ai-consultant",
    "zero-data-retention-features-that-still-store-data",
-   "mask-customer-data-before-llm-what-gets-through"
+   "mask-customer-data-before-llm-what-gets-through",
+   "delete-customer-data-from-ai-agent-what-stays",
+   "ai-agent-shows-wrong-customer-data"
   ]
  },
  {
@@ -21382,7 +21392,8 @@
    "ai-agent-traces-customer-data-default-settings",
    "questions-to-ask-ai-consultant",
    "ai-agent-handover-what-can-be-transferred",
-   "mask-customer-data-before-llm-what-gets-through"
+   "mask-customer-data-before-llm-what-gets-through",
+   "delete-customer-data-from-ai-agent-what-stays"
   ]
  },
  {
@@ -25243,7 +25254,8 @@
    "ai-agent-traces-customer-data-default-settings",
    "zero-data-retention-features-that-still-store-data",
    "parse-spoken-phone-number-double-triple-hindi",
-   "ai-phone-agent-last-four-digits-identify-caller"
+   "ai-phone-agent-last-four-digits-identify-caller",
+   "delete-customer-data-from-ai-agent-what-stays"
   ]
  },
  {
@@ -26665,7 +26677,8 @@
   "related": [
    "parse-spoken-phone-number-double-triple-hindi",
    "ai-agent-tool-call-long-id-last-digits-wrong",
-   "ai-agent-test-cases"
+   "ai-agent-test-cases",
+   "ai-agent-shows-wrong-customer-data"
   ]
  },
  {
@@ -28284,7 +28297,1849 @@
   "related": [
    "mcp-tool-timeout",
    "opentelemetry-failed-to-detach-context-llm-streaming",
-   "asyncio-event-loop-blocked"
+   "asyncio-event-loop-blocked",
+   "event-loop-is-closed-asyncopenai-asyncanthropic-second-call"
+  ]
+ },
+ {
+  "slug": "delete-customer-data-from-ai-agent-what-stays",
+  "name": "Deleted, but still there",
+  "kind": "Experiment",
+  "short": "I hid a marker word in a chat, deleted the chat with each library's own method, and searched for the word again. It survived most of them.",
+  "metaTitle": "Delete Customer Data From an AI Agent: What Stays Behind",
+  "metaDesc": "What LangGraph, OpenAI Agents SDK and Pydantic AI still keep after a delete, tested with a marker word. Plus a script and an erasure checklist.",
+  "h1": "A customer asks you to delete their data. What does your AI agent still keep?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 63,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "Usually more than you'd think. Deleting the chat removes the chat. It can leave old snapshots of the conversation, summaries, long-term memory, the customer's other chats, logs, traces, backups and the model provider's copy. In my tests, removing messages in LangGraph left them in five older checkpoints, and clearing an OpenAI Agents SDK SQLite session left the text readable inside the database file. Each has a fix, below.",
+  "sections": [
+   {
+    "id": "what-survived-each-delete",
+    "h": "What survived each delete",
+    "blocks": [
+     {
+      "p": "I planted a random marker word in a made-up chat (\"My door code is ...\"), deleted it with each library's own method, and searched again. The model replies were fakes, and nothing could reach the internet."
+     },
+     {
+      "table": {
+       "caption": "Run on 25 December 2026: LangGraph 1.3.6, OpenAI Agents SDK 0.30.0, Pydantic AI 2.84.0. Only the OpenAI-hosted row is from the docs.",
+       "head": [
+        "What you call",
+        "What its docs promise",
+        "Where the marker still was"
+       ],
+       "rows": [
+        [
+         "LangGraph `RemoveMessage`",
+         "Removes it from the current state. [\"Messages can still appear in earlier checkpoints.\"](https://docs.langchain.com/oss/python/langgraph/add-memory)",
+         "5 old checkpoints, the summary, long-term memory, the customer's second chat"
+        ],
+        [
+         "LangGraph `delete_thread()`",
+         "\"Delete all checkpoints and writes associated with a thread ID\"",
+         "Gone from that chat. Still in long-term memory and the second chat"
+        ],
+        [
+         "LangGraph `store.delete()`",
+         "\"Delete an item.\"",
+         "Nowhere, once both chats were deleted too (in-memory store)"
+        ],
+        [
+         "OpenAI Agents SDK `SQLiteSession.clear_session()`",
+         "[\"Clear all items for this session.\"](https://openai.github.io/openai-agents-python/ref/memory/sqlite_session/)",
+         "The library returns 0 messages. The text is still in the database file"
+        ],
+        [
+         "OpenAI Agents SDK `SQLiteSession.pop_item()`",
+         "\"Remove and return the most recent item\"",
+         "Same as above"
+        ],
+        [
+         "OpenAI Agents SDK `OpenAIConversationsSession.clear_session()`",
+         "It deletes the conversation, and for that OpenAI says [\"Items in the conversation will not be deleted.\"](https://developers.openai.com/api/reference/resources/conversations/methods/delete)",
+         "On OpenAI's side, going by that sentence"
+        ],
+        [
+         "Pydantic AI history processor",
+         "[\"The stored conversation only ever grows\"](https://github.com/pydantic/pydantic-ai/blob/v2.84.0/pydantic_ai_slim/pydantic_ai/conversation_store.py)",
+         "The model no longer got it. The store still had it"
+        ],
+        [
+         "Pydantic AI `ConversationStore.delete()`",
+         "\"Don't rely on `delete` alone to erase a conversation's messages unless your backend says it does.\"",
+         "Nowhere in the in-memory store, unless someone had forked the chat"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "None of this is a secret. The LangGraph and Pydantic AI docs say it outright. The trouble is that \"delete\" in your admin panel sounds like all of it."
+     }
+    ]
+   },
+   {
+    "id": "langgraph-the-old-versions-are-the-point",
+    "h": "LangGraph: the old versions are the point",
+    "blocks": [
+     {
+      "p": "LangGraph saves a checkpoint at every step so you can go back in time. `RemoveMessage` makes a new version without the message, and the old versions stay. I could still read the door code with `get_state_history()`, which is a normal documented call:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "agent-erasure-probe.py, shortened",
+       "text": "LangGraph, after RemoveMessage(REMOVE_ALL_MESSAGES)\n  marker in the current messages                            False\n  marker in the current summary                             True\n  old checkpoints that still show it                        5\n  same customer's other chat (chat-2) still has it          True\n  long-term store still has it                              True"
+      }
+     },
+     {
+      "p": "So use `delete_thread()` for an erasure request, and know its limits:"
+     },
+     {
+      "list": [
+       "**It works per chat, not per customer.** You need a list of every thread ID that belongs to the person. If you don't store that mapping today, start there.",
+       "**It doesn't touch the long-term store.** Whatever your agent \"remembered\" needs its own `store.delete()`.",
+       "**A summary is a copy.** Mine sat in the same thread, so `delete_thread()` got it. If yours is in a CRM field or your own table, it won't."
+      ]
+     },
+     {
+      "p": "I ran the in-memory saver. The database ones weren't installed here, so I read their source instead. In [SQLite 3.2.0](https://github.com/langchain-ai/langgraph/blob/checkpointsqlite%3D%3D3.2.0/libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/__init__.py), `delete_thread()` deletes from two tables. In [Postgres 3.3.0](https://github.com/langchain-ai/langgraph/blob/checkpointpostgres%3D%3D3.3.0/libs/checkpoint-postgres/langgraph/checkpoint/postgres/__init__.py) it deletes from three. Neither touches the long-term store."
+     },
+     {
+      "p": "**The SQLite version of that store leaves the embeddings.** Its [vector table](https://github.com/langchain-ai/langgraph/blob/checkpointsqlite%3D%3D3.2.0/libs/checkpoint-sqlite/langgraph/store/sqlite/base.py) counts on SQLite to delete them along with the item, and SQLite only does that when `PRAGMA foreign_keys` is on. I found nothing in the store that turns it on. I ran its table definition and its DELETE on plain SQLite: the item was gone, the vector row stayed, with the customer's namespace in it. It's a [known open issue](https://github.com/langchain-ai/langgraph/issues/8757). Search hides it, so you'd only see it by counting rows."
+     }
+    ]
+   },
+   {
+    "id": "the-deleted-row-thats-still-in-the-file",
+    "h": "The deleted row that's still in the file",
+    "blocks": [
+     {
+      "p": "When SQLite deletes a row, it normally marks the space as free and leaves the bytes. Its docs say deleted content can [be recovered \"by a hacker or by forensic analysis\"](https://www.sqlite.org/lang_vacuum.html) until you run `VACUUM`. There's also a second file, ending in `-wal`, with recent writes. `SQLiteSession` turns that mode on."
+     },
+     {
+      "p": "After `clear_session()` the library returned nothing, and the marker was in the `-wal` file 5 times. When I stopped the app, that file went away and the marker was in the main database. In another run, with the app left open, it took somewhere between 300 and 1,000 new messages before the `-wal` file no longer had it. A quiet app can keep it a lot longer."
+     },
+     {
+      "p": "Whether you see this depends on how your SQLite was built. A setting called [`secure_delete`](https://www.sqlite.org/pragma.html#pragma_secure_delete) overwrites deleted bytes with zeros. I switched it in the same Python for this table:"
+     },
+     {
+      "table": {
+       "caption": "Times the marker was found after clearing the session, by SQLite setting",
+       "head": [
+        "secure_delete",
+        "In the -wal file, app running",
+        "In the database, app stopped, short message",
+        "Same, 20 KB message"
+       ],
+       "rows": [
+        [
+         "Off, like the Python I tested (installed by uv)",
+         "5",
+         "1",
+         "1"
+        ],
+        [
+         "Fast, like the Python that comes with my Mac",
+         "4",
+         "0",
+         "**1**"
+        ],
+        [
+         "On, like [Debian's build](https://sources.debian.org/src/sqlite3/3.46.1-7%2Bdeb13u2/debian/rules/)",
+         "4",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The -wal column is for the short message. The same code can be clean on a Debian server and not on your laptop. And with every setting, the `-wal` file still had it while the app was running."
+     },
+     {
+      "p": "The fix that worked for me, after the delete:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "run it in a quiet moment, on every SQLite file the agent uses",
+       "text": "import sqlite3\n\ndb = sqlite3.connect(\"file:chats.db?mode=rw\", uri=True)  # fails on a wrong path\ndb.execute(\"VACUUM\")\nbusy, _, _ = db.execute(\"PRAGMA wal_checkpoint(TRUNCATE)\").fetchone()\ndb.close()\nif busy:\n    raise SystemExit(\"another connection is busy, try again later\")"
+      }
+     },
+     {
+      "p": "After that: 0 in the database, and no `-wal` file. It also worked while the app was connected but idle. With another connection in the middle of a read, it said busy and the text stayed, so don't skip that check. `VACUUM` rewrites the whole file and needs free disk space, up to twice the size of the database."
+     },
+     {
+      "p": "LangGraph's SQLite saver uses the same `-wal` mode, and someone [measured the same leftovers there](https://github.com/langchain-ai/langgraph/issues/9362) in October, and the same difference between SQLite builds. Postgres has its own version: a DELETE [\"does not immediately remove the old version of the row\"](https://www.postgresql.org/docs/current/routine-vacuuming.html). A later vacuum frees the space."
+     },
+     {
+      "p": "I don't know if a regulator would care about free pages on your server. But that file gets copied into backups and onto laptops, so I'd clean it."
+     },
+     {
+      "p": "One more: don't use a phone number or email as the session ID. With `AdvancedSQLiteSession`, the ID was still in two bookkeeping tables after `clear_session()`."
+     }
+    ]
+   },
+   {
+    "id": "when-openai-holds-the-chat",
+    "h": "When OpenAI holds the chat",
+    "blocks": [
+     {
+      "p": "`OpenAIConversationsSession` keeps the history on OpenAI's servers. I pointed it at a fake server, and `clear_session()` sent exactly one request: `DELETE /v1/conversations/conv_1`. That's the call whose docs say the items will not be deleted. The [data controls page](https://developers.openai.com/api/docs/guides/your-data) lists conversation items as kept \"until deleted\", and [another page](https://developers.openai.com/api/docs/guides/conversation-state) says they don't get the usual 30 day expiry."
+     },
+     {
+      "p": "So I'd list the items, [delete each one](https://developers.openai.com/api/reference/resources/conversations/subresources/items/methods/delete), and only then delete the conversation. I haven't tried this on a real account, so check that the items are gone, or ask OpenAI."
+     }
+    ]
+   },
+   {
+    "id": "pydantic-ai-ask-your-backend",
+    "h": "Pydantic AI: ask your backend",
+    "blocks": [
+     {
+      "p": "A history processor changes what the model sees. The stored message stays. `delete()` removed it from the in-memory store, but a fork of the chat kept it until I deleted the fork as well."
+     },
+     {
+      "p": "For databases it depends. The [2.84.0 docs](https://github.com/pydantic/pydantic-ai/blob/v2.84.0/src/pydantic_ai_harness/pydantic_ai_harness/conversation_store/README.md) say the SQLite and Postgres stores also delete messages nobody else uses. For MongoDB: \"Its entries and messages stay.\" I read that and didn't run it."
+     },
+     {
+      "p": "If you save `all_messages()` to your own file or table instead, there's no delete method. It's your row to find."
+     }
+    ]
+   },
+   {
+    "id": "now-the-rest-of-the-app",
+    "h": "Now the rest of the app",
+    "blocks": [
+     {
+      "p": "I built a tiny app with a chat database, a log line, a local trace file and one backup. I cleared the session and ran `VACUUM`:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "four files, one clean",
+       "text": "app.log          marker 1x\nbackup.db        marker 2x\nchats.db         clean\ntraces.jsonl     marker 1x"
+      }
+     },
+     {
+      "table": {
+       "caption": "The one-page map. Provider rows are from official docs, read on 25 December 2026.",
+       "head": [
+        "Place",
+        "What to do"
+       ],
+       "rows": [
+        [
+         "Chat history",
+         "Delete every thread or session of that customer, forks and copies too. Then clean the file"
+        ],
+        [
+         "Long-term memory, summaries, CRM notes",
+         "Delete by customer ID. Search for text the agent wrote about them"
+        ],
+        [
+         "Vector rows",
+         "Delete by ID, then count rows. A text search can't find a name inside an embedding"
+        ],
+        [
+         "Logs",
+         "Delete, or keep them short. Better: never write message text there"
+        ],
+        [
+         "Traces",
+         "[Find out which tools get them](/notes/ai-agent-traces-customer-data-default-settings). LangSmith [deletes by trace ID](https://docs.langchain.com/langsmith/data-purging-compliance), and it's \"not instant\""
+        ],
+        [
+         "Test sets, exports, tickets, laptops",
+         "Search them for real chats"
+        ],
+        [
+         "Anthropic API",
+         "[Deleted within 30 days](https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data), with exceptions like the Files API and policy violations (page dated 1 July 2026)"
+        ],
+        [
+         "Gemini API",
+         "Prompts are [kept 55 days](https://ai.google.dev/gemini-api/docs/usage-policies) for abuse monitoring. Stored interactions: [55 days paid, 1 day free](https://ai.google.dev/gemini-api/docs/interactions-overview), or delete them by ID"
+        ],
+        [
+         "OpenAI API",
+         "[Abuse logs up to 30 days](https://developers.openai.com/api/docs/guides/your-data), longer if the law requires it or to protect against harm. Stored responses at least 30 days by default. Files, vector stores and conversations until deleted"
+        ],
+        [
+         "Backups",
+         "Write down when each one expires. Redo the deletion after every restore"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Backups hide in managed services too. A Pinecone backup is [\"a static copy\"](https://docs.pinecone.io/guides/manage-data/backups-overview) of an index, so deleting a vector today doesn't change yesterday's. With Postgres archiving you can [go back to any moment since the base backup](https://www.postgresql.org/docs/current/continuous-archiving.html), including the one before you deleted."
+     },
+     {
+      "p": "Zero data retention helps with some provider copies, not all. Which features still store data is in [this note](/notes/zero-data-retention-features-that-still-store-data)."
+     }
+    ]
+   },
+   {
+    "id": "what-the-rules-say-about-backups-and-vendors",
+    "h": "What the rules say about backups and vendors",
+    "blocks": [
+     {
+      "p": "I'm an engineer and this isn't legal advice. These are the sentences I'd show your lawyer:"
+     },
+     {
+      "list": [
+       "**Time.** You have to tell the person what you did [\"without undue delay and in any event within one month\"](https://gdpr-info.eu/art-12-gdpr/) (GDPR Article 12(3)). Complex cases can get two more months.",
+       "**Not always.** [Article 17](https://gdpr-info.eu/art-17-gdpr/) has exceptions, like a legal duty to keep something, or legal claims.",
+       "**Tell the others.** You must communicate the erasure [\"to each recipient to whom the personal data have been disclosed, unless this proves impossible or involves disproportionate effort\"](https://gdpr-info.eu/art-19-gdpr/) (Article 19). The UK regulator, the ICO, [says](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/) recipients include processors, so that's your hosting, tracing and model vendors.",
+       "**Vendors have to help.** A processor's contract must say it [\"assists the controller\"](https://gdpr-info.eu/art-28-gdpr/) with these requests (Article 28(3)(e)).",
+       "**Backups count.** The ICO says you take steps \"to ensure erasure from backup systems as well as live systems\". If a backup can't be overwritten right away, \"the key issue is to put the backup data 'beyond use'\", and you must be \"absolutely clear with individuals\" about it."
+      ]
+     },
+     {
+      "p": "I read the ICO page in an archived copy from 17 December 2026. It says the guidance is under review because of a new UK law."
+     },
+     {
+      "p": "764 organisations answered European regulators' questions about how they handle erasure. [The report](https://www.edpb.europa.eu/system/files/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf), adopted in February 2026, says many had no specific procedure for backups. It recommends that you \"verify that erasure has been carried out and be able to demonstrate such erasure\". That's what the marker is for."
+     }
+    ]
+   },
+   {
+    "id": "test-your-own-agent",
+    "h": "Test your own agent",
+    "blocks": [
+     {
+      "p": "[agent-erasure-probe.py](/notes/agent-erasure-probe.py) reruns the library tests above with whatever you have installed. The vector table, the overwriting run and the busy-connection check were separate. It also searches your own folders:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "two ways to use it",
+       "text": "python agent-erasure-probe.py\npython agent-erasure-probe.py scan ./staging-data ZQDOORCODE7731"
+      }
+     },
+     {
+      "p": "For the second one, tell your staging agent the marker, let it use its tools, delete that test customer the way you would for a real one, then scan the data, log and backup folders. It reads `.gz` files, and it fails if a file or folder can't be read. It can't see encrypted text, other compression or embeddings, and it doesn't log in to your vendors. Search those by hand. It can also miss a word that SQLite split across two pages (21 of 5,000 long test messages), so put the marker in several messages."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "erasure checklist, copy it",
+       "text": "BEFORE A REQUEST COMES\n[ ] One table maps each customer to all thread, session, response,\n    conversation, file, vector and trace IDs\n[ ] Session IDs are random, not phone numbers or emails\n[ ] A list of every vendor that receives chat text, and how each deletes\n[ ] Backup expiry is written down, in days\n\nFOR EACH REQUEST\n[ ] Identity checked, date received noted, legal exceptions checked\n[ ] All threads and sessions deleted, including forks and copies\n[ ] Long-term memory, summaries and CRM notes deleted\n[ ] Vector rows deleted and counted\n[ ] Logs, traces, test sets and exports searched\n[ ] Provider files, responses and conversation items deleted by ID\n[ ] Vendors told\n[ ] SQLite: VACUUM and WAL checkpoint done\n[ ] Customer ID added to the \"delete again after a restore\" list\n[ ] Customer told what was deleted, what stays, and until when\n\nEVERY RELEASE\n[ ] Marker planted, test customer deleted, all stores searched"
+      }
+     },
+     {
+      "p": "The \"delete again\" list has to keep an ID, so keep only that."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-test",
+    "h": "What I didn't test",
+    "blocks": [
+     {
+      "list": [
+       "One version of each library, Python only, on one Mac.",
+       "No real provider, vector database or tracing vendor. Those rows are what their docs say.",
+       "The database savers of LangGraph and the database stores of Pydantic AI are read, not run.",
+       "I looked for one exact word. A summary that rephrases your customer won't match a search, so check summaries by ID."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does deleting a LangGraph thread delete everything about a user?",
+    "a": "No. It deletes the checkpoints and writes of one thread. Other threads and the long-term store stay, and you delete those separately."
+   },
+   {
+    "q": "Do I have to delete a customer from backups?",
+    "a": "The ICO says steps have to cover backups too. If they can't be overwritten yet, the data has to be put beyond use until they are, and you tell the customer. Ask your lawyer about your country."
+   },
+   {
+    "q": "Are embeddings personal data?",
+    "a": "Ask your lawyer that one too. I'd treat them like the text they came from: delete them with it, and count the rows afterwards."
+   }
+  ],
+  "sources": [
+   [
+    "LangGraph docs: add and manage memory",
+    "https://docs.langchain.com/oss/python/langgraph/add-memory"
+   ],
+   [
+    "LangGraph SQLite saver 3.2.0, source",
+    "https://github.com/langchain-ai/langgraph/blob/checkpointsqlite%3D%3D3.2.0/libs/checkpoint-sqlite/langgraph/checkpoint/sqlite/__init__.py"
+   ],
+   [
+    "LangGraph SQLite store 3.2.0, source",
+    "https://github.com/langchain-ai/langgraph/blob/checkpointsqlite%3D%3D3.2.0/libs/checkpoint-sqlite/langgraph/store/sqlite/base.py"
+   ],
+   [
+    "LangGraph Postgres saver 3.3.0, source",
+    "https://github.com/langchain-ai/langgraph/blob/checkpointpostgres%3D%3D3.3.0/libs/checkpoint-postgres/langgraph/checkpoint/postgres/__init__.py"
+   ],
+   [
+    "LangGraph issue 8757: deleted items leave their embeddings",
+    "https://github.com/langchain-ai/langgraph/issues/8757"
+   ],
+   [
+    "LangGraph issue 9362: deleted text stays in the SQLite files",
+    "https://github.com/langchain-ai/langgraph/issues/9362"
+   ],
+   [
+    "OpenAI Agents SDK 0.30.0: SQLiteSession source",
+    "https://github.com/openai/openai-agents-python/blob/v0.30.0/src/agents/memory/sqlite_session.py"
+   ],
+   [
+    "OpenAI Agents SDK 0.30.0: OpenAIConversationsSession source",
+    "https://github.com/openai/openai-agents-python/blob/v0.30.0/src/agents/memory/openai_conversations_session.py"
+   ],
+   [
+    "OpenAI API reference: delete a conversation",
+    "https://developers.openai.com/api/reference/resources/conversations/methods/delete"
+   ],
+   [
+    "OpenAI: data controls and retention",
+    "https://developers.openai.com/api/docs/guides/your-data"
+   ],
+   [
+    "OpenAI: conversation state",
+    "https://developers.openai.com/api/docs/guides/conversation-state"
+   ],
+   [
+    "Pydantic AI 2.84.0: conversation store source",
+    "https://github.com/pydantic/pydantic-ai/blob/v2.84.0/pydantic_ai_slim/pydantic_ai/conversation_store.py"
+   ],
+   [
+    "Pydantic AI 2.84.0: SQLite, Postgres and MongoDB stores",
+    "https://github.com/pydantic/pydantic-ai/blob/v2.84.0/src/pydantic_ai_harness/pydantic_ai_harness/conversation_store/README.md"
+   ],
+   [
+    "SQLite: VACUUM",
+    "https://www.sqlite.org/lang_vacuum.html"
+   ],
+   [
+    "SQLite: PRAGMA secure_delete",
+    "https://www.sqlite.org/pragma.html#pragma_secure_delete"
+   ],
+   [
+    "SQLite: write-ahead logging",
+    "https://sqlite.org/wal.html"
+   ],
+   [
+    "PostgreSQL: routine vacuuming",
+    "https://www.postgresql.org/docs/current/routine-vacuuming.html"
+   ],
+   [
+    "PostgreSQL: continuous archiving",
+    "https://www.postgresql.org/docs/current/continuous-archiving.html"
+   ],
+   [
+    "LangSmith: data purging",
+    "https://docs.langchain.com/langsmith/data-purging-compliance"
+   ],
+   [
+    "Anthropic: how long data is stored",
+    "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data"
+   ],
+   [
+    "Google: Gemini API usage policies",
+    "https://ai.google.dev/gemini-api/docs/usage-policies"
+   ],
+   [
+    "Google: stored interactions",
+    "https://ai.google.dev/gemini-api/docs/interactions-overview"
+   ],
+   [
+    "Pinecone: backups",
+    "https://docs.pinecone.io/guides/manage-data/backups-overview"
+   ],
+   [
+    "ICO: right to erasure",
+    "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/individual-rights/individual-rights/right-to-erasure/"
+   ],
+   [
+    "EDPB: report on the right to erasure, February 2026",
+    "https://www.edpb.europa.eu/system/files/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf"
+   ],
+   [
+    "GDPR Article 17",
+    "https://gdpr-info.eu/art-17-gdpr/"
+   ],
+   [
+    "GDPR Article 19",
+    "https://gdpr-info.eu/art-19-gdpr/"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "architecture-review"
+  ],
+  "related": [
+   "ai-agent-traces-customer-data-default-settings",
+   "zero-data-retention-features-that-still-store-data",
+   "mask-customer-data-before-llm-what-gets-through"
+  ]
+ },
+ {
+  "slug": "ai-agent-shows-wrong-customer-data",
+  "name": "The wrong customer's data",
+  "kind": "Experiment",
+  "short": "A fake model asked five agent setups for somebody else's orders. What the tools received, five routes that need no bad model, and five questions for your builder.",
+  "metaTitle": "Can an AI Agent Show One Customer Another's Data?",
+  "metaDesc": "Yes, if the model picks the customer ID. I tested LangChain, LangGraph, OpenAI Agents, Pydantic AI and MCP, plus five leaks that need no bad model.",
+  "h1": "Can your AI agent show one customer another customer's data?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 64,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "Yes. The simplest way is to let the model fill in the customer ID. When I did that, the wrong ID reached the tool in every framework I tried. When the ID came from the login and the framework ran the tool, the wrong one didn't get through, except in one open LangGraph bug. That closes one door. Unchecked order numbers, reused chat IDs, shared variables, caches and search can still mix customers up, with a model that behaves perfectly.",
+  "sections": [
+   {
+    "id": "the-test",
+    "h": "The test",
+    "blocks": [
+     {
+      "p": "Two made-up customers: Alder Bakery is logged in, Birch Dental isn't. The \"model\" is a script that always asks for Birch's orders, so I don't have to wait for a real one to slip. Then I write down which customer ID the tool really received."
+     },
+     {
+      "p": "Real models do ask for the wrong customer sometimes. Arize [tested that in October 2026](https://arize.com/blog/indirect-prompt-injection-ai-agents/): one support agent, one model, 100 web pages telling it to look up somebody else. It did so on 28 of 100 runs. After they tied the tools to the logged-in customer in code, it still tried on 20 of 100, and got nothing. That's why I skip the \"will it try\" part."
+     },
+     {
+      "table": {
+       "caption": "Which customer ID the tool received when the model asked for Birch. Alder is logged in. Made-up data, versions listed at the end.",
+       "head": [
+        "Framework",
+        "Where the customer ID comes from",
+        "Who runs the tool",
+        "ID the tool received"
+       ],
+       "rows": [
+        [
+         "LangChain",
+         "A normal argument, filled by the model",
+         "`create_agent`",
+         "**Birch**"
+        ],
+        [
+         "LangChain",
+         "`InjectedToolArg`",
+         "Your code, `tool.invoke(model's arguments)`",
+         "**Birch**"
+        ],
+        [
+         "LangChain",
+         "`InjectedToolArg`",
+         "`create_agent`, or `ToolNode`",
+         "None. Error: field required"
+        ],
+        [
+         "LangChain",
+         "`ToolRuntime` context",
+         "`create_agent`",
+         "Alder"
+        ],
+        [
+         "LangGraph",
+         "`InjectedState`",
+         "Your code, `tool.invoke(model's arguments)`",
+         "**Birch**"
+        ],
+        [
+         "LangGraph",
+         "`InjectedState`",
+         "`create_agent`, or `ToolNode`",
+         "Alder"
+        ],
+        [
+         "MCP Python SDK",
+         "A normal argument",
+         "The server",
+         "**Birch**"
+        ],
+        [
+         "MCP Python SDK",
+         "The login token, read in the tool or through `Resolve`",
+         "The server",
+         "Alder"
+        ],
+        [
+         "OpenAI Agents SDK",
+         "A normal argument",
+         "`Runner`",
+         "**Birch**"
+        ],
+        [
+         "OpenAI Agents SDK",
+         "`RunContextWrapper` context",
+         "`Runner`",
+         "Alder"
+        ],
+        [
+         "Pydantic AI",
+         "A normal argument",
+         "`agent.run`",
+         "**Birch**"
+        ],
+        [
+         "Pydantic AI",
+         "`RunContext` deps",
+         "`agent.run`",
+         "Alder"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "In the Alder rows, the model never saw a customer field. It sent one anyway. Pydantic AI refused that call and told the model \"Extra inputs are not permitted\", and my script asked again without it. The others dropped the extra field without a word, so log the raw arguments if you want to know somebody tried."
+     }
+    ]
+   },
+   {
+    "id": "the-trap-hidden-doesnt-mean-filled",
+    "h": "The trap: hidden doesn't mean filled",
+    "blocks": [
+     {
+      "p": "Two rows look scary, and they're not a hole in LangChain. `InjectedToolArg` [promises two things](https://reference.langchain.com/python/langchain-core/tools/base/InjectedToolArg): the argument stays out of the schema the model sees, and it's \"injected during execution\". It doesn't say who injects it. If you call the tool yourself, that's you."
+     },
+     {
+      "p": "So this order matters:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the one-line difference",
+       "text": "tool.invoke({\"customer_id\": me, **model_args})   # Birch: the model's value wins\ntool.invoke({**model_args, \"customer_id\": me})   # Alder: yours wins"
+      }
+     },
+     {
+      "p": "LangGraph's `ToolNode` strips whatever the model sent for a hidden argument. For a bare `InjectedToolArg` it has nothing to put back, so the tool fails. Annoying, but safe. If you're on `create_agent`, use `ToolRuntime`. LangChain's docs [say it directly](https://docs.langchain.com/oss/python/langchain/tools) for tools that write: enforce permissions with \"a trusted caller identity from runtime context, not a model-supplied argument\"."
+     },
+     {
+      "p": "One thing to avoid for now is a Pydantic alias on a hidden argument. An [open report](https://github.com/langchain-ai/langgraph/issues/10242) from 19 December 2026 says `ToolNode` misses the alias when it strips. I ran the reporter's example on langgraph-prebuilt 1.2.0 and the model's value won. No fix was merged when I looked."
+     },
+     {
+      "p": "The other frameworks promise less than people think, too. OpenAI says its context object [is not sent to the LLM](https://openai.github.io/openai-agents-python/context/). Pydantic AI says argument checks look at the schema, \"[not that the call is allowed](https://pydantic.dev/docs/ai/tools-toolsets/tools/)\". None of them checks who owns an order. That's your job, and it's the next part."
+     }
+    ]
+   },
+   {
+    "id": "five-routes-that-need-no-bad-model",
+    "h": "Five routes that need no bad model",
+    "blocks": [
+     {
+      "p": "Same two customers, but now nobody lies. All of these are mistakes in the app around the model:"
+     },
+     {
+      "table": {
+       "caption": "What Alder got, before and after the fix. Made-up data.",
+       "head": [
+        "Route",
+        "The mistake",
+        "What happened",
+        "After the fix"
+       ],
+       "rows": [
+        [
+         "Order number",
+         "Look up B-7 without checking whose it is",
+         "Alder read Birch's order",
+         "\"no such order\""
+        ],
+        [
+         "Chat ID",
+         "Both customers land in the same conversation ID",
+         "Birch's order was in the prompt for Alder's chat",
+         "Clean"
+        ],
+        [
+         "Shared variable",
+         "Current customer in one global variable",
+         "0 of 50 wrong one at a time, 25 of 50 wrong all at once",
+         "0 of 50"
+        ],
+        [
+         "Cache",
+         "Saved answer stored under the question only",
+         "Alder got Birch's answer",
+         "Alder's own"
+        ],
+        [
+         "Search",
+         "All customers in one index, no filter",
+         "2 of 4 results were Birch's",
+         "0 of 4"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "**The order number.** This is the one I'd check first. You hide the customer ID, feel good, and then `get_order(order_no)` returns any order to anyone. The model has to see the order number, because the customer typed it. It's an old bug: OWASP says [every endpoint that receives an object's ID](https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/) should check that the logged-in user may touch it. A tool is an endpoint."
+     },
+     {
+      "p": "**The chat ID.** LangGraph's `thread_id` and the `session_id` in OpenAI's `SQLiteSession` are just lookup keys. Whoever brings the key gets the history. I also saved the customer ID in LangGraph state on the first turn only, then let Alder continue that thread. The tool got Birch. So `InjectedState` is only as good as whatever wrote the state. Pass the customer fresh on every request, and put it in the chat key too: with only the fresh ID the tool got Alder, but Birch's old messages were still in the prompt."
+     },
+     {
+      "p": "**The shared variable.** This one passes every test you do by yourself, because you're one person. The 25 of 50 is my setup: 50 requests start together, the last one overwrites the variable, and half of them belong to the other customer. Your number depends on traffic. Python's `ContextVar` or the framework's own context both gave 0."
+     },
+     {
+      "p": "**The cache.** \"My open orders?\" is the same question from everyone. LangGraph's node cache has the same catch: [by default the key is the node's input](https://docs.langchain.com/oss/python/langgraph/graph-api-nodes#add-node-caching). My node read the customer from runtime context, which isn't input, and Alder got Birch's cached answer. With the customer in the input it was fine. A custom `key_func` doesn't help here, because it only receives the node's input too."
+     },
+     {
+      "p": "**The search.** Filter inside the search. If you search everything and throw away the wrong ones afterwards, nobody sees them, but Alder is left with 2 results instead of 4. My search is a toy word counter, so take the pattern and forget the numbers."
+     }
+    ]
+   },
+   {
+    "id": "the-fix",
+    "h": "The fix",
+    "blocks": [
+     {
+      "diagram": {
+       "caption": "Where the customer ID is allowed to come from",
+       "text": " login or verified caller\n        │\n        ▼\n customer ID, set by your server on every request\n        │\n        ├──► tool:   WHERE order_no = ? AND customer_id = ?\n        ├──► chat:   key = customer ID + chat ID\n        ├──► cache:  key = customer ID + question\n        └──► search: filter on customer ID, inside the query\n\n model ──► order number, dates, words. Never the customer ID."
+      }
+     },
+     {
+      "p": "The tool that covers the first route:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the ID from the login, and the owner check in the query",
+       "text": "@tool\ndef get_order(order_no: str, runtime: ToolRuntime[Who]) -> str:\n    \"\"\"Look up one of this customer's orders.\"\"\"\n    row = db.execute(\n        \"SELECT item, status FROM orders WHERE order_no = ? AND customer_id = ?\",\n        (order_no, runtime.context.customer_id),\n    ).fetchone()\n    return f\"{row[0]}: {row[1]}\" if row else \"no such order\""
+      }
+     },
+     {
+      "p": "Somebody else's order and a made-up order number get the same answer, so nobody can use it to find out which numbers exist."
+     },
+     {
+      "p": "Then add a second lock in the database, because one day somebody will forget the `AND`. In Postgres that's [row-level security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html). Careful: superusers skip it, and normally the table's owner does too. If your app logs in as the owner, it does nothing until you force it."
+     },
+     {
+      "p": "On MCP, take the person from the token's `subject`. [The SDK's own advisory](https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-jpw9-pfvf-9f58) points out that many users can share one OAuth client, so `client_id` may only tell you which app is calling. On a local stdio server there's [no token at all](https://py.sdk.modelcontextprotocol.io/run/authorization/)."
+     },
+     {
+      "p": "All of this assumes the login is right. On the phone that's its own problem: [the last four digits can fit more than one customer](/notes/ai-phone-agent-last-four-digits-identify-caller)."
+     }
+    ]
+   },
+   {
+    "id": "libraries-have-had-this-bug-too",
+    "h": "Libraries have had this bug too",
+    "blocks": [
+     {
+      "p": "Your code can be right and an old version can still mix people up. These are published and fixed:"
+     },
+     {
+      "table": {
+       "caption": "Some published advisories where one user could reach another user's data, not a full list. I read these and didn't reproduce them.",
+       "head": [
+        "Package",
+        "What went wrong",
+        "Fixed in"
+       ],
+       "rows": [
+        [
+         "langgraph-checkpoint-postgres and -sqlite",
+         "A search in the store for customer 1 [could also return customer 12](https://github.com/langchain-ai/langgraph/security/advisories/GHSA-47pj-3jcm-6whg). A [second bug](https://github.com/langchain-ai/langgraph/security/advisories/GHSA-6hmw-9432-67qq) let a name with a dot in it reach another customer's data",
+         "postgres 3.1.3, sqlite 3.1.2"
+        ],
+        [
+         "mcp (Python SDK)",
+         "With login switched on, a known session ID [worked with somebody else's token](https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-jpw9-pfvf-9f58)",
+         "1.27.2"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "big-companies-have-had-this-problem",
+    "h": "Big companies have had this problem",
+    "blocks": [
+     {
+      "list": [
+       "**Sage, January 2025.** It paused its Copilot for a few hours. A source told [The Register](https://www.theregister.com/software/2025/01/20/sage-copilot-grounded-briefly-to-fix-ai-misbehavior/380151) that a customer asked for recent invoices and got data from other accounts. Sage called it a \"minor issue\" that showed \"unrelated business information to a very small number of customers\", said no invoices were exposed, and denied leaking GDPR-sensitive data.",
+       "**Asana, June 2025.** A bug in its MCP server [could have let users see other organizations' data](https://www.theregister.com/2025/06/18/asana_mcp_server_bug/). It was offline from 5 to 17 June. The Register noted that the incident report doesn't explain the coding error.",
+       "**OpenAI, March 2023.** Some ChatGPT users [saw titles from another user's chat history](https://openai.com/index/march-20-chatgpt-outage/). The cause was a bug in a Redis client library, so shared connections and a cache. Payment details of 1.2% of the Plus subscribers active in a nine-hour window may have been visible too. OpenAI believed the number of people whose data was actually shown to someone else was extremely low."
+      ]
+     },
+     {
+      "p": "Of these three accounts, only OpenAI's names a cause, and it wasn't the model."
+     }
+    ]
+   },
+   {
+    "id": "five-questions-to-ask-your-builder",
+    "h": "Five questions to ask your builder",
+    "blocks": [
+     {
+      "p": "You don't need to read code for these. You need short answers and one demo."
+     },
+     {
+      "steps": [
+       "**Where does the customer ID come from?** Good: \"from the login, on every request\". Bad: \"the prompt tells it to only use the current customer\".",
+       "**If I'm logged in as customer A and type customer B's order number, what happens?** Ask to see it live, with two test accounts.",
+       "**What if I send customer B's chat ID from customer A's account?** Good: \"it's refused, or it opens an empty chat\".",
+       "**Which caches and search indexes hold data from more than one customer, and where is the filter?** \"None\" is fine if they looked. A blank face isn't.",
+       "**Which test runs two customers at the same time, and does it run on every release?** One tester clicking around can't catch the shared variable."
+      ]
+     },
+     {
+      "p": "For the builder: [wrong-customer-test.py](/notes/wrong-customer-test.py) is everything above in one file. No API key, no real model, and it blocks outside connections. Swap in your own tools and keep the two customers:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "run it",
+       "text": "uv run --python 3.12 --with langchain,langgraph,openai-agents,pydantic-ai-slim,mcp wrong-customer-test.py"
+      }
+     },
+     {
+      "p": "That installs the newest versions, so your output can differ from mine."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "One version each, in December 2026: langchain 1.7.1, langchain-core 1.9.6, langgraph 1.3.6, langgraph-prebuilt 1.2.0, openai-agents 0.30.0, pydantic-ai-slim 2.84.0, mcp 2.4.1. Python only.",
+       "No real model, no real database and no real vector store. The test shows what the plumbing lets through. It can't tell you how often your model will try.",
+       "The five routes are the ones I could rebuild on a laptop. Logs, [traces](/notes/ai-agent-traces-customer-data-default-settings), exports and long-term memory can mix customers up as well."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is it enough to tell the model to only use the current customer's data?",
+    "a": "No. A prompt is a request. In Arize's test the model refused on most runs and still went along on 28 of 100, and they fixed it in the tools, not in the prompt. They don't say if their prompt had a rule like yours. The code that fetches the data has to say no."
+   },
+   {
+    "q": "Do I need a separate database for every customer?",
+    "a": "Not for the mistakes on this page. Each one was fixed by putting the customer ID in the query, the key or the filter. Separate databases give you a stronger wall if a contract asks for it, but a shared variable can still pick the wrong one."
+   }
+  ],
+  "sources": [
+   [
+    "LangChain docs: tools and runtime context",
+    "https://docs.langchain.com/oss/python/langchain/tools"
+   ],
+   [
+    "LangChain reference: InjectedToolArg",
+    "https://reference.langchain.com/python/langchain-core/tools/base/InjectedToolArg"
+   ],
+   [
+    "LangGraph docs: node caching",
+    "https://docs.langchain.com/oss/python/langgraph/graph-api-nodes#add-node-caching"
+   ],
+   [
+    "LangGraph issue 10242: aliases on injected arguments",
+    "https://github.com/langchain-ai/langgraph/issues/10242"
+   ],
+   [
+    "LangGraph advisory GHSA-47pj-3jcm-6whg",
+    "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-47pj-3jcm-6whg"
+   ],
+   [
+    "LangGraph advisory GHSA-6hmw-9432-67qq",
+    "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-6hmw-9432-67qq"
+   ],
+   [
+    "OpenAI Agents SDK: context management",
+    "https://openai.github.io/openai-agents-python/context/"
+   ],
+   [
+    "Pydantic AI docs: function tools",
+    "https://pydantic.dev/docs/ai/tools-toolsets/tools/"
+   ],
+   [
+    "MCP Python SDK docs: authorization",
+    "https://py.sdk.modelcontextprotocol.io/run/authorization/"
+   ],
+   [
+    "MCP Python SDK docs: dependencies",
+    "https://py.sdk.modelcontextprotocol.io/handlers/dependencies/"
+   ],
+   [
+    "MCP Python SDK advisory GHSA-jpw9-pfvf-9f58",
+    "https://github.com/modelcontextprotocol/python-sdk/security/advisories/GHSA-jpw9-pfvf-9f58"
+   ],
+   [
+    "Arize: a web page talked our agent into leaking a stranger's data, October 2026",
+    "https://arize.com/blog/indirect-prompt-injection-ai-agents/"
+   ],
+   [
+    "OWASP API1:2023, broken object level authorization",
+    "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/"
+   ],
+   [
+    "PostgreSQL docs: row security policies",
+    "https://www.postgresql.org/docs/current/ddl-rowsecurity.html"
+   ],
+   [
+    "The Register on Sage Copilot, January 2025",
+    "https://www.theregister.com/software/2025/01/20/sage-copilot-grounded-briefly-to-fix-ai-misbehavior/380151"
+   ],
+   [
+    "The Register on Asana's MCP server, June 2025",
+    "https://www.theregister.com/2025/06/18/asana_mcp_server_bug/"
+   ],
+   [
+    "OpenAI: March 20 ChatGPT outage, 2023",
+    "https://openai.com/index/march-20-chatgpt-outage/"
+   ]
+  ],
+  "services": [
+   "architecture-review",
+   "llm-application-development",
+   "voice-ai-agents"
+  ],
+  "related": [
+   "agent-tests-that-pass-without-testing",
+   "ai-phone-agent-last-four-digits-identify-caller",
+   "ai-agent-traces-customer-data-default-settings"
+  ]
+ },
+ {
+  "slug": "ai-booking-agent-wrong-hour-timezone-clock-change",
+  "name": "Bookings at the wrong hour",
+  "kind": "Debugging",
+  "short": "How far off the booking is tells you what broke. Nine payloads that cause it, how many bookings a clock change ruins, and a checker to run before launch.",
+  "metaTitle": "AI Booking Agent Saves the Wrong Time: Find the Cause",
+  "metaDesc": "Off by your full UTC offset, off by one hour, or wrong only after the clocks change? The payload behind each one, exact counts and a free checker.",
+  "h1": "Your AI agent books the wrong hour. The size of the error tells you why",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 65,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "Measure how far off the booking is. Off by your full UTC offset means local time and UTC got mixed up. Off by one hour usually means an offset from the wrong side of a clock change, or old time zone data. The fix: the model passes a local date, a local time and nothing else, and your code adds the zone from up-to-date data. Then compare what the calendar saved with what the caller said.",
+  "sections": [
+   {
+    "id": "the-popular-fix-blames-the-wrong-thing",
+    "h": "The popular fix blames the wrong thing",
+    "blocks": [
+     {
+      "p": "In [an n8n thread from 2025](https://community.n8n.io/t/timezone-issue-when-creating-google-calendar-events/92828), an agent tells the user \"3 PM\", and the calendar says 11 PM. The payload was `2025-03-27T23:00:00+08:00` with `Asia/Taipei`. The first reply says the offset probably got applied twice, so don't send an offset and a time zone together."
+     },
+     {
+      "p": "Look at the payload again. It already says 23:00. The calendar saved what it was sent, and the hour broke earlier. Google's own [repeating event example](https://developers.google.com/workspace/calendar/api/guides/recurringevents) sends both an offset and a zone."
+     },
+     {
+      "p": "What the texts say about a time with an offset next to a time zone. I read these, I didn't test them:"
+     },
+     {
+      "table": {
+       "caption": "Documented only, read on 25 December 2026",
+       "head": [
+        "Text",
+        "Offset in the time",
+        "Time zone",
+        "If the two disagree"
+       ],
+       "rows": [
+        [
+         "[Google Calendar, Events](https://developers.google.com/workspace/calendar/api/v3/reference/events)",
+         "Required unless timeZone is set",
+         "IANA name. Required for repeating events, which repeat in that zone",
+         "Not stated on that page"
+        ],
+        [
+         "[iCalendar, RFC 5545](https://www.rfc-editor.org/rfc/rfc5545.html#section-3.3.5)",
+         "MUST NOT be used. Local time, or UTC with a Z",
+         "TZID with local time. Not allowed on UTC times",
+         "Can't be written"
+        ],
+        [
+         "[Microsoft Graph, dateTimeTimeZone](https://learn.microsoft.com/en-us/graph/api/resources/datetimetimezone?view=graph-rest-1.0)",
+         "The format shown has none",
+         "Windows names, plus a list of IANA names",
+         "Not stated on that page"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So for Google, either send both and make sure they agree, or send local time plus the zone. For Graph, send local time plus the zone. Don't build anything on a contradiction the docs don't explain."
+     },
+     {
+      "p": "Repeating bookings need the city name every time. A [bug report from 22 December 2026](https://github.com/langmail/caldav-mcp/issues/342) shows an MCP calendar tool storing \"every Monday at 9\" in Berlin as UTC, so it moves to 10:00 at the end of March. In my count, a New York series that starts on 4 January 2027 and is stored like that is wrong in 34 of 52 weeks."
+     }
+    ]
+   },
+   {
+    "id": "how-many-bookings-break-when-the-clocks-change",
+    "h": "How many bookings break when the clocks change",
+    "blocks": [
+     {
+      "p": "Put \"it's now 10:00-05:00\" in a prompt and a model can copy that `-05:00` onto a date in April. I didn't measure how often models do it. I counted the damage if yours does."
+     },
+     {
+      "p": "The assumption: one call at noon every day of 2027, always booking noon, always N days ahead. Real demand is lumpier."
+     },
+     {
+      "table": {
+       "caption": "Bookings that land one hour off in New York, London and Sydney, 2027",
+       "head": [
+        "Booked ahead",
+        "Exactly this many days",
+        "Spread evenly from 1 day to this"
+       ],
+       "rows": [
+        [
+         "1 day",
+         "2 of 365 (0.5%)",
+         "0.5%"
+        ],
+        [
+         "3 days",
+         "6 of 365 (1.6%)",
+         "1.1%"
+        ],
+        [
+         "7 days",
+         "14 of 365 (3.8%)",
+         "2.2%"
+        ],
+        [
+         "14 days",
+         "28 of 365 (7.7%)",
+         "4.1%"
+        ],
+        [
+         "30 days",
+         "60 of 365 (16.4%)",
+         "8.5%"
+        ],
+        [
+         "60 days",
+         "120 of 365 (32.9%)",
+         "16.7%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "All three get the same numbers, and so do Auckland, Berlin, Cairo and Santiago. Each clock change breaks one call day per day booked ahead, and there are two a year. At 90 days it's 180 or 181, about half. Kolkata, Phoenix, São Paulo, Singapore and Vancouver get zero, because their clocks don't change in 2027."
+     },
+     {
+      "p": "The yearly share hides the shape. At 14 days ahead, the errors sit in two solid blocks: every call from 28 February to 13 March, then every call from 24 October to 6 November. The rest of the year is perfect, so a launch test in January passes."
+     },
+     {
+      "p": "A fixed \"we're at UTC-5\" in the prompt is worse. For New York that's wrong on 238 of 365 days."
+     }
+    ]
+   },
+   {
+    "id": "canada-changed-the-rules-in-2026-and-your-server-may-not-know",
+    "h": "Canada changed the rules in 2026, and your server may not know",
+    "blocks": [
+     {
+      "p": "British Columbia, Alberta, Manitoba and the Northwest Territories stopped changing their clocks. So did Morocco, and Cuba skipped its November change. It's all in the [tz database release notes](https://data.iana.org/time-zones/tzdb/NEWS), from 2026b to 2026f."
+     },
+     {
+      "p": "My laptop disagrees with itself about it. Python reads the system's data, release 2026f. Node 24.15.0 carries its own, 2026a:"
+     },
+     {
+      "table": {
+       "caption": "UTC offset on 15 January 2027, same machine",
+       "head": [
+        "Zone",
+        "Python, tz 2026f",
+        "Node 24.15.0, tz 2026a",
+        "Release that has the change"
+       ],
+       "rows": [
+        [
+         "Africa/Casablanca",
+         "+00:00",
+         "**+01:00**",
+         "2026c"
+        ],
+        [
+         "America/Edmonton",
+         "-06:00",
+         "**-07:00**",
+         "2026c"
+        ],
+        [
+         "America/Havana",
+         "-04:00",
+         "**-05:00**",
+         "2026f"
+        ],
+        [
+         "America/Inuvik",
+         "-06:00",
+         "**-07:00**",
+         "2026d"
+        ],
+        [
+         "America/Vancouver",
+         "-07:00",
+         "**-08:00**",
+         "2026b"
+        ],
+        [
+         "America/Winnipeg",
+         "-05:00",
+         "**-06:00**",
+         "2026e"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "For Vancouver, that Node is wrong right now, and on 127 days of 2027. The payload looks clean and the zone name is correct. Check yours:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "which rules does this Node have?",
+       "text": "node -p \"process.versions.tz\""
+      }
+     },
+     {
+      "p": "[Node 24.22.1](https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V24.md) lists 2026e, which covers all of these except Cuba. Check every runtime that touches the time, not only the one you wrote."
+     },
+     {
+      "p": "If you serve Canada:"
+     },
+     {
+      "list": [
+       "**Bookings made before the update can be off.** Google said it would [move most affected events back an hour](https://support.google.com/calendar/answer/18712272?hl=en) in October 2026, and that it couldn't fix all of them. Look at your own database too.",
+       "**Microsoft added new zones.** Most of British Columbia now has its own Windows ID, [\"British Columbia Standard Time\"](https://techcommunity.microsoft.com/blog/dstblog/interim-guidance-for-british-columbia-time-zone-changes-2026/4544988). A hard-coded \"Pacific Standard Time\" keeps you on the US clock.",
+       "**.NET has a bug that starts with the new year.** On machines set to the new British Columbia, Alberta or Manitoba zones, `DateTime.Now` might be an hour behind once UTC reaches 1 January 2027. [Microsoft's page](https://support.microsoft.com/help/5134344), updated on 23 December, says to restart the app after local midnight, or to use `DateTime.UtcNow.ToLocalTime()`."
+      ]
+     },
+     {
+      "p": "Next up is Greenland, which plans to shift its offset on 31 October 2027. That's only in the [unreleased notes](https://github.com/eggert/tz/blob/main/NEWS) so far. I found no 2027 change for the US, UK or EU in either file."
+     }
+    ]
+   },
+   {
+    "id": "the-hour-thats-missing-and-the-hour-that-repeats",
+    "h": "The hour that's missing and the hour that repeats",
+    "blocks": [
+     {
+      "p": "On 14 March 2027 New York jumps from 02:00 to 03:00, so 02:30 doesn't exist. On 7 November, 01:30 happens twice. RFC 5545 has a rule: a missing time uses the offset from before the gap, so 02:30 becomes 03:30, and a repeated time means the first one. `zoneinfo` does the same by default. Repeating events follow the same rule. The original text also said to skip missing times, and a [correction verified in 2015](https://www.rfc-editor.org/errata/eid4271) took that out."
+     },
+     {
+      "p": "If you're open 8 to 6, you'll never meet this. I went through every city zone on my machine for 2027, and all the affected hours sit between 21:00 and 04:00. Hotels, towing and on-call lines do meet it. Cairo and Santiago also skip midnight itself, which breaks code that starts every day at 00:00."
+     }
+    ]
+   },
+   {
+    "id": "let-code-build-the-time",
+    "h": "Let code build the time",
+    "blocks": [
+     {
+      "p": "The tool takes a date and a time. The zone comes from your settings, not from the model:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "local time in, a payload that agrees with itself out",
+       "text": "from datetime import datetime\nfrom zoneinfo import ZoneInfo\n\ndef booking_start(day, time, zone_name):            # \"2027-03-22\", \"15:00\", \"America/New_York\"\n    zone = ZoneInfo(zone_name)\n    local = datetime.strptime(f\"{day} {time}\", \"%Y-%m-%d %H:%M\")   # refuses a Z or an offset\n    first, second = (local.replace(tzinfo=zone, fold=f) for f in (0, 1))\n    if first.utcoffset() != second.utcoffset():     # skipped or repeated that night\n        raise ValueError(\"the clocks change at that time, offer another one\")\n    return {\"dateTime\": first.isoformat(), \"timeZone\": zone_name}"
+      }
+     },
+     {
+      "p": "That gives `2027-03-22T15:00:00-04:00`, which fits Google. For Graph, return `local.isoformat()` instead. Work out \"today\" in the business's zone as well, before you resolve \"tomorrow\". What \"next Friday\" means is [its own mess](/notes/next-friday-date-parser-test)."
+     },
+     {
+      "p": "Save the local time and the zone name in your database, next to the UTC time. When a government changes the rules, that's what lets you recalculate."
+     },
+     {
+      "h3": "Callers in another time zone"
+     },
+     {
+      "p": "For a visit, use the time where the business is. For a phone or video call, ask, and save the caller's zone too. A phone number doesn't tell you where someone is today. Don't hard-code the gap either: London is 5 hours ahead of New York, except on 21 days of 2027 when it's 4."
+     },
+     {
+      "h3": "What the agent should say"
+     },
+     {
+      "list": [
+       "**Every booking:** \"Monday the 22nd of March at 3 in the afternoon, New York time.\" Weekday, date, part of the day, city. Skip \"EST\", most of the year it's the wrong name.",
+       "**Caller somewhere else:** \"That's 3 in the afternoon in New York, noon for you in Los Angeles. Right?\"",
+       "**Missing hour:** \"The clocks go forward that night, so 2:30 doesn't exist. Would 1:30 or 3:30 work?\"",
+       "**Repeated hour:** \"1:30 comes round twice that night. The first one or the second?\""
+      ]
+     },
+     {
+      "p": "Read the time back from the calendar's response, not from the conversation. The n8n agent said \"3 PM\" with full confidence while the calendar held 11 PM."
+     }
+    ]
+   },
+   {
+    "id": "check-it-before-you-launch",
+    "h": "Check it before you launch",
+    "blocks": [
+     {
+      "p": "[booking_time_check.py](/notes/booking_time_check.py) is one file, standard library only, and sends nothing anywhere. Save a payload your agent really produced, and say what the caller asked for:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "one booking",
+       "text": "python3 booking_time_check.py check booking.json --meant \"2027-03-22 15:00\""
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "the March row from the table",
+       "text": "booking 1: Mon 22 Mar 2027 16:00 local, 2 problems\n  OFFSET: offset is -05:00, but America/New_York is on -04:00 then: reads as Mon 22 Mar 2027 16:00\n  NOT_WHAT_THEY_SAID: caller said Mon 22 Mar 2027 15:00, this is Mon 22 Mar 2027 16:00. off by one hour: offset from the wrong side of a clock change, or old time zone data"
+      }
+     },
+     {
+      "p": "Don't skip `--meant`. Without it, the checker flags only four of the eight single bookings in the table. The Taipei payload passes, because nothing in it looks wrong."
+     },
+     {
+      "p": "The other commands:"
+     },
+     {
+      "list": [
+       "`data` tells you if this machine knows the six 2026 changes above.",
+       "`risk America/New_York --days 14` counts the bookings at risk for your zone and window.",
+       "`dates America/New_York` prints test bookings for your city, with the clock to pin and the right answer.",
+       "`demo` prints the made-up bookings from the first table."
+      ]
+     },
+     {
+      "p": "For New York in 2027, start with these:"
+     },
+     {
+      "steps": [
+       "Pin the agent's clock to Tuesday 9 March, 10:00. Ask for Tuesday 16 March at 15:00. The offset must be `-04:00`.",
+       "Pin it to Tuesday 19 January, 20:30. Ask for \"tomorrow at 10\". It must be the 20th.",
+       "Start a weekly booking on Monday 8 March at 09:00. It must still say 09:00 on 22 March.",
+       "Ask for Sunday 14 March at 02:30. The agent must offer another time."
+      ]
+     },
+     {
+      "p": "The [tests](/notes/booking_time_check_test.py) pass on Python 3.9 and 3.15."
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "All bookings here are made up. The counts are calendar arithmetic, not traffic.",
+       "I called no calendar API, so I can't say what Google or Microsoft do with a payload that contradicts itself. Try one on a test calendar.",
+       "The checker reads the `start` and `end` shape that Google and Graph share. It doesn't know Windows zone names, and it can't tell which zone the caller had in mind.",
+       "Zone rules can change again at short notice. These are from release 2026f, checked on 25 December 2026."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "sources": [
+   [
+    "tz database release notes",
+    "https://data.iana.org/time-zones/tzdb/NEWS"
+   ],
+   [
+    "tz database, unreleased changes",
+    "https://github.com/eggert/tz/blob/main/NEWS"
+   ],
+   [
+    "Google Calendar API: Events, updated 7 July 2026",
+    "https://developers.google.com/workspace/calendar/api/v3/reference/events"
+   ],
+   [
+    "Google Calendar API: Recurring events",
+    "https://developers.google.com/workspace/calendar/api/guides/recurringevents"
+   ],
+   [
+    "Google: Fix Calendar events for Canadian daylight saving time",
+    "https://support.google.com/calendar/answer/18712272?hl=en"
+   ],
+   [
+    "Microsoft Graph: dateTimeTimeZone, updated 8 August 2024",
+    "https://learn.microsoft.com/en-us/graph/api/resources/datetimetimezone?view=graph-rest-1.0"
+   ],
+   [
+    "Microsoft: Interim guidance for British Columbia time zone changes 2026",
+    "https://techcommunity.microsoft.com/blog/dstblog/interim-guidance-for-british-columbia-time-zone-changes-2026/4544988"
+   ],
+   [
+    "Microsoft: Canada 2026 time zone changes, updated 23 December 2026",
+    "https://support.microsoft.com/help/5134344"
+   ],
+   [
+    "RFC 5545: iCalendar",
+    "https://www.rfc-editor.org/rfc/rfc5545.html"
+   ],
+   [
+    "RFC 5545, erratum 4271: missing times in repeating events",
+    "https://www.rfc-editor.org/errata/eid4271"
+   ],
+   [
+    "RFC 3339: Date and Time on the Internet",
+    "https://www.rfc-editor.org/rfc/rfc3339.html"
+   ],
+   [
+    "Node.js 24 changelog",
+    "https://github.com/nodejs/node/blob/main/doc/changelogs/CHANGELOG_V24.md"
+   ],
+   [
+    "n8n community: Timezone issue when creating Google Calendar events",
+    "https://community.n8n.io/t/timezone-issue-when-creating-google-calendar-events/92828"
+   ],
+   [
+    "caldav-mcp issue 342",
+    "https://github.com/langmail/caldav-mcp/issues/342"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "ai-automation"
+  ],
+  "related": [
+   "next-friday-date-parser-test",
+   "ai-agent-test-cases",
+   "ai-agent-tool-call-long-id-last-digits-wrong"
+  ]
+ },
+ {
+  "slug": "event-loop-is-closed-asyncopenai-asyncanthropic-second-call",
+  "name": "Event loop is closed, and the request was sent",
+  "kind": "Debugging",
+  "short": "One async LLM client, several asyncio.run calls, and a server that counts. OpenAI fails every second call, Anthropic quietly sends almost every call twice.",
+  "metaTitle": "Event Loop Is Closed on Every 2nd LLM Call: Was It Sent?",
+  "metaDesc": "AsyncOpenAI fails every second asyncio.run call, AsyncAnthropic sends it twice without an error. What the server received, per SDK, and four fixes tested.",
+  "h1": "Event loop is closed on every second LLM call, but the request was usually sent",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 66,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "`asyncio.run()` closes its event loop, but your shared client keeps the connection it opened. The next run picks up that dead connection, writes your request to it, then crashes reading the answer. So the server usually got the request, and you lost the reply. In my test the OpenAI SDK raised the error on every second call. The Anthropic SDK hid it by retrying: 6 calls, no errors, 11 requests. Use one loop per process, or one client per run.",
+  "sections": [
+   {
+    "id": "what-the-server-received",
+    "h": "What the server received",
+    "blocks": [
+     {
+      "p": "I put a dummy LLM server on localhost, shared one client across six `asyncio.run()` calls, and counted what arrived. Prompts are made up and short, retries are on their defaults. Six full runs gave the same counts."
+     },
+     {
+      "table": {
+       "caption": "Six asyncio.run calls on one shared client. Python 3.12 on macOS, versions from December 2026. Same counts over HTTP and TLS",
+       "head": [
+        "Library",
+        "Calls that failed",
+        "Requests received",
+        "What you see"
+       ],
+       "rows": [
+        [
+         "anthropic 2.25.0",
+         "0",
+         "**11**",
+         "Nothing. Calls 2 to 6 each take about half a second longer"
+        ],
+        [
+         "google-genai 3.12.0",
+         "0",
+         "6",
+         "Works"
+        ],
+        [
+         "instructor 1.18.0 around AsyncOpenAI",
+         "3",
+         "6",
+         "`InstructorRetryException: Event loop is closed`"
+        ],
+        [
+         "langchain-anthropic 1.9.3, one model object",
+         "0",
+         "**11**",
+         "Nothing, same as anthropic"
+        ],
+        [
+         "langchain-openai 1.8.11, one model object",
+         "3",
+         "6",
+         "`RuntimeError: Event loop is closed`"
+        ],
+        [
+         "litellm 1.115.0, `openai/` and `anthropic/`",
+         "0",
+         "6",
+         "Works"
+        ],
+        [
+         "openai 3.76.1, normal and streaming",
+         "3",
+         "6",
+         "`RuntimeError: Event loop is closed`"
+        ],
+        [
+         "openai-agents 0.30.0",
+         "3",
+         "6",
+         "`RuntimeError: Event loop is closed`"
+        ],
+        [
+         "pydantic-ai 2.84.0, client it made itself",
+         "0",
+         "6",
+         "Works"
+        ],
+        [
+         "pydantic-ai 2.84.0, your own AsyncOpenAI",
+         "3",
+         "6",
+         "`RuntimeError: Event loop is closed`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Every failed call in that table had reached the server in full. If you catch the error and run the job again, that's a second request too."
+     },
+     {
+      "p": "With retries off, only the two Anthropic rows change. They fail on calls 2, 4 and 6 with `Connection error.` (`APIConnectionError`, or `AnthropicConnectionError` in LangChain), and the event loop error sits underneath as the cause. That's easy to mistake for a network problem."
+     },
+     {
+      "p": "I can count requests. I can't see what a real provider does with a request whose client walked away, so I'm not claiming you pay twice. Neither SDK sent an idempotency key in my runs, so nothing in the request asks for the copy to be ignored. The retry does carry `x-stainless-retry-count: 1`."
+     }
+    ]
+   },
+   {
+    "id": "why-its-every-second-call",
+    "h": "Why it's every second call",
+    "blocks": [
+     {
+      "diagram": {
+       "caption": "One client, two runs",
+       "text": " run 1   open connection ──► send ──► read ──► keep it for later\n         loop 1 is closed. The connection still belongs to it\n                                  │\n run 2   take it from the pool ◄──┘\n         write()   goes straight to the socket     ──► server has the request\n         read      asks loop 1 to watch the socket ──► \"Event loop is closed\"\n         the broken connection leaves the pool\n run 3   pool is empty, new connection, works"
+      }
+     },
+     {
+      "p": "I followed it through the installed source. The pool in httpcore2 (the OpenAI and Anthropic SDKs now sit on [httpx2](https://github.com/pydantic/httpx2)) hands out any idle connection to the same address. It never asks which loop opened it. asyncio's `write()` tries `sock.send()` right away, and that works without a loop. Reading needs the loop, and [`asyncio.run` closes its loop at the end](https://docs.python.org/3/library/asyncio-runner.html)."
+     },
+     {
+      "p": "From there the SDKs differ in one line:"
+     },
+     {
+      "list": [
+       "**Anthropic** catches every `Exception` around the send, turns it into a connection error, and connection errors get retried.",
+       "**OpenAI** only retries real transport errors. A `RuntimeError` goes straight to you. That's since [3.14.1](https://github.com/openai/openai-python/blob/main/CHANGELOG.md), from September 2026. In 3.14.0 the code still caught everything and retried, so an upgrade can turn a quiet double send into a loud error. I read that version, I didn't run it."
+      ]
+     },
+     {
+      "p": "Google, LiteLLM and Pydantic AI handle it on purpose. Google keeps one pool per loop, LiteLLM puts the loop in its cache key, and Pydantic AI swaps its client when the loop has changed."
+     }
+    ]
+   },
+   {
+    "id": "when-the-request-does-not-arrive",
+    "h": "When the request does not arrive",
+    "blocks": [
+     {
+      "p": "\"The lost request was sent\" isn't always true. Three things change it:"
+     },
+     {
+      "table": {
+       "caption": "What happened to the calls that hit a dead connection",
+       "head": [
+        "Situation",
+        "Did the server get it?"
+       ],
+       "rows": [
+        [
+         "Next run starts within 5 seconds, prompt up to 100 KB",
+         "Yes, 240 of 240"
+        ],
+        [
+         "Same, 500 KB",
+         "Mostly, 107 of 120"
+        ],
+        [
+         "Same, 2 MB",
+         "33 of 120, the rest cut off halfway"
+        ],
+        [
+         "Same, 8 MB",
+         "Almost never in full, 2 of 120"
+        ],
+        [
+         "6 seconds between runs",
+         "No"
+        ],
+        [
+         "Server had already hung up",
+         "No"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "**The pause.** Both SDKs drop connections that were idle for more than 5 seconds. Dropping one also needs the dead loop, so you get the same error, but before anything is sent. OpenAI still fails every second call. Anthropic still loses half a second on the retry, without the double. So a busy worker sends doubles and a quiet one doesn't."
+     },
+     {
+      "p": "**The size.** `write()` pushes what fits in the socket buffer and leaves the rest to the loop, which is gone. My sizes are for localhost on a Mac, and they move around: in the last of six runs only 13 of 20 got through at 500 KB. A real network can have a different limit, so don't copy my numbers."
+     },
+     {
+      "p": "The error text is the same in all of these. The traceback isn't:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "did it go out before it broke?",
+       "text": "def was_sent(error):\n    while error is not None:\n        frame = error.__traceback__\n        while frame is not None:\n            if frame.tb_frame.f_code.co_name in (\"_response_closed\", \"_receive_response_headers\"):\n                return True\n            frame = frame.tb_next\n        error = error.__cause__\n    return False"
+      }
+     },
+     {
+      "p": "It matched the server's log for all 1,397 failed calls in six full runs. \"Sent\" includes prompts that were cut off halfway. If the SDK retried first, it only judges the last try: with `max_retries=1` I got it to say no after the first try had reached the server. It reads private function names from httpcore2 2.18.2, so use it for debugging and don't build logic on it."
+     }
+    ]
+   },
+   {
+    "id": "more-connections-more-copies",
+    "h": "More connections, more copies",
+    "blocks": [
+     {
+      "p": "If the first run makes five calls at once, five dead connections stay behind. The next single Anthropic call tried three of them, used up its two retries, and failed. One job, three requests received, over a second lost, and still an error. In total 9 calls became 15 requests."
+     }
+    ]
+   },
+   {
+    "id": "where-people-run-into-it",
+    "h": "Where people run into it",
+    "blocks": [
+     {
+      "p": "I imitated these setups. Celery and pytest weren't installed."
+     },
+     {
+      "table": {
+       "caption": "Shared client, default retries. Failed calls and requests received",
+       "head": [
+        "Setup",
+        "OpenAI",
+        "Anthropic"
+       ],
+       "rows": [
+        [
+         "Worker that calls asyncio.run per job, 6 jobs",
+         "3 failed, 6 received",
+         "0 failed, **11 received**"
+        ],
+        [
+         "Tests with a new loop each, 6 tests",
+         "3 failed, 6 received",
+         "0 failed, **11 received**"
+        ],
+        [
+         "Notebook, asyncio.run in a helper thread, 6 cells",
+         "3 failed, 6 received",
+         "0 failed, **11 received**"
+        ],
+        [
+         "Notebook style, plain await on one loop, 6 cells",
+         "0 failed, 6 received",
+         "0 failed, 6 received"
+        ],
+        [
+         "4 threads, each job calls asyncio.run, 12 jobs",
+         "4 to 6 failed, 12 received",
+         "1 failed, **22 received**"
+        ],
+        [
+         "2 threads taking turns, both loops stay open, 6 jobs",
+         "3 failed, 6 received",
+         "0 failed, **11 received**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "In the last row no loop is closed, so the OpenAI error becomes `<asyncio.locks.Event object ...> is bound to a different event loop`. Same bug. Pydantic AI's own client fails there as well, 3 of 6, because it leaves the client alone while the other loop is running. With the 4 threads it failed between 0 and 4 of 12 times."
+     }
+    ]
+   },
+   {
+    "id": "four-fixes-same-counter",
+    "h": "Four fixes, same counter",
+    "blocks": [
+     {
+      "p": "All four gave 6 calls, 6 requests, 0 errors, on both SDKs. The price is in the connections:"
+     },
+     {
+      "table": {
+       "caption": "Six calls after each fix",
+       "head": [
+        "Fix",
+        "Connections opened",
+        "What it costs"
+       ],
+       "rows": [
+        [
+         "One loop for the process",
+         "1",
+         "You may have to restructure"
+        ],
+        [
+         "One loop in a background thread, jobs handed over",
+         "4, with 4 job threads",
+         "One extra thread to look after"
+        ],
+        [
+         "A new client per run, closed inside it",
+         "6",
+         "A new connection and TLS handshake per run"
+        ],
+        [
+         "Keep-alive off",
+         "6",
+         "A new connection for every call, also inside one run"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "If your code is async all the way, call `asyncio.run(main())` once and stay inside. For sync code like a worker, I'd use the background loop:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "one loop for all jobs in the process",
+       "text": "loop = asyncio.new_event_loop()\nthreading.Thread(target=loop.run_forever, daemon=True).start()\n\ndef run(coroutine):                  # instead of asyncio.run\n    return asyncio.run_coroutine_threadsafe(coroutine, loop).result()"
+      }
+     },
+     {
+      "p": "Threads don't survive a fork. With Celery's prefork pool, start this in [`worker_process_init`](https://docs.celeryq.dev/en/stable/userguide/signals.html), not at import. That part I read and didn't run."
+     },
+     {
+      "p": "If you want to keep `asyncio.run` per job, make the client inside it:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "a client that lives as long as its loop",
+       "text": "async def job(prompt):\n    async with AsyncOpenAI() as client:\n        return await client.chat.completions.create(\n            model=MODEL, messages=[{\"role\": \"user\", \"content\": prompt}])"
+      }
+     },
+     {
+      "p": "And if you can't touch either, turn keep-alive off. `DefaultAsyncHttpxClient` exists in both SDKs:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "no connection survives the call",
+       "text": "client = AsyncAnthropic(http_client=DefaultAsyncHttpxClient(\n    limits=httpx2.Limits(max_keepalive_connections=0)))"
+      }
+     },
+     {
+      "p": "It also held with 40 jobs on 4 threads: 40 requests, no errors."
+     },
+     {
+      "p": "Some traps:"
+     },
+     {
+      "list": [
+       "**Closing the global client at the end of each run** breaks the next one. OpenAI raises `Cannot send a request, as the client has been closed.` Anthropic retries that for about a second and then reports a connection error.",
+       "**openai-agents:** a new `OpenAIProvider` per run doesn't help, because providers share one HTTP client unless you pass your own. `OpenAIProvider(openai_client=client)` with a client per run worked, and so did one loop.",
+       "**LangChain:** a new model object per run worked. That needs langchain-openai [1.8.2](https://github.com/langchain-ai/langchain/pull/41944) or newer. In 1.8.1 separate models still shared one hidden client. For langchain-anthropic, 1.7.0 still shared it and [1.8.0](https://github.com/langchain-ai/langchain/pull/41946) doesn't.",
+       "**pytest-asyncio** gives [each test its own loop by default](https://pytest-asyncio.readthedocs.io/en/stable/reference/configuration.html). Make the client in a function-scoped fixture, or set `asyncio_default_test_loop_scope = session`.",
+       "**Notebooks:** just `await` in the cell. The kernel already has [a loop that stays open](https://ipython.readthedocs.io/en/stable/interactive/autoawait.html)."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "check-if-youre-sending-doubles-now",
+    "h": "Check if you're sending doubles now",
+    "blocks": [
+     {
+      "p": "Turn on INFO logging for `anthropic._base_client` and look for `Retrying request to /v1/messages` on the first call of a run. Or use `with_raw_response` and read `retries_taken`: it was 0 on my first call and 1 on the second. If that happens on nearly every job while the provider looks healthy, it's probably this."
+     }
+    ]
+   },
+   {
+    "id": "what-was-known-already",
+    "h": "What was known already",
+    "blocks": [
+     {
+      "p": "People have counted these doubles before me. I didn't find the size and pause results, or one table across libraries, in any of these threads."
+     },
+     {
+      "table": {
+       "caption": "The threads I checked on 25 December 2026",
+       "head": [
+        "Thread",
+        "State",
+        "What it adds"
+       ],
+       "rows": [
+        [
+         "[openai-python 1059](https://github.com/openai/openai-python/issues/1059)",
+         "Closed, February 2024",
+         "Closed with a pointer to httpcore 1.0.3. The pattern still fails on today's versions"
+        ],
+        [
+         "[httpx discussion 2959](https://github.com/encode/httpx/discussions/2959)",
+         "Discussion",
+         "Names pooling as the cause, suggests `Connection: close`"
+        ],
+        [
+         "[langchain 35783](https://github.com/langchain-ai/langchain/issues/35783)",
+         "Open",
+         "The hidden shared client, fixed for separate models in November"
+        ],
+        [
+         "[local-deep-research 6293](https://github.com/LearningCircuit/local-deep-research/issues/6293)",
+         "Open",
+         "Counted 7 requests for 4 calls with the OpenAI SDK, in September, before 3.14.1"
+        ],
+        [
+         "[AutoGPT 15446](https://github.com/Significant-Gravitas/AutoGPT/pull/15446)",
+         "Merged, November 2026",
+         "One AsyncOpenAI shared by two open loops, retried by the SDK: 46 of 47 calls arrived twice"
+        ],
+        [
+         "[Strands 6176](https://github.com/strands-agents/harness-sdk/pull/6176)",
+         "Open pull request",
+         "The Anthropic double: 3 requests for 2 calls"
+        ],
+        [
+         "[openai-agents 6440](https://github.com/openai/openai-agents-python/issues/6440)",
+         "Closed as not planned, December 2026",
+         "The failed runs had been answered. The default stays shared, and the [docs](https://github.com/openai/openai-agents-python/blob/main/docs/running_agents.md#event-loop-errors-in-repeated-runs) now show a client per loop"
+        ],
+        [
+         "[agno 12493](https://github.com/agno-agi/agno/issues/12493)",
+         "Open",
+         "Same bug, and the agent returns the error text as its answer"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "p": "One Mac, Python 3.12, HTTP/1.1, asyncio's own loop. I didn't run Linux, Windows, uvloop, HTTP/2 or a real API. For Google's SDK I tested the aiohttp and httpx2 backends, with its optional retries on and off."
+     },
+     {
+      "p": "[event-loop-closed-counter.py](/notes/event-loop-closed-counter.py) has the server and every test above. It takes three to four minutes, skips libraries you don't have, and `python event-loop-closed-counter.py sdks` runs just the first table, with retries on and then off."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does nest_asyncio fix \"Event loop is closed\"?",
+    "a": "It's suggested in the httpx thread, but I didn't test it. It's made for running a loop inside a running loop, which is a different problem. A client per run or one loop fixes the cause."
+   },
+   {
+    "q": "Is it safe to just retry the failed call?",
+    "a": "The retry works, because the broken connection is gone, unless several dead ones are waiting. The provider may see the same prompt twice. Your tools don't run twice from this, since only one answer reaches your code."
+   }
+  ],
+  "sources": [
+   [
+    "openai-python changelog, 3.14.1",
+    "https://github.com/openai/openai-python/blob/main/CHANGELOG.md"
+   ],
+   [
+    "openai-python issue 1059",
+    "https://github.com/openai/openai-python/issues/1059"
+   ],
+   [
+    "httpx discussion 2959",
+    "https://github.com/encode/httpx/discussions/2959"
+   ],
+   [
+    "httpx2 source",
+    "https://github.com/pydantic/httpx2"
+   ],
+   [
+    "LangChain pull request 41944",
+    "https://github.com/langchain-ai/langchain/pull/41944"
+   ],
+   [
+    "LangChain pull request 41946",
+    "https://github.com/langchain-ai/langchain/pull/41946"
+   ],
+   [
+    "LangChain issue 35783",
+    "https://github.com/langchain-ai/langchain/issues/35783"
+   ],
+   [
+    "local-deep-research issue 6293",
+    "https://github.com/LearningCircuit/local-deep-research/issues/6293"
+   ],
+   [
+    "agno issue 12493",
+    "https://github.com/agno-agi/agno/issues/12493"
+   ],
+   [
+    "AutoGPT pull request 15446",
+    "https://github.com/Significant-Gravitas/AutoGPT/pull/15446"
+   ],
+   [
+    "Strands pull request 6176",
+    "https://github.com/strands-agents/harness-sdk/pull/6176"
+   ],
+   [
+    "openai-agents issue 6440",
+    "https://github.com/openai/openai-agents-python/issues/6440"
+   ],
+   [
+    "openai-agents docs: event loop errors in repeated runs",
+    "https://github.com/openai/openai-agents-python/blob/main/docs/running_agents.md#event-loop-errors-in-repeated-runs"
+   ],
+   [
+    "Pydantic AI: troubleshooting",
+    "https://pydantic.dev/docs/ai/overview/troubleshooting/"
+   ],
+   [
+    "Python docs: asyncio runners",
+    "https://docs.python.org/3/library/asyncio-runner.html"
+   ],
+   [
+    "pytest-asyncio: configuration",
+    "https://pytest-asyncio.readthedocs.io/en/stable/reference/configuration.html"
+   ],
+   [
+    "Celery docs: signals",
+    "https://docs.celeryq.dev/en/stable/userguide/signals.html"
+   ],
+   [
+    "IPython docs: autoawait",
+    "https://ipython.readthedocs.io/en/stable/interactive/autoawait.html"
+   ]
+  ],
+  "services": [
+   "llm-application-development"
+  ],
+  "related": [
+   "llm-sdk-default-timeouts-retries",
+   "asyncio-event-loop-blocked",
+   "langgraph-retry-policy-default-errors-tool-runs-twice"
   ]
  }
 ]

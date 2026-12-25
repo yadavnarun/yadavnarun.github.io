@@ -78,5 +78,9 @@
   <url><loc>https://narun.in/notes/ai-phone-agent-how-many-simultaneous-calls-buffer</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/mcp-input-should-be-a-valid-list-json-string</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/mcp-attempted-to-exit-cancel-scope-different-task</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/delete-customer-data-from-ai-agent-what-stays</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/ai-agent-shows-wrong-customer-data</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/ai-booking-agent-wrong-hour-timezone-clock-change</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/event-loop-is-closed-asyncopenai-asyncanthropic-second-call</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/about</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
 </urlset>

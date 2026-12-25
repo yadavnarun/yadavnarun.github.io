@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 49
 group: Engineering
 services: llm-application-development, architecture-review, ai-automation
-related: ai-agent-traces-customer-data-default-settings, questions-to-ask-ai-consultant, ai-agent-handover-what-can-be-transferred, mask-customer-data-before-llm-what-gets-through
+related: ai-agent-traces-customer-data-default-settings, questions-to-ask-ai-consultant, ai-agent-handover-what-can-be-transferred, mask-customer-data-before-llm-what-gets-through, delete-customer-data-from-ai-agent-what-stays
 ---
 
 Uploaded files, batch jobs and hosted agents are the usual ones. Zero data retention (ZDR) covers a list of features, not everything your key can call. Depending on the provider, web search, code execution, remote MCP, stored conversations and voice sessions can keep data too. Anthropic and OpenAI both say ZDR doesn't stop you from using a feature that stores. The table shows which, and the script finds them in your code.

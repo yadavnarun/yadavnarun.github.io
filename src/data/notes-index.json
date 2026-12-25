@@ -946,5 +946,65 @@
   "services": [
    "llm-application-development"
   ]
+ },
+ {
+  "slug": "delete-customer-data-from-ai-agent-what-stays",
+  "name": "Deleted, but still there",
+  "kind": "Experiment",
+  "short": "I hid a marker word in a chat, deleted the chat with each library's own method, and searched for the word again. It survived most of them.",
+  "h1": "A customer asks you to delete their data. What does your AI agent still keep?",
+  "updated": "2026-12-25",
+  "minutes": 11,
+  "order": 63,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "ai-agent-shows-wrong-customer-data",
+  "name": "The wrong customer's data",
+  "kind": "Experiment",
+  "short": "A fake model asked five agent setups for somebody else's orders. What the tools received, five routes that need no bad model, and five questions for your builder.",
+  "h1": "Can your AI agent show one customer another customer's data?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 64,
+  "group": "Engineering",
+  "services": [
+   "architecture-review",
+   "llm-application-development",
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "ai-booking-agent-wrong-hour-timezone-clock-change",
+  "name": "Bookings at the wrong hour",
+  "kind": "Debugging",
+  "short": "How far off the booking is tells you what broke. Nine payloads that cause it, how many bookings a clock change ruins, and a checker to run before launch.",
+  "h1": "Your AI agent books the wrong hour. The size of the error tells you why",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 65,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "event-loop-is-closed-asyncopenai-asyncanthropic-second-call",
+  "name": "Event loop is closed, and the request was sent",
+  "kind": "Debugging",
+  "short": "One async LLM client, several asyncio.run calls, and a server that counts. OpenAI fails every second call, Anthropic quietly sends almost every call twice.",
+  "h1": "Event loop is closed on every second LLM call, but the request was usually sent",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 66,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
  }
 ]

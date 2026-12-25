@@ -1,10 +1,10 @@
 {
-  "/": 5384,
+  "/": 5687,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 8449,
-  "/about": 4068,
+  "/notes": 9024,
+  "/about": 4329,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -77,5 +77,9 @@
   "/notes/ai-phone-agent-last-four-digits-identify-caller": 4311,
   "/notes/ai-phone-agent-how-many-simultaneous-calls-buffer": 4109,
   "/notes/mcp-input-should-be-a-valid-list-json-string": 4028,
-  "/notes/mcp-attempted-to-exit-cancel-scope-different-task": 4180
+  "/notes/mcp-attempted-to-exit-cancel-scope-different-task": 4180,
+  "/notes/delete-customer-data-from-ai-agent-what-stays": 5148,
+  "/notes/ai-agent-shows-wrong-customer-data": 4051,
+  "/notes/ai-booking-agent-wrong-hour-timezone-clock-change": 3409,
+  "/notes/event-loop-is-closed-asyncopenai-asyncanthropic-second-call": 3937
 }

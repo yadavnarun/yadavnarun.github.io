@@ -961,4 +961,40 @@ You get this error when one asyncio task opens an MCP client and another task cl
 
 Full text: https://narun.in/notes/mcp-attempted-to-exit-cancel-scope-different-task.md
 
+## Note: A customer asks you to delete their data. What does your AI agent still keep?
+
+URL: https://narun.in/notes/delete-customer-data-from-ai-agent-what-stays
+Updated: 2026-12-25
+
+Usually more than you'd think. Deleting the chat removes the chat. It can leave old snapshots of the conversation, summaries, long-term memory, the customer's other chats, logs, traces, backups and the model provider's copy. In my tests, removing messages in LangGraph left them in five older checkpoints, and clearing an OpenAI Agents SDK SQLite session left the text readable inside the database file. Each has a fix, below.
+
+Full text: https://narun.in/notes/delete-customer-data-from-ai-agent-what-stays.md
+
+## Note: Can your AI agent show one customer another customer's data?
+
+URL: https://narun.in/notes/ai-agent-shows-wrong-customer-data
+Updated: 2026-12-25
+
+Yes. The simplest way is to let the model fill in the customer ID. When I did that, the wrong ID reached the tool in every framework I tried. When the ID came from the login and the framework ran the tool, the wrong one didn't get through, except in one open LangGraph bug. That closes one door. Unchecked order numbers, reused chat IDs, shared variables, caches and search can still mix customers up, with a model that behaves perfectly.
+
+Full text: https://narun.in/notes/ai-agent-shows-wrong-customer-data.md
+
+## Note: Your AI agent books the wrong hour. The size of the error tells you why
+
+URL: https://narun.in/notes/ai-booking-agent-wrong-hour-timezone-clock-change
+Updated: 2026-12-25
+
+Measure how far off the booking is. Off by your full UTC offset means local time and UTC got mixed up. Off by one hour usually means an offset from the wrong side of a clock change, or old time zone data. The fix: the model passes a local date, a local time and nothing else, and your code adds the zone from up-to-date data. Then compare what the calendar saved with what the caller said.
+
+Full text: https://narun.in/notes/ai-booking-agent-wrong-hour-timezone-clock-change.md
+
+## Note: Event loop is closed on every second LLM call, but the request was usually sent
+
+URL: https://narun.in/notes/event-loop-is-closed-asyncopenai-asyncanthropic-second-call
+Updated: 2026-12-25
+
+`asyncio.run()` closes its event loop, but your shared client keeps the connection it opened. The next run picks up that dead connection, writes your request to it, then crashes reading the answer. So the server usually got the request, and you lost the reply. In my test the OpenAI SDK raised the error on every second call. The Anthropic SDK hid it by retrying: 6 calls, no errors, 11 requests. Use one loop per process, or one client per run.
+
+Full text: https://narun.in/notes/event-loop-is-closed-asyncopenai-asyncanthropic-second-call.md
+
 _Last updated 2026-12-23._
