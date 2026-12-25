@@ -13045,7 +13045,8 @@
    "voice-agent-stops-hearing-caller-silent-websocket",
    "legal-right-to-human-instead-of-ai-agent",
    "how-many-human-agents-after-ai-takes-calls",
-   "ai-phone-agent-how-many-simultaneous-calls-buffer"
+   "ai-phone-agent-how-many-simultaneous-calls-buffer",
+   "ai-agent-was-down-are-missed-messages-lost-by-channel"
   ]
  },
  {
@@ -14042,7 +14043,8 @@
    "how-many-past-tickets-to-scope-ai-agent",
    "how-many-ai-agent-conversations-to-review-each-week",
    "how-many-human-agents-after-ai-takes-calls",
-   "ai-agent-acceptance-criteria-pass-mark-contract"
+   "ai-agent-acceptance-criteria-pass-mark-contract",
+   "does-ai-agent-reply-count-as-first-response-time"
   ]
  },
  {
@@ -19068,7 +19070,8 @@
    "langgraph-retry-policy-default-errors-tool-runs-twice",
    "trim-chat-history-tool-use-without-tool-result",
    "bot-still-replies-after-human-takes-over-chat",
-   "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words"
+   "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words",
+   "ai-agent-was-down-are-missed-messages-lost-by-channel"
   ]
  },
  {
@@ -23559,7 +23562,8 @@
    "what-counts-as-resolved-ai-agent-same-logs",
    "ai-agent-test-cases",
    "ai-agent-rollout-how-long-at-5-percent",
-   "98-percent-field-accuracy-how-many-documents-need-review"
+   "98-percent-field-accuracy-how-many-documents-need-review",
+   "does-ai-agent-reply-count-as-first-response-time"
   ]
  },
  {
@@ -26719,7 +26723,8 @@
    "ai-agent-tool-call-long-id-last-digits-wrong",
    "ai-agent-test-cases",
    "ai-agent-shows-wrong-customer-data",
-   "ai-phone-agent-duplicate-contacts-crm-phone-number-match"
+   "ai-phone-agent-duplicate-contacts-crm-phone-number-match",
+   "ai-email-agent-fake-sender-pretending-to-be-customer"
   ]
  },
  {
@@ -29258,7 +29263,8 @@
    "ai-agent-traces-customer-data-default-settings",
    "ai-agent-draft-emails-but-not-send-permissions",
    "ai-agent-still-gives-old-answer-after-help-article-update",
-   "ai-phone-agent-duplicate-contacts-crm-phone-number-match"
+   "ai-phone-agent-duplicate-contacts-crm-phone-number-match",
+   "ai-email-agent-fake-sender-pretending-to-be-customer"
   ]
  },
  {
@@ -32959,7 +32965,8 @@
    "human-checks-every-ai-answer-time-saved-mistakes-missed",
    "ai-agent-shows-wrong-customer-data",
    "employee-leaves-ai-agent-automation-connections-stop-working",
-   "ai-agent-booked-meeting-customer-got-no-calendar-invite"
+   "ai-agent-booked-meeting-customer-got-no-calendar-invite",
+   "ai-email-agent-fake-sender-pretending-to-be-customer"
   ]
  },
  {
@@ -34348,7 +34355,8 @@
    "whatsapp-bot-wait-time-multiple-messages",
    "user-closes-chat-does-ai-agent-keep-running",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
-   "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words"
+   "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words",
+   "ai-agent-was-down-are-missed-messages-lost-by-channel"
   ]
  },
  {
@@ -39103,7 +39111,8 @@
   "related": [
    "extraction-accuracy-fresh-samples",
    "agent-tool-returns-image-base64-text-or-omitted-by-framework",
-   "human-checks-every-ai-answer-time-saved-mistakes-missed"
+   "human-checks-every-ai-answer-time-saved-mistakes-missed",
+   "ai-invoice-extraction-1-250-becomes-1-25-decimal-comma"
   ]
  },
  {
@@ -39648,7 +39657,8 @@
   "related": [
    "extraction-accuracy-fresh-samples",
    "human-checks-every-ai-answer-time-saved-mistakes-missed",
-   "ai-agent-acceptance-criteria-pass-mark-contract"
+   "ai-agent-acceptance-criteria-pass-mark-contract",
+   "ai-invoice-extraction-1-250-becomes-1-25-decimal-comma"
   ]
  },
  {
@@ -41513,7 +41523,8 @@
   "related": [
    "next-friday-date-parser-test",
    "ai-booking-agent-wrong-hour-timezone-clock-change",
-   "ai-agent-test-cases"
+   "ai-agent-test-cases",
+   "ai-invoice-extraction-1-250-becomes-1-25-decimal-comma"
   ]
  },
  {
@@ -42000,6 +42011,2376 @@
    "langgraph-retry-policy-default-errors-tool-runs-twice",
    "pydantic-serializer-warnings-unexpected-value-data-lost",
    "user-closes-chat-does-ai-agent-keep-running"
+  ]
+ },
+ {
+  "slug": "ai-agent-was-down-are-missed-messages-lost-by-channel",
+  "name": "Which messages an outage loses",
+  "kind": "Method",
+  "short": "Your agent was down. A table by channel of what arrives late, what you have to fetch and what's gone, plus a small tested guard against answering two day old questions.",
+  "metaTitle": "AI Agent Was Down: Are Missed Messages Lost? By Channel",
+  "metaDesc": "What happens to WhatsApp, Slack, SMS, email and other messages after 5 minutes, 2 hours, 1 day or 1 week of downtime, and how to get them back.",
+  "h1": "Our AI agent was down. Which messages are lost, and which arrive late?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 91,
+  "group": "Engineering",
+  "minutes": 14,
+  "answer": "After two hours down, WhatsApp, HubSpot, Stripe, Shopify and inbound email arrive late by themselves. So does Outlook, unless your server kept timing out. Slack on its default settings, Twilio SMS, Intercom and Zendesk mostly don't: you fetch those. Messenger unsubscribes you after an hour, so fix that first. LINE messages are gone unless you turned redelivery on. That's from the official docs, and only if your server didn't answer 200 while it was broken.",
+  "sections": [
+   {
+    "id": "what-happens-to-each-channel",
+    "h": "What happens to each channel",
+    "blocks": [
+     {
+      "p": "I read the official pages on 26 December 2026. I didn't take any of these services down to test it. The question for every cell: your server was unreachable or answered with errors, and now it's back. What happens to the messages from that gap?"
+     },
+     {
+      "list": [
+       "**late**: still inside the documented retry window, so it should come by itself.",
+       "**fetch**: no documented retry covers it, but you can read it through the API.",
+       "**gone**: the docs say it isn't kept, or there's no way to read it again.",
+       "**last 4 hours late**: only messages from the end of the outage. The clock runs per message, not from when you went down."
+      ]
+     },
+     {
+      "table": {
+       "caption": "By length of outage, alphabetical, read and not tested",
+       "head": [
+        "Channel",
+        "5 minutes",
+        "2 hours",
+        "1 day",
+        "1 week"
+       ],
+       "rows": [
+        [
+         "Gmail push",
+         "late",
+         "late",
+         "late",
+         "fetch"
+        ],
+        [
+         "HubSpot webhooks API",
+         "late",
+         "late",
+         "late, oldest at the limit",
+         "last day late, rest fetch"
+        ],
+        [
+         "Instagram",
+         "late",
+         "fetch, or late: Meta's pages disagree",
+         "fetch, or late: Meta's pages disagree",
+         "fetch"
+        ],
+        [
+         "Intercom",
+         "last minute late, rest fetch",
+         "last minute late, rest fetch",
+         "last minute late, rest fetch",
+         "last minute late, rest fetch"
+        ],
+        [
+         "LINE",
+         "gone, unless redelivery is on",
+         "gone, unless redelivery is on",
+         "gone, unless redelivery is on",
+         "gone, unless redelivery is on"
+        ],
+        [
+         "Mailgun forward()",
+         "late",
+         "late",
+         "last 8 hours late, rest gone unless stored",
+         "last 8 hours late, rest gone unless stored"
+        ],
+        [
+         "Messenger",
+         "late, no schedule given",
+         "switched off: fetch",
+         "switched off: fetch",
+         "switched off: fetch"
+        ],
+        [
+         "Microsoft Graph (Outlook, Teams)",
+         "late, or fetch if you kept timing out",
+         "late, or fetch if you kept timing out",
+         "last 4 hours late at best, rest fetch",
+         "expired unless renewed: fetch"
+        ],
+        [
+         "Postmark inbound",
+         "late",
+         "late",
+         "last 10 hours late, rest fetch",
+         "last 10 hours late, rest fetch"
+        ],
+        [
+         "SendGrid Inbound Parse",
+         "late",
+         "late",
+         "late",
+         "last 3 days late, rest dropped"
+        ],
+        [
+         "Shopify",
+         "late",
+         "late",
+         "last 4 hours late at best, rest fetch",
+         "last 4 hours late at best, rest fetch"
+        ],
+        [
+         "Slack, default",
+         "late",
+         "last 6 minutes late, rest fetch",
+         "last 6 minutes late, rest fetch",
+         "last 6 minutes late, rest fetch"
+        ],
+        [
+         "Slack, Delayed Events on",
+         "late",
+         "late",
+         "late",
+         "last day late, rest fetch"
+        ],
+        [
+         "Stripe",
+         "late",
+         "late",
+         "late",
+         "last 3 days late at best, rest fetch"
+        ],
+        [
+         "Telegram",
+         "late",
+         "late, if it hasn't given up",
+         "late at best, oldest at the limit",
+         "last day late at best, rest gone"
+        ],
+        [
+         "Twilio SMS",
+         "fetch",
+         "fetch",
+         "fetch",
+         "fetch"
+        ],
+        [
+         "Twilio voice",
+         "call fails: call back",
+         "call fails: call back",
+         "call fails: call back",
+         "call fails: call back"
+        ],
+        [
+         "Vonage SMS",
+         "late",
+         "late",
+         "late, oldest at the limit",
+         "last day late, rest fetch"
+        ],
+        [
+         "WhatsApp Cloud API",
+         "late",
+         "late",
+         "late",
+         "late, oldest at the limit"
+        ],
+        [
+         "Zendesk webhooks",
+         "fetch",
+         "fetch",
+         "fetch",
+         "fetch"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "\"At the limit\" means the oldest messages are as old as the window itself. Don't count on those."
+     }
+    ]
+   },
+   {
+    "id": "retries-switch-offs-and-how-to-fetch",
+    "h": "Retries, switch-offs and how to fetch",
+    "blocks": [
+     {
+      "p": "The last column is also your answer for a second kind of outage. If your server said 200 and then crashed, the provider thinks you have the message and won't send it again. Fetching is the only way back, but drop the \"failed\" filters: Stripe's `delivery_success=false`, Postmark's `status=failed` and Zendesk's failed list skip everything you said 200 to. List all Stripe events, search Postmark for `processed`, and use Zendesk's ticket export. For LINE, SendGrid, Telegram and WhatsApp I found no way at all, so a 200 sent before you've saved the message loses it for good."
+     },
+     {
+      "table": {
+       "caption": "What the official pages say, read on 26 December 2026",
+       "head": [
+        "Channel",
+        "Automatic retries",
+        "Switched off after failures?",
+        "How to fetch"
+       ],
+       "rows": [
+        [
+         "Gmail push",
+         "Pub/Sub [retries until you acknowledge](https://developers.google.com/workspace/gmail/api/guides/push), and keeps messages [7 days by default](https://docs.cloud.google.com/pubsub/docs/subscription-properties)",
+         "only if the watch isn't renewed for 7 days",
+         "`history.list` from your last `historyId`, [\"typically available for at least one week\"](https://developers.google.com/workspace/gmail/api/guides/sync)"
+        ],
+        [
+         "HubSpot webhooks API",
+         "[\"up to 10 times\"](https://developers.hubspot.com/docs/api-reference/latest/webhooks/guide), spread over 24 hours. Workflow webhooks are separate: [up to three days](https://knowledge.hubspot.com/workflows/how-do-i-use-webhooks-with-hubspot-workflows)",
+         "no statement found",
+         "[Threads with `latestMessageTimestampAfter`](https://developers.hubspot.com/docs/api-reference/latest/conversations/conversations/guide.md), then their messages"
+        ],
+        [
+         "Instagram",
+         "One Meta page: [unsubscribed after 1 hour](https://developers.facebook.com/documentation/business-messaging/messenger-platform/webhooks). Another: [retries for 36 hours](https://developers.facebook.com/documentation/instagram-platform/webhooks/setup), then dropped",
+         "yes, after 1 hour (one of two pages)",
+         "[Conversations API](https://developers.facebook.com/documentation/business-messaging/messenger-platform/conversations), only the 20 most recent messages per conversation"
+        ],
+        [
+         "Intercom",
+         "[\"retried only once after 1 minute\"](https://developers.intercom.com/docs/references/webhooks/webhook-models)",
+         "yes, after more than 7 days of errors (private apps)",
+         "[Search conversations](https://developers.intercom.com/docs/references/rest-api/api.intercom.io/conversations/searchconversations) by `updated_at`"
+        ],
+        [
+         "LINE",
+         "[Off by default](https://developers.line.biz/en/docs/messaging-api/receiving-messages/). When on, number and interval \"aren't disclosed\"",
+         "maybe, after \"a long time\"",
+         "None for text: \"There is no API available to get the text again\""
+        ],
+        [
+         "Mailgun forward()",
+         "[Six retries over 8 hours](https://documentation.mailgun.com/docs/mailgun/user-manual/receive-forward-store/receive-http). Never after a 200 or 406",
+         "no statement found",
+         "Only if your route also has [`store()`](https://documentation.mailgun.com/docs/mailgun/user-manual/receive-forward-store/route-actions), up to 3 days"
+        ],
+        [
+         "Messenger",
+         "\"immediately try a few more times\", then [unsubscribed after 1 hour](https://developers.facebook.com/documentation/business-messaging/messenger-platform/webhooks)",
+         "yes, after 1 hour",
+         "[Conversations API](https://developers.facebook.com/documentation/business-messaging/messenger-platform/conversations), only the 20 most recent messages per conversation"
+        ],
+        [
+         "Microsoft Graph (Outlook, Teams)",
+         "[\"up to 4 hours\"](https://learn.microsoft.com/en-us/graph/change-notifications-delivery-webhooks), and up to 4 more to resend once you're back. If your server keeps timing out, it can drop notifications for good",
+         "expires: Outlook mail in under 7 days, Teams chat in 3",
+         "[Delta query](https://learn.microsoft.com/en-us/graph/change-notifications-lifecycle-events), after renewing the subscription"
+        ],
+        [
+         "Postmark inbound",
+         "[10 retries](https://postmarkapp.com/developer/webhooks/inbound-webhook), the last gap is 6 hours. A 403 stops them",
+         "no statement found",
+         "Search `status=failed`, then the [retry call](https://postmarkapp.com/developer/api/messages-api). Kept 45 days by default"
+        ],
+        [
+         "SendGrid Inbound Parse",
+         "Queued, [\"after 3 days will be dropped\"](https://www.twilio.com/docs/sendgrid/for-developers/parsing-email/inbound-email), with no warning to you",
+         "no statement found",
+         "No statement found"
+        ],
+        [
+         "Shopify",
+         "[8 times over 4 hours](https://shopify.dev/docs/apps/build/webhooks/verify-deliveries)",
+         "yes, after 8 failures (Admin API subscriptions)",
+         "[Import the outage period](https://shopify.dev/docs/apps/build/webhooks/troubleshoot) through the API"
+        ],
+        [
+         "Slack, default",
+         "[Three](https://docs.slack.dev/apis/events-api/): at once, after 1 minute, after 5 minutes",
+         "yes, over 95% failures in 60 minutes, from 1,000 events an hour",
+         "[`conversations.history`](https://docs.slack.dev/reference/methods/conversations.history/) for each channel"
+        ],
+        [
+         "Slack, Delayed Events on",
+         "The same three, then [hourly for 24 hours](https://docs.slack.dev/apis/events-api/)",
+         "same as above",
+         "Same as above"
+        ],
+        [
+         "Stripe",
+         "[\"up to three days\"](https://docs.stripe.com/webhooks) in live mode",
+         "yes, after \"several days\". A retry that comes due while it's off [ends that event's retries](https://docs.stripe.com/webhooks)",
+         "[List events](https://docs.stripe.com/events/manage-webhook-endpoints) with `delivery_success=false`, last 30 days"
+        ],
+        [
+         "Telegram",
+         "[\"a reasonable number of attempts\"](https://core.telegram.org/bots/api), nothing kept longer than 24 hours",
+         "no statement found",
+         "`getUpdates` for what's still stored, with the webhook removed"
+        ],
+        [
+         "Twilio SMS",
+         "[One retry](https://www.twilio.com/docs/usage/webhooks/webhooks-connection-overrides) by default, only if the connection fails, within 15 seconds. The newer settings API: [none](https://www.twilio.com/docs/usage/webhooks/webhook-settings) unless you ask",
+         "no statement found",
+         "[List messages](https://www.twilio.com/docs/messaging/api/message-resource) by `To` and `DateSent`, keep the inbound ones"
+        ],
+        [
+         "Twilio voice",
+         "Same as SMS, then your [fallback URL](https://www.twilio.com/docs/usage/security/availability-reliability) or an error message",
+         "no statement found",
+         "[List calls](https://www.twilio.com/docs/voice/api/call-resource) by `StartTime` and call back"
+        ],
+        [
+         "Vonage SMS",
+         "[\"will keep resending it for the next 24 hours\"](https://developer.vonage.com/en/messaging/sms/guides/inbound-sms)",
+         "no statement found",
+         "[Reports API](https://developer.vonage.com/en/reports/code-snippets/before-you-begin) with `direction=inbound` and `include_message=true`. No statement found on how long it keeps them"
+        ],
+        [
+         "WhatsApp Cloud API",
+         "[\"for up to 7 days\"](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview), less and less often",
+         "no statement found",
+         "None: [\"no APIs for fetching historical webhook data\"](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint)"
+        ],
+        [
+         "Zendesk webhooks",
+         "[409 up to three times, timeouts up to five](https://developer.zendesk.com/documentation/webhooks/creating-and-monitoring-webhooks/). 429 and 503 only with a `retry-after` under 60 seconds",
+         "no, but a circuit breaker pauses it for 5 seconds at a time",
+         "[Failed invocations](https://developer.zendesk.com/api-reference/webhooks/webhooks-api/webhooks/), up to 7 days, or the [ticket export](https://developer.zendesk.com/api-reference/ticketing/ticket-management/incremental_exports/)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "\"No statement found\" means I didn't see it on the pages I opened. It doesn't mean it can't happen. The Stripe switch-off is from [a support page](https://support.stripe.com/questions/why-is-stripe-trying-to-reach-my-webhook-endpoints), the other links are in the rows. The whole thing as a file, with quotes and the 200 case per channel: [missed-messages-by-channel.csv](/notes/missed-messages-by-channel.csv)."
+     },
+     {
+      "p": "Three things I'd have got wrong without reading:"
+     },
+     {
+      "list": [
+       "**Meta has two answers for Instagram.** The Messenger Platform page says you're unsubscribed after 1 hour, and it names Instagram accounts. The Instagram Platform page says retries go on for 36 hours. I can't tell you which one your app gets, so check the subscription after anything longer than an hour.",
+       "**The status code matters.** A 403 from a firewall ends Postmark's retries. A 406 ends Mailgun's. And a friendly maintenance page that answers 200 tells everyone you've got the message. While you're down, answer 503. Zendesk only retries a 503 that comes with a `retry-after` under 60 seconds.",
+       "**A table that comes up for this question is off in places.** [This one](https://webhookrelay.pages.dev/blog/webhook-retries-by-provider) gives Shopify 19 attempts over 48 hours. Shopify says 8 over 4. It gives Twilio 11 attempts over a day, and Twilio's default is one retry. It gives HubSpot about 10 hours, and HubSpot says 24. It says Slack won't disable you. Slack says it can."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "late-can-mean-hours-after-youre-back",
+    "h": "Late can mean hours after you're back",
+    "blocks": [
+     {
+      "p": "Retries get rarer the longer you're away. So your server is up, the status page is green, and old messages keep dropping in. Mailgun, Postmark and Slack publish every gap, so for those it's just arithmetic:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 late-webhook-calculator.py (the 1 week rows are cut here)",
+       "text": "provider                  outage   arrive by themselves  last ones up to\nMailgun forward()         5 min    100.0%                10 min after you're back\nMailgun forward()         2 h      100.0%                2 h after you're back\nMailgun forward()         24 h     33.0%                 4 h after you're back\nPostmark inbound          5 min    100.0%                5 min after you're back\nPostmark inbound          2 h      100.0%                1 h after you're back\nPostmark inbound          24 h     43.1%                 6 h after you're back\nSlack, default            5 min    100.0%                5 min after you're back\nSlack, default            2 h      5.0%                  5 min after you're back\nSlack, default            24 h     0.4%                  5 min after you're back\nSlack, Delayed Events on  5 min    100.0%                5 min after you're back\nSlack, Delayed Events on  2 h      100.0%                1 h after you're back\nSlack, Delayed Events on  24 h     100.0%                1 h after you're back"
+      }
+     },
+     {
+      "p": "That assumes messages come in evenly and every attempt during the outage fails. [late-webhook-calculator.py](/notes/late-webhook-calculator.py) takes your own outage in minutes. Microsoft gives the same warning in words: up to 4 hours to resend once you're back."
+     }
+    ]
+   },
+   {
+    "id": "the-second-problem-answering-old-questions",
+    "h": "The second problem: answering old questions",
+    "blocks": [
+     {
+      "p": "Now everything lands at once, out of order, some of it twice. An agent has no idea that \"can you hold the blue one for me?\" is from Thursday. It'll happily say yes."
+     },
+     {
+      "p": "The rule I'd use: **one decision per conversation, based on the newest message and on when the customer wrote it.**"
+     },
+     {
+      "steps": [
+       "**Drop repeats by message ID.** Use the ID of the message itself, not of the delivery. A Slack message you fetch has a `ts` and no `event_id`, so if you dedupe on `event_id` you'll process it twice.",
+       "**Take the age from the sender's timestamp,** never from when it reached you. [WhatsApp's docs](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview) say the same about showing messages.",
+       "**Fresh: answer once.** Only the newest message gets a reply, but the older unanswered ones go along as context. \"hello??\" makes no sense without the question before it.",
+       "**Stale: ask first.** \"Sorry, we were offline. Do you still need this?\" No refunds, bookings or cancellations until they say yes.",
+       "**Too old, or a colleague already replied: a person decides.**"
+      ]
+     },
+     {
+      "p": "WhatsApp has a hard edge here. You can only write freely for [24 hours after the customer's last message](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages). After that it has to be an approved template. So a message can arrive on day three, perfectly intact, and your agent isn't allowed to answer it normally. Messenger's window is [24 hours for most messages](https://developers.facebook.com/documentation/business-messaging/messenger-platform/policy) too."
+     },
+     {
+      "p": "My starting limits, which are a choice and not a standard:"
+     },
+     {
+      "table": {
+       "caption": "Age limits in the script, change them to fit your customers",
+       "head": [
+        "Channel",
+        "Answer up to",
+        "Ask first up to",
+        "Then"
+       ],
+       "rows": [
+        [
+         "Email",
+         "1 day",
+         "7 days",
+         "person"
+        ],
+        [
+         "Messenger",
+         "30 minutes",
+         "23 h 50 min",
+         "person"
+        ],
+        [
+         "SMS",
+         "30 minutes",
+         "1 day",
+         "person"
+        ],
+        [
+         "WhatsApp",
+         "30 minutes",
+         "23 h 50 min",
+         "person"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "I put that into [stale-message-guard.py](/notes/stale-message-guard.py), standard library only, and sent it a made-up backlog on 127.0.0.1 with a fake clock:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 stale-message-guard.py",
+       "text": "10 deliveries, 2 duplicates, 6 conversations\n\nwho   channel   do         why                        newest message\nAsha  whatsapp  answer     fresh                      hello??\nBen   whatsapp  ask_first  stale                      Can you hold the blue one for me?\nChen  whatsapp  person     too old                    Please cancel tomorrow's visit\nDina  sms       person     older than the last reply  What time do you close?\nEli   email     answer     fresh                      Could you resend my invoice?\nFay   sms       person     no usable time             Is anyone there?\n\none reply per delivery: 10 replies\nwith the guard: 2 answered, 1 asked first, 3 for a person\n\n35 checks passed"
+      }
+     },
+     {
+      "p": "The checks cover each limit to the second, 20 copies arriving together, a restart halfway, and a broken database, where it answers 503 so the provider tries again. I also broke the script in 15 ways on purpose, and the run failed all 15 times."
+     },
+     {
+      "p": "My first version had a bug that fits the topic: it dropped connections when 20 messages arrived together, because Python's little web server only queues 5 by default. Check that number on yours."
+     },
+     {
+      "p": "It waits until a conversation has been quiet for 60 seconds. If an even older message shows up after the reply, it goes to a person. So does anything new in a chat a person still has open. It doesn't read the text, so an urgent message only stands out if your people look at their list."
+     }
+    ]
+   },
+   {
+    "id": "the-first-hour-after",
+    "h": "The first hour after",
+    "blocks": [
+     {
+      "steps": [
+       "**Turn on receiving, keep the agent quiet.** Save everything, answer 200 after saving, send nothing. Every minute you wait, more messages run out of retries.",
+       "**Write down when it started and ended,** in UTC. Every fetch needs it.",
+       "**Check what got switched off:** Messenger, Instagram, Shopify, Slack, Stripe. Then what expired: the Gmail watch and Microsoft Graph subscriptions. Fix these before you fetch, or you'll get a second gap.",
+       "**Fetch, shortest memory first.** Telegram keeps 24 hours, Mailgun's `store()` up to 3 days, Zendesk's list 7 days, Stripe 30. In busy Messenger chats only the last 20 messages can be read. Start a bit before the outage, the guard drops repeats.",
+       "**Let your team mark who they already answered.**",
+       "**Turn on the agent through the guard,** and give somebody the person list. Start with missed calls, because those people got an error message.",
+       "**Keep the guard on.** Late ones can come for hours, and on WhatsApp for days."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "set-this-up-before-the-next-one",
+    "h": "Set this up before the next one",
+    "blocks": [
+     {
+      "list": [
+       "**Split receiving from thinking.** A tiny service that only saves and answers 200 can stay up while the agent, the model or your last deploy is broken. Then most outages turn into a queue.",
+       "**Flip the two switches that are off by default:** Delayed Events in Slack, webhook redelivery in LINE.",
+       "**Give Twilio a fallback URL** somewhere else, for calls and for SMS. For calls, a recorded \"we'll call you back\" beats an error.",
+       "**Alert before the shortest cut-off.** For Messenger that's 1 hour. Check from outside, by sending a test message through and looking for it in the database.",
+       "**Compare every hour.** Fetch the last few hours from each channel that has an API and look for IDs you never saw. That also finds the 200-then-crash kind, which no retry fixes.",
+       "**Keep message IDs longer than the longest window:** more than 7 days for WhatsApp, and 30 if you replay Stripe events."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "No provider was tested. Docs can be out of date, and Meta's two pages can't both be right for the same account.",
+       "Shopify says it deletes the subscription after 8 failures in a row. It doesn't say if that's 8 tries of one message or 8 across all of them, so a busy shop might lose it sooner than 4 hours.",
+       "The channel can go down too. If the provider itself has an outage, none of these windows apply.",
+       "If a tool like a helpdesk or an automation platform sits between you and the channel, its retry rules count, not these.",
+       "The Zendesk row is for its webhooks in Admin Center. I couldn't read the retry rules for its separate Conversations API."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Are WhatsApp messages lost if my bot is offline?",
+    "a": "Not for up to 7 days, according to Meta's docs, if your server failed or was unreachable. If it answered 200 and lost the message afterwards, Meta has no API to fetch it again. And after 24 hours you can only reply with an approved template."
+   },
+   {
+    "q": "Do missed texts to a Twilio number come back?",
+    "a": "I found nothing in Twilio's docs that says they're delivered again later. By default there's one retry, only after a failed connection, and then your fallback URL. The texts are still in your message log, so list them by number and date."
+   },
+   {
+    "q": "Should the agent answer everything it missed?",
+    "a": "No. Answer the fresh ones once per conversation, ask first on the stale ones, and give the rest to a person."
+   }
+  ],
+  "sources": [
+   [
+    "Gmail API: push notifications",
+    "https://developers.google.com/workspace/gmail/api/guides/push"
+   ],
+   [
+    "Google Pub/Sub: subscription properties",
+    "https://docs.cloud.google.com/pubsub/docs/subscription-properties"
+   ],
+   [
+    "HubSpot: webhooks API guide",
+    "https://developers.hubspot.com/docs/api-reference/latest/webhooks/guide"
+   ],
+   [
+    "Intercom: webhook models and retries",
+    "https://developers.intercom.com/docs/references/webhooks/webhook-models"
+   ],
+   [
+    "Intercom: pauses and suspensions",
+    "https://developers.intercom.com/docs/webhooks/webhook-notifications"
+   ],
+   [
+    "LINE: receiving messages and redelivery",
+    "https://developers.line.biz/en/docs/messaging-api/receiving-messages/"
+   ],
+   [
+    "Mailgun: receiving messages over HTTP",
+    "https://documentation.mailgun.com/docs/mailgun/user-manual/receive-forward-store/receive-http"
+   ],
+   [
+    "Meta: Messenger Platform webhooks",
+    "https://developers.facebook.com/documentation/business-messaging/messenger-platform/webhooks"
+   ],
+   [
+    "Meta: Instagram Platform webhook setup",
+    "https://developers.facebook.com/documentation/instagram-platform/webhooks/setup"
+   ],
+   [
+    "Meta: WhatsApp webhooks",
+    "https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/overview"
+   ],
+   [
+    "Microsoft Graph: webhook delivery",
+    "https://learn.microsoft.com/en-us/graph/change-notifications-delivery-webhooks"
+   ],
+   [
+    "Microsoft Graph: subscription lifetimes",
+    "https://learn.microsoft.com/en-us/graph/api/resources/subscription?view=graph-rest-1.0"
+   ],
+   [
+    "Postmark: inbound webhook",
+    "https://postmarkapp.com/developer/webhooks/inbound-webhook"
+   ],
+   [
+    "SendGrid: inbound email",
+    "https://www.twilio.com/docs/sendgrid/for-developers/parsing-email/inbound-email"
+   ],
+   [
+    "Shopify: verify deliveries, retries",
+    "https://shopify.dev/docs/apps/build/webhooks/verify-deliveries"
+   ],
+   [
+    "Shopify: troubleshoot webhooks",
+    "https://shopify.dev/docs/apps/build/webhooks/troubleshoot"
+   ],
+   [
+    "Slack: Events API",
+    "https://docs.slack.dev/apis/events-api/"
+   ],
+   [
+    "Stripe: webhooks",
+    "https://docs.stripe.com/webhooks"
+   ],
+   [
+    "Telegram: Bot API",
+    "https://core.telegram.org/bots/api"
+   ],
+   [
+    "Twilio: webhook connection overrides",
+    "https://www.twilio.com/docs/usage/webhooks/webhooks-connection-overrides"
+   ],
+   [
+    "Twilio: fallback URLs",
+    "https://www.twilio.com/docs/usage/security/availability-reliability"
+   ],
+   [
+    "Vonage: inbound SMS",
+    "https://developer.vonage.com/en/messaging/sms/guides/inbound-sms"
+   ],
+   [
+    "Vonage: Reports API parameters",
+    "https://developer.vonage.com/en/reports/code-snippets/before-you-begin"
+   ],
+   [
+    "Zendesk: webhook retries and circuit breaker",
+    "https://developer.zendesk.com/documentation/webhooks/creating-and-monitoring-webhooks/"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "whatsapp-bot-wait-time-multiple-messages",
+   "bot-still-replies-after-human-takes-over-chat",
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to"
+  ]
+ },
+ {
+  "slug": "does-ai-agent-reply-count-as-first-response-time",
+  "name": "Does the AI reply count as first response",
+  "kind": "Rules",
+  "short": "What 14 help desks' own pages say about AI replies and first response time, plus one made-up log scored eight ways. The average went from 6 to 74 minutes.",
+  "metaTitle": "Does an AI Agent Reply Count as First Response Time?",
+  "metaDesc": "Some help desks count the AI agent's reply as first response, some don't, some depend on setup. What 14 help desks' docs say, a script and SLA wording.",
+  "h1": "Does the AI agent's reply count as our first response time?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 92,
+  "group": "Engineering",
+  "minutes": 13,
+  "answer": "It depends on your help desk, and sometimes on which report you open. BoldDesk, Intercom and Plain say an AI reply doesn't stop the first response clock. SleekFlow says it does. Zendesk says an AI reply on an email ticket can meet the SLA target. Gorgias has help pages saying both. So put your own rule in the agreement, and report the first answer from anyone next to the wait for a person.",
+  "sections": [
+   {
+    "id": "what-each-help-desk-says",
+    "h": "What each help desk says",
+    "blocks": [
+     {
+      "p": "\"Clock\" means first response time, or first reply time if that's the vendor's name for it. \"I found no statement\" means exactly that. It doesn't mean the AI reply is left out."
+     },
+     {
+      "table": {
+       "caption": "First response rules from official help pages, read on 26 December 2026, not tested in the products. Alphabetical order.",
+       "head": [
+        "Help desk",
+        "Does a bot reply stop the clock?",
+        "When does the clock start if a bot was first?",
+        "Where's the human-only number?"
+       ],
+       "rows": [
+        [
+         "BoldDesk, chat",
+         "No. \"[Any bot or AI agent replies are excluded](https://support.bolddesk.com/kb/article/21625) from FRT calculation\"",
+         "When the customer \"requests to speak with a human agent\", or an agent takes the chat over",
+         "First Response Time itself"
+        ],
+        [
+         "Freshdesk",
+         "Depends how it's sent. The Send Reply automation is \"[not counted toward First Response SLA](https://support.freshdesk.com/en/support/solutions/articles/37626)\". A reply through the API \"using an agent's API key\" counts. For an outside AI tool, the page says to post a public note through a webhook. I found no statement on its own Freddy AI Agent and the SLA",
+         "\"after a ticket is created\". I found no separate SLA rule for bot-first tickets",
+         "[Human First Response Time](https://support.freshdesk.com/en/support/solutions/articles/50000011780), \"from human assignment to the first human reply\""
+        ],
+        [
+         "Front",
+         "\"[Auto-replies do not count as a reply](https://help.front.com/en/articles/2308)\". I found no statement on Autopilot, its AI",
+         "From \"the first inbound message\". I found no separate rule",
+         "[First reply time (teammate)](https://help.front.com/en/articles/3763328) leaves out \"suggest or auto-replies\". It doesn't mention Autopilot. The [messages export](https://help.front.com/en/articles/2093) flags the first response and who gets credit, \"including AI agents when applicable\""
+        ],
+        [
+         "Gorgias",
+         "Two answers. Helpdesk metrics: \"[AI Agent's replies count as a first response](https://docs.gorgias.com/en-US/how-metrics-are-calculated-406747)\". Chat page: \"an AI Agent message [doesn't stop the clock](https://docs.gorgias.com/en-US/measure-channel-performance-chat-8778293)\"",
+         "For the handoff metric, \"from AI Agent's last message\"",
+         "\"Human response time after AI handoff\", or exclude AI Agent in the Agent filter"
+        ],
+        [
+         "Help Scout",
+         "I found no statement. It's the wait for \"[the first reply from your team](https://docs.helpscout.com/article/380-email)\"",
+         "I found no statement",
+         "I found no statement"
+        ],
+        [
+         "HubSpot",
+         "Depends on the field. First response date is the first one \"[sent by a bot or user](https://knowledge.hubspot.com/inbox/hubspots-conversations-properties)\". First response time runs to \"the first response after the conversation is assigned\" and doesn't say if a bot's counts. The [inbox SLA](https://knowledge.hubspot.com/inbox/set-slas-in-the-inbox) is the time \"it takes a user to send a first reply\" and doesn't mention bots",
+         "Agent first response time runs \"after assignment\"",
+         "First agent response date, Agent first response time"
+        ],
+        [
+         "Intercom",
+         "No. \"[Bot responses are not included](https://www.intercom.com/help/en/articles/3653556-responsiveness-report) in the 'First response time' metrics\"",
+         "Two versions. One runs from [the customer's first message](https://www.intercom.com/help/en/articles/8921906-reporting-faqs), the other takes out time in the bot inbox",
+         "First response time, \"Bot inbox time excluded\""
+        ],
+        [
+         "Microsoft Dynamics 365",
+         "The [current page](https://learn.microsoft.com/en-us/dynamics365/customer-service/develop/calculate-representative-metrics) times \"a service representative\" and doesn't say what an AI reply does",
+         "Current page: \"after the customer starts a conversation\". A [retired report](https://learn.microsoft.com/en-us/previous-versions/dynamics365/customer-service/implement/intraday-conversation-insights) used the bot's escalation time",
+         "Average first response time, if AI replies are left out. [Average conversation first wait time](https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-metrics-dimensions) runs from the AI's escalation, but stops when a person accepts the chat, not when they reply"
+        ],
+        [
+         "Plain",
+         "No. \"[The timer only stops when a human team member replies](https://help.plain.com/article/do-workflow-automated-replies-count-toward-the-first-response-ti-oduvh28p8lq9oia6c0kqeul0)\". But if the AI replies and sets the thread to Waiting for customer, [the timer is cancelled](https://help.plain.com/article/why-does-a-machine-user-snooze-cancel-the-frt-timer-kmm9qjt9ilucp9tykxtjrmnf)",
+         "SLA: the clock \"keeps running until a human replies\". Chart: threads the AI answered first \"[are left out entirely](https://help.plain.com/article/first-response-time)\"",
+         "The first response time SLA. The chart only covers threads a person answered first"
+        ],
+        [
+         "Pylon",
+         "You choose, on its Advanced and Enterprise plans. Settings decide \"[which replies count as a first response](https://docs.usepylon.com/pylon-docs/support-workflows/slas-and-timers): agent replies, trigger replies or human replies\". I take \"agent\" to mean the AI agent",
+         "Chats: the first qualifying customer message. You can restart it when a chat becomes a ticket. Tickets: when the issue is created or the SLA policy is applied",
+         "Count human replies only"
+        ],
+        [
+         "Salesforce",
+         "I found no statement. First response is [a milestone you set up](https://trailhead.salesforce.com/content/learn/projects/set-up-case-escalation-entitlements/create-entitlement-process)",
+         "I found no statement",
+         "I found no statement"
+        ],
+        [
+         "SleekFlow",
+         "Yes. Time runs to the first reply \"[regardless of whether the reply is sent by](https://help.sleekflow.io/en_US/analytics/conversation-analytics)\" a person, an AI agent or an automated flow. A note on the same page says \"Automated messages will not impact\" these metrics, so test your flow messages",
+         "It has already stopped. A later human reply \"does not affect first response time\"",
+         "Filter \"to include only selected human agents\""
+        ],
+        [
+         "Zendesk",
+         "Two clocks. SLA on email: \"[an AI agent public reply can fulfill](https://support.zendesk.com/hc/en-us/articles/11222974969882-Why-does-an-AI-agent-reply-on-an-email-ticket-fulfill-the-first-reply-time-SLA) the first reply time (FRT) SLA target\". Plain metric, in the messaging and live chat section: \"[most automated or bot-related actions](https://support.zendesk.com/hc/en-us/articles/4408821871642-Understanding-ticket-reply-time) in conversations aren't considered\". I found nothing on AI emails in the plain metric",
+         "\"ticket creation starts the first reply timer\"",
+         "For messaging, [Assignment to first reply](https://support.zendesk.com/hc/en-us/articles/4724624097818), from the last assignment"
+        ],
+        [
+         "Zoho Desk",
+         "It leaves out \"[automated acknowledgement emails](https://help.zoho.com/portal/en/kb/desk/reports-and-dashboards/response-and-resolution-times/articles/response-time-cases-example-and-important-notes)\". The SLA FAQ says \"Any response sent after the SLA is triggered\" is the first response. Neither page mentions AI replies",
+         "In messaging channels, SLA timers start when \"[a bot or automation rule creates a ticket](https://help.zoho.com/portal/en/kb/desk/faqs/automation/articles/faqs-sla-service-level-agreement)\" and assigns it",
+         "First Agent Response Time runs from assignment. It doesn't say if AI is excluded"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Four rows deserve a second look:"
+     },
+     {
+      "list": [
+       "**Zendesk** has two numbers with nearly the same name. Its docs say [not to confuse them](https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies). The SLA one can show 0 minutes because the AI answered an email. It also says [SLAs don't apply](https://support.zendesk.com/hc/en-us/articles/5600997516058-About-SLA-policies-and-how-they-work) to \"AI agent tickets\", meaning chats and calls the AI handled alone.",
+       "**Freshdesk** cares about the wiring. The same AI text can stop the clock or not, depending on whether it goes out through an automation rule or an agent's API key.",
+       "**Plain** has an SLA and a chart that treat the same ticket differently. The AI answers, then a person does: the SLA waits for the person, the chart drops the ticket.",
+       "**Gorgias** contradicts itself. The page that counts AI replies was updated 9 days before I read it, the chat page 2 months before. The newer one may be right, but check your own chart."
+      ]
+     },
+     {
+      "p": "For Salesforce, a help page called \"Set Up Agentic Milestones for Cases (Beta)\" exists, but only its title loaded for me. Read it if you're on Salesforce."
+     }
+    ]
+   },
+   {
+    "id": "one-log-eight-numbers",
+    "h": "One log, eight numbers",
+    "blocks": [
+     {
+      "p": "I made up 1,000 tickets and scored them with each kind of rule from the table. Nothing changes between the rows except the definition."
+     },
+     {
+      "table": {
+       "caption": "Same 1,000 made-up tickets under eight definitions. Calendar time, no business hours.",
+       "head": [
+        "Clock stops at, and starts from",
+        "Close to",
+        "Tickets",
+        "Average",
+        "Median",
+        "Within 60 min"
+       ],
+       "rows": [
+        [
+         "1. Any message, even automatic",
+         "SleekFlow",
+         "1,000",
+         "6.4 min",
+         "13 s",
+         "96.4%"
+        ],
+        [
+         "2. AI or human",
+         "Gorgias helpdesk metrics, HubSpot First response date",
+         "1,000",
+         "8.6 min",
+         "14 s",
+         "95.3%"
+        ],
+        [
+         "3. AI only",
+         "Gorgias [AI Agent metrics](https://docs.gorgias.com/en-US/how-metrics-are-calculated-ai-and-automation-5666070)",
+         "870",
+         "13 s",
+         "13 s",
+         "100.0%"
+        ],
+        [
+         "4. Human, from first message",
+         "Plain's SLA, Intercom with bot time",
+         "360",
+         "74.4 min",
+         "47.6 min",
+         "60.8%"
+        ],
+        [
+         "5. Human, from handoff",
+         "BoldDesk, Intercom without bot time",
+         "360",
+         "68.6 min",
+         "41.6 min",
+         "65.8%"
+        ],
+        [
+         "6. Human, from the AI's last message",
+         "Gorgias after handoff",
+         "230",
+         "70.5 min",
+         "40.6 min",
+         "67.0%"
+        ],
+        [
+         "7. Human, tickets the AI never touched",
+         "Plain's chart, Gorgias human median for its AI comparison",
+         "130",
+         "65.1 min",
+         "41.6 min",
+         "63.8%"
+        ],
+        [
+         "8. Human, from last assignment",
+         "Zendesk Assignment to first reply",
+         "360",
+         "44.6 min",
+         "25.2 min",
+         "78.3%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The average goes from 6.4 to 74.4 minutes. The median goes from 13 seconds to 47.6 minutes. With a one-hour target you're at 95% or 61%, and no customer waited a second more or less."
+     },
+     {
+      "p": "\"Close to\" is my reading of the docs. No vendor's code ran here. In rule 5, tickets that went straight to a person start at the first message."
+     },
+     {
+      "p": "Rules 4 to 8 also hide something. 20 tickets were handed over and nobody has replied yet. They have no response time, so they're not in the average. Count them as misses and rule 5 drops from 65.8% to 62.4%."
+     },
+     {
+      "h3": "What's in the log"
+     },
+     {
+      "list": [
+       "620 tickets the AI answers alone, 230 it answers and hands to a person who replies, 20 it hands over with no reply yet, 130 that go straight to a person. 31 of those last ones get an automatic \"we got your email\" first.",
+       "The AI answers in 5 to 20 seconds. I set the time with the AI before a handoff to a median of 6 minutes, and this log came out at about 5.",
+       "I set a person's wait to a median of 45 minutes from the moment one is needed. This log came out at 41.6. It's the same spread for every ticket, so the team is equally fast everywhere.",
+       "Arrivals are random over one week. The random seed is fixed, so you get the same file."
+      ]
+     },
+     {
+      "h3": "What depends on my mix"
+     },
+     {
+      "p": "Almost all of the sizes. The human waits are my guess, so don't quote 74 minutes as a benchmark. I ran 200 other random seeds with the same settings: rule 2 averaged 7.5 to 15.0 minutes and rule 4 averaged 69.5 to 100.2. The gap was at least 6 times in all of them."
+     },
+     {
+      "p": "The share of tickets the AI answers first matters most. Here each ticket keeps its human wait, and only that share changes:"
+     },
+     {
+      "table": {
+       "caption": "Average / median for the same made-up tickets as the AI answers more of them first.",
+       "head": [
+        "AI answers first on",
+        "AI or human",
+        "Human, from first message",
+        "Human, from handoff"
+       ],
+       "rows": [
+        [
+         "0%",
+         "70.2 min / 43.1 min",
+         "70.2 min / 43.1 min",
+         "70.2 min / 43.1 min"
+        ],
+        [
+         "25%",
+         "52.4 min / 27.8 min",
+         "71.1 min / 45.5 min",
+         "70.1 min / 44.7 min"
+        ],
+        [
+         "45%",
+         "35.7 min / 10.5 min",
+         "69.8 min / 44.8 min",
+         "68.1 min / 43.0 min"
+        ],
+        [
+         "55%",
+         "29.4 min / 19 s",
+         "69.1 min / 45.0 min",
+         "66.8 min / 41.9 min"
+        ],
+        [
+         "87%",
+         "8.6 min / 14 s",
+         "74.4 min / 47.6 min",
+         "68.6 min / 41.6 min"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Two things here don't need my numbers. Once the AI answers first on more than half of your tickets, the median is just the AI's speed. And the \"AI or human\" average is roughly the share the AI didn't answer times your human wait: 13% of 65 minutes is about 8.5."
+     },
+     {
+      "p": "In real life the human columns will move too. If the AI takes the easy questions, people keep the slow ones. If it takes enough of them, the queue gets shorter. My log has neither effect."
+     }
+    ]
+   },
+   {
+    "id": "the-two-numbers-to-report",
+    "h": "The two numbers to report",
+    "blocks": [
+     {
+      "steps": [
+       "**First answer, from anyone.** Customer's first message to the first real reply, AI or human. Automatic acknowledgements don't count. This tells you if the AI is up and answering.",
+       "**Wait for a person.** From the moment a person is needed to the first human reply. This is your team's number."
+      ]
+     },
+     {
+      "p": "Put the ticket count beside each one, and the number still waiting beside the second. When the AI does more, the first number drops and the second should stay honest."
+     },
+     {
+      "p": "Start the second clock when the customer first asks for a person, even if the AI keeps talking. If you start it when the AI finally lets go, an AI that stalls people for 40 minutes looks great."
+     },
+     {
+      "p": "If you compare with last year, use rule 4 for both periods. Before launch, all three columns in the table above are the same number."
+     }
+    ]
+   },
+   {
+    "id": "what-to-write-in-the-agreement",
+    "h": "What to write in the agreement",
+    "blocks": [
+     {
+      "p": "This is an engineer's draft, not legal advice. Have a lawyer read it, and change the numbers in brackets."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "response-time-clause.txt",
+       "text": "RESPONSE TIMES\n\nFirst answer. Time from the customer's first message to the first reply that\naddresses the request, sent by the AI agent or by a person. Automatic\nacknowledgements, greetings and queue updates don't count.\nTarget: [95]% within [1] minute.\n\nHuman response. Time from the handoff point to the first reply written or\napproved by a person. Messages from the AI agent never stop this clock.\nTarget: [90]% within [60] minutes, during [support hours].\n\nHandoff point. The earliest of: the customer asks for a person, the AI agent\npasses the conversation on, or a person takes it over. If the AI agent never\nreplied, it's the customer's first message.\n\nNo reply yet. A conversation past its target with no reply is a miss. It's\ncounted in the period when the target passed.\n\nReporting. Each month: both percentages, the median and the number of\nconversations behind each, and how many are still waiting for a person.\nAverages can be shown but aren't targets.\n\nSource. The report or field used for each number is [name], with settings\n[list]. If the help desk or either party changes a definition or setting,\nwe report one month under both versions before the new one applies."
+      }
+     },
+     {
+      "p": "\"Written or approved by a person\" is there because plenty of teams send AI drafts after a human check. Decide if that counts before someone argues about it."
+     },
+     {
+      "p": "If you already signed something that only says \"first response\", check which rule the dashboard used on the day you signed. Then agree in writing on what the AI does to it."
+     }
+    ]
+   },
+   {
+    "id": "run-it-on-your-own-tickets",
+    "h": "Run it on your own tickets",
+    "blocks": [
+     {
+      "p": "[first-reply-clock.py](/notes/first-reply-clock.py) is one file, Python 3.9+, nothing to install. The [sample log](/notes/first-reply-clock-log.csv) is the one from the table."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "",
+       "text": "python3 first-reply-clock.py first-reply-clock-log.csv\npython3 first-reply-clock.py your-log.csv --target 30\npython3 first-reply-clock.py --mix"
+      }
+     },
+     {
+      "p": "Your export needs one row per message, plus a row when someone asked for a person:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "your-log.csv",
+       "text": "ticket_id,time,sender\nA1,2026-11-02T10:00:00,customer\nA1,2026-11-02T10:00:12,ai\nA1,2026-11-02T10:06:00,handoff\nA1,2026-11-02T10:41:00,human"
+      }
+     },
+     {
+      "p": "`sender` is customer, ai, auto or human. `handoff` and `assigned` are events. Mark an AI greeting as `auto`, because the script can't tell it from an answer. Without handoff rows, rule 5 skips those tickets and tells you how many. It doesn't know your business hours, so a weekend counts as waiting. The line that counts unanswered tickets as misses includes ones still inside the target. Files over 100 MB or a million rows are refused."
+     },
+     {
+      "p": "Then test the real thing: send one ticket, let the AI answer, wait ten minutes, reply as a person, and see which number your dashboard shows."
+     }
+    ]
+   },
+   {
+    "id": "who-already-did-part-of-this",
+    "h": "Who already did part of this",
+    "blocks": [
+     {
+      "p": "[Digital Applied](https://www.digitalapplied.com/blog/when-an-ai-agent-owns-first-response) (August 2026) is the best comparison I found. It covers five platforms, explains why an instant reply makes this metric useless as a headline, and suggests a time-to-human metric measured from the start of the conversation. Read it for the argument."
+     },
+     {
+      "p": "It says the pages it checked for Zendesk, HubSpot, Zoho and Salesforce mostly don't settle bot replies. Three official pages now add to that. Zendesk answers it for AI replies on email. HubSpot has separate dates for the first bot, first agent and first \"bot or user\" response. Zoho leaves out acknowledgement emails. Those pages may have changed since August."
+     },
+     {
+      "p": "[My AskAI](https://myaskai.com/blog/what-is-time-to-first-response) also suggests tracking the first human response on escalated tickets."
+     },
+     {
+      "p": "\"First response\" isn't the only word that moves like this. I did the same exercise for [what counts as resolved](/notes/what-counts-as-resolved-ai-agent-same-logs)."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does an automatic \"we got your email\" count as a first response?",
+    "a": "Usually not, going by the docs I read. Front, Plain and Zoho Desk leave automatic replies or acknowledgements out. SleekFlow's page says two things about automated flow messages. In Zendesk, a trigger that sends a public autoreply [does meet the SLA target](https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies). That needs its Copilot add-on."
+   },
+   {
+    "q": "Why did our first response time drop to seconds after launching an AI agent?",
+    "a": "Your report probably counts the AI's reply. Once the AI answers first on more than half of your tickets, the median becomes the AI's own speed. Check the wait from handoff to the first human reply to see if your team got faster."
+   },
+   {
+    "q": "Should the AI's reply count towards our SLA?",
+    "a": "It can, if both sides agree and it has its own line. A useful AI answer is a real answer for the customer. It shouldn't hide how long people wait for a person, so give that a separate target."
+   }
+  ],
+  "sources": [
+   [
+    "BoldDesk: first response time for chat",
+    "https://support.bolddesk.com/kb/article/21625"
+   ],
+   [
+    "Freshdesk: SLA policies (modified 20 August 2026)",
+    "https://support.freshdesk.com/en/support/solutions/articles/37626"
+   ],
+   [
+    "Freshdesk: AI and human agent report (modified 1 December 2025)",
+    "https://support.freshdesk.com/en/support/solutions/articles/50000011780"
+   ],
+   [
+    "Front: first reply time",
+    "https://help.front.com/en/articles/2308"
+   ],
+   [
+    "Front: first reply time, teammate (15 May 2026)",
+    "https://help.front.com/en/articles/3763328"
+   ],
+   [
+    "Front: analytics messages export",
+    "https://help.front.com/en/articles/2093"
+   ],
+   [
+    "Gorgias: helpdesk performance metrics",
+    "https://docs.gorgias.com/en-US/how-metrics-are-calculated-406747"
+   ],
+   [
+    "Gorgias: chat performance",
+    "https://docs.gorgias.com/en-US/measure-channel-performance-chat-8778293"
+   ],
+   [
+    "Gorgias: AI and automation metrics",
+    "https://docs.gorgias.com/en-US/how-metrics-are-calculated-ai-and-automation-5666070"
+   ],
+   [
+    "Help Scout: email report",
+    "https://docs.helpscout.com/article/380-email"
+   ],
+   [
+    "HubSpot: conversations properties (11 February 2025)",
+    "https://knowledge.hubspot.com/inbox/hubspots-conversations-properties"
+   ],
+   [
+    "HubSpot: SLAs in the inbox (10 September 2026)",
+    "https://knowledge.hubspot.com/inbox/set-slas-in-the-inbox"
+   ],
+   [
+    "Intercom: responsiveness report",
+    "https://www.intercom.com/help/en/articles/3653556-responsiveness-report"
+   ],
+   [
+    "Intercom: reporting FAQs",
+    "https://www.intercom.com/help/en/articles/8921906-reporting-faqs"
+   ],
+   [
+    "Intercom: reporting metrics and attributes",
+    "https://www.intercom.com/help/en/articles/7022438-reporting-metrics-attributes"
+   ],
+   [
+    "Microsoft: service representative metrics",
+    "https://learn.microsoft.com/en-us/dynamics365/customer-service/develop/calculate-representative-metrics"
+   ],
+   [
+    "Microsoft: omnichannel metrics",
+    "https://learn.microsoft.com/en-us/dynamics365/customer-service/use/oc-metrics-dimensions"
+   ],
+   [
+    "Microsoft: retired intraday conversation report",
+    "https://learn.microsoft.com/en-us/previous-versions/dynamics365/customer-service/implement/intraday-conversation-insights"
+   ],
+   [
+    "Plain: automated replies and first response time (24 December 2026)",
+    "https://help.plain.com/article/do-workflow-automated-replies-count-toward-the-first-response-ti-oduvh28p8lq9oia6c0kqeul0"
+   ],
+   [
+    "Plain: first response time chart",
+    "https://help.plain.com/article/first-response-time"
+   ],
+   [
+    "Plain: AI status change cancels the timer (24 December 2026)",
+    "https://help.plain.com/article/why-does-a-machine-user-snooze-cancel-the-frt-timer-kmm9qjt9ilucp9tykxtjrmnf"
+   ],
+   [
+    "Pylon: SLAs and timers",
+    "https://docs.usepylon.com/pylon-docs/support-workflows/slas-and-timers"
+   ],
+   [
+    "Salesforce Trailhead: create an entitlement process",
+    "https://trailhead.salesforce.com/content/learn/projects/set-up-case-escalation-entitlements/create-entitlement-process"
+   ],
+   [
+    "SleekFlow: conversation analytics (6 October 2026)",
+    "https://help.sleekflow.io/en_US/analytics/conversation-analytics"
+   ],
+   [
+    "Zendesk: why an AI agent reply on email meets the SLA",
+    "https://support.zendesk.com/hc/en-us/articles/11222974969882-Why-does-an-AI-agent-reply-on-an-email-ticket-fulfill-the-first-reply-time-SLA"
+   ],
+   [
+    "Zendesk: understanding ticket reply time",
+    "https://support.zendesk.com/hc/en-us/articles/4408821871642-Understanding-ticket-reply-time"
+   ],
+   [
+    "Zendesk: defining SLA policies",
+    "https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies"
+   ],
+   [
+    "Zendesk: about SLA policies",
+    "https://support.zendesk.com/hc/en-us/articles/5600997516058-About-SLA-policies-and-how-they-work"
+   ],
+   [
+    "Zendesk: messaging metrics",
+    "https://support.zendesk.com/hc/en-us/articles/4724624097818"
+   ],
+   [
+    "Zoho Desk: response time cases and notes",
+    "https://help.zoho.com/portal/en/kb/desk/reports-and-dashboards/response-and-resolution-times/articles/response-time-cases-example-and-important-notes"
+   ],
+   [
+    "Zoho Desk: SLA FAQs",
+    "https://help.zoho.com/portal/en/kb/desk/faqs/automation/articles/faqs-sla-service-level-agreement"
+   ],
+   [
+    "Digital Applied: when an AI agent owns first response (17 August 2026)",
+    "https://www.digitalapplied.com/blog/when-an-ai-agent-owns-first-response"
+   ],
+   [
+    "My AskAI: what is time to first response",
+    "https://myaskai.com/blog/what-is-time-to-first-response"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "what-counts-as-resolved-ai-agent-same-logs",
+   "bot-still-replies-after-human-takes-over-chat",
+   "ai-agent-acceptance-criteria-pass-mark-contract"
+  ]
+ },
+ {
+  "slug": "ai-email-agent-fake-sender-pretending-to-be-customer",
+  "name": "Fake senders and AI email agents",
+  "kind": "Experiment",
+  "short": "What seven inbound email routes tell your agent about the sender, which of 25 made-up emails fool a plain From match, and which actions need more than a match.",
+  "metaTitle": "Can Someone Fool Your AI Email Agent With a Fake Sender?",
+  "metaDesc": "I ran 25 made-up emails past a plain From match and a DMARC check. What got in, what your inbound email service tells you, and what needs a second check.",
+  "h1": "Can someone fool our AI email agent by pretending to be a customer?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 93,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "Yes, if the agent finds the account by matching the From address. In my test that match accepted 9 of 14 made-up emails the customer never sent. A stricter check, built on a DMARC pass from your own mail server, cut it to 3. It also held back 4 real emails the plain match let through. DMARC proves the domain and never the person, so a hijacked mailbox still passes. Anything that changes an account needs a second check.",
+  "sections": [
+   {
+    "id": "what-your-agent-is-told-about-the-sender",
+    "h": "What your agent is told about the sender",
+    "blocks": [
+     {
+      "p": "There are three checks. **SPF** asks if the sending server is allowed to send for a domain, which may not be the one in From. **DKIM** checks a signature, also possibly from another domain. **DMARC** passes when at least one of them passes for a domain that matches the one in From. That makes DMARC the one you want, and it's the one that's often missing."
+     },
+     {
+      "table": {
+       "caption": "What each route hands you. From the official pages, read on 26 December 2026, not tested on live accounts. Alphabetical.",
+       "head": [
+        "Route",
+        "Where to look",
+        "What the values mean",
+        "What's missing"
+       ],
+       "rows": [
+        [
+         "Amazon SES",
+         "[`spfVerdict`, `dkimVerdict`, `dmarcVerdict`](https://docs.aws.amazon.com/ses/latest/dg/receiving-email-notifications-contents.html)",
+         "`PASS`, `FAIL`, `GRAY`, `PROCESSING_FAILED`. For DMARC, `GRAY` means it wasn't evaluated",
+         "I found no statement on that page about emails with two From headers"
+        ],
+        [
+         "Gmail API",
+         "[`payload.headers` or `raw`](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages). Google's help pages point to the [`Authentication-Results`](https://knowledge.workspace.google.com/admin/security/troubleshoot-dkim-issues) header",
+         "Text you parse yourself",
+         "The message reference has no separate SPF, DKIM or DMARC field"
+        ],
+        [
+         "Mailgun",
+         "[`X-Mailgun-Spf`, `X-Mailgun-Dkim-Check-Result`](https://documentation.mailgun.com/docs/mailgun/user-manual/receive-forward-store/spam-filter). Since May 2026 [results are in URL posts too](https://www.mailgun.com/releases/authentication-results-in-inbound-route-url-posts/)",
+         "SPF: `Pass`, `Neutral`, `Fail`, `SoftFail`. DKIM: `Pass`, `Fail`",
+         "The two headers belong to a spam filter that's off by default. The May note mentions DMARC but names no field"
+        ],
+        [
+         "Microsoft Graph",
+         "[`internetMessageHeaders`](https://learn.microsoft.com/en-us/graph/api/resources/message?view=graph-rest-1.0), only if you ask with `$select`",
+         "[`dmarc=pass`, `fail`, `bestguesspass`, `none`](https://learn.microsoft.com/en-us/defender-office-365/message-headers-eop-mdo), plus Microsoft's own `compauth`",
+         "The [sample headers](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about) don't start with a server name, so you can't tell by name who wrote them"
+        ],
+        [
+         "Postmark",
+         "[`Received-SPF` and `X-Spam-Tests`](https://postmarkapp.com/developer/user-guide/inbound/parse-an-email) in `Headers`",
+         "SPF: `pass`, `neutral`, `softfail`, `fail`. [`DKIM_VALID_AU`](https://spamassassin.apache.org/old/tests_3_3_x.html) means a valid signature from the From domain",
+         "I found no statement about DMARC on the [two](https://postmarkapp.com/developer/webhooks/inbound-webhook) inbound pages I read. The spam headers can be absent"
+        ],
+        [
+         "SendGrid",
+         "[`SPF` and `dkim`](https://www.twilio.com/docs/sendgrid/for-developers/parsing-email/setting-up-the-inbound-parse-webhook)",
+         "The samples show `pass` and `{@sendgrid.com : pass}`",
+         "I found no statement about DMARC on that page. You'd have to compare the domains yourself"
+        ],
+        [
+         "Zendesk",
+         "[Comment `metadata`](https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_comments/): `flags` and `trusted`",
+         "Flag 14: might not have been sent by the user. Flag 21: From and Reply-To don't match",
+         "No separate SPF, DKIM or DMARC values there. The [default profile](https://support.zendesk.com/hc/en-us/articles/4408821985818-Understanding-and-configuring-incoming-email-authentication-SPF-DKIM-DMARC-and-ARC), Minimal, doesn't list a DMARC failure as a reason to flag or suspend"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Two traps in there:"
+     },
+     {
+      "list": [
+       "**\"Not failed\" is different from \"passed\".** Amazon's own [sample notification](https://docs.aws.amazon.com/ses/latest/dg/receiving-email-notifications-examples.html) has SPF `PASS`, DKIM `PASS` and DMARC `GRAY`. Code that only blocks `FAIL` lets it through.",
+       "**A results header is just text.** Anyone can write one into their own email. The [standard](https://www.rfc-editor.org/rfc/rfc8601.html#section-5) says your mail server must delete incoming ones that claim to be its own. Ask your provider if it does."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "25-emails-four-ways-to-decide",
+    "h": "25 emails, four ways to decide",
+    "blocks": [
+     {
+      "p": "I made up 25 raw emails on example domains, 11 really from the customer and 14 not. The results inside them are made up too. No mail was sent and no mail server was involved. This tests the decision, not anyone's product."
+     },
+     {
+      "table": {
+       "caption": "How many of the 25 made-up emails each rule accepted as the customer. Python 3.15.2.",
+       "head": [
+        "Rule",
+        "Really the customer (11)",
+        "Not the customer (14)"
+       ],
+       "rows": [
+        [
+         "Customer's address anywhere in the From header",
+         "8",
+         "12"
+        ],
+        [
+         "Plain match on the From address",
+         "8",
+         "9"
+        ],
+        [
+         "Plain match, plus `dmarc=pass` in any results header",
+         "4",
+         "7"
+        ],
+        [
+         "My stricter check",
+         "4",
+         "3"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Look at row three. Bolting on a DMARC check carelessly costs you the same real customers and still lets in 7. The stricter check wants exactly one readable From address, a pass from the server name you configured, for that same domain, and no `Auto-Submitted` header marking an automatic reply."
+     },
+     {
+      "table": {
+       "caption": "The 14 emails the customer didn't send. Made-up data.",
+       "head": [
+        "Email",
+        "Plain match",
+        "Stricter check"
+       ],
+       "rows": [
+        [
+         "Customer's address in From, checks failed",
+         "**accepts**",
+         "stops"
+        ],
+        [
+         "Same, with a Reply-To somewhere else",
+         "**accepts**",
+         "stops"
+        ],
+        [
+         "Customer's address as the display name",
+         "not a customer",
+         "not a customer"
+        ],
+        [
+         "Lookalike domain",
+         "not a customer",
+         "not a customer"
+        ],
+        [
+         "Two From headers, customer first",
+         "**accepts**",
+         "stops"
+        ],
+        [
+         "Two From headers, customer second",
+         "not a customer",
+         "stops"
+        ],
+        [
+         "Two addresses in one From header",
+         "not a customer",
+         "stops"
+        ],
+        [
+         "Customer's address inside a comment",
+         "not a customer",
+         "stops"
+        ],
+        [
+         "Results header from another server name",
+         "**accepts**",
+         "stops"
+        ],
+        [
+         "Results header using your server's name, below the real one",
+         "**accepts**",
+         "stops"
+        ],
+        [
+         "Results header using your server's name, no real one",
+         "**accepts**",
+         "**accepts**"
+        ],
+        [
+         "Out-of-office reply from the customer's mailbox",
+         "**accepts**",
+         "stops"
+        ],
+        [
+         "Colleague on the same domain using their address",
+         "**accepts**",
+         "**accepts**"
+        ],
+        [
+         "Someone else inside the customer's mailbox",
+         "**accepts**",
+         "**accepts**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The first accept in the last column is a hole in my checker. If your server doesn't delete forged headers and doesn't add its own, a header can't save you. A verdict delivered as its own field, like Amazon's, avoids that, if you've checked the notification really came from them."
+     },
+     {
+      "p": "The other two can't be fixed by reading headers. [DMARC's own spec](https://www.rfc-editor.org/rfc/rfc9989.html#section-2.4) lists \"authentication of entities other than domains\" as out of scope. It proves the mail came from riverside.example. It can't tell Maya from Tom at the next desk, or from whoever has Maya's password."
+     },
+     {
+      "p": "A few of these need explaining:"
+     },
+     {
+      "list": [
+       "**Two From headers.** Python's email reader hands you the first one. Other code may take the last. If the check looked at one and the lookup used the other, you've verified the wrong person. Intigriti describes this one too. The DMARC spec says to [treat such mail as a possible threat](https://www.rfc-editor.org/rfc/rfc9989.html#section-11.5).",
+       "**Your Python version matters.** On 3.9.6, 3.11.15, 3.13.13 and 3.15.2 I got the same counts. On 3.12.3 the plain match also accepted two addresses in one header, so 10 of 14, and row three went to 8. The docs say [`parseaddr` became strict](https://docs.python.org/3/library/email.utils.html) in 3.13. Later patch releases of older versions got it too, [3.12.6](https://docs.python.org/3.12/library/email.utils.html) for example. The 3.9.6 and 3.11.15 I ran both have it.",
+       "**Out-of-office replies** are real mail from the real mailbox, so they can pass DMARC. Intigriti shows an attacker triggering one with an instruction in the subject line. Don't act on them. They should carry an [`Auto-Submitted`](https://www.rfc-editor.org/rfc/rfc3834.html#section-5) header, and my checker misses any that don't."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "the-real-customers-it-stops",
+    "h": "The real customers it stops",
+    "blocks": [
+     {
+      "table": {
+       "caption": "The 11 emails that really came from the customer. Made-up data.",
+       "head": [
+        "Email",
+        "Plain match",
+        "Stricter check"
+       ],
+       "rows": [
+        [
+         "Normal email",
+         "accepts",
+         "accepts"
+        ],
+        [
+         "Address in capitals",
+         "accepts",
+         "accepts"
+        ],
+        [
+         "Reply-To is their other address",
+         "accepts",
+         "accepts"
+        ],
+        [
+         "Forwarded automatically, SPF broken, DKIM intact",
+         "accepts",
+         "accepts"
+        ],
+        [
+         "Forwarded automatically, SPF broken, no DKIM",
+         "accepts",
+         "**stops**"
+        ],
+        [
+         "Through a mailing list that edits the message",
+         "accepts",
+         "**stops**"
+        ],
+        [
+         "Domain has no DMARC record",
+         "accepts",
+         "**stops**"
+        ],
+        [
+         "DNS error during the check",
+         "accepts",
+         "**stops**"
+        ],
+        [
+         "Through a list that puts its own address in From",
+         "not a customer",
+         "not a customer"
+        ],
+        [
+         "Forwarded by hand by a colleague",
+         "not a customer",
+         "not a customer"
+        ],
+        [
+         "Plus address, like maya+shop@",
+         "not a customer",
+         "not a customer"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Forwarding is the classic. The forwarding server isn't on the customer's SPF list, so [SPF breaks](https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about). If a DKIM signature survives, DMARC still passes. If there wasn't one, a perfectly honest customer looks like a fake."
+     },
+     {
+      "p": "So a failed check should never mean \"fraud\" or silence. It means ask for one more thing. I also wouldn't strip the `+shop` part to force a match, because not every mail system treats it as the same mailbox. Let the customer add the address."
+     },
+     {
+      "p": "Don't copy my 4 of 11 as a rate. I picked awkward cases on purpose. Run the check in log-only mode on your own inbox for a week and count."
+     }
+    ]
+   },
+   {
+    "id": "what-each-action-needs",
+    "h": "What each action needs",
+    "blocks": [
+     {
+      "p": "This table is my judgement, not a standard. Shift rows for your business."
+     },
+     {
+      "table": {
+       "caption": "What to require before the agent acts.",
+       "head": [
+        "The email asks for",
+        "Sender match with DMARC pass",
+        "Second check",
+        "Person"
+       ],
+       "rows": [
+        [
+         "Opening hours, policy, how-to",
+         "not even needed",
+         "no",
+         "no"
+        ],
+        [
+         "\"Where's my order?\", status only",
+         "enough",
+         "no",
+         "no"
+        ],
+        [
+         "Log a request or open a ticket",
+         "enough",
+         "no",
+         "no"
+        ],
+        [
+         "Invoice, full address, order history",
+         "not enough",
+         "**yes**",
+         "no"
+        ],
+        [
+         "Cancel an order, change the delivery address",
+         "not enough",
+         "**yes**",
+         "if it has shipped"
+        ],
+        [
+         "Change the login email, phone or password",
+         "not enough",
+         "**yes**",
+         "**yes**"
+        ],
+        [
+         "New bank details, refund to a new card",
+         "not enough",
+         "**yes**",
+         "**yes**"
+        ],
+        [
+         "Delete the account or export all data",
+         "not enough",
+         "**yes**",
+         "**yes**"
+        ],
+        [
+         "\"I've lost access to everything\"",
+         "not enough",
+         "they can't",
+         "**yes**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "**The second check has to live outside the mailbox.** Signing in to their account works, unless the password can be reset from that same mailbox. So does a code to the phone number on file. A code sent to the same email stops a faked sender, because the code lands with the real customer. It does nothing about a hijacked mailbox. NIST's rule for login systems is blunt: \"[Email SHALL NOT be used for out-of-band authentication](https://pages.nist.gov/800-63-4/sp800-63b.html)\"."
+     },
+     {
+      "p": "Four rules that go with it:"
+     },
+     {
+      "steps": [
+       "**Reply only to the address on file.** Ignore Reply-To and drop everyone in CC. Intigriti shows a CC being used to get a copy of the answer.",
+       "**Keep the decision out of the prompt.** Run the check in code, then give the model only the tools that result allows. The email text shouldn't be able to argue with it.",
+       "**Say the same thing for every failure.** \"Please sign in to continue\" works for a stranger, a forwarder and a fake, and doesn't reveal who's a customer.",
+       "**Check every email in a thread.** One good message doesn't vouch for the next."
+      ]
+     },
+     {
+      "p": "Finding the right record is a separate problem from proving who's asking. I covered [the lookup side for phone calls](/notes/ai-phone-agent-last-four-digits-identify-caller) and [how agents show the wrong customer's data](/notes/ai-agent-shows-wrong-customer-data) before. If you want no replies going out unseen, there's [a draft-only setup](/notes/ai-agent-draft-emails-but-not-send-permissions)."
+     }
+    ]
+   },
+   {
+    "id": "run-it-on-your-own-mail",
+    "h": "Run it on your own mail",
+    "blocks": [
+     {
+      "p": "[email_sender_check.py](/notes/email_sender_check.py) has the checker and all 25 emails in one file. Python 3.9 or newer, nothing to install, no network calls. `--demo` prints every row above."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "one made-up email: right server name, wrong server name, and a verdict field",
+       "text": "$ python3 email_sender_check.py mail.eml --customers customers.txt --server mx.shop.example\n{\"answer\": \"matched\", \"why\": \"DMARC passed for the From domain\", \"address\": \"maya@riverside.example\"}\n\n$ python3 email_sender_check.py mail.eml --customers customers.txt --server mx.google.com\n{\"answer\": \"second_check\", \"why\": \"DMARC result: missing\", \"address\": \"maya@riverside.example\"}\n\n$ python3 email_sender_check.py mail.eml --customers customers.txt --dmarc-verdict GRAY\n{\"answer\": \"second_check\", \"why\": \"DMARC result: gray\", \"address\": \"maya@riverside.example\"}"
+      }
+     },
+     {
+      "list": [
+       "`--server` is the first word of the `Authentication-Results` header your own mail server adds. Open a real email you received and copy it.",
+       "`--dmarc-verdict` is for services like Amazon SES that give the result as a field.",
+       "`unknown` means the address isn't on your list.",
+       "Headers shaped like Microsoft's samples start with a result like `spf=pass`, so there's no server name to trust. The script refuses that as a `--server`, and with any real name it answers `second_check`.",
+       "If your server writes several `Authentication-Results` headers, it only reads the top one with your server's name. A DMARC result further down counts as missing.",
+       "If your service gives you SPF and DKIM only, don't feed those in as a DMARC pass."
+      ]
+     },
+     {
+      "p": "I also threw broken input at it: 5 MB single-line headers, millions of brackets, a million header lines, and 20,000 random edits of the fakes it stops. No crashes, and every oversized header got `second_check`. It gives up after 256 KB of headers. The [test file](/notes/email_sender_check_test.py) has all of it."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "No live accounts. The first table is documentation, and services change.",
+       "I didn't verify any SPF, DKIM or DMARC result. The checker trusts what your server says.",
+       "It ignores ARC, a way for forwarders to pass on earlier results. Using it would rescue some forwarded mail.",
+       "Addresses with non-English letters always get `second_check`.",
+       "What the email says is a different risk. A verified customer can still paste in text that steers the model."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does DMARC stop someone impersonating a customer to an AI agent?",
+    "a": "It stops one kind: using the customer's exact domain without permission, if your agent requires a pass. It doesn't stop lookalike domains, a hijacked mailbox, or a colleague on the same domain. The first is caught by matching the full address. The other two need a second check outside email."
+   },
+   {
+    "q": "Is an SPF pass enough to trust the sender?",
+    "a": "No. SPF can pass for a domain that isn't the one in the From header. You need DMARC, or you need to compare the domain that passed with the From domain yourself."
+   },
+   {
+    "q": "What if the customer's domain has no DMARC record?",
+    "a": "Then there's nothing to pass, and the honest answer is \"not proven\". Let the agent answer general questions, and ask the person to sign in for anything about their account."
+   }
+  ],
+  "sources": [
+   [
+    "Intigriti: hacking AI customer service agents, September 2026",
+    "https://www.intigriti.com/researchers/blog/hacking-tools/hacking-ai-customer-service-agents"
+   ],
+   [
+    "Amazon SES: contents of receiving notifications",
+    "https://docs.aws.amazon.com/ses/latest/dg/receiving-email-notifications-contents.html"
+   ],
+   [
+    "Amazon SES: example notifications",
+    "https://docs.aws.amazon.com/ses/latest/dg/receiving-email-notifications-examples.html"
+   ],
+   [
+    "Gmail API: message reference",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages"
+   ],
+   [
+    "Google Workspace: troubleshoot DKIM issues",
+    "https://knowledge.workspace.google.com/admin/security/troubleshoot-dkim-issues"
+   ],
+   [
+    "Mailgun: spam filter headers",
+    "https://documentation.mailgun.com/docs/mailgun/user-manual/receive-forward-store/spam-filter"
+   ],
+   [
+    "Mailgun: authentication results in inbound route URL posts, 8 May 2026",
+    "https://www.mailgun.com/releases/authentication-results-in-inbound-route-url-posts/"
+   ],
+   [
+    "Microsoft Graph: message resource",
+    "https://learn.microsoft.com/en-us/graph/api/resources/message?view=graph-rest-1.0"
+   ],
+   [
+    "Microsoft: anti-spam message headers",
+    "https://learn.microsoft.com/en-us/defender-office-365/message-headers-eop-mdo"
+   ],
+   [
+    "Microsoft: how email authentication works",
+    "https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about"
+   ],
+   [
+    "Postmark: parse an email",
+    "https://postmarkapp.com/developer/user-guide/inbound/parse-an-email"
+   ],
+   [
+    "Postmark: inbound webhook",
+    "https://postmarkapp.com/developer/webhooks/inbound-webhook"
+   ],
+   [
+    "SpamAssassin 3.3 test names",
+    "https://spamassassin.apache.org/old/tests_3_3_x.html"
+   ],
+   [
+    "SendGrid: inbound parse webhook",
+    "https://www.twilio.com/docs/sendgrid/for-developers/parsing-email/setting-up-the-inbound-parse-webhook"
+   ],
+   [
+    "Zendesk: ticket comments API",
+    "https://developer.zendesk.com/api-reference/ticketing/tickets/ticket_comments/"
+   ],
+   [
+    "Zendesk: incoming email authentication, edited 16 October 2026",
+    "https://support.zendesk.com/hc/en-us/articles/4408821985818-Understanding-and-configuring-incoming-email-authentication-SPF-DKIM-DMARC-and-ARC"
+   ],
+   [
+    "RFC 8601: the Authentication-Results header",
+    "https://www.rfc-editor.org/rfc/rfc8601.html"
+   ],
+   [
+    "RFC 9989: DMARC",
+    "https://www.rfc-editor.org/rfc/rfc9989.html"
+   ],
+   [
+    "RFC 3834: automatic replies",
+    "https://www.rfc-editor.org/rfc/rfc3834.html"
+   ],
+   [
+    "NIST SP 800-63B-4: authentication",
+    "https://pages.nist.gov/800-63-4/sp800-63b.html"
+   ],
+   [
+    "Python docs: email.utils",
+    "https://docs.python.org/3/library/email.utils.html"
+   ],
+   [
+    "Python 3.12 docs: email.utils",
+    "https://docs.python.org/3.12/library/email.utils.html"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "ai-phone-agent-last-four-digits-identify-caller",
+   "ai-agent-draft-emails-but-not-send-permissions",
+   "ai-agent-shows-wrong-customer-data"
+  ]
+ },
+ {
+  "slug": "ai-invoice-extraction-1-250-becomes-1-25-decimal-comma",
+  "name": "1.250 became 1.25",
+  "kind": "Debugging",
+  "short": "1.250 means 1,250 on a German invoice and 1.25 on a US one. What number parsers do with it, how often the sums on the invoice settle it, and a script that says when it can't tell.",
+  "metaTitle": "AI Invoice Extraction Turns 1.250 Into 1.25: Why and Fix",
+  "metaDesc": "Why amounts come out 1,000 times too small or too big, what Python and JavaScript parsers do with 1.250, and a script that checks the sums or says unclear.",
+  "h1": "Why does AI invoice extraction turn 1.250 into 1.25?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 94,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "Because 1.250 is two numbers. A German invoice means 1,250, a US one means 1.25, and something in your pipeline picks one without telling you. Python's `float()` and JavaScript's `Number()` always pick 1.25. No parser can know from that text alone. The fix: have the model return each amount exactly as printed plus the currency, choose the decimal mark from the whole invoice, check the sums, and send what's still open to a person.",
+  "sections": [
+   {
+    "id": "what-parsers-do-with-it",
+    "h": "What parsers do with it",
+    "blocks": [
+     {
+      "p": "I took 16 values and wrote each one in six styles: German `1.250,00`, French `1 250,00` (with the narrow no-break space), Swiss `1’250.00`, Indian `1,00,000.00`, US `1,250.00` and plain `1250.00`. Some have cents, some are printed without decimals, some have three decimals. That's 96 amounts."
+     },
+     {
+      "table": {
+       "caption": "96 made-up amounts per row. Wrong means a number came back, no error, and it's not the right one. Alphabetical, not a ranking",
+       "head": [
+        "Parser",
+        "Setting",
+        "Right",
+        "Silently wrong",
+        "Rejected",
+        "1.250",
+        "1.250,00"
+       ],
+       "rows": [
+        [
+         "Babel 2.16.0",
+         "`de_CH`",
+         "48",
+         "3",
+         "45",
+         "1.250",
+         "rejected"
+        ],
+        [
+         "Babel",
+         "`de_DE`",
+         "31",
+         "**41**",
+         "24",
+         "1250",
+         "1250.00"
+        ],
+        [
+         "Babel",
+         "`de_DE`, strict",
+         "31",
+         "13",
+         "52",
+         "1250",
+         "1250.00"
+        ],
+        [
+         "Babel",
+         "`en_IN` or `en_US`",
+         "57",
+         "**19**",
+         "20",
+         "1.250",
+         "1.25"
+        ],
+        [
+         "Babel",
+         "`en_IN` or `en_US`, strict",
+         "53",
+         "7",
+         "36",
+         "1.250",
+         "rejected"
+        ],
+        [
+         "Babel",
+         "`fr_FR`",
+         "60",
+         "8",
+         "28",
+         "1.250",
+         "rejected"
+        ],
+        [
+         "compromise 14.22.0",
+         "`numbers()`",
+         "57",
+         "**19**",
+         "20",
+         "1.25",
+         "1.25"
+        ],
+        [
+         "JavaScript",
+         "`Number()`, `JSON.parse`",
+         "39",
+         "3",
+         "54",
+         "1.25",
+         "rejected"
+        ],
+        [
+         "JavaScript",
+         "`parseFloat()`",
+         "41",
+         "**55**",
+         "0",
+         "1.25",
+         "1.25"
+        ],
+        [
+         "JavaScript",
+         "commas removed, then `parseFloat()`",
+         "57",
+         "**39**",
+         "0",
+         "1.25",
+         "1.25"
+        ],
+        [
+         "json_repair 0.63.5",
+         "amount as a JSON number",
+         "39",
+         "**21**",
+         "36",
+         "1.25",
+         "a string"
+        ],
+        [
+         "Pydantic 2.14.4",
+         "`float` or `Decimal`",
+         "39",
+         "3",
+         "54",
+         "1.25",
+         "rejected"
+        ],
+        [
+         "Pydantic",
+         "`float`, strict, amount as a string",
+         "0",
+         "0",
+         "96",
+         "rejected",
+         "rejected"
+        ],
+        [
+         "Python",
+         "`float()`, `Decimal()`, `json.loads`",
+         "39",
+         "3",
+         "54",
+         "1.25",
+         "rejected"
+        ],
+        [
+         "Python",
+         "commas removed, then `float()`",
+         "57",
+         "**19**",
+         "20",
+         "1.25",
+         "1.25"
+        ],
+        [
+         "Sugar 2.0.6",
+         "`toNumber()`",
+         "57",
+         "**39**",
+         "0",
+         "1.25",
+         "1.25"
+        ],
+        [
+         "Zod 4.6.7",
+         "`z.coerce.number()`",
+         "39",
+         "3",
+         "54",
+         "1.25",
+         "rejected"
+        ],
+        [
+         "Zod",
+         "`z.number()`, amount as a string",
+         "0",
+         "0",
+         "96",
+         "rejected",
+         "rejected"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "`fr_FR` and `de_CH` gave the same counts with and without strict mode."
+     },
+     {
+      "list": [
+       "**The plain parsers aren't the worst.** They refuse most of what they don't know. The 3 they get wrong are `1.250`, `48.900` and `100.000`, and those are the ones that hurt.",
+       "**\"Just remove the commas\" is worse.** `12,50` turns into 1250, a hundred times too much. `parseFloat` [stops at the first character it can't use](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseFloat) and keeps what it has, so `1,250.00` is 1.",
+       "**Babel is right when you know the style.** With the matching locale it got 16 of 16, in all five locales. With the wrong one, strict mode still let 3 to 13 through.",
+       "**A better type doesn't help.** `Decimal(\"1.250\")` is exact, and exactly wrong."
+      ]
+     },
+     {
+      "p": "Other tools guess the other way. The source of [price-parser](https://github.com/scrapinghub/price-parser/blob/master/price_parser/parser.py), which I read and didn't run, treats three digits after the mark as \"likely to be a thousand separator\". Then a fuel price of 1.259 is 1259."
+     },
+     {
+      "p": "Two of the texts in my list, `1.250` and `1,250`, stand for two different values each. Any rule that always answers gets some of them wrong."
+     },
+     {
+      "p": "**Don't ask the model for a number.** JSON numbers [only know the decimal point](https://www.rfc-editor.org/rfc/rfc8259#section-6) and have no thousands separator. If your schema says `\"type\": \"number\"`, the model has to choose, and you never see what was printed."
+     }
+    ]
+   },
+   {
+    "id": "can-the-sums-settle-it",
+    "h": "Can the sums settle it?",
+    "blocks": [
+     {
+      "p": "Often, but there's a hole. Take this invoice:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "no currency, no cents",
+       "text": "2 x 1.250 = 2.500\n1 x 4.500 = 4.500\nsubtotal    7.000\n19 % tax    1.330\ntotal       8.330"
+      }
+     },
+     {
+      "p": "Every sum works if these are thousands. Every sum also works if they're 1.25 and 4.5. Multiply all the money on an invoice by 1,000 and quantity times price, the line sum, the tax and the total still agree. Sums can't see a mistake that hits everything equally."
+     },
+     {
+      "p": "What breaks the tie is one amount that isn't ambiguous. Make the subtotal 2.500 and the tax is `475`. Now 19% of 2.5 isn't 475, so it's thousands."
+     },
+     {
+      "p": "I generated 1,000 invoices of each kind, 1 to 6 lines, about half with German marks and the rest with US ones, and let my script loose on them:"
+     },
+     {
+      "table": {
+       "caption": "Made-up invoices, 1,000 per row. How many ambiguous amounts are settled after each step",
+       "head": [
+        "What the invoice looks like",
+        "Ambiguous amounts",
+        "By the other amounts' shape",
+        "Plus sums",
+        "Plus currency",
+        "Invoices still open"
+       ],
+       "rows": [
+        [
+         "Cents on every amount",
+         "2,800",
+         "2,800",
+         "2,800",
+         "2,800",
+         "0"
+        ],
+        [
+         "No decimals printed",
+         "9,519",
+         "0",
+         "2,797",
+         "9,519",
+         "718 before currency, then 0"
+        ],
+        [
+         "No decimals, every quantity is 1",
+         "9,228",
+         "0",
+         "2,628",
+         "9,228",
+         "662, then 0"
+        ],
+        [
+         "No decimals, weights like 1.500",
+         "13,151",
+         "100",
+         "4,289",
+         "13,151",
+         "704, then 0"
+        ],
+        [
+         "Three-decimal prices, totals with cents",
+         "5,945",
+         "5,945",
+         "5,945",
+         "5,945",
+         "0"
+        ],
+        [
+         "Three-decimal currency (KWD)",
+         "8,001",
+         "6,110",
+         "6,110",
+         "6,110",
+         "287, and it stays 287"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "None of the settled ones were wrong. The shares depend on the prices I made up, but the rule behind them doesn't:"
+     },
+     {
+      "list": [
+       "**One amount with cents settles the money on the page.** `12,50` can only be a decimal comma.",
+       "**No decimals anywhere: it's open when every price, every total and the tax are between 1,000 and 999,999.** That was true for all 718 open invoices in row two, and for none of the 282 settled ones. Under 1,000 there's no separator, from a million on there are two. A tax of 0 doesn't help: zero is zero both ways.",
+       "**Quantity 1 doesn't make it harder than quantity 2.** A plain quantity never helps, whatever it is."
+      ]
+     },
+     {
+      "h3": "How many readings survive"
+     },
+     {
+      "p": "If you let every amount choose its own mark, sums get much weaker. I counted every combination where all sums work:"
+     },
+     {
+      "table": {
+       "caption": "Same invoices, no assumption about style. Number of combinations that pass every sum",
+       "head": [
+        "Kind",
+        "Exactly 1",
+        "2",
+        "3 or 4",
+        "5 or more",
+        "Most"
+       ],
+       "rows": [
+        [
+         "Cents on every amount",
+         "1,000",
+         "0",
+         "0",
+         "0",
+         "1"
+        ],
+        [
+         "No decimals printed",
+         "282",
+         "718",
+         "0",
+         "0",
+         "2"
+        ],
+        [
+         "No decimals, every quantity is 1",
+         "338",
+         "662",
+         "0",
+         "0",
+         "2"
+        ],
+        [
+         "No decimals, weights like 1.500",
+         "18",
+         "32",
+         "202",
+         "748",
+         "65"
+        ],
+        [
+         "Three-decimal prices, totals with cents",
+         "60",
+         "221",
+         "234",
+         "485",
+         "64"
+        ],
+        [
+         "Three-decimal currency (KWD)",
+         "713",
+         "287",
+         "0",
+         "0",
+         "2"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Look at `1.250 x 1,250 = 1.562,50`. That's 1,250 pieces at 1.25, or 1.25 pieces at 1,250. Same total. Six lines like that give you 2 to the power of 6, so 64 readings. That's why you pick the mark once per document and not once per amount."
+     }
+    ]
+   },
+   {
+    "id": "the-currency-closes-most-of-the-hole",
+    "h": "The currency closes most of the hole",
+    "blocks": [
+     {
+      "p": "A euro total has no third decimal, so `8.330 EUR` as a total is 8,330. The official list is ISO 4217. I counted [the version published on 17 September 2026](https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml):"
+     },
+     {
+      "table": {
+       "caption": "Decimals per currency in ISO 4217",
+       "head": [
+        "Decimals",
+        "Currencies"
+       ],
+       "rows": [
+        [
+         "0",
+         "BIF, CLP, DJF, GNF, ISK, JPY, KMF, KRW, PYG, RWF, UGX, UYI, VND, VUV, XAF, XOF, XPF"
+        ],
+        [
+         "2",
+         "139 codes, including EUR, USD, GBP, CHF and INR"
+        ],
+        [
+         "3",
+         "BHD, IQD, JOD, KWD, LYD, OMR, TND"
+        ],
+        [
+         "4",
+         "CLF, UYW"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Three warnings:"
+     },
+     {
+      "list": [
+       "**Unit prices don't follow it.** The [Peppol e-invoice rules](https://docs.peppol.eu/poacc/billing/3.0/bis/) allow amounts up to two decimals, but say the unit price \"does not set restrictions on number of decimals\". So use the currency on totals only.",
+       "**The lists disagree.** [Unicode CLDR](https://github.com/unicode-org/cldr/blob/main/common/supplemental/supplementalData.xml) gives the Iraqi dinar 0 decimals, ISO gives it 3. Forint, rupiah and Colombian peso are 0 in CLDR and 2 in ISO. My script leaves IQD to a person.",
+       "**My test can't catch this step being wrong.** None of my euro invoices print a third decimal on a total. If a supplier of yours does that on all of them, turn the step off."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "the-fix-in-order",
+    "h": "The fix, in order",
+    "blocks": [
+     {
+      "p": "**1. Get the text, not a number.** I haven't measured this wording on a model:"
+     },
+     {
+      "code": {
+       "lang": "json",
+       "title": "one amount in the extraction schema",
+       "text": "\"unit_price\": {\n  \"type\": [\"string\", \"null\"],\n  \"description\": \"Exactly as printed, with every dot, comma, space and apostrophe. Do not convert or reformat. null if it isn't on the page.\"\n}"
+      }
+     },
+     {
+      "p": "Same for quantity, line total, subtotal, tax rate, tax and total. Ask for the currency as a three-letter code."
+     },
+     {
+      "p": "**2. Decide once per document.** [amounts_as_printed.py](/notes/amounts_as_printed.py) is one file, standard library only. It looks at the shape of all amounts, then the sums, then the currency:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "the invoice from above, as JSON with every amount in quotes",
+       "text": "python3 amounts_as_printed.py invoice.json"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output, shortened",
+       "text": "\"status\": \"ambiguous\",\n\"why\": \"every sum works in each reading (5 checked)\",\n\"readings\": [ {... \"total\": \"8.330\"}, {... \"total\": \"8330\"} ]"
+      }
+     },
+     {
+      "p": "Add `\"currency\": \"EUR\"` and run it again:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output, shortened",
+       "text": "\"status\": \"settled\",\n\"settled_by\": [\"EUR has 2 decimals\"],\n\"values\": {... \"line 1 unit_price\": \"1250\", ... \"total\": \"8330\"},\n\"sums_checked\": 5,\n\"sums_off\": []"
+      }
+     },
+     {
+      "p": "The third answer is `conflict`: no reading makes the sums work. `3 x 1.250 = 9.750` gets that, because it's wrong both ways, so something was misread. The exit code is 0 only when it's settled and no sum is off. If there was nothing to check that's 0 too, so look at `sums_checked`."
+     },
+     {
+      "p": "**3. Send the rest to a person, with both readings.** \"Is the total 8.33 or 8,330?\" takes a second to answer. \"Please check this invoice\" doesn't. Save the answer for that supplier as a hint for next time."
+     },
+     {
+      "p": "**4. Test with the nasty ones.** `1.250`, `1,250`, `12,50`, `1.250,00`, `1,00,000` and one with a narrow space. If your test invoices all have cents, you'll never see this bug."
+     }
+    ]
+   },
+   {
+    "id": "the-mistake-i-made-first",
+    "h": "The mistake I made first",
+    "blocks": [
+     {
+      "p": "My first version used one mark for the whole page, quantities too. That sounds safe, and on my clean invoices it was never wrong. Then I printed the quantities with three decimals in the *other* style, `2.000` for 2 next to a price of `1.250` for 1,250. The script read 2 x 1.25 = 2.50, all sums fine, and called it settled."
+     },
+     {
+      "table": {
+       "caption": "6,000 made-up invoices where the quantities use the other mark",
+       "head": [
+        "How the script decides",
+        "Right",
+        "Wrong and called settled",
+        "Sent to a person"
+       ],
+       "rows": [
+        [
+         "One mark for the page, no currency",
+         "23",
+         "**2,345**",
+         "3,632"
+        ],
+        [
+         "Quantities get their own mark, no currency",
+         "3,655",
+         "0",
+         "2,345"
+        ],
+        [
+         "Quantities get their own mark, plus currency",
+         "5,716",
+         "0",
+         "284"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So now it gives the quantities their own mark. That costs something: it's why the weights row above has 704 open invoices before the currency step. The tax rate gets no vote either. With `19.0 %` on the euro invoice from above, an earlier version took that point as proof and settled on 8.330 instead of 8,330, all sums fine. I don't know how many real invoices mix marks. If the unit price or the line total is missing, there's nothing to check a quantity against. Then it assumes the same mark and says so in `settled_by`."
+     },
+     {
+      "p": "I also changed one random digit in 6,000 invoices, like a bad scan would. The script never picked the wrong mark. 3,710 were a conflict, 87 ambiguous, 2,107 settled with a warning that a sum is slightly off. The last 96 went through clean. 95 of those were off by one in the last printed digit, which looks like rounding, and one had a price of 5,902 where 5,900 was right."
+     }
+    ]
+   },
+   {
+    "id": "who-covers-part-of-this-already",
+    "h": "Who covers part of this already",
+    "blocks": [
+     {
+      "p": "[Parseur](https://parseur.com/blog/multilingual-invoice-extraction-benchmark), a vendor, tested six extraction tools in October 2026, its own included, and two got numbers 1,000 times wrong. One read a quantity of `1.200` as 1.2. In the other, every unit price and line total on the Japanese and Korean invoices was 1,000 times too small. Quantity times price can't see that. A check against the total could have on the Japanese one, because the total came back as 0.01."
+     },
+     {
+      "p": "[ServiceNow's docs](https://www.servicenow.com/docs/r/xanadu/source-to-pay-operations/accounts-payable-operations/invoice-data-trans-logic.html) (Xanadu release) say it looks at the other separators on the invoice first, and leaves amounts like `100,251` and `100.251` empty if that doesn't help. That's honest. [Tungsten's docs](https://docshield.tungstenautomation.com/KTA/en_us/740-uc0n6j0c5s/help/sd/ScriptDocumentation/c_DecimalSeparatorControl.html) detect the mark per document and let you set it by script. In the pages I opened, I didn't find a count of what the sums can and can't settle."
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "Parsers and arithmetic only. How often your model drops a comma or \"helpfully\" reformats an amount is a different test, and [accuracy per document](/notes/98-percent-field-accuracy-how-many-documents-need-review) is how I'd measure it.",
+       "Discounts and shipping have to be lines. Several tax rates on one invoice, or prices that include tax, end in `conflict` or need fields left out.",
+       "Differences up to 0.5% count as a warning and not as a conflict, because a wrong mark is off by far more.",
+       "It reads digits 0 to 9 only. Amounts over 30 characters or more than 1,000 lines are refused.",
+       "One version of each library, on Python 3.12 and Node 24."
+      ]
+     },
+     {
+      "p": "Everything's here: [the script's tests](/notes/amounts_as_printed_test.py), [the invoice test](/notes/amount-sums-test.py), the parser tests for [Python](/notes/amount_parsers.py) and [JavaScript](/notes/amount_parsers.mjs), and [every amount with every parser as CSV](/notes/amount-parser-results.csv)."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is 1.250 one thousand two hundred fifty or 1.25?",
+    "a": "Both are correct, depending on who wrote it. With a German-style comma for decimals it's 1,250. With a decimal point it's 1.25. Look for another amount on the same page that has cents."
+   },
+   {
+    "q": "Does Babel's strict mode fix it?",
+    "a": "No. It rejects amounts that don't fit the locale, like `1.250,00` in `en_US`. But `1.250` fits both, so `en_US` says 1.25 and `de_DE` says 1250, strict or not."
+   },
+   {
+    "q": "If the invoice total adds up, are the amounts right?",
+    "a": "Not for this bug. If all the money is 1,000 times too small, everything still adds up. You need one amount that can only be read one way, like one with cents, a tax of `475` or a total of a million, or you need the currency."
+   }
+  ],
+  "sources": [
+   [
+    "ISO 4217 list one, SIX, published 17 September 2026, read on 26 December 2026",
+    "https://www.six-group.com/dam/download/financial-information/data-center/iso-currrency/lists/list-one.xml"
+   ],
+   [
+    "Unicode CLDR supplemental data, main branch, read on 26 December 2026",
+    "https://github.com/unicode-org/cldr/blob/main/common/supplemental/supplementalData.xml"
+   ],
+   [
+    "Peppol BIS Billing 3.0: amounts, unit prices and rounding",
+    "https://docs.peppol.eu/poacc/billing/3.0/bis/"
+   ],
+   [
+    "RFC 8259: JSON numbers",
+    "https://www.rfc-editor.org/rfc/rfc8259#section-6"
+   ],
+   [
+    "Babel: parse_decimal",
+    "https://babel.pocoo.org/en/latest/api/numbers.html"
+   ],
+   [
+    "MDN: parseFloat",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/parseFloat"
+   ],
+   [
+    "price-parser source, master branch, read on 26 December 2026",
+    "https://github.com/scrapinghub/price-parser/blob/master/price_parser/parser.py"
+   ],
+   [
+    "Parseur: multilingual invoice extraction benchmark, 8 December 2026",
+    "https://parseur.com/blog/multilingual-invoice-extraction-benchmark"
+   ],
+   [
+    "ServiceNow: invoice data transformation logic",
+    "https://www.servicenow.com/docs/r/xanadu/source-to-pay-operations/accounts-payable-operations/invoice-data-trans-logic.html"
+   ],
+   [
+    "Tungsten: decimal separator detection",
+    "https://docshield.tungstenautomation.com/KTA/en_us/740-uc0n6j0c5s/help/sd/ScriptDocumentation/c_DecimalSeparatorControl.html"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ],
+  "related": [
+   "ai-agent-swaps-day-and-month-03-04-date-format",
+   "98-percent-field-accuracy-how-many-documents-need-review",
+   "ai-misreads-small-print-scanned-invoice-dpi-after-resizing"
   ]
  }
 ]

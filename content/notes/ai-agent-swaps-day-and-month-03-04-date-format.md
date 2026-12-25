@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 89
 group: Engineering
 services: ai-automation, llm-application-development
-related: next-friday-date-parser-test, ai-booking-agent-wrong-hour-timezone-clock-change, ai-agent-test-cases
+related: next-friday-date-parser-test, ai-booking-agent-wrong-hour-timezone-clock-change, ai-agent-test-cases, ai-invoice-extraction-1-250-becomes-1-25-decimal-comma
 ---
 
 Your customer wrote 03/04/2027 with the day first, and something behind the agent read the month first. No error, just the wrong day. It can happen on 132 days of the year, whenever day and month are both 12 or less and different. On 25/04 many parsers quietly switch to day first, so your test passes. The fix: the tool only takes dates like 2027-04-03, and the agent repeats the date with the month as a word.

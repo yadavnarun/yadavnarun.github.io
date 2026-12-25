@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 75
 group: Engineering
 services: ai-automation, architecture-review
-related: whatsapp-bot-wait-time-multiple-messages, user-closes-chat-does-ai-agent-keep-running, langgraph-retry-policy-default-errors-tool-runs-twice, customer-replied-cancel-appointment-text-unsubscribed-opt-out-words
+related: whatsapp-bot-wait-time-multiple-messages, user-closes-chat-does-ai-agent-keep-running, langgraph-retry-policy-default-errors-tool-runs-twice, customer-replied-cancel-appointment-text-unsubscribed-opt-out-words, ai-agent-was-down-are-missed-messages-lost-by-channel
 ---
 
 Because the bot checked for a human when the customer's message came in, and the person took over while the model was still writing. Nobody checked again. With a 6 second reply and 30 seconds of silence between messages, that hits about 17% of takeovers at a random moment. Check again before every send and it's about 0.6%. To know when the bot is really quiet, put takeover and send behind the same lock.

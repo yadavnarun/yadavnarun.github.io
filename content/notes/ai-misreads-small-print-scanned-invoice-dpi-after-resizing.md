@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 84
 group: Engineering
 services: llm-application-development, ai-automation
-related: extraction-accuracy-fresh-samples, agent-tool-returns-image-base64-text-or-omitted-by-framework, human-checks-every-ai-answer-time-saved-mistakes-missed
+related: extraction-accuracy-fresh-samples, agent-tool-returns-image-base64-text-or-omitted-by-framework, human-checks-every-ai-answer-time-saved-mistakes-missed, ai-invoice-extraction-1-250-becomes-1-25-decimal-comma
 ---
 
 One cause you can check is that the AI API shrinks your page before the model sees it. Send a whole A4 scan to a Claude model older than 4.7 and about 112 DPI is left, whether you scanned at 150, 300 or 600. Some older OpenAI models get about 93. Scanning higher can't fix that. Scan at 300 DPI, pick the most detailed image setting, and cut the page into overlapping parts when the small print matters.

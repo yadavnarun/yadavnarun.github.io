@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 45
 group: Engineering
 services: whatsapp-telegram-bots, ai-automation
-related: voice-agent-end-of-turn-defaults, langgraph-retry-policy-default-errors-tool-runs-twice, trim-chat-history-tool-use-without-tool-result, bot-still-replies-after-human-takes-over-chat, customer-replied-cancel-appointment-text-unsubscribed-opt-out-words
+related: voice-agent-end-of-turn-defaults, langgraph-retry-policy-default-errors-tool-runs-twice, trim-chat-history-tool-use-without-tool-result, bot-still-replies-after-human-takes-over-chat, customer-replied-cancel-appointment-text-unsubscribed-opt-out-words, ai-agent-was-down-are-missed-messages-lost-by-channel
 ---
 
 I'd start at 5 seconds, restart the wait on every message, cap it at 30, and throw the reply away if another message lands while it's being written. No short wait catches most of them, though. In three public chat logs, none from WhatsApp, 3 seconds caught 5 to 9% of follow-up messages, 5 seconds 11 to 18%, and 15 seconds about half. 65 to 81% of turns were a single message, which waits for nothing. Measure your own log.

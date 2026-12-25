@@ -94,6 +94,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [When nobody answers the approval](https://narun.in/notes/nobody-approves-ai-agent-action-timeout-default): Your agent asks a person, and the person is on holiday. What 17 approval features say happens next, what three agent SDKs did in my test, and a small approval desk where silence means no.
 - [3 April became 4 March](https://narun.in/notes/ai-agent-swaps-day-and-month-03-04-date-format): Fourteen date parsers, every day of 2027: right, silently wrong or rejected. Why a test on the 25th passes, which day-first setting breaks ISO dates, and a tester for your own parser.
 - [LangGraph's unregistered type warning](https://narun.in/notes/langgraph-deserializing-unregistered-type-blocked-becomes-dict): When LangGraph blocks an unregistered type, nothing raises. Your model comes back as a dict and your enum as a string. I tested which types, and which ones compile() saves for you.
+- [Which messages an outage loses](https://narun.in/notes/ai-agent-was-down-are-missed-messages-lost-by-channel): Your agent was down. A table by channel of what arrives late, what you have to fetch and what's gone, plus a small tested guard against answering two day old questions.
+- [Does the AI reply count as first response](https://narun.in/notes/does-ai-agent-reply-count-as-first-response-time): What 14 help desks' own pages say about AI replies and first response time, plus one made-up log scored eight ways. The average went from 6 to 74 minutes.
+- [Fake senders and AI email agents](https://narun.in/notes/ai-email-agent-fake-sender-pretending-to-be-customer): What seven inbound email routes tell your agent about the sender, which of 25 made-up emails fool a plain From match, and which actions need more than a match.
+- [1.250 became 1.25](https://narun.in/notes/ai-invoice-extraction-1-250-becomes-1-25-decimal-comma): 1.250 means 1,250 on a German invoice and 1.25 on a US one. What number parsers do with it, how often the sums on the invoice settle it, and a script that says when it can't tell.
 
 ## Profiles
 

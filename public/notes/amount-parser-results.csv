@@ -1,0 +1,3073 @@
+parser,setting,style,printed,true_value,got,verdict
+float(),,German,"0,75",0.75,,rejected
+float(),,German,"12,50",12.50,,rejected
+float(),,German,"950,00",950.00,,rejected
+float(),,German,"1.250,00",1250.00,,rejected
+float(),,German,"48.900,50",48900.50,,rejected
+float(),,German,"100.000,00",100000.00,,rejected
+float(),,German,"1.234.567,89",1234567.89,,rejected
+float(),,German,950,950,950.0,right
+float(),,German,1.250,1250,1.25,wrong
+float(),,German,48.900,48900,48.9,wrong
+float(),,German,100.000,100000,100.0,wrong
+float(),,German,1.250.000,1250000,,rejected
+float(),,German,"0,125",0.125,,rejected
+float(),,German,"1,250",1.250,,rejected
+float(),,German,"12,345",12.345,,rejected
+float(),,German,"1.250,375",1250.375,,rejected
+float(),,French,"0,75",0.75,,rejected
+float(),,French,"12,50",12.50,,rejected
+float(),,French,"950,00",950.00,,rejected
+float(),,French,"1 250,00",1250.00,,rejected
+float(),,French,"48 900,50",48900.50,,rejected
+float(),,French,"100 000,00",100000.00,,rejected
+float(),,French,"1 234 567,89",1234567.89,,rejected
+float(),,French,950,950,950.0,right
+float(),,French,1 250,1250,,rejected
+float(),,French,48 900,48900,,rejected
+float(),,French,100 000,100000,,rejected
+float(),,French,1 250 000,1250000,,rejected
+float(),,French,"0,125",0.125,,rejected
+float(),,French,"1,250",1.250,,rejected
+float(),,French,"12,345",12.345,,rejected
+float(),,French,"1 250,375",1250.375,,rejected
+float(),,Swiss,0.75,0.75,0.75,right
+float(),,Swiss,12.50,12.50,12.5,right
+float(),,Swiss,950.00,950.00,950.0,right
+float(),,Swiss,1’250.00,1250.00,,rejected
+float(),,Swiss,48’900.50,48900.50,,rejected
+float(),,Swiss,100’000.00,100000.00,,rejected
+float(),,Swiss,1’234’567.89,1234567.89,,rejected
+float(),,Swiss,950,950,950.0,right
+float(),,Swiss,1’250,1250,,rejected
+float(),,Swiss,48’900,48900,,rejected
+float(),,Swiss,100’000,100000,,rejected
+float(),,Swiss,1’250’000,1250000,,rejected
+float(),,Swiss,0.125,0.125,0.125,right
+float(),,Swiss,1.250,1.250,1.25,right
+float(),,Swiss,12.345,12.345,12.345,right
+float(),,Swiss,1’250.375,1250.375,,rejected
+float(),,Indian,0.75,0.75,0.75,right
+float(),,Indian,12.50,12.50,12.5,right
+float(),,Indian,950.00,950.00,950.0,right
+float(),,Indian,"1,250.00",1250.00,,rejected
+float(),,Indian,"48,900.50",48900.50,,rejected
+float(),,Indian,"1,00,000.00",100000.00,,rejected
+float(),,Indian,"12,34,567.89",1234567.89,,rejected
+float(),,Indian,950,950,950.0,right
+float(),,Indian,"1,250",1250,,rejected
+float(),,Indian,"48,900",48900,,rejected
+float(),,Indian,"1,00,000",100000,,rejected
+float(),,Indian,"12,50,000",1250000,,rejected
+float(),,Indian,0.125,0.125,0.125,right
+float(),,Indian,1.250,1.250,1.25,right
+float(),,Indian,12.345,12.345,12.345,right
+float(),,Indian,"1,250.375",1250.375,,rejected
+float(),,US,0.75,0.75,0.75,right
+float(),,US,12.50,12.50,12.5,right
+float(),,US,950.00,950.00,950.0,right
+float(),,US,"1,250.00",1250.00,,rejected
+float(),,US,"48,900.50",48900.50,,rejected
+float(),,US,"100,000.00",100000.00,,rejected
+float(),,US,"1,234,567.89",1234567.89,,rejected
+float(),,US,950,950,950.0,right
+float(),,US,"1,250",1250,,rejected
+float(),,US,"48,900",48900,,rejected
+float(),,US,"100,000",100000,,rejected
+float(),,US,"1,250,000",1250000,,rejected
+float(),,US,0.125,0.125,0.125,right
+float(),,US,1.250,1.250,1.25,right
+float(),,US,12.345,12.345,12.345,right
+float(),,US,"1,250.375",1250.375,,rejected
+float(),,plain,0.75,0.75,0.75,right
+float(),,plain,12.50,12.50,12.5,right
+float(),,plain,950.00,950.00,950.0,right
+float(),,plain,1250.00,1250.00,1250.0,right
+float(),,plain,48900.50,48900.50,48900.5,right
+float(),,plain,100000.00,100000.00,100000.0,right
+float(),,plain,1234567.89,1234567.89,1234567.89,right
+float(),,plain,950,950,950.0,right
+float(),,plain,1250,1250,1250.0,right
+float(),,plain,48900,48900,48900.0,right
+float(),,plain,100000,100000,100000.0,right
+float(),,plain,1250000,1250000,1250000.0,right
+float(),,plain,0.125,0.125,0.125,right
+float(),,plain,1.250,1.250,1.25,right
+float(),,plain,12.345,12.345,12.345,right
+float(),,plain,1250.375,1250.375,1250.375,right
+Decimal(),,German,"0,75",0.75,,rejected
+Decimal(),,German,"12,50",12.50,,rejected
+Decimal(),,German,"950,00",950.00,,rejected
+Decimal(),,German,"1.250,00",1250.00,,rejected
+Decimal(),,German,"48.900,50",48900.50,,rejected
+Decimal(),,German,"100.000,00",100000.00,,rejected
+Decimal(),,German,"1.234.567,89",1234567.89,,rejected
+Decimal(),,German,950,950,950,right
+Decimal(),,German,1.250,1250,1.250,wrong
+Decimal(),,German,48.900,48900,48.900,wrong
+Decimal(),,German,100.000,100000,100.000,wrong
+Decimal(),,German,1.250.000,1250000,,rejected
+Decimal(),,German,"0,125",0.125,,rejected
+Decimal(),,German,"1,250",1.250,,rejected
+Decimal(),,German,"12,345",12.345,,rejected
+Decimal(),,German,"1.250,375",1250.375,,rejected
+Decimal(),,French,"0,75",0.75,,rejected
+Decimal(),,French,"12,50",12.50,,rejected
+Decimal(),,French,"950,00",950.00,,rejected
+Decimal(),,French,"1 250,00",1250.00,,rejected
+Decimal(),,French,"48 900,50",48900.50,,rejected
+Decimal(),,French,"100 000,00",100000.00,,rejected
+Decimal(),,French,"1 234 567,89",1234567.89,,rejected
+Decimal(),,French,950,950,950,right
+Decimal(),,French,1 250,1250,,rejected
+Decimal(),,French,48 900,48900,,rejected
+Decimal(),,French,100 000,100000,,rejected
+Decimal(),,French,1 250 000,1250000,,rejected
+Decimal(),,French,"0,125",0.125,,rejected
+Decimal(),,French,"1,250",1.250,,rejected
+Decimal(),,French,"12,345",12.345,,rejected
+Decimal(),,French,"1 250,375",1250.375,,rejected
+Decimal(),,Swiss,0.75,0.75,0.75,right
+Decimal(),,Swiss,12.50,12.50,12.50,right
+Decimal(),,Swiss,950.00,950.00,950.00,right
+Decimal(),,Swiss,1’250.00,1250.00,,rejected
+Decimal(),,Swiss,48’900.50,48900.50,,rejected
+Decimal(),,Swiss,100’000.00,100000.00,,rejected
+Decimal(),,Swiss,1’234’567.89,1234567.89,,rejected
+Decimal(),,Swiss,950,950,950,right
+Decimal(),,Swiss,1’250,1250,,rejected
+Decimal(),,Swiss,48’900,48900,,rejected
+Decimal(),,Swiss,100’000,100000,,rejected
+Decimal(),,Swiss,1’250’000,1250000,,rejected
+Decimal(),,Swiss,0.125,0.125,0.125,right
+Decimal(),,Swiss,1.250,1.250,1.250,right
+Decimal(),,Swiss,12.345,12.345,12.345,right
+Decimal(),,Swiss,1’250.375,1250.375,,rejected
+Decimal(),,Indian,0.75,0.75,0.75,right
+Decimal(),,Indian,12.50,12.50,12.50,right
+Decimal(),,Indian,950.00,950.00,950.00,right
+Decimal(),,Indian,"1,250.00",1250.00,,rejected
+Decimal(),,Indian,"48,900.50",48900.50,,rejected
+Decimal(),,Indian,"1,00,000.00",100000.00,,rejected
+Decimal(),,Indian,"12,34,567.89",1234567.89,,rejected
+Decimal(),,Indian,950,950,950,right
+Decimal(),,Indian,"1,250",1250,,rejected
+Decimal(),,Indian,"48,900",48900,,rejected
+Decimal(),,Indian,"1,00,000",100000,,rejected
+Decimal(),,Indian,"12,50,000",1250000,,rejected
+Decimal(),,Indian,0.125,0.125,0.125,right
+Decimal(),,Indian,1.250,1.250,1.250,right
+Decimal(),,Indian,12.345,12.345,12.345,right
+Decimal(),,Indian,"1,250.375",1250.375,,rejected
+Decimal(),,US,0.75,0.75,0.75,right
+Decimal(),,US,12.50,12.50,12.50,right
+Decimal(),,US,950.00,950.00,950.00,right
+Decimal(),,US,"1,250.00",1250.00,,rejected
+Decimal(),,US,"48,900.50",48900.50,,rejected
+Decimal(),,US,"100,000.00",100000.00,,rejected
+Decimal(),,US,"1,234,567.89",1234567.89,,rejected
+Decimal(),,US,950,950,950,right
+Decimal(),,US,"1,250",1250,,rejected
+Decimal(),,US,"48,900",48900,,rejected
+Decimal(),,US,"100,000",100000,,rejected
+Decimal(),,US,"1,250,000",1250000,,rejected
+Decimal(),,US,0.125,0.125,0.125,right
+Decimal(),,US,1.250,1.250,1.250,right
+Decimal(),,US,12.345,12.345,12.345,right
+Decimal(),,US,"1,250.375",1250.375,,rejected
+Decimal(),,plain,0.75,0.75,0.75,right
+Decimal(),,plain,12.50,12.50,12.50,right
+Decimal(),,plain,950.00,950.00,950.00,right
+Decimal(),,plain,1250.00,1250.00,1250.00,right
+Decimal(),,plain,48900.50,48900.50,48900.50,right
+Decimal(),,plain,100000.00,100000.00,100000.00,right
+Decimal(),,plain,1234567.89,1234567.89,1234567.89,right
+Decimal(),,plain,950,950,950,right
+Decimal(),,plain,1250,1250,1250,right
+Decimal(),,plain,48900,48900,48900,right
+Decimal(),,plain,100000,100000,100000,right
+Decimal(),,plain,1250000,1250000,1250000,right
+Decimal(),,plain,0.125,0.125,0.125,right
+Decimal(),,plain,1.250,1.250,1.250,right
+Decimal(),,plain,12.345,12.345,12.345,right
+Decimal(),,plain,1250.375,1250.375,1250.375,right
+float(),commas removed first,German,"0,75",0.75,75.0,wrong
+float(),commas removed first,German,"12,50",12.50,1250.0,wrong
+float(),commas removed first,German,"950,00",950.00,95000.0,wrong
+float(),commas removed first,German,"1.250,00",1250.00,1.25,wrong
+float(),commas removed first,German,"48.900,50",48900.50,48.9005,wrong
+float(),commas removed first,German,"100.000,00",100000.00,100.0,wrong
+float(),commas removed first,German,"1.234.567,89",1234567.89,,rejected
+float(),commas removed first,German,950,950,950.0,right
+float(),commas removed first,German,1.250,1250,1.25,wrong
+float(),commas removed first,German,48.900,48900,48.9,wrong
+float(),commas removed first,German,100.000,100000,100.0,wrong
+float(),commas removed first,German,1.250.000,1250000,,rejected
+float(),commas removed first,German,"0,125",0.125,125.0,wrong
+float(),commas removed first,German,"1,250",1.250,1250.0,wrong
+float(),commas removed first,German,"12,345",12.345,12345.0,wrong
+float(),commas removed first,German,"1.250,375",1250.375,1.250375,wrong
+float(),commas removed first,French,"0,75",0.75,75.0,wrong
+float(),commas removed first,French,"12,50",12.50,1250.0,wrong
+float(),commas removed first,French,"950,00",950.00,95000.0,wrong
+float(),commas removed first,French,"1 250,00",1250.00,,rejected
+float(),commas removed first,French,"48 900,50",48900.50,,rejected
+float(),commas removed first,French,"100 000,00",100000.00,,rejected
+float(),commas removed first,French,"1 234 567,89",1234567.89,,rejected
+float(),commas removed first,French,950,950,950.0,right
+float(),commas removed first,French,1 250,1250,,rejected
+float(),commas removed first,French,48 900,48900,,rejected
+float(),commas removed first,French,100 000,100000,,rejected
+float(),commas removed first,French,1 250 000,1250000,,rejected
+float(),commas removed first,French,"0,125",0.125,125.0,wrong
+float(),commas removed first,French,"1,250",1.250,1250.0,wrong
+float(),commas removed first,French,"12,345",12.345,12345.0,wrong
+float(),commas removed first,French,"1 250,375",1250.375,,rejected
+float(),commas removed first,Swiss,0.75,0.75,0.75,right
+float(),commas removed first,Swiss,12.50,12.50,12.5,right
+float(),commas removed first,Swiss,950.00,950.00,950.0,right
+float(),commas removed first,Swiss,1’250.00,1250.00,,rejected
+float(),commas removed first,Swiss,48’900.50,48900.50,,rejected
+float(),commas removed first,Swiss,100’000.00,100000.00,,rejected
+float(),commas removed first,Swiss,1’234’567.89,1234567.89,,rejected
+float(),commas removed first,Swiss,950,950,950.0,right
+float(),commas removed first,Swiss,1’250,1250,,rejected
+float(),commas removed first,Swiss,48’900,48900,,rejected
+float(),commas removed first,Swiss,100’000,100000,,rejected
+float(),commas removed first,Swiss,1’250’000,1250000,,rejected
+float(),commas removed first,Swiss,0.125,0.125,0.125,right
+float(),commas removed first,Swiss,1.250,1.250,1.25,right
+float(),commas removed first,Swiss,12.345,12.345,12.345,right
+float(),commas removed first,Swiss,1’250.375,1250.375,,rejected
+float(),commas removed first,Indian,0.75,0.75,0.75,right
+float(),commas removed first,Indian,12.50,12.50,12.5,right
+float(),commas removed first,Indian,950.00,950.00,950.0,right
+float(),commas removed first,Indian,"1,250.00",1250.00,1250.0,right
+float(),commas removed first,Indian,"48,900.50",48900.50,48900.5,right
+float(),commas removed first,Indian,"1,00,000.00",100000.00,100000.0,right
+float(),commas removed first,Indian,"12,34,567.89",1234567.89,1234567.89,right
+float(),commas removed first,Indian,950,950,950.0,right
+float(),commas removed first,Indian,"1,250",1250,1250.0,right
+float(),commas removed first,Indian,"48,900",48900,48900.0,right
+float(),commas removed first,Indian,"1,00,000",100000,100000.0,right
+float(),commas removed first,Indian,"12,50,000",1250000,1250000.0,right
+float(),commas removed first,Indian,0.125,0.125,0.125,right
+float(),commas removed first,Indian,1.250,1.250,1.25,right
+float(),commas removed first,Indian,12.345,12.345,12.345,right
+float(),commas removed first,Indian,"1,250.375",1250.375,1250.375,right
+float(),commas removed first,US,0.75,0.75,0.75,right
+float(),commas removed first,US,12.50,12.50,12.5,right
+float(),commas removed first,US,950.00,950.00,950.0,right
+float(),commas removed first,US,"1,250.00",1250.00,1250.0,right
+float(),commas removed first,US,"48,900.50",48900.50,48900.5,right
+float(),commas removed first,US,"100,000.00",100000.00,100000.0,right
+float(),commas removed first,US,"1,234,567.89",1234567.89,1234567.89,right
+float(),commas removed first,US,950,950,950.0,right
+float(),commas removed first,US,"1,250",1250,1250.0,right
+float(),commas removed first,US,"48,900",48900,48900.0,right
+float(),commas removed first,US,"100,000",100000,100000.0,right
+float(),commas removed first,US,"1,250,000",1250000,1250000.0,right
+float(),commas removed first,US,0.125,0.125,0.125,right
+float(),commas removed first,US,1.250,1.250,1.25,right
+float(),commas removed first,US,12.345,12.345,12.345,right
+float(),commas removed first,US,"1,250.375",1250.375,1250.375,right
+float(),commas removed first,plain,0.75,0.75,0.75,right
+float(),commas removed first,plain,12.50,12.50,12.5,right
+float(),commas removed first,plain,950.00,950.00,950.0,right
+float(),commas removed first,plain,1250.00,1250.00,1250.0,right
+float(),commas removed first,plain,48900.50,48900.50,48900.5,right
+float(),commas removed first,plain,100000.00,100000.00,100000.0,right
+float(),commas removed first,plain,1234567.89,1234567.89,1234567.89,right
+float(),commas removed first,plain,950,950,950.0,right
+float(),commas removed first,plain,1250,1250,1250.0,right
+float(),commas removed first,plain,48900,48900,48900.0,right
+float(),commas removed first,plain,100000,100000,100000.0,right
+float(),commas removed first,plain,1250000,1250000,1250000.0,right
+float(),commas removed first,plain,0.125,0.125,0.125,right
+float(),commas removed first,plain,1.250,1.250,1.25,right
+float(),commas removed first,plain,12.345,12.345,12.345,right
+float(),commas removed first,plain,1250.375,1250.375,1250.375,right
+float(),all but digits and points removed,German,"0,75",0.75,75.0,wrong
+float(),all but digits and points removed,German,"12,50",12.50,1250.0,wrong
+float(),all but digits and points removed,German,"950,00",950.00,95000.0,wrong
+float(),all but digits and points removed,German,"1.250,00",1250.00,1.25,wrong
+float(),all but digits and points removed,German,"48.900,50",48900.50,48.9005,wrong
+float(),all but digits and points removed,German,"100.000,00",100000.00,100.0,wrong
+float(),all but digits and points removed,German,"1.234.567,89",1234567.89,,rejected
+float(),all but digits and points removed,German,950,950,950.0,right
+float(),all but digits and points removed,German,1.250,1250,1.25,wrong
+float(),all but digits and points removed,German,48.900,48900,48.9,wrong
+float(),all but digits and points removed,German,100.000,100000,100.0,wrong
+float(),all but digits and points removed,German,1.250.000,1250000,,rejected
+float(),all but digits and points removed,German,"0,125",0.125,125.0,wrong
+float(),all but digits and points removed,German,"1,250",1.250,1250.0,wrong
+float(),all but digits and points removed,German,"12,345",12.345,12345.0,wrong
+float(),all but digits and points removed,German,"1.250,375",1250.375,1.250375,wrong
+float(),all but digits and points removed,French,"0,75",0.75,75.0,wrong
+float(),all but digits and points removed,French,"12,50",12.50,1250.0,wrong
+float(),all but digits and points removed,French,"950,00",950.00,95000.0,wrong
+float(),all but digits and points removed,French,"1 250,00",1250.00,125000.0,wrong
+float(),all but digits and points removed,French,"48 900,50",48900.50,4890050.0,wrong
+float(),all but digits and points removed,French,"100 000,00",100000.00,10000000.0,wrong
+float(),all but digits and points removed,French,"1 234 567,89",1234567.89,123456789.0,wrong
+float(),all but digits and points removed,French,950,950,950.0,right
+float(),all but digits and points removed,French,1 250,1250,1250.0,right
+float(),all but digits and points removed,French,48 900,48900,48900.0,right
+float(),all but digits and points removed,French,100 000,100000,100000.0,right
+float(),all but digits and points removed,French,1 250 000,1250000,1250000.0,right
+float(),all but digits and points removed,French,"0,125",0.125,125.0,wrong
+float(),all but digits and points removed,French,"1,250",1.250,1250.0,wrong
+float(),all but digits and points removed,French,"12,345",12.345,12345.0,wrong
+float(),all but digits and points removed,French,"1 250,375",1250.375,1250375.0,wrong
+float(),all but digits and points removed,Swiss,0.75,0.75,0.75,right
+float(),all but digits and points removed,Swiss,12.50,12.50,12.5,right
+float(),all but digits and points removed,Swiss,950.00,950.00,950.0,right
+float(),all but digits and points removed,Swiss,1’250.00,1250.00,1250.0,right
+float(),all but digits and points removed,Swiss,48’900.50,48900.50,48900.5,right
+float(),all but digits and points removed,Swiss,100’000.00,100000.00,100000.0,right
+float(),all but digits and points removed,Swiss,1’234’567.89,1234567.89,1234567.89,right
+float(),all but digits and points removed,Swiss,950,950,950.0,right
+float(),all but digits and points removed,Swiss,1’250,1250,1250.0,right
+float(),all but digits and points removed,Swiss,48’900,48900,48900.0,right
+float(),all but digits and points removed,Swiss,100’000,100000,100000.0,right
+float(),all but digits and points removed,Swiss,1’250’000,1250000,1250000.0,right
+float(),all but digits and points removed,Swiss,0.125,0.125,0.125,right
+float(),all but digits and points removed,Swiss,1.250,1.250,1.25,right
+float(),all but digits and points removed,Swiss,12.345,12.345,12.345,right
+float(),all but digits and points removed,Swiss,1’250.375,1250.375,1250.375,right
+float(),all but digits and points removed,Indian,0.75,0.75,0.75,right
+float(),all but digits and points removed,Indian,12.50,12.50,12.5,right
+float(),all but digits and points removed,Indian,950.00,950.00,950.0,right
+float(),all but digits and points removed,Indian,"1,250.00",1250.00,1250.0,right
+float(),all but digits and points removed,Indian,"48,900.50",48900.50,48900.5,right
+float(),all but digits and points removed,Indian,"1,00,000.00",100000.00,100000.0,right
+float(),all but digits and points removed,Indian,"12,34,567.89",1234567.89,1234567.89,right
+float(),all but digits and points removed,Indian,950,950,950.0,right
+float(),all but digits and points removed,Indian,"1,250",1250,1250.0,right
+float(),all but digits and points removed,Indian,"48,900",48900,48900.0,right
+float(),all but digits and points removed,Indian,"1,00,000",100000,100000.0,right
+float(),all but digits and points removed,Indian,"12,50,000",1250000,1250000.0,right
+float(),all but digits and points removed,Indian,0.125,0.125,0.125,right
+float(),all but digits and points removed,Indian,1.250,1.250,1.25,right
+float(),all but digits and points removed,Indian,12.345,12.345,12.345,right
+float(),all but digits and points removed,Indian,"1,250.375",1250.375,1250.375,right
+float(),all but digits and points removed,US,0.75,0.75,0.75,right
+float(),all but digits and points removed,US,12.50,12.50,12.5,right
+float(),all but digits and points removed,US,950.00,950.00,950.0,right
+float(),all but digits and points removed,US,"1,250.00",1250.00,1250.0,right
+float(),all but digits and points removed,US,"48,900.50",48900.50,48900.5,right
+float(),all but digits and points removed,US,"100,000.00",100000.00,100000.0,right
+float(),all but digits and points removed,US,"1,234,567.89",1234567.89,1234567.89,right
+float(),all but digits and points removed,US,950,950,950.0,right
+float(),all but digits and points removed,US,"1,250",1250,1250.0,right
+float(),all but digits and points removed,US,"48,900",48900,48900.0,right
+float(),all but digits and points removed,US,"100,000",100000,100000.0,right
+float(),all but digits and points removed,US,"1,250,000",1250000,1250000.0,right
+float(),all but digits and points removed,US,0.125,0.125,0.125,right
+float(),all but digits and points removed,US,1.250,1.250,1.25,right
+float(),all but digits and points removed,US,12.345,12.345,12.345,right
+float(),all but digits and points removed,US,"1,250.375",1250.375,1250.375,right
+float(),all but digits and points removed,plain,0.75,0.75,0.75,right
+float(),all but digits and points removed,plain,12.50,12.50,12.5,right
+float(),all but digits and points removed,plain,950.00,950.00,950.0,right
+float(),all but digits and points removed,plain,1250.00,1250.00,1250.0,right
+float(),all but digits and points removed,plain,48900.50,48900.50,48900.5,right
+float(),all but digits and points removed,plain,100000.00,100000.00,100000.0,right
+float(),all but digits and points removed,plain,1234567.89,1234567.89,1234567.89,right
+float(),all but digits and points removed,plain,950,950,950.0,right
+float(),all but digits and points removed,plain,1250,1250,1250.0,right
+float(),all but digits and points removed,plain,48900,48900,48900.0,right
+float(),all but digits and points removed,plain,100000,100000,100000.0,right
+float(),all but digits and points removed,plain,1250000,1250000,1250000.0,right
+float(),all but digits and points removed,plain,0.125,0.125,0.125,right
+float(),all but digits and points removed,plain,1.250,1.250,1.25,right
+float(),all but digits and points removed,plain,12.345,12.345,12.345,right
+float(),all but digits and points removed,plain,1250.375,1250.375,1250.375,right
+json.loads,amount as a JSON number,German,"0,75",0.75,,rejected
+json.loads,amount as a JSON number,German,"12,50",12.50,,rejected
+json.loads,amount as a JSON number,German,"950,00",950.00,,rejected
+json.loads,amount as a JSON number,German,"1.250,00",1250.00,,rejected
+json.loads,amount as a JSON number,German,"48.900,50",48900.50,,rejected
+json.loads,amount as a JSON number,German,"100.000,00",100000.00,,rejected
+json.loads,amount as a JSON number,German,"1.234.567,89",1234567.89,,rejected
+json.loads,amount as a JSON number,German,950,950,950,right
+json.loads,amount as a JSON number,German,1.250,1250,1.25,wrong
+json.loads,amount as a JSON number,German,48.900,48900,48.9,wrong
+json.loads,amount as a JSON number,German,100.000,100000,100.0,wrong
+json.loads,amount as a JSON number,German,1.250.000,1250000,,rejected
+json.loads,amount as a JSON number,German,"0,125",0.125,,rejected
+json.loads,amount as a JSON number,German,"1,250",1.250,,rejected
+json.loads,amount as a JSON number,German,"12,345",12.345,,rejected
+json.loads,amount as a JSON number,German,"1.250,375",1250.375,,rejected
+json.loads,amount as a JSON number,French,"0,75",0.75,,rejected
+json.loads,amount as a JSON number,French,"12,50",12.50,,rejected
+json.loads,amount as a JSON number,French,"950,00",950.00,,rejected
+json.loads,amount as a JSON number,French,"1 250,00",1250.00,,rejected
+json.loads,amount as a JSON number,French,"48 900,50",48900.50,,rejected
+json.loads,amount as a JSON number,French,"100 000,00",100000.00,,rejected
+json.loads,amount as a JSON number,French,"1 234 567,89",1234567.89,,rejected
+json.loads,amount as a JSON number,French,950,950,950,right
+json.loads,amount as a JSON number,French,1 250,1250,,rejected
+json.loads,amount as a JSON number,French,48 900,48900,,rejected
+json.loads,amount as a JSON number,French,100 000,100000,,rejected
+json.loads,amount as a JSON number,French,1 250 000,1250000,,rejected
+json.loads,amount as a JSON number,French,"0,125",0.125,,rejected
+json.loads,amount as a JSON number,French,"1,250",1.250,,rejected
+json.loads,amount as a JSON number,French,"12,345",12.345,,rejected
+json.loads,amount as a JSON number,French,"1 250,375",1250.375,,rejected
+json.loads,amount as a JSON number,Swiss,0.75,0.75,0.75,right
+json.loads,amount as a JSON number,Swiss,12.50,12.50,12.5,right
+json.loads,amount as a JSON number,Swiss,950.00,950.00,950.0,right
+json.loads,amount as a JSON number,Swiss,1’250.00,1250.00,,rejected
+json.loads,amount as a JSON number,Swiss,48’900.50,48900.50,,rejected
+json.loads,amount as a JSON number,Swiss,100’000.00,100000.00,,rejected
+json.loads,amount as a JSON number,Swiss,1’234’567.89,1234567.89,,rejected
+json.loads,amount as a JSON number,Swiss,950,950,950,right
+json.loads,amount as a JSON number,Swiss,1’250,1250,,rejected
+json.loads,amount as a JSON number,Swiss,48’900,48900,,rejected
+json.loads,amount as a JSON number,Swiss,100’000,100000,,rejected
+json.loads,amount as a JSON number,Swiss,1’250’000,1250000,,rejected
+json.loads,amount as a JSON number,Swiss,0.125,0.125,0.125,right
+json.loads,amount as a JSON number,Swiss,1.250,1.250,1.25,right
+json.loads,amount as a JSON number,Swiss,12.345,12.345,12.345,right
+json.loads,amount as a JSON number,Swiss,1’250.375,1250.375,,rejected
+json.loads,amount as a JSON number,Indian,0.75,0.75,0.75,right
+json.loads,amount as a JSON number,Indian,12.50,12.50,12.5,right
+json.loads,amount as a JSON number,Indian,950.00,950.00,950.0,right
+json.loads,amount as a JSON number,Indian,"1,250.00",1250.00,,rejected
+json.loads,amount as a JSON number,Indian,"48,900.50",48900.50,,rejected
+json.loads,amount as a JSON number,Indian,"1,00,000.00",100000.00,,rejected
+json.loads,amount as a JSON number,Indian,"12,34,567.89",1234567.89,,rejected
+json.loads,amount as a JSON number,Indian,950,950,950,right
+json.loads,amount as a JSON number,Indian,"1,250",1250,,rejected
+json.loads,amount as a JSON number,Indian,"48,900",48900,,rejected
+json.loads,amount as a JSON number,Indian,"1,00,000",100000,,rejected
+json.loads,amount as a JSON number,Indian,"12,50,000",1250000,,rejected
+json.loads,amount as a JSON number,Indian,0.125,0.125,0.125,right
+json.loads,amount as a JSON number,Indian,1.250,1.250,1.25,right
+json.loads,amount as a JSON number,Indian,12.345,12.345,12.345,right
+json.loads,amount as a JSON number,Indian,"1,250.375",1250.375,,rejected
+json.loads,amount as a JSON number,US,0.75,0.75,0.75,right
+json.loads,amount as a JSON number,US,12.50,12.50,12.5,right
+json.loads,amount as a JSON number,US,950.00,950.00,950.0,right
+json.loads,amount as a JSON number,US,"1,250.00",1250.00,,rejected
+json.loads,amount as a JSON number,US,"48,900.50",48900.50,,rejected
+json.loads,amount as a JSON number,US,"100,000.00",100000.00,,rejected
+json.loads,amount as a JSON number,US,"1,234,567.89",1234567.89,,rejected
+json.loads,amount as a JSON number,US,950,950,950,right
+json.loads,amount as a JSON number,US,"1,250",1250,,rejected
+json.loads,amount as a JSON number,US,"48,900",48900,,rejected
+json.loads,amount as a JSON number,US,"100,000",100000,,rejected
+json.loads,amount as a JSON number,US,"1,250,000",1250000,,rejected
+json.loads,amount as a JSON number,US,0.125,0.125,0.125,right
+json.loads,amount as a JSON number,US,1.250,1.250,1.25,right
+json.loads,amount as a JSON number,US,12.345,12.345,12.345,right
+json.loads,amount as a JSON number,US,"1,250.375",1250.375,,rejected
+json.loads,amount as a JSON number,plain,0.75,0.75,0.75,right
+json.loads,amount as a JSON number,plain,12.50,12.50,12.5,right
+json.loads,amount as a JSON number,plain,950.00,950.00,950.0,right
+json.loads,amount as a JSON number,plain,1250.00,1250.00,1250.0,right
+json.loads,amount as a JSON number,plain,48900.50,48900.50,48900.5,right
+json.loads,amount as a JSON number,plain,100000.00,100000.00,100000.0,right
+json.loads,amount as a JSON number,plain,1234567.89,1234567.89,1234567.89,right
+json.loads,amount as a JSON number,plain,950,950,950,right
+json.loads,amount as a JSON number,plain,1250,1250,1250,right
+json.loads,amount as a JSON number,plain,48900,48900,48900,right
+json.loads,amount as a JSON number,plain,100000,100000,100000,right
+json.loads,amount as a JSON number,plain,1250000,1250000,1250000,right
+json.loads,amount as a JSON number,plain,0.125,0.125,0.125,right
+json.loads,amount as a JSON number,plain,1.250,1.250,1.25,right
+json.loads,amount as a JSON number,plain,12.345,12.345,12.345,right
+json.loads,amount as a JSON number,plain,1250.375,1250.375,1250.375,right
+Babel 2.16.0,de_DE,German,"0,75",0.75,0.75,right
+Babel 2.16.0,de_DE,German,"12,50",12.50,12.50,right
+Babel 2.16.0,de_DE,German,"950,00",950.00,950.00,right
+Babel 2.16.0,de_DE,German,"1.250,00",1250.00,1250.00,right
+Babel 2.16.0,de_DE,German,"48.900,50",48900.50,48900.50,right
+Babel 2.16.0,de_DE,German,"100.000,00",100000.00,100000.00,right
+Babel 2.16.0,de_DE,German,"1.234.567,89",1234567.89,1234567.89,right
+Babel 2.16.0,de_DE,German,950,950,950,right
+Babel 2.16.0,de_DE,German,1.250,1250,1250,right
+Babel 2.16.0,de_DE,German,48.900,48900,48900,right
+Babel 2.16.0,de_DE,German,100.000,100000,100000,right
+Babel 2.16.0,de_DE,German,1.250.000,1250000,1250000,right
+Babel 2.16.0,de_DE,German,"0,125",0.125,0.125,right
+Babel 2.16.0,de_DE,German,"1,250",1.250,1.250,right
+Babel 2.16.0,de_DE,German,"12,345",12.345,12.345,right
+Babel 2.16.0,de_DE,German,"1.250,375",1250.375,1250.375,right
+Babel 2.16.0,de_DE,French,"0,75",0.75,0.75,right
+Babel 2.16.0,de_DE,French,"12,50",12.50,12.50,right
+Babel 2.16.0,de_DE,French,"950,00",950.00,950.00,right
+Babel 2.16.0,de_DE,French,"1 250,00",1250.00,,rejected
+Babel 2.16.0,de_DE,French,"48 900,50",48900.50,,rejected
+Babel 2.16.0,de_DE,French,"100 000,00",100000.00,,rejected
+Babel 2.16.0,de_DE,French,"1 234 567,89",1234567.89,,rejected
+Babel 2.16.0,de_DE,French,950,950,950,right
+Babel 2.16.0,de_DE,French,1 250,1250,,rejected
+Babel 2.16.0,de_DE,French,48 900,48900,,rejected
+Babel 2.16.0,de_DE,French,100 000,100000,,rejected
+Babel 2.16.0,de_DE,French,1 250 000,1250000,,rejected
+Babel 2.16.0,de_DE,French,"0,125",0.125,0.125,right
+Babel 2.16.0,de_DE,French,"1,250",1.250,1.250,right
+Babel 2.16.0,de_DE,French,"12,345",12.345,12.345,right
+Babel 2.16.0,de_DE,French,"1 250,375",1250.375,,rejected
+Babel 2.16.0,de_DE,Swiss,0.75,0.75,75,wrong
+Babel 2.16.0,de_DE,Swiss,12.50,12.50,1250,wrong
+Babel 2.16.0,de_DE,Swiss,950.00,950.00,95000,wrong
+Babel 2.16.0,de_DE,Swiss,1’250.00,1250.00,,rejected
+Babel 2.16.0,de_DE,Swiss,48’900.50,48900.50,,rejected
+Babel 2.16.0,de_DE,Swiss,100’000.00,100000.00,,rejected
+Babel 2.16.0,de_DE,Swiss,1’234’567.89,1234567.89,,rejected
+Babel 2.16.0,de_DE,Swiss,950,950,950,right
+Babel 2.16.0,de_DE,Swiss,1’250,1250,,rejected
+Babel 2.16.0,de_DE,Swiss,48’900,48900,,rejected
+Babel 2.16.0,de_DE,Swiss,100’000,100000,,rejected
+Babel 2.16.0,de_DE,Swiss,1’250’000,1250000,,rejected
+Babel 2.16.0,de_DE,Swiss,0.125,0.125,125,wrong
+Babel 2.16.0,de_DE,Swiss,1.250,1.250,1250,wrong
+Babel 2.16.0,de_DE,Swiss,12.345,12.345,12345,wrong
+Babel 2.16.0,de_DE,Swiss,1’250.375,1250.375,,rejected
+Babel 2.16.0,de_DE,Indian,0.75,0.75,75,wrong
+Babel 2.16.0,de_DE,Indian,12.50,12.50,1250,wrong
+Babel 2.16.0,de_DE,Indian,950.00,950.00,95000,wrong
+Babel 2.16.0,de_DE,Indian,"1,250.00",1250.00,1.25000,wrong
+Babel 2.16.0,de_DE,Indian,"48,900.50",48900.50,48.90050,wrong
+Babel 2.16.0,de_DE,Indian,"1,00,000.00",100000.00,,rejected
+Babel 2.16.0,de_DE,Indian,"12,34,567.89",1234567.89,,rejected
+Babel 2.16.0,de_DE,Indian,950,950,950,right
+Babel 2.16.0,de_DE,Indian,"1,250",1250,1.250,wrong
+Babel 2.16.0,de_DE,Indian,"48,900",48900,48.900,wrong
+Babel 2.16.0,de_DE,Indian,"1,00,000",100000,,rejected
+Babel 2.16.0,de_DE,Indian,"12,50,000",1250000,,rejected
+Babel 2.16.0,de_DE,Indian,0.125,0.125,125,wrong
+Babel 2.16.0,de_DE,Indian,1.250,1.250,1250,wrong
+Babel 2.16.0,de_DE,Indian,12.345,12.345,12345,wrong
+Babel 2.16.0,de_DE,Indian,"1,250.375",1250.375,1.250375,wrong
+Babel 2.16.0,de_DE,US,0.75,0.75,75,wrong
+Babel 2.16.0,de_DE,US,12.50,12.50,1250,wrong
+Babel 2.16.0,de_DE,US,950.00,950.00,95000,wrong
+Babel 2.16.0,de_DE,US,"1,250.00",1250.00,1.25000,wrong
+Babel 2.16.0,de_DE,US,"48,900.50",48900.50,48.90050,wrong
+Babel 2.16.0,de_DE,US,"100,000.00",100000.00,100.00000,wrong
+Babel 2.16.0,de_DE,US,"1,234,567.89",1234567.89,,rejected
+Babel 2.16.0,de_DE,US,950,950,950,right
+Babel 2.16.0,de_DE,US,"1,250",1250,1.250,wrong
+Babel 2.16.0,de_DE,US,"48,900",48900,48.900,wrong
+Babel 2.16.0,de_DE,US,"100,000",100000,100.000,wrong
+Babel 2.16.0,de_DE,US,"1,250,000",1250000,,rejected
+Babel 2.16.0,de_DE,US,0.125,0.125,125,wrong
+Babel 2.16.0,de_DE,US,1.250,1.250,1250,wrong
+Babel 2.16.0,de_DE,US,12.345,12.345,12345,wrong
+Babel 2.16.0,de_DE,US,"1,250.375",1250.375,1.250375,wrong
+Babel 2.16.0,de_DE,plain,0.75,0.75,75,wrong
+Babel 2.16.0,de_DE,plain,12.50,12.50,1250,wrong
+Babel 2.16.0,de_DE,plain,950.00,950.00,95000,wrong
+Babel 2.16.0,de_DE,plain,1250.00,1250.00,125000,wrong
+Babel 2.16.0,de_DE,plain,48900.50,48900.50,4890050,wrong
+Babel 2.16.0,de_DE,plain,100000.00,100000.00,10000000,wrong
+Babel 2.16.0,de_DE,plain,1234567.89,1234567.89,123456789,wrong
+Babel 2.16.0,de_DE,plain,950,950,950,right
+Babel 2.16.0,de_DE,plain,1250,1250,1250,right
+Babel 2.16.0,de_DE,plain,48900,48900,48900,right
+Babel 2.16.0,de_DE,plain,100000,100000,100000,right
+Babel 2.16.0,de_DE,plain,1250000,1250000,1250000,right
+Babel 2.16.0,de_DE,plain,0.125,0.125,125,wrong
+Babel 2.16.0,de_DE,plain,1.250,1.250,1250,wrong
+Babel 2.16.0,de_DE,plain,12.345,12.345,12345,wrong
+Babel 2.16.0,de_DE,plain,1250.375,1250.375,1250375,wrong
+Babel 2.16.0,"de_DE, strict",German,"0,75",0.75,0.75,right
+Babel 2.16.0,"de_DE, strict",German,"12,50",12.50,12.50,right
+Babel 2.16.0,"de_DE, strict",German,"950,00",950.00,950.00,right
+Babel 2.16.0,"de_DE, strict",German,"1.250,00",1250.00,1250.00,right
+Babel 2.16.0,"de_DE, strict",German,"48.900,50",48900.50,48900.50,right
+Babel 2.16.0,"de_DE, strict",German,"100.000,00",100000.00,100000.00,right
+Babel 2.16.0,"de_DE, strict",German,"1.234.567,89",1234567.89,1234567.89,right
+Babel 2.16.0,"de_DE, strict",German,950,950,950,right
+Babel 2.16.0,"de_DE, strict",German,1.250,1250,1250,right
+Babel 2.16.0,"de_DE, strict",German,48.900,48900,48900,right
+Babel 2.16.0,"de_DE, strict",German,100.000,100000,100000,right
+Babel 2.16.0,"de_DE, strict",German,1.250.000,1250000,1250000,right
+Babel 2.16.0,"de_DE, strict",German,"0,125",0.125,0.125,right
+Babel 2.16.0,"de_DE, strict",German,"1,250",1.250,1.250,right
+Babel 2.16.0,"de_DE, strict",German,"12,345",12.345,12.345,right
+Babel 2.16.0,"de_DE, strict",German,"1.250,375",1250.375,1250.375,right
+Babel 2.16.0,"de_DE, strict",French,"0,75",0.75,0.75,right
+Babel 2.16.0,"de_DE, strict",French,"12,50",12.50,12.50,right
+Babel 2.16.0,"de_DE, strict",French,"950,00",950.00,950.00,right
+Babel 2.16.0,"de_DE, strict",French,"1 250,00",1250.00,,rejected
+Babel 2.16.0,"de_DE, strict",French,"48 900,50",48900.50,,rejected
+Babel 2.16.0,"de_DE, strict",French,"100 000,00",100000.00,,rejected
+Babel 2.16.0,"de_DE, strict",French,"1 234 567,89",1234567.89,,rejected
+Babel 2.16.0,"de_DE, strict",French,950,950,950,right
+Babel 2.16.0,"de_DE, strict",French,1 250,1250,,rejected
+Babel 2.16.0,"de_DE, strict",French,48 900,48900,,rejected
+Babel 2.16.0,"de_DE, strict",French,100 000,100000,,rejected
+Babel 2.16.0,"de_DE, strict",French,1 250 000,1250000,,rejected
+Babel 2.16.0,"de_DE, strict",French,"0,125",0.125,0.125,right
+Babel 2.16.0,"de_DE, strict",French,"1,250",1.250,1.250,right
+Babel 2.16.0,"de_DE, strict",French,"12,345",12.345,12.345,right
+Babel 2.16.0,"de_DE, strict",French,"1 250,375",1250.375,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,0.75,0.75,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,12.50,12.50,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,950.00,950.00,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,1’250.00,1250.00,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,48’900.50,48900.50,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,100’000.00,100000.00,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,1’234’567.89,1234567.89,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,950,950,950,right
+Babel 2.16.0,"de_DE, strict",Swiss,1’250,1250,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,48’900,48900,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,100’000,100000,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,1’250’000,1250000,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,0.125,0.125,,rejected
+Babel 2.16.0,"de_DE, strict",Swiss,1.250,1.250,1250,wrong
+Babel 2.16.0,"de_DE, strict",Swiss,12.345,12.345,12345,wrong
+Babel 2.16.0,"de_DE, strict",Swiss,1’250.375,1250.375,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,0.75,0.75,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,12.50,12.50,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,950.00,950.00,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,"1,250.00",1250.00,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,"48,900.50",48900.50,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,"1,00,000.00",100000.00,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,"12,34,567.89",1234567.89,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,950,950,950,right
+Babel 2.16.0,"de_DE, strict",Indian,"1,250",1250,1.250,wrong
+Babel 2.16.0,"de_DE, strict",Indian,"48,900",48900,48.900,wrong
+Babel 2.16.0,"de_DE, strict",Indian,"1,00,000",100000,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,"12,50,000",1250000,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,0.125,0.125,,rejected
+Babel 2.16.0,"de_DE, strict",Indian,1.250,1.250,1250,wrong
+Babel 2.16.0,"de_DE, strict",Indian,12.345,12.345,12345,wrong
+Babel 2.16.0,"de_DE, strict",Indian,"1,250.375",1250.375,,rejected
+Babel 2.16.0,"de_DE, strict",US,0.75,0.75,,rejected
+Babel 2.16.0,"de_DE, strict",US,12.50,12.50,,rejected
+Babel 2.16.0,"de_DE, strict",US,950.00,950.00,,rejected
+Babel 2.16.0,"de_DE, strict",US,"1,250.00",1250.00,,rejected
+Babel 2.16.0,"de_DE, strict",US,"48,900.50",48900.50,,rejected
+Babel 2.16.0,"de_DE, strict",US,"100,000.00",100000.00,,rejected
+Babel 2.16.0,"de_DE, strict",US,"1,234,567.89",1234567.89,,rejected
+Babel 2.16.0,"de_DE, strict",US,950,950,950,right
+Babel 2.16.0,"de_DE, strict",US,"1,250",1250,1.250,wrong
+Babel 2.16.0,"de_DE, strict",US,"48,900",48900,48.900,wrong
+Babel 2.16.0,"de_DE, strict",US,"100,000",100000,100.000,wrong
+Babel 2.16.0,"de_DE, strict",US,"1,250,000",1250000,,rejected
+Babel 2.16.0,"de_DE, strict",US,0.125,0.125,,rejected
+Babel 2.16.0,"de_DE, strict",US,1.250,1.250,1250,wrong
+Babel 2.16.0,"de_DE, strict",US,12.345,12.345,12345,wrong
+Babel 2.16.0,"de_DE, strict",US,"1,250.375",1250.375,,rejected
+Babel 2.16.0,"de_DE, strict",plain,0.75,0.75,,rejected
+Babel 2.16.0,"de_DE, strict",plain,12.50,12.50,,rejected
+Babel 2.16.0,"de_DE, strict",plain,950.00,950.00,,rejected
+Babel 2.16.0,"de_DE, strict",plain,1250.00,1250.00,,rejected
+Babel 2.16.0,"de_DE, strict",plain,48900.50,48900.50,,rejected
+Babel 2.16.0,"de_DE, strict",plain,100000.00,100000.00,,rejected
+Babel 2.16.0,"de_DE, strict",plain,1234567.89,1234567.89,,rejected
+Babel 2.16.0,"de_DE, strict",plain,950,950,950,right
+Babel 2.16.0,"de_DE, strict",plain,1250,1250,1250,right
+Babel 2.16.0,"de_DE, strict",plain,48900,48900,48900,right
+Babel 2.16.0,"de_DE, strict",plain,100000,100000,100000,right
+Babel 2.16.0,"de_DE, strict",plain,1250000,1250000,1250000,right
+Babel 2.16.0,"de_DE, strict",plain,0.125,0.125,,rejected
+Babel 2.16.0,"de_DE, strict",plain,1.250,1.250,1250,wrong
+Babel 2.16.0,"de_DE, strict",plain,12.345,12.345,12345,wrong
+Babel 2.16.0,"de_DE, strict",plain,1250.375,1250.375,,rejected
+Babel 2.16.0,fr_FR,German,"0,75",0.75,0.75,right
+Babel 2.16.0,fr_FR,German,"12,50",12.50,12.50,right
+Babel 2.16.0,fr_FR,German,"950,00",950.00,950.00,right
+Babel 2.16.0,fr_FR,German,"1.250,00",1250.00,,rejected
+Babel 2.16.0,fr_FR,German,"48.900,50",48900.50,,rejected
+Babel 2.16.0,fr_FR,German,"100.000,00",100000.00,,rejected
+Babel 2.16.0,fr_FR,German,"1.234.567,89",1234567.89,,rejected
+Babel 2.16.0,fr_FR,German,950,950,950,right
+Babel 2.16.0,fr_FR,German,1.250,1250,1.250,wrong
+Babel 2.16.0,fr_FR,German,48.900,48900,48.900,wrong
+Babel 2.16.0,fr_FR,German,100.000,100000,100.000,wrong
+Babel 2.16.0,fr_FR,German,1.250.000,1250000,,rejected
+Babel 2.16.0,fr_FR,German,"0,125",0.125,0.125,right
+Babel 2.16.0,fr_FR,German,"1,250",1.250,1.250,right
+Babel 2.16.0,fr_FR,German,"12,345",12.345,12.345,right
+Babel 2.16.0,fr_FR,German,"1.250,375",1250.375,,rejected
+Babel 2.16.0,fr_FR,French,"0,75",0.75,0.75,right
+Babel 2.16.0,fr_FR,French,"12,50",12.50,12.50,right
+Babel 2.16.0,fr_FR,French,"950,00",950.00,950.00,right
+Babel 2.16.0,fr_FR,French,"1 250,00",1250.00,1250.00,right
+Babel 2.16.0,fr_FR,French,"48 900,50",48900.50,48900.50,right
+Babel 2.16.0,fr_FR,French,"100 000,00",100000.00,100000.00,right
+Babel 2.16.0,fr_FR,French,"1 234 567,89",1234567.89,1234567.89,right
+Babel 2.16.0,fr_FR,French,950,950,950,right
+Babel 2.16.0,fr_FR,French,1 250,1250,1250,right
+Babel 2.16.0,fr_FR,French,48 900,48900,48900,right
+Babel 2.16.0,fr_FR,French,100 000,100000,100000,right
+Babel 2.16.0,fr_FR,French,1 250 000,1250000,1250000,right
+Babel 2.16.0,fr_FR,French,"0,125",0.125,0.125,right
+Babel 2.16.0,fr_FR,French,"1,250",1.250,1.250,right
+Babel 2.16.0,fr_FR,French,"12,345",12.345,12.345,right
+Babel 2.16.0,fr_FR,French,"1 250,375",1250.375,1250.375,right
+Babel 2.16.0,fr_FR,Swiss,0.75,0.75,0.75,right
+Babel 2.16.0,fr_FR,Swiss,12.50,12.50,12.50,right
+Babel 2.16.0,fr_FR,Swiss,950.00,950.00,950.00,right
+Babel 2.16.0,fr_FR,Swiss,1’250.00,1250.00,,rejected
+Babel 2.16.0,fr_FR,Swiss,48’900.50,48900.50,,rejected
+Babel 2.16.0,fr_FR,Swiss,100’000.00,100000.00,,rejected
+Babel 2.16.0,fr_FR,Swiss,1’234’567.89,1234567.89,,rejected
+Babel 2.16.0,fr_FR,Swiss,950,950,950,right
+Babel 2.16.0,fr_FR,Swiss,1’250,1250,,rejected
+Babel 2.16.0,fr_FR,Swiss,48’900,48900,,rejected
+Babel 2.16.0,fr_FR,Swiss,100’000,100000,,rejected
+Babel 2.16.0,fr_FR,Swiss,1’250’000,1250000,,rejected
+Babel 2.16.0,fr_FR,Swiss,0.125,0.125,0.125,right
+Babel 2.16.0,fr_FR,Swiss,1.250,1.250,1.250,right
+Babel 2.16.0,fr_FR,Swiss,12.345,12.345,12.345,right
+Babel 2.16.0,fr_FR,Swiss,1’250.375,1250.375,,rejected
+Babel 2.16.0,fr_FR,Indian,0.75,0.75,0.75,right
+Babel 2.16.0,fr_FR,Indian,12.50,12.50,12.50,right
+Babel 2.16.0,fr_FR,Indian,950.00,950.00,950.00,right
+Babel 2.16.0,fr_FR,Indian,"1,250.00",1250.00,,rejected
+Babel 2.16.0,fr_FR,Indian,"48,900.50",48900.50,,rejected
+Babel 2.16.0,fr_FR,Indian,"1,00,000.00",100000.00,,rejected
+Babel 2.16.0,fr_FR,Indian,"12,34,567.89",1234567.89,,rejected
+Babel 2.16.0,fr_FR,Indian,950,950,950,right
+Babel 2.16.0,fr_FR,Indian,"1,250",1250,1.250,wrong
+Babel 2.16.0,fr_FR,Indian,"48,900",48900,48.900,wrong
+Babel 2.16.0,fr_FR,Indian,"1,00,000",100000,,rejected
+Babel 2.16.0,fr_FR,Indian,"12,50,000",1250000,,rejected
+Babel 2.16.0,fr_FR,Indian,0.125,0.125,0.125,right
+Babel 2.16.0,fr_FR,Indian,1.250,1.250,1.250,right
+Babel 2.16.0,fr_FR,Indian,12.345,12.345,12.345,right
+Babel 2.16.0,fr_FR,Indian,"1,250.375",1250.375,,rejected
+Babel 2.16.0,fr_FR,US,0.75,0.75,0.75,right
+Babel 2.16.0,fr_FR,US,12.50,12.50,12.50,right
+Babel 2.16.0,fr_FR,US,950.00,950.00,950.00,right
+Babel 2.16.0,fr_FR,US,"1,250.00",1250.00,,rejected
+Babel 2.16.0,fr_FR,US,"48,900.50",48900.50,,rejected
+Babel 2.16.0,fr_FR,US,"100,000.00",100000.00,,rejected
+Babel 2.16.0,fr_FR,US,"1,234,567.89",1234567.89,,rejected
+Babel 2.16.0,fr_FR,US,950,950,950,right
+Babel 2.16.0,fr_FR,US,"1,250",1250,1.250,wrong
+Babel 2.16.0,fr_FR,US,"48,900",48900,48.900,wrong
+Babel 2.16.0,fr_FR,US,"100,000",100000,100.000,wrong
+Babel 2.16.0,fr_FR,US,"1,250,000",1250000,,rejected
+Babel 2.16.0,fr_FR,US,0.125,0.125,0.125,right
+Babel 2.16.0,fr_FR,US,1.250,1.250,1.250,right
+Babel 2.16.0,fr_FR,US,12.345,12.345,12.345,right
+Babel 2.16.0,fr_FR,US,"1,250.375",1250.375,,rejected
+Babel 2.16.0,fr_FR,plain,0.75,0.75,0.75,right
+Babel 2.16.0,fr_FR,plain,12.50,12.50,12.50,right
+Babel 2.16.0,fr_FR,plain,950.00,950.00,950.00,right
+Babel 2.16.0,fr_FR,plain,1250.00,1250.00,1250.00,right
+Babel 2.16.0,fr_FR,plain,48900.50,48900.50,48900.50,right
+Babel 2.16.0,fr_FR,plain,100000.00,100000.00,100000.00,right
+Babel 2.16.0,fr_FR,plain,1234567.89,1234567.89,1234567.89,right
+Babel 2.16.0,fr_FR,plain,950,950,950,right
+Babel 2.16.0,fr_FR,plain,1250,1250,1250,right
+Babel 2.16.0,fr_FR,plain,48900,48900,48900,right
+Babel 2.16.0,fr_FR,plain,100000,100000,100000,right
+Babel 2.16.0,fr_FR,plain,1250000,1250000,1250000,right
+Babel 2.16.0,fr_FR,plain,0.125,0.125,0.125,right
+Babel 2.16.0,fr_FR,plain,1.250,1.250,1.250,right
+Babel 2.16.0,fr_FR,plain,12.345,12.345,12.345,right
+Babel 2.16.0,fr_FR,plain,1250.375,1250.375,1250.375,right
+Babel 2.16.0,"fr_FR, strict",German,"0,75",0.75,0.75,right
+Babel 2.16.0,"fr_FR, strict",German,"12,50",12.50,12.50,right
+Babel 2.16.0,"fr_FR, strict",German,"950,00",950.00,950.00,right
+Babel 2.16.0,"fr_FR, strict",German,"1.250,00",1250.00,,rejected
+Babel 2.16.0,"fr_FR, strict",German,"48.900,50",48900.50,,rejected
+Babel 2.16.0,"fr_FR, strict",German,"100.000,00",100000.00,,rejected
+Babel 2.16.0,"fr_FR, strict",German,"1.234.567,89",1234567.89,,rejected
+Babel 2.16.0,"fr_FR, strict",German,950,950,950,right
+Babel 2.16.0,"fr_FR, strict",German,1.250,1250,1.250,wrong
+Babel 2.16.0,"fr_FR, strict",German,48.900,48900,48.900,wrong
+Babel 2.16.0,"fr_FR, strict",German,100.000,100000,100.000,wrong
+Babel 2.16.0,"fr_FR, strict",German,1.250.000,1250000,,rejected
+Babel 2.16.0,"fr_FR, strict",German,"0,125",0.125,0.125,right
+Babel 2.16.0,"fr_FR, strict",German,"1,250",1.250,1.250,right
+Babel 2.16.0,"fr_FR, strict",German,"12,345",12.345,12.345,right
+Babel 2.16.0,"fr_FR, strict",German,"1.250,375",1250.375,,rejected
+Babel 2.16.0,"fr_FR, strict",French,"0,75",0.75,0.75,right
+Babel 2.16.0,"fr_FR, strict",French,"12,50",12.50,12.50,right
+Babel 2.16.0,"fr_FR, strict",French,"950,00",950.00,950.00,right
+Babel 2.16.0,"fr_FR, strict",French,"1 250,00",1250.00,1250.00,right
+Babel 2.16.0,"fr_FR, strict",French,"48 900,50",48900.50,48900.50,right
+Babel 2.16.0,"fr_FR, strict",French,"100 000,00",100000.00,100000.00,right
+Babel 2.16.0,"fr_FR, strict",French,"1 234 567,89",1234567.89,1234567.89,right
+Babel 2.16.0,"fr_FR, strict",French,950,950,950,right
+Babel 2.16.0,"fr_FR, strict",French,1 250,1250,1250,right
+Babel 2.16.0,"fr_FR, strict",French,48 900,48900,48900,right
+Babel 2.16.0,"fr_FR, strict",French,100 000,100000,100000,right
+Babel 2.16.0,"fr_FR, strict",French,1 250 000,1250000,1250000,right
+Babel 2.16.0,"fr_FR, strict",French,"0,125",0.125,0.125,right
+Babel 2.16.0,"fr_FR, strict",French,"1,250",1.250,1.250,right
+Babel 2.16.0,"fr_FR, strict",French,"12,345",12.345,12.345,right
+Babel 2.16.0,"fr_FR, strict",French,"1 250,375",1250.375,1250.375,right
+Babel 2.16.0,"fr_FR, strict",Swiss,0.75,0.75,0.75,right
+Babel 2.16.0,"fr_FR, strict",Swiss,12.50,12.50,12.50,right
+Babel 2.16.0,"fr_FR, strict",Swiss,950.00,950.00,950.00,right
+Babel 2.16.0,"fr_FR, strict",Swiss,1’250.00,1250.00,,rejected
+Babel 2.16.0,"fr_FR, strict",Swiss,48’900.50,48900.50,,rejected
+Babel 2.16.0,"fr_FR, strict",Swiss,100’000.00,100000.00,,rejected
+Babel 2.16.0,"fr_FR, strict",Swiss,1’234’567.89,1234567.89,,rejected
+Babel 2.16.0,"fr_FR, strict",Swiss,950,950,950,right
+Babel 2.16.0,"fr_FR, strict",Swiss,1’250,1250,,rejected
+Babel 2.16.0,"fr_FR, strict",Swiss,48’900,48900,,rejected
+Babel 2.16.0,"fr_FR, strict",Swiss,100’000,100000,,rejected
+Babel 2.16.0,"fr_FR, strict",Swiss,1’250’000,1250000,,rejected
+Babel 2.16.0,"fr_FR, strict",Swiss,0.125,0.125,0.125,right
+Babel 2.16.0,"fr_FR, strict",Swiss,1.250,1.250,1.250,right
+Babel 2.16.0,"fr_FR, strict",Swiss,12.345,12.345,12.345,right
+Babel 2.16.0,"fr_FR, strict",Swiss,1’250.375,1250.375,,rejected
+Babel 2.16.0,"fr_FR, strict",Indian,0.75,0.75,0.75,right
+Babel 2.16.0,"fr_FR, strict",Indian,12.50,12.50,12.50,right
+Babel 2.16.0,"fr_FR, strict",Indian,950.00,950.00,950.00,right
+Babel 2.16.0,"fr_FR, strict",Indian,"1,250.00",1250.00,,rejected
+Babel 2.16.0,"fr_FR, strict",Indian,"48,900.50",48900.50,,rejected
+Babel 2.16.0,"fr_FR, strict",Indian,"1,00,000.00",100000.00,,rejected
+Babel 2.16.0,"fr_FR, strict",Indian,"12,34,567.89",1234567.89,,rejected
+Babel 2.16.0,"fr_FR, strict",Indian,950,950,950,right
+Babel 2.16.0,"fr_FR, strict",Indian,"1,250",1250,1.250,wrong
+Babel 2.16.0,"fr_FR, strict",Indian,"48,900",48900,48.900,wrong
+Babel 2.16.0,"fr_FR, strict",Indian,"1,00,000",100000,,rejected
+Babel 2.16.0,"fr_FR, strict",Indian,"12,50,000",1250000,,rejected
+Babel 2.16.0,"fr_FR, strict",Indian,0.125,0.125,0.125,right
+Babel 2.16.0,"fr_FR, strict",Indian,1.250,1.250,1.250,right
+Babel 2.16.0,"fr_FR, strict",Indian,12.345,12.345,12.345,right
+Babel 2.16.0,"fr_FR, strict",Indian,"1,250.375",1250.375,,rejected
+Babel 2.16.0,"fr_FR, strict",US,0.75,0.75,0.75,right
+Babel 2.16.0,"fr_FR, strict",US,12.50,12.50,12.50,right
+Babel 2.16.0,"fr_FR, strict",US,950.00,950.00,950.00,right
+Babel 2.16.0,"fr_FR, strict",US,"1,250.00",1250.00,,rejected
+Babel 2.16.0,"fr_FR, strict",US,"48,900.50",48900.50,,rejected
+Babel 2.16.0,"fr_FR, strict",US,"100,000.00",100000.00,,rejected
+Babel 2.16.0,"fr_FR, strict",US,"1,234,567.89",1234567.89,,rejected
+Babel 2.16.0,"fr_FR, strict",US,950,950,950,right
+Babel 2.16.0,"fr_FR, strict",US,"1,250",1250,1.250,wrong
+Babel 2.16.0,"fr_FR, strict",US,"48,900",48900,48.900,wrong
+Babel 2.16.0,"fr_FR, strict",US,"100,000",100000,100.000,wrong
+Babel 2.16.0,"fr_FR, strict",US,"1,250,000",1250000,,rejected
+Babel 2.16.0,"fr_FR, strict",US,0.125,0.125,0.125,right
+Babel 2.16.0,"fr_FR, strict",US,1.250,1.250,1.250,right
+Babel 2.16.0,"fr_FR, strict",US,12.345,12.345,12.345,right
+Babel 2.16.0,"fr_FR, strict",US,"1,250.375",1250.375,,rejected
+Babel 2.16.0,"fr_FR, strict",plain,0.75,0.75,0.75,right
+Babel 2.16.0,"fr_FR, strict",plain,12.50,12.50,12.50,right
+Babel 2.16.0,"fr_FR, strict",plain,950.00,950.00,950.00,right
+Babel 2.16.0,"fr_FR, strict",plain,1250.00,1250.00,1250.00,right
+Babel 2.16.0,"fr_FR, strict",plain,48900.50,48900.50,48900.50,right
+Babel 2.16.0,"fr_FR, strict",plain,100000.00,100000.00,100000.00,right
+Babel 2.16.0,"fr_FR, strict",plain,1234567.89,1234567.89,1234567.89,right
+Babel 2.16.0,"fr_FR, strict",plain,950,950,950,right
+Babel 2.16.0,"fr_FR, strict",plain,1250,1250,1250,right
+Babel 2.16.0,"fr_FR, strict",plain,48900,48900,48900,right
+Babel 2.16.0,"fr_FR, strict",plain,100000,100000,100000,right
+Babel 2.16.0,"fr_FR, strict",plain,1250000,1250000,1250000,right
+Babel 2.16.0,"fr_FR, strict",plain,0.125,0.125,0.125,right
+Babel 2.16.0,"fr_FR, strict",plain,1.250,1.250,1.250,right
+Babel 2.16.0,"fr_FR, strict",plain,12.345,12.345,12.345,right
+Babel 2.16.0,"fr_FR, strict",plain,1250.375,1250.375,1250.375,right
+Babel 2.16.0,de_CH,German,"0,75",0.75,,rejected
+Babel 2.16.0,de_CH,German,"12,50",12.50,,rejected
+Babel 2.16.0,de_CH,German,"950,00",950.00,,rejected
+Babel 2.16.0,de_CH,German,"1.250,00",1250.00,,rejected
+Babel 2.16.0,de_CH,German,"48.900,50",48900.50,,rejected
+Babel 2.16.0,de_CH,German,"100.000,00",100000.00,,rejected
+Babel 2.16.0,de_CH,German,"1.234.567,89",1234567.89,,rejected
+Babel 2.16.0,de_CH,German,950,950,950,right
+Babel 2.16.0,de_CH,German,1.250,1250,1.250,wrong
+Babel 2.16.0,de_CH,German,48.900,48900,48.900,wrong
+Babel 2.16.0,de_CH,German,100.000,100000,100.000,wrong
+Babel 2.16.0,de_CH,German,1.250.000,1250000,,rejected
+Babel 2.16.0,de_CH,German,"0,125",0.125,,rejected
+Babel 2.16.0,de_CH,German,"1,250",1.250,,rejected
+Babel 2.16.0,de_CH,German,"12,345",12.345,,rejected
+Babel 2.16.0,de_CH,German,"1.250,375",1250.375,,rejected
+Babel 2.16.0,de_CH,French,"0,75",0.75,,rejected
+Babel 2.16.0,de_CH,French,"12,50",12.50,,rejected
+Babel 2.16.0,de_CH,French,"950,00",950.00,,rejected
+Babel 2.16.0,de_CH,French,"1 250,00",1250.00,,rejected
+Babel 2.16.0,de_CH,French,"48 900,50",48900.50,,rejected
+Babel 2.16.0,de_CH,French,"100 000,00",100000.00,,rejected
+Babel 2.16.0,de_CH,French,"1 234 567,89",1234567.89,,rejected
+Babel 2.16.0,de_CH,French,950,950,950,right
+Babel 2.16.0,de_CH,French,1 250,1250,,rejected
+Babel 2.16.0,de_CH,French,48 900,48900,,rejected
+Babel 2.16.0,de_CH,French,100 000,100000,,rejected
+Babel 2.16.0,de_CH,French,1 250 000,1250000,,rejected
+Babel 2.16.0,de_CH,French,"0,125",0.125,,rejected
+Babel 2.16.0,de_CH,French,"1,250",1.250,,rejected
+Babel 2.16.0,de_CH,French,"12,345",12.345,,rejected
+Babel 2.16.0,de_CH,French,"1 250,375",1250.375,,rejected
+Babel 2.16.0,de_CH,Swiss,0.75,0.75,0.75,right
+Babel 2.16.0,de_CH,Swiss,12.50,12.50,12.50,right
+Babel 2.16.0,de_CH,Swiss,950.00,950.00,950.00,right
+Babel 2.16.0,de_CH,Swiss,1’250.00,1250.00,1250.00,right
+Babel 2.16.0,de_CH,Swiss,48’900.50,48900.50,48900.50,right
+Babel 2.16.0,de_CH,Swiss,100’000.00,100000.00,100000.00,right
+Babel 2.16.0,de_CH,Swiss,1’234’567.89,1234567.89,1234567.89,right
+Babel 2.16.0,de_CH,Swiss,950,950,950,right
+Babel 2.16.0,de_CH,Swiss,1’250,1250,1250,right
+Babel 2.16.0,de_CH,Swiss,48’900,48900,48900,right
+Babel 2.16.0,de_CH,Swiss,100’000,100000,100000,right
+Babel 2.16.0,de_CH,Swiss,1’250’000,1250000,1250000,right
+Babel 2.16.0,de_CH,Swiss,0.125,0.125,0.125,right
+Babel 2.16.0,de_CH,Swiss,1.250,1.250,1.250,right
+Babel 2.16.0,de_CH,Swiss,12.345,12.345,12.345,right
+Babel 2.16.0,de_CH,Swiss,1’250.375,1250.375,1250.375,right
+Babel 2.16.0,de_CH,Indian,0.75,0.75,0.75,right
+Babel 2.16.0,de_CH,Indian,12.50,12.50,12.50,right
+Babel 2.16.0,de_CH,Indian,950.00,950.00,950.00,right
+Babel 2.16.0,de_CH,Indian,"1,250.00",1250.00,,rejected
+Babel 2.16.0,de_CH,Indian,"48,900.50",48900.50,,rejected
+Babel 2.16.0,de_CH,Indian,"1,00,000.00",100000.00,,rejected
+Babel 2.16.0,de_CH,Indian,"12,34,567.89",1234567.89,,rejected
+Babel 2.16.0,de_CH,Indian,950,950,950,right
+Babel 2.16.0,de_CH,Indian,"1,250",1250,,rejected
+Babel 2.16.0,de_CH,Indian,"48,900",48900,,rejected
+Babel 2.16.0,de_CH,Indian,"1,00,000",100000,,rejected
+Babel 2.16.0,de_CH,Indian,"12,50,000",1250000,,rejected
+Babel 2.16.0,de_CH,Indian,0.125,0.125,0.125,right
+Babel 2.16.0,de_CH,Indian,1.250,1.250,1.250,right
+Babel 2.16.0,de_CH,Indian,12.345,12.345,12.345,right
+Babel 2.16.0,de_CH,Indian,"1,250.375",1250.375,,rejected
+Babel 2.16.0,de_CH,US,0.75,0.75,0.75,right
+Babel 2.16.0,de_CH,US,12.50,12.50,12.50,right
+Babel 2.16.0,de_CH,US,950.00,950.00,950.00,right
+Babel 2.16.0,de_CH,US,"1,250.00",1250.00,,rejected
+Babel 2.16.0,de_CH,US,"48,900.50",48900.50,,rejected
+Babel 2.16.0,de_CH,US,"100,000.00",100000.00,,rejected
+Babel 2.16.0,de_CH,US,"1,234,567.89",1234567.89,,rejected
+Babel 2.16.0,de_CH,US,950,950,950,right
+Babel 2.16.0,de_CH,US,"1,250",1250,,rejected
+Babel 2.16.0,de_CH,US,"48,900",48900,,rejected
+Babel 2.16.0,de_CH,US,"100,000",100000,,rejected
+Babel 2.16.0,de_CH,US,"1,250,000",1250000,,rejected
+Babel 2.16.0,de_CH,US,0.125,0.125,0.125,right
+Babel 2.16.0,de_CH,US,1.250,1.250,1.250,right
+Babel 2.16.0,de_CH,US,12.345,12.345,12.345,right
+Babel 2.16.0,de_CH,US,"1,250.375",1250.375,,rejected
+Babel 2.16.0,de_CH,plain,0.75,0.75,0.75,right
+Babel 2.16.0,de_CH,plain,12.50,12.50,12.50,right
+Babel 2.16.0,de_CH,plain,950.00,950.00,950.00,right
+Babel 2.16.0,de_CH,plain,1250.00,1250.00,1250.00,right
+Babel 2.16.0,de_CH,plain,48900.50,48900.50,48900.50,right
+Babel 2.16.0,de_CH,plain,100000.00,100000.00,100000.00,right
+Babel 2.16.0,de_CH,plain,1234567.89,1234567.89,1234567.89,right
+Babel 2.16.0,de_CH,plain,950,950,950,right
+Babel 2.16.0,de_CH,plain,1250,1250,1250,right
+Babel 2.16.0,de_CH,plain,48900,48900,48900,right
+Babel 2.16.0,de_CH,plain,100000,100000,100000,right
+Babel 2.16.0,de_CH,plain,1250000,1250000,1250000,right
+Babel 2.16.0,de_CH,plain,0.125,0.125,0.125,right
+Babel 2.16.0,de_CH,plain,1.250,1.250,1.250,right
+Babel 2.16.0,de_CH,plain,12.345,12.345,12.345,right
+Babel 2.16.0,de_CH,plain,1250.375,1250.375,1250.375,right
+Babel 2.16.0,"de_CH, strict",German,"0,75",0.75,,rejected
+Babel 2.16.0,"de_CH, strict",German,"12,50",12.50,,rejected
+Babel 2.16.0,"de_CH, strict",German,"950,00",950.00,,rejected
+Babel 2.16.0,"de_CH, strict",German,"1.250,00",1250.00,,rejected
+Babel 2.16.0,"de_CH, strict",German,"48.900,50",48900.50,,rejected
+Babel 2.16.0,"de_CH, strict",German,"100.000,00",100000.00,,rejected
+Babel 2.16.0,"de_CH, strict",German,"1.234.567,89",1234567.89,,rejected
+Babel 2.16.0,"de_CH, strict",German,950,950,950,right
+Babel 2.16.0,"de_CH, strict",German,1.250,1250,1.250,wrong
+Babel 2.16.0,"de_CH, strict",German,48.900,48900,48.900,wrong
+Babel 2.16.0,"de_CH, strict",German,100.000,100000,100.000,wrong
+Babel 2.16.0,"de_CH, strict",German,1.250.000,1250000,,rejected
+Babel 2.16.0,"de_CH, strict",German,"0,125",0.125,,rejected
+Babel 2.16.0,"de_CH, strict",German,"1,250",1.250,,rejected
+Babel 2.16.0,"de_CH, strict",German,"12,345",12.345,,rejected
+Babel 2.16.0,"de_CH, strict",German,"1.250,375",1250.375,,rejected
+Babel 2.16.0,"de_CH, strict",French,"0,75",0.75,,rejected
+Babel 2.16.0,"de_CH, strict",French,"12,50",12.50,,rejected
+Babel 2.16.0,"de_CH, strict",French,"950,00",950.00,,rejected
+Babel 2.16.0,"de_CH, strict",French,"1 250,00",1250.00,,rejected
+Babel 2.16.0,"de_CH, strict",French,"48 900,50",48900.50,,rejected
+Babel 2.16.0,"de_CH, strict",French,"100 000,00",100000.00,,rejected
+Babel 2.16.0,"de_CH, strict",French,"1 234 567,89",1234567.89,,rejected
+Babel 2.16.0,"de_CH, strict",French,950,950,950,right
+Babel 2.16.0,"de_CH, strict",French,1 250,1250,,rejected
+Babel 2.16.0,"de_CH, strict",French,48 900,48900,,rejected
+Babel 2.16.0,"de_CH, strict",French,100 000,100000,,rejected
+Babel 2.16.0,"de_CH, strict",French,1 250 000,1250000,,rejected
+Babel 2.16.0,"de_CH, strict",French,"0,125",0.125,,rejected
+Babel 2.16.0,"de_CH, strict",French,"1,250",1.250,,rejected
+Babel 2.16.0,"de_CH, strict",French,"12,345",12.345,,rejected
+Babel 2.16.0,"de_CH, strict",French,"1 250,375",1250.375,,rejected
+Babel 2.16.0,"de_CH, strict",Swiss,0.75,0.75,0.75,right
+Babel 2.16.0,"de_CH, strict",Swiss,12.50,12.50,12.50,right
+Babel 2.16.0,"de_CH, strict",Swiss,950.00,950.00,950.00,right
+Babel 2.16.0,"de_CH, strict",Swiss,1’250.00,1250.00,1250.00,right
+Babel 2.16.0,"de_CH, strict",Swiss,48’900.50,48900.50,48900.50,right
+Babel 2.16.0,"de_CH, strict",Swiss,100’000.00,100000.00,100000.00,right
+Babel 2.16.0,"de_CH, strict",Swiss,1’234’567.89,1234567.89,1234567.89,right
+Babel 2.16.0,"de_CH, strict",Swiss,950,950,950,right
+Babel 2.16.0,"de_CH, strict",Swiss,1’250,1250,1250,right
+Babel 2.16.0,"de_CH, strict",Swiss,48’900,48900,48900,right
+Babel 2.16.0,"de_CH, strict",Swiss,100’000,100000,100000,right
+Babel 2.16.0,"de_CH, strict",Swiss,1’250’000,1250000,1250000,right
+Babel 2.16.0,"de_CH, strict",Swiss,0.125,0.125,0.125,right
+Babel 2.16.0,"de_CH, strict",Swiss,1.250,1.250,1.250,right
+Babel 2.16.0,"de_CH, strict",Swiss,12.345,12.345,12.345,right
+Babel 2.16.0,"de_CH, strict",Swiss,1’250.375,1250.375,1250.375,right
+Babel 2.16.0,"de_CH, strict",Indian,0.75,0.75,0.75,right
+Babel 2.16.0,"de_CH, strict",Indian,12.50,12.50,12.50,right
+Babel 2.16.0,"de_CH, strict",Indian,950.00,950.00,950.00,right
+Babel 2.16.0,"de_CH, strict",Indian,"1,250.00",1250.00,,rejected
+Babel 2.16.0,"de_CH, strict",Indian,"48,900.50",48900.50,,rejected
+Babel 2.16.0,"de_CH, strict",Indian,"1,00,000.00",100000.00,,rejected
+Babel 2.16.0,"de_CH, strict",Indian,"12,34,567.89",1234567.89,,rejected
+Babel 2.16.0,"de_CH, strict",Indian,950,950,950,right
+Babel 2.16.0,"de_CH, strict",Indian,"1,250",1250,,rejected
+Babel 2.16.0,"de_CH, strict",Indian,"48,900",48900,,rejected
+Babel 2.16.0,"de_CH, strict",Indian,"1,00,000",100000,,rejected
+Babel 2.16.0,"de_CH, strict",Indian,"12,50,000",1250000,,rejected
+Babel 2.16.0,"de_CH, strict",Indian,0.125,0.125,0.125,right
+Babel 2.16.0,"de_CH, strict",Indian,1.250,1.250,1.250,right
+Babel 2.16.0,"de_CH, strict",Indian,12.345,12.345,12.345,right
+Babel 2.16.0,"de_CH, strict",Indian,"1,250.375",1250.375,,rejected
+Babel 2.16.0,"de_CH, strict",US,0.75,0.75,0.75,right
+Babel 2.16.0,"de_CH, strict",US,12.50,12.50,12.50,right
+Babel 2.16.0,"de_CH, strict",US,950.00,950.00,950.00,right
+Babel 2.16.0,"de_CH, strict",US,"1,250.00",1250.00,,rejected
+Babel 2.16.0,"de_CH, strict",US,"48,900.50",48900.50,,rejected
+Babel 2.16.0,"de_CH, strict",US,"100,000.00",100000.00,,rejected
+Babel 2.16.0,"de_CH, strict",US,"1,234,567.89",1234567.89,,rejected
+Babel 2.16.0,"de_CH, strict",US,950,950,950,right
+Babel 2.16.0,"de_CH, strict",US,"1,250",1250,,rejected
+Babel 2.16.0,"de_CH, strict",US,"48,900",48900,,rejected
+Babel 2.16.0,"de_CH, strict",US,"100,000",100000,,rejected
+Babel 2.16.0,"de_CH, strict",US,"1,250,000",1250000,,rejected
+Babel 2.16.0,"de_CH, strict",US,0.125,0.125,0.125,right
+Babel 2.16.0,"de_CH, strict",US,1.250,1.250,1.250,right
+Babel 2.16.0,"de_CH, strict",US,12.345,12.345,12.345,right
+Babel 2.16.0,"de_CH, strict",US,"1,250.375",1250.375,,rejected
+Babel 2.16.0,"de_CH, strict",plain,0.75,0.75,0.75,right
+Babel 2.16.0,"de_CH, strict",plain,12.50,12.50,12.50,right
+Babel 2.16.0,"de_CH, strict",plain,950.00,950.00,950.00,right
+Babel 2.16.0,"de_CH, strict",plain,1250.00,1250.00,1250.00,right
+Babel 2.16.0,"de_CH, strict",plain,48900.50,48900.50,48900.50,right
+Babel 2.16.0,"de_CH, strict",plain,100000.00,100000.00,100000.00,right
+Babel 2.16.0,"de_CH, strict",plain,1234567.89,1234567.89,1234567.89,right
+Babel 2.16.0,"de_CH, strict",plain,950,950,950,right
+Babel 2.16.0,"de_CH, strict",plain,1250,1250,1250,right
+Babel 2.16.0,"de_CH, strict",plain,48900,48900,48900,right
+Babel 2.16.0,"de_CH, strict",plain,100000,100000,100000,right
+Babel 2.16.0,"de_CH, strict",plain,1250000,1250000,1250000,right
+Babel 2.16.0,"de_CH, strict",plain,0.125,0.125,0.125,right
+Babel 2.16.0,"de_CH, strict",plain,1.250,1.250,1.250,right
+Babel 2.16.0,"de_CH, strict",plain,12.345,12.345,12.345,right
+Babel 2.16.0,"de_CH, strict",plain,1250.375,1250.375,1250.375,right
+Babel 2.16.0,en_IN,German,"0,75",0.75,75,wrong
+Babel 2.16.0,en_IN,German,"12,50",12.50,1250,wrong
+Babel 2.16.0,en_IN,German,"950,00",950.00,95000,wrong
+Babel 2.16.0,en_IN,German,"1.250,00",1250.00,1.25000,wrong
+Babel 2.16.0,en_IN,German,"48.900,50",48900.50,48.90050,wrong
+Babel 2.16.0,en_IN,German,"100.000,00",100000.00,100.00000,wrong
+Babel 2.16.0,en_IN,German,"1.234.567,89",1234567.89,,rejected
+Babel 2.16.0,en_IN,German,950,950,950,right
+Babel 2.16.0,en_IN,German,1.250,1250,1.250,wrong
+Babel 2.16.0,en_IN,German,48.900,48900,48.900,wrong
+Babel 2.16.0,en_IN,German,100.000,100000,100.000,wrong
+Babel 2.16.0,en_IN,German,1.250.000,1250000,,rejected
+Babel 2.16.0,en_IN,German,"0,125",0.125,125,wrong
+Babel 2.16.0,en_IN,German,"1,250",1.250,1250,wrong
+Babel 2.16.0,en_IN,German,"12,345",12.345,12345,wrong
+Babel 2.16.0,en_IN,German,"1.250,375",1250.375,1.250375,wrong
+Babel 2.16.0,en_IN,French,"0,75",0.75,75,wrong
+Babel 2.16.0,en_IN,French,"12,50",12.50,1250,wrong
+Babel 2.16.0,en_IN,French,"950,00",950.00,95000,wrong
+Babel 2.16.0,en_IN,French,"1 250,00",1250.00,,rejected
+Babel 2.16.0,en_IN,French,"48 900,50",48900.50,,rejected
+Babel 2.16.0,en_IN,French,"100 000,00",100000.00,,rejected
+Babel 2.16.0,en_IN,French,"1 234 567,89",1234567.89,,rejected
+Babel 2.16.0,en_IN,French,950,950,950,right
+Babel 2.16.0,en_IN,French,1 250,1250,,rejected
+Babel 2.16.0,en_IN,French,48 900,48900,,rejected
+Babel 2.16.0,en_IN,French,100 000,100000,,rejected
+Babel 2.16.0,en_IN,French,1 250 000,1250000,,rejected
+Babel 2.16.0,en_IN,French,"0,125",0.125,125,wrong
+Babel 2.16.0,en_IN,French,"1,250",1.250,1250,wrong
+Babel 2.16.0,en_IN,French,"12,345",12.345,12345,wrong
+Babel 2.16.0,en_IN,French,"1 250,375",1250.375,,rejected
+Babel 2.16.0,en_IN,Swiss,0.75,0.75,0.75,right
+Babel 2.16.0,en_IN,Swiss,12.50,12.50,12.50,right
+Babel 2.16.0,en_IN,Swiss,950.00,950.00,950.00,right
+Babel 2.16.0,en_IN,Swiss,1’250.00,1250.00,,rejected
+Babel 2.16.0,en_IN,Swiss,48’900.50,48900.50,,rejected
+Babel 2.16.0,en_IN,Swiss,100’000.00,100000.00,,rejected
+Babel 2.16.0,en_IN,Swiss,1’234’567.89,1234567.89,,rejected
+Babel 2.16.0,en_IN,Swiss,950,950,950,right
+Babel 2.16.0,en_IN,Swiss,1’250,1250,,rejected
+Babel 2.16.0,en_IN,Swiss,48’900,48900,,rejected
+Babel 2.16.0,en_IN,Swiss,100’000,100000,,rejected
+Babel 2.16.0,en_IN,Swiss,1’250’000,1250000,,rejected
+Babel 2.16.0,en_IN,Swiss,0.125,0.125,0.125,right
+Babel 2.16.0,en_IN,Swiss,1.250,1.250,1.250,right
+Babel 2.16.0,en_IN,Swiss,12.345,12.345,12.345,right
+Babel 2.16.0,en_IN,Swiss,1’250.375,1250.375,,rejected
+Babel 2.16.0,en_IN,Indian,0.75,0.75,0.75,right
+Babel 2.16.0,en_IN,Indian,12.50,12.50,12.50,right
+Babel 2.16.0,en_IN,Indian,950.00,950.00,950.00,right
+Babel 2.16.0,en_IN,Indian,"1,250.00",1250.00,1250.00,right
+Babel 2.16.0,en_IN,Indian,"48,900.50",48900.50,48900.50,right
+Babel 2.16.0,en_IN,Indian,"1,00,000.00",100000.00,100000.00,right
+Babel 2.16.0,en_IN,Indian,"12,34,567.89",1234567.89,1234567.89,right
+Babel 2.16.0,en_IN,Indian,950,950,950,right
+Babel 2.16.0,en_IN,Indian,"1,250",1250,1250,right
+Babel 2.16.0,en_IN,Indian,"48,900",48900,48900,right
+Babel 2.16.0,en_IN,Indian,"1,00,000",100000,100000,right
+Babel 2.16.0,en_IN,Indian,"12,50,000",1250000,1250000,right
+Babel 2.16.0,en_IN,Indian,0.125,0.125,0.125,right
+Babel 2.16.0,en_IN,Indian,1.250,1.250,1.250,right
+Babel 2.16.0,en_IN,Indian,12.345,12.345,12.345,right
+Babel 2.16.0,en_IN,Indian,"1,250.375",1250.375,1250.375,right
+Babel 2.16.0,en_IN,US,0.75,0.75,0.75,right
+Babel 2.16.0,en_IN,US,12.50,12.50,12.50,right
+Babel 2.16.0,en_IN,US,950.00,950.00,950.00,right
+Babel 2.16.0,en_IN,US,"1,250.00",1250.00,1250.00,right
+Babel 2.16.0,en_IN,US,"48,900.50",48900.50,48900.50,right
+Babel 2.16.0,en_IN,US,"100,000.00",100000.00,100000.00,right
+Babel 2.16.0,en_IN,US,"1,234,567.89",1234567.89,1234567.89,right
+Babel 2.16.0,en_IN,US,950,950,950,right
+Babel 2.16.0,en_IN,US,"1,250",1250,1250,right
+Babel 2.16.0,en_IN,US,"48,900",48900,48900,right
+Babel 2.16.0,en_IN,US,"100,000",100000,100000,right
+Babel 2.16.0,en_IN,US,"1,250,000",1250000,1250000,right
+Babel 2.16.0,en_IN,US,0.125,0.125,0.125,right
+Babel 2.16.0,en_IN,US,1.250,1.250,1.250,right
+Babel 2.16.0,en_IN,US,12.345,12.345,12.345,right
+Babel 2.16.0,en_IN,US,"1,250.375",1250.375,1250.375,right
+Babel 2.16.0,en_IN,plain,0.75,0.75,0.75,right
+Babel 2.16.0,en_IN,plain,12.50,12.50,12.50,right
+Babel 2.16.0,en_IN,plain,950.00,950.00,950.00,right
+Babel 2.16.0,en_IN,plain,1250.00,1250.00,1250.00,right
+Babel 2.16.0,en_IN,plain,48900.50,48900.50,48900.50,right
+Babel 2.16.0,en_IN,plain,100000.00,100000.00,100000.00,right
+Babel 2.16.0,en_IN,plain,1234567.89,1234567.89,1234567.89,right
+Babel 2.16.0,en_IN,plain,950,950,950,right
+Babel 2.16.0,en_IN,plain,1250,1250,1250,right
+Babel 2.16.0,en_IN,plain,48900,48900,48900,right
+Babel 2.16.0,en_IN,plain,100000,100000,100000,right
+Babel 2.16.0,en_IN,plain,1250000,1250000,1250000,right
+Babel 2.16.0,en_IN,plain,0.125,0.125,0.125,right
+Babel 2.16.0,en_IN,plain,1.250,1.250,1.250,right
+Babel 2.16.0,en_IN,plain,12.345,12.345,12.345,right
+Babel 2.16.0,en_IN,plain,1250.375,1250.375,1250.375,right
+Babel 2.16.0,"en_IN, strict",German,"0,75",0.75,,rejected
+Babel 2.16.0,"en_IN, strict",German,"12,50",12.50,,rejected
+Babel 2.16.0,"en_IN, strict",German,"950,00",950.00,,rejected
+Babel 2.16.0,"en_IN, strict",German,"1.250,00",1250.00,,rejected
+Babel 2.16.0,"en_IN, strict",German,"48.900,50",48900.50,,rejected
+Babel 2.16.0,"en_IN, strict",German,"100.000,00",100000.00,,rejected
+Babel 2.16.0,"en_IN, strict",German,"1.234.567,89",1234567.89,,rejected
+Babel 2.16.0,"en_IN, strict",German,950,950,950,right
+Babel 2.16.0,"en_IN, strict",German,1.250,1250,1.250,wrong
+Babel 2.16.0,"en_IN, strict",German,48.900,48900,48.900,wrong
+Babel 2.16.0,"en_IN, strict",German,100.000,100000,100.000,wrong
+Babel 2.16.0,"en_IN, strict",German,1.250.000,1250000,,rejected
+Babel 2.16.0,"en_IN, strict",German,"0,125",0.125,,rejected
+Babel 2.16.0,"en_IN, strict",German,"1,250",1.250,1250,wrong
+Babel 2.16.0,"en_IN, strict",German,"12,345",12.345,12345,wrong
+Babel 2.16.0,"en_IN, strict",German,"1.250,375",1250.375,,rejected
+Babel 2.16.0,"en_IN, strict",French,"0,75",0.75,,rejected
+Babel 2.16.0,"en_IN, strict",French,"12,50",12.50,,rejected
+Babel 2.16.0,"en_IN, strict",French,"950,00",950.00,,rejected
+Babel 2.16.0,"en_IN, strict",French,"1 250,00",1250.00,,rejected
+Babel 2.16.0,"en_IN, strict",French,"48 900,50",48900.50,,rejected
+Babel 2.16.0,"en_IN, strict",French,"100 000,00",100000.00,,rejected
+Babel 2.16.0,"en_IN, strict",French,"1 234 567,89",1234567.89,,rejected
+Babel 2.16.0,"en_IN, strict",French,950,950,950,right
+Babel 2.16.0,"en_IN, strict",French,1 250,1250,,rejected
+Babel 2.16.0,"en_IN, strict",French,48 900,48900,,rejected
+Babel 2.16.0,"en_IN, strict",French,100 000,100000,,rejected
+Babel 2.16.0,"en_IN, strict",French,1 250 000,1250000,,rejected
+Babel 2.16.0,"en_IN, strict",French,"0,125",0.125,,rejected
+Babel 2.16.0,"en_IN, strict",French,"1,250",1.250,1250,wrong
+Babel 2.16.0,"en_IN, strict",French,"12,345",12.345,12345,wrong
+Babel 2.16.0,"en_IN, strict",French,"1 250,375",1250.375,,rejected
+Babel 2.16.0,"en_IN, strict",Swiss,0.75,0.75,0.75,right
+Babel 2.16.0,"en_IN, strict",Swiss,12.50,12.50,12.50,right
+Babel 2.16.0,"en_IN, strict",Swiss,950.00,950.00,950.00,right
+Babel 2.16.0,"en_IN, strict",Swiss,1’250.00,1250.00,,rejected
+Babel 2.16.0,"en_IN, strict",Swiss,48’900.50,48900.50,,rejected
+Babel 2.16.0,"en_IN, strict",Swiss,100’000.00,100000.00,,rejected
+Babel 2.16.0,"en_IN, strict",Swiss,1’234’567.89,1234567.89,,rejected
+Babel 2.16.0,"en_IN, strict",Swiss,950,950,950,right
+Babel 2.16.0,"en_IN, strict",Swiss,1’250,1250,,rejected
+Babel 2.16.0,"en_IN, strict",Swiss,48’900,48900,,rejected
+Babel 2.16.0,"en_IN, strict",Swiss,100’000,100000,,rejected
+Babel 2.16.0,"en_IN, strict",Swiss,1’250’000,1250000,,rejected
+Babel 2.16.0,"en_IN, strict",Swiss,0.125,0.125,0.125,right
+Babel 2.16.0,"en_IN, strict",Swiss,1.250,1.250,1.250,right
+Babel 2.16.0,"en_IN, strict",Swiss,12.345,12.345,12.345,right
+Babel 2.16.0,"en_IN, strict",Swiss,1’250.375,1250.375,,rejected
+Babel 2.16.0,"en_IN, strict",Indian,0.75,0.75,0.75,right
+Babel 2.16.0,"en_IN, strict",Indian,12.50,12.50,12.50,right
+Babel 2.16.0,"en_IN, strict",Indian,950.00,950.00,950.00,right
+Babel 2.16.0,"en_IN, strict",Indian,"1,250.00",1250.00,1250.00,right
+Babel 2.16.0,"en_IN, strict",Indian,"48,900.50",48900.50,48900.50,right
+Babel 2.16.0,"en_IN, strict",Indian,"1,00,000.00",100000.00,100000.00,right
+Babel 2.16.0,"en_IN, strict",Indian,"12,34,567.89",1234567.89,1234567.89,right
+Babel 2.16.0,"en_IN, strict",Indian,950,950,950,right
+Babel 2.16.0,"en_IN, strict",Indian,"1,250",1250,1250,right
+Babel 2.16.0,"en_IN, strict",Indian,"48,900",48900,48900,right
+Babel 2.16.0,"en_IN, strict",Indian,"1,00,000",100000,100000,right
+Babel 2.16.0,"en_IN, strict",Indian,"12,50,000",1250000,1250000,right
+Babel 2.16.0,"en_IN, strict",Indian,0.125,0.125,0.125,right
+Babel 2.16.0,"en_IN, strict",Indian,1.250,1.250,1.250,right
+Babel 2.16.0,"en_IN, strict",Indian,12.345,12.345,12.345,right
+Babel 2.16.0,"en_IN, strict",Indian,"1,250.375",1250.375,1250.375,right
+Babel 2.16.0,"en_IN, strict",US,0.75,0.75,0.75,right
+Babel 2.16.0,"en_IN, strict",US,12.50,12.50,12.50,right
+Babel 2.16.0,"en_IN, strict",US,950.00,950.00,950.00,right
+Babel 2.16.0,"en_IN, strict",US,"1,250.00",1250.00,1250.00,right
+Babel 2.16.0,"en_IN, strict",US,"48,900.50",48900.50,48900.50,right
+Babel 2.16.0,"en_IN, strict",US,"100,000.00",100000.00,,rejected
+Babel 2.16.0,"en_IN, strict",US,"1,234,567.89",1234567.89,,rejected
+Babel 2.16.0,"en_IN, strict",US,950,950,950,right
+Babel 2.16.0,"en_IN, strict",US,"1,250",1250,1250,right
+Babel 2.16.0,"en_IN, strict",US,"48,900",48900,48900,right
+Babel 2.16.0,"en_IN, strict",US,"100,000",100000,,rejected
+Babel 2.16.0,"en_IN, strict",US,"1,250,000",1250000,,rejected
+Babel 2.16.0,"en_IN, strict",US,0.125,0.125,0.125,right
+Babel 2.16.0,"en_IN, strict",US,1.250,1.250,1.250,right
+Babel 2.16.0,"en_IN, strict",US,12.345,12.345,12.345,right
+Babel 2.16.0,"en_IN, strict",US,"1,250.375",1250.375,1250.375,right
+Babel 2.16.0,"en_IN, strict",plain,0.75,0.75,0.75,right
+Babel 2.16.0,"en_IN, strict",plain,12.50,12.50,12.50,right
+Babel 2.16.0,"en_IN, strict",plain,950.00,950.00,950.00,right
+Babel 2.16.0,"en_IN, strict",plain,1250.00,1250.00,1250.00,right
+Babel 2.16.0,"en_IN, strict",plain,48900.50,48900.50,48900.50,right
+Babel 2.16.0,"en_IN, strict",plain,100000.00,100000.00,100000.00,right
+Babel 2.16.0,"en_IN, strict",plain,1234567.89,1234567.89,1234567.89,right
+Babel 2.16.0,"en_IN, strict",plain,950,950,950,right
+Babel 2.16.0,"en_IN, strict",plain,1250,1250,1250,right
+Babel 2.16.0,"en_IN, strict",plain,48900,48900,48900,right
+Babel 2.16.0,"en_IN, strict",plain,100000,100000,100000,right
+Babel 2.16.0,"en_IN, strict",plain,1250000,1250000,1250000,right
+Babel 2.16.0,"en_IN, strict",plain,0.125,0.125,0.125,right
+Babel 2.16.0,"en_IN, strict",plain,1.250,1.250,1.250,right
+Babel 2.16.0,"en_IN, strict",plain,12.345,12.345,12.345,right
+Babel 2.16.0,"en_IN, strict",plain,1250.375,1250.375,1250.375,right
+Babel 2.16.0,en_US,German,"0,75",0.75,75,wrong
+Babel 2.16.0,en_US,German,"12,50",12.50,1250,wrong
+Babel 2.16.0,en_US,German,"950,00",950.00,95000,wrong
+Babel 2.16.0,en_US,German,"1.250,00",1250.00,1.25000,wrong
+Babel 2.16.0,en_US,German,"48.900,50",48900.50,48.90050,wrong
+Babel 2.16.0,en_US,German,"100.000,00",100000.00,100.00000,wrong
+Babel 2.16.0,en_US,German,"1.234.567,89",1234567.89,,rejected
+Babel 2.16.0,en_US,German,950,950,950,right
+Babel 2.16.0,en_US,German,1.250,1250,1.250,wrong
+Babel 2.16.0,en_US,German,48.900,48900,48.900,wrong
+Babel 2.16.0,en_US,German,100.000,100000,100.000,wrong
+Babel 2.16.0,en_US,German,1.250.000,1250000,,rejected
+Babel 2.16.0,en_US,German,"0,125",0.125,125,wrong
+Babel 2.16.0,en_US,German,"1,250",1.250,1250,wrong
+Babel 2.16.0,en_US,German,"12,345",12.345,12345,wrong
+Babel 2.16.0,en_US,German,"1.250,375",1250.375,1.250375,wrong
+Babel 2.16.0,en_US,French,"0,75",0.75,75,wrong
+Babel 2.16.0,en_US,French,"12,50",12.50,1250,wrong
+Babel 2.16.0,en_US,French,"950,00",950.00,95000,wrong
+Babel 2.16.0,en_US,French,"1 250,00",1250.00,,rejected
+Babel 2.16.0,en_US,French,"48 900,50",48900.50,,rejected
+Babel 2.16.0,en_US,French,"100 000,00",100000.00,,rejected
+Babel 2.16.0,en_US,French,"1 234 567,89",1234567.89,,rejected
+Babel 2.16.0,en_US,French,950,950,950,right
+Babel 2.16.0,en_US,French,1 250,1250,,rejected
+Babel 2.16.0,en_US,French,48 900,48900,,rejected
+Babel 2.16.0,en_US,French,100 000,100000,,rejected
+Babel 2.16.0,en_US,French,1 250 000,1250000,,rejected
+Babel 2.16.0,en_US,French,"0,125",0.125,125,wrong
+Babel 2.16.0,en_US,French,"1,250",1.250,1250,wrong
+Babel 2.16.0,en_US,French,"12,345",12.345,12345,wrong
+Babel 2.16.0,en_US,French,"1 250,375",1250.375,,rejected
+Babel 2.16.0,en_US,Swiss,0.75,0.75,0.75,right
+Babel 2.16.0,en_US,Swiss,12.50,12.50,12.50,right
+Babel 2.16.0,en_US,Swiss,950.00,950.00,950.00,right
+Babel 2.16.0,en_US,Swiss,1’250.00,1250.00,,rejected
+Babel 2.16.0,en_US,Swiss,48’900.50,48900.50,,rejected
+Babel 2.16.0,en_US,Swiss,100’000.00,100000.00,,rejected
+Babel 2.16.0,en_US,Swiss,1’234’567.89,1234567.89,,rejected
+Babel 2.16.0,en_US,Swiss,950,950,950,right
+Babel 2.16.0,en_US,Swiss,1’250,1250,,rejected
+Babel 2.16.0,en_US,Swiss,48’900,48900,,rejected
+Babel 2.16.0,en_US,Swiss,100’000,100000,,rejected
+Babel 2.16.0,en_US,Swiss,1’250’000,1250000,,rejected
+Babel 2.16.0,en_US,Swiss,0.125,0.125,0.125,right
+Babel 2.16.0,en_US,Swiss,1.250,1.250,1.250,right
+Babel 2.16.0,en_US,Swiss,12.345,12.345,12.345,right
+Babel 2.16.0,en_US,Swiss,1’250.375,1250.375,,rejected
+Babel 2.16.0,en_US,Indian,0.75,0.75,0.75,right
+Babel 2.16.0,en_US,Indian,12.50,12.50,12.50,right
+Babel 2.16.0,en_US,Indian,950.00,950.00,950.00,right
+Babel 2.16.0,en_US,Indian,"1,250.00",1250.00,1250.00,right
+Babel 2.16.0,en_US,Indian,"48,900.50",48900.50,48900.50,right
+Babel 2.16.0,en_US,Indian,"1,00,000.00",100000.00,100000.00,right
+Babel 2.16.0,en_US,Indian,"12,34,567.89",1234567.89,1234567.89,right
+Babel 2.16.0,en_US,Indian,950,950,950,right
+Babel 2.16.0,en_US,Indian,"1,250",1250,1250,right
+Babel 2.16.0,en_US,Indian,"48,900",48900,48900,right
+Babel 2.16.0,en_US,Indian,"1,00,000",100000,100000,right
+Babel 2.16.0,en_US,Indian,"12,50,000",1250000,1250000,right
+Babel 2.16.0,en_US,Indian,0.125,0.125,0.125,right
+Babel 2.16.0,en_US,Indian,1.250,1.250,1.250,right
+Babel 2.16.0,en_US,Indian,12.345,12.345,12.345,right
+Babel 2.16.0,en_US,Indian,"1,250.375",1250.375,1250.375,right
+Babel 2.16.0,en_US,US,0.75,0.75,0.75,right
+Babel 2.16.0,en_US,US,12.50,12.50,12.50,right
+Babel 2.16.0,en_US,US,950.00,950.00,950.00,right
+Babel 2.16.0,en_US,US,"1,250.00",1250.00,1250.00,right
+Babel 2.16.0,en_US,US,"48,900.50",48900.50,48900.50,right
+Babel 2.16.0,en_US,US,"100,000.00",100000.00,100000.00,right
+Babel 2.16.0,en_US,US,"1,234,567.89",1234567.89,1234567.89,right
+Babel 2.16.0,en_US,US,950,950,950,right
+Babel 2.16.0,en_US,US,"1,250",1250,1250,right
+Babel 2.16.0,en_US,US,"48,900",48900,48900,right
+Babel 2.16.0,en_US,US,"100,000",100000,100000,right
+Babel 2.16.0,en_US,US,"1,250,000",1250000,1250000,right
+Babel 2.16.0,en_US,US,0.125,0.125,0.125,right
+Babel 2.16.0,en_US,US,1.250,1.250,1.250,right
+Babel 2.16.0,en_US,US,12.345,12.345,12.345,right
+Babel 2.16.0,en_US,US,"1,250.375",1250.375,1250.375,right
+Babel 2.16.0,en_US,plain,0.75,0.75,0.75,right
+Babel 2.16.0,en_US,plain,12.50,12.50,12.50,right
+Babel 2.16.0,en_US,plain,950.00,950.00,950.00,right
+Babel 2.16.0,en_US,plain,1250.00,1250.00,1250.00,right
+Babel 2.16.0,en_US,plain,48900.50,48900.50,48900.50,right
+Babel 2.16.0,en_US,plain,100000.00,100000.00,100000.00,right
+Babel 2.16.0,en_US,plain,1234567.89,1234567.89,1234567.89,right
+Babel 2.16.0,en_US,plain,950,950,950,right
+Babel 2.16.0,en_US,plain,1250,1250,1250,right
+Babel 2.16.0,en_US,plain,48900,48900,48900,right
+Babel 2.16.0,en_US,plain,100000,100000,100000,right
+Babel 2.16.0,en_US,plain,1250000,1250000,1250000,right
+Babel 2.16.0,en_US,plain,0.125,0.125,0.125,right
+Babel 2.16.0,en_US,plain,1.250,1.250,1.250,right
+Babel 2.16.0,en_US,plain,12.345,12.345,12.345,right
+Babel 2.16.0,en_US,plain,1250.375,1250.375,1250.375,right
+Babel 2.16.0,"en_US, strict",German,"0,75",0.75,,rejected
+Babel 2.16.0,"en_US, strict",German,"12,50",12.50,,rejected
+Babel 2.16.0,"en_US, strict",German,"950,00",950.00,,rejected
+Babel 2.16.0,"en_US, strict",German,"1.250,00",1250.00,,rejected
+Babel 2.16.0,"en_US, strict",German,"48.900,50",48900.50,,rejected
+Babel 2.16.0,"en_US, strict",German,"100.000,00",100000.00,,rejected
+Babel 2.16.0,"en_US, strict",German,"1.234.567,89",1234567.89,,rejected
+Babel 2.16.0,"en_US, strict",German,950,950,950,right
+Babel 2.16.0,"en_US, strict",German,1.250,1250,1.250,wrong
+Babel 2.16.0,"en_US, strict",German,48.900,48900,48.900,wrong
+Babel 2.16.0,"en_US, strict",German,100.000,100000,100.000,wrong
+Babel 2.16.0,"en_US, strict",German,1.250.000,1250000,,rejected
+Babel 2.16.0,"en_US, strict",German,"0,125",0.125,,rejected
+Babel 2.16.0,"en_US, strict",German,"1,250",1.250,1250,wrong
+Babel 2.16.0,"en_US, strict",German,"12,345",12.345,12345,wrong
+Babel 2.16.0,"en_US, strict",German,"1.250,375",1250.375,,rejected
+Babel 2.16.0,"en_US, strict",French,"0,75",0.75,,rejected
+Babel 2.16.0,"en_US, strict",French,"12,50",12.50,,rejected
+Babel 2.16.0,"en_US, strict",French,"950,00",950.00,,rejected
+Babel 2.16.0,"en_US, strict",French,"1 250,00",1250.00,,rejected
+Babel 2.16.0,"en_US, strict",French,"48 900,50",48900.50,,rejected
+Babel 2.16.0,"en_US, strict",French,"100 000,00",100000.00,,rejected
+Babel 2.16.0,"en_US, strict",French,"1 234 567,89",1234567.89,,rejected
+Babel 2.16.0,"en_US, strict",French,950,950,950,right
+Babel 2.16.0,"en_US, strict",French,1 250,1250,,rejected
+Babel 2.16.0,"en_US, strict",French,48 900,48900,,rejected
+Babel 2.16.0,"en_US, strict",French,100 000,100000,,rejected
+Babel 2.16.0,"en_US, strict",French,1 250 000,1250000,,rejected
+Babel 2.16.0,"en_US, strict",French,"0,125",0.125,,rejected
+Babel 2.16.0,"en_US, strict",French,"1,250",1.250,1250,wrong
+Babel 2.16.0,"en_US, strict",French,"12,345",12.345,12345,wrong
+Babel 2.16.0,"en_US, strict",French,"1 250,375",1250.375,,rejected
+Babel 2.16.0,"en_US, strict",Swiss,0.75,0.75,0.75,right
+Babel 2.16.0,"en_US, strict",Swiss,12.50,12.50,12.50,right
+Babel 2.16.0,"en_US, strict",Swiss,950.00,950.00,950.00,right
+Babel 2.16.0,"en_US, strict",Swiss,1’250.00,1250.00,,rejected
+Babel 2.16.0,"en_US, strict",Swiss,48’900.50,48900.50,,rejected
+Babel 2.16.0,"en_US, strict",Swiss,100’000.00,100000.00,,rejected
+Babel 2.16.0,"en_US, strict",Swiss,1’234’567.89,1234567.89,,rejected
+Babel 2.16.0,"en_US, strict",Swiss,950,950,950,right
+Babel 2.16.0,"en_US, strict",Swiss,1’250,1250,,rejected
+Babel 2.16.0,"en_US, strict",Swiss,48’900,48900,,rejected
+Babel 2.16.0,"en_US, strict",Swiss,100’000,100000,,rejected
+Babel 2.16.0,"en_US, strict",Swiss,1’250’000,1250000,,rejected
+Babel 2.16.0,"en_US, strict",Swiss,0.125,0.125,0.125,right
+Babel 2.16.0,"en_US, strict",Swiss,1.250,1.250,1.250,right
+Babel 2.16.0,"en_US, strict",Swiss,12.345,12.345,12.345,right
+Babel 2.16.0,"en_US, strict",Swiss,1’250.375,1250.375,,rejected
+Babel 2.16.0,"en_US, strict",Indian,0.75,0.75,0.75,right
+Babel 2.16.0,"en_US, strict",Indian,12.50,12.50,12.50,right
+Babel 2.16.0,"en_US, strict",Indian,950.00,950.00,950.00,right
+Babel 2.16.0,"en_US, strict",Indian,"1,250.00",1250.00,1250.00,right
+Babel 2.16.0,"en_US, strict",Indian,"48,900.50",48900.50,48900.50,right
+Babel 2.16.0,"en_US, strict",Indian,"1,00,000.00",100000.00,,rejected
+Babel 2.16.0,"en_US, strict",Indian,"12,34,567.89",1234567.89,,rejected
+Babel 2.16.0,"en_US, strict",Indian,950,950,950,right
+Babel 2.16.0,"en_US, strict",Indian,"1,250",1250,1250,right
+Babel 2.16.0,"en_US, strict",Indian,"48,900",48900,48900,right
+Babel 2.16.0,"en_US, strict",Indian,"1,00,000",100000,,rejected
+Babel 2.16.0,"en_US, strict",Indian,"12,50,000",1250000,,rejected
+Babel 2.16.0,"en_US, strict",Indian,0.125,0.125,0.125,right
+Babel 2.16.0,"en_US, strict",Indian,1.250,1.250,1.250,right
+Babel 2.16.0,"en_US, strict",Indian,12.345,12.345,12.345,right
+Babel 2.16.0,"en_US, strict",Indian,"1,250.375",1250.375,1250.375,right
+Babel 2.16.0,"en_US, strict",US,0.75,0.75,0.75,right
+Babel 2.16.0,"en_US, strict",US,12.50,12.50,12.50,right
+Babel 2.16.0,"en_US, strict",US,950.00,950.00,950.00,right
+Babel 2.16.0,"en_US, strict",US,"1,250.00",1250.00,1250.00,right
+Babel 2.16.0,"en_US, strict",US,"48,900.50",48900.50,48900.50,right
+Babel 2.16.0,"en_US, strict",US,"100,000.00",100000.00,100000.00,right
+Babel 2.16.0,"en_US, strict",US,"1,234,567.89",1234567.89,1234567.89,right
+Babel 2.16.0,"en_US, strict",US,950,950,950,right
+Babel 2.16.0,"en_US, strict",US,"1,250",1250,1250,right
+Babel 2.16.0,"en_US, strict",US,"48,900",48900,48900,right
+Babel 2.16.0,"en_US, strict",US,"100,000",100000,100000,right
+Babel 2.16.0,"en_US, strict",US,"1,250,000",1250000,1250000,right
+Babel 2.16.0,"en_US, strict",US,0.125,0.125,0.125,right
+Babel 2.16.0,"en_US, strict",US,1.250,1.250,1.250,right
+Babel 2.16.0,"en_US, strict",US,12.345,12.345,12.345,right
+Babel 2.16.0,"en_US, strict",US,"1,250.375",1250.375,1250.375,right
+Babel 2.16.0,"en_US, strict",plain,0.75,0.75,0.75,right
+Babel 2.16.0,"en_US, strict",plain,12.50,12.50,12.50,right
+Babel 2.16.0,"en_US, strict",plain,950.00,950.00,950.00,right
+Babel 2.16.0,"en_US, strict",plain,1250.00,1250.00,1250.00,right
+Babel 2.16.0,"en_US, strict",plain,48900.50,48900.50,48900.50,right
+Babel 2.16.0,"en_US, strict",plain,100000.00,100000.00,100000.00,right
+Babel 2.16.0,"en_US, strict",plain,1234567.89,1234567.89,1234567.89,right
+Babel 2.16.0,"en_US, strict",plain,950,950,950,right
+Babel 2.16.0,"en_US, strict",plain,1250,1250,1250,right
+Babel 2.16.0,"en_US, strict",plain,48900,48900,48900,right
+Babel 2.16.0,"en_US, strict",plain,100000,100000,100000,right
+Babel 2.16.0,"en_US, strict",plain,1250000,1250000,1250000,right
+Babel 2.16.0,"en_US, strict",plain,0.125,0.125,0.125,right
+Babel 2.16.0,"en_US, strict",plain,1.250,1.250,1.250,right
+Babel 2.16.0,"en_US, strict",plain,12.345,12.345,12.345,right
+Babel 2.16.0,"en_US, strict",plain,1250.375,1250.375,1250.375,right
+Pydantic 2.14.4,"float, JSON string",German,"0,75",0.75,,rejected
+Pydantic 2.14.4,"float, JSON string",German,"12,50",12.50,,rejected
+Pydantic 2.14.4,"float, JSON string",German,"950,00",950.00,,rejected
+Pydantic 2.14.4,"float, JSON string",German,"1.250,00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string",German,"48.900,50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string",German,"100.000,00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string",German,"1.234.567,89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string",German,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON string",German,1.250,1250,1.25,wrong
+Pydantic 2.14.4,"float, JSON string",German,48.900,48900,48.9,wrong
+Pydantic 2.14.4,"float, JSON string",German,100.000,100000,100.0,wrong
+Pydantic 2.14.4,"float, JSON string",German,1.250.000,1250000,,rejected
+Pydantic 2.14.4,"float, JSON string",German,"0,125",0.125,,rejected
+Pydantic 2.14.4,"float, JSON string",German,"1,250",1.250,,rejected
+Pydantic 2.14.4,"float, JSON string",German,"12,345",12.345,,rejected
+Pydantic 2.14.4,"float, JSON string",German,"1.250,375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"0,75",0.75,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"12,50",12.50,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"950,00",950.00,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"1 250,00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"48 900,50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"100 000,00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"1 234 567,89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string",French,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON string",French,1 250,1250,,rejected
+Pydantic 2.14.4,"float, JSON string",French,48 900,48900,,rejected
+Pydantic 2.14.4,"float, JSON string",French,100 000,100000,,rejected
+Pydantic 2.14.4,"float, JSON string",French,1 250 000,1250000,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"0,125",0.125,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"1,250",1.250,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"12,345",12.345,,rejected
+Pydantic 2.14.4,"float, JSON string",French,"1 250,375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON string",Swiss,0.75,0.75,0.75,right
+Pydantic 2.14.4,"float, JSON string",Swiss,12.50,12.50,12.5,right
+Pydantic 2.14.4,"float, JSON string",Swiss,950.00,950.00,950.0,right
+Pydantic 2.14.4,"float, JSON string",Swiss,1’250.00,1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string",Swiss,48’900.50,48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string",Swiss,100’000.00,100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string",Swiss,1’234’567.89,1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string",Swiss,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON string",Swiss,1’250,1250,,rejected
+Pydantic 2.14.4,"float, JSON string",Swiss,48’900,48900,,rejected
+Pydantic 2.14.4,"float, JSON string",Swiss,100’000,100000,,rejected
+Pydantic 2.14.4,"float, JSON string",Swiss,1’250’000,1250000,,rejected
+Pydantic 2.14.4,"float, JSON string",Swiss,0.125,0.125,0.125,right
+Pydantic 2.14.4,"float, JSON string",Swiss,1.250,1.250,1.25,right
+Pydantic 2.14.4,"float, JSON string",Swiss,12.345,12.345,12.345,right
+Pydantic 2.14.4,"float, JSON string",Swiss,1’250.375,1250.375,,rejected
+Pydantic 2.14.4,"float, JSON string",Indian,0.75,0.75,0.75,right
+Pydantic 2.14.4,"float, JSON string",Indian,12.50,12.50,12.5,right
+Pydantic 2.14.4,"float, JSON string",Indian,950.00,950.00,950.0,right
+Pydantic 2.14.4,"float, JSON string",Indian,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string",Indian,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string",Indian,"1,00,000.00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string",Indian,"12,34,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string",Indian,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON string",Indian,"1,250",1250,,rejected
+Pydantic 2.14.4,"float, JSON string",Indian,"48,900",48900,,rejected
+Pydantic 2.14.4,"float, JSON string",Indian,"1,00,000",100000,,rejected
+Pydantic 2.14.4,"float, JSON string",Indian,"12,50,000",1250000,,rejected
+Pydantic 2.14.4,"float, JSON string",Indian,0.125,0.125,0.125,right
+Pydantic 2.14.4,"float, JSON string",Indian,1.250,1.250,1.25,right
+Pydantic 2.14.4,"float, JSON string",Indian,12.345,12.345,12.345,right
+Pydantic 2.14.4,"float, JSON string",Indian,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON string",US,0.75,0.75,0.75,right
+Pydantic 2.14.4,"float, JSON string",US,12.50,12.50,12.5,right
+Pydantic 2.14.4,"float, JSON string",US,950.00,950.00,950.0,right
+Pydantic 2.14.4,"float, JSON string",US,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string",US,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string",US,"100,000.00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string",US,"1,234,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string",US,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON string",US,"1,250",1250,,rejected
+Pydantic 2.14.4,"float, JSON string",US,"48,900",48900,,rejected
+Pydantic 2.14.4,"float, JSON string",US,"100,000",100000,,rejected
+Pydantic 2.14.4,"float, JSON string",US,"1,250,000",1250000,,rejected
+Pydantic 2.14.4,"float, JSON string",US,0.125,0.125,0.125,right
+Pydantic 2.14.4,"float, JSON string",US,1.250,1.250,1.25,right
+Pydantic 2.14.4,"float, JSON string",US,12.345,12.345,12.345,right
+Pydantic 2.14.4,"float, JSON string",US,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON string",plain,0.75,0.75,0.75,right
+Pydantic 2.14.4,"float, JSON string",plain,12.50,12.50,12.5,right
+Pydantic 2.14.4,"float, JSON string",plain,950.00,950.00,950.0,right
+Pydantic 2.14.4,"float, JSON string",plain,1250.00,1250.00,1250.0,right
+Pydantic 2.14.4,"float, JSON string",plain,48900.50,48900.50,48900.5,right
+Pydantic 2.14.4,"float, JSON string",plain,100000.00,100000.00,100000.0,right
+Pydantic 2.14.4,"float, JSON string",plain,1234567.89,1234567.89,1234567.89,right
+Pydantic 2.14.4,"float, JSON string",plain,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON string",plain,1250,1250,1250.0,right
+Pydantic 2.14.4,"float, JSON string",plain,48900,48900,48900.0,right
+Pydantic 2.14.4,"float, JSON string",plain,100000,100000,100000.0,right
+Pydantic 2.14.4,"float, JSON string",plain,1250000,1250000,1250000.0,right
+Pydantic 2.14.4,"float, JSON string",plain,0.125,0.125,0.125,right
+Pydantic 2.14.4,"float, JSON string",plain,1.250,1.250,1.25,right
+Pydantic 2.14.4,"float, JSON string",plain,12.345,12.345,12.345,right
+Pydantic 2.14.4,"float, JSON string",plain,1250.375,1250.375,1250.375,right
+Pydantic 2.14.4,"float, JSON string, strict",German,"0,75",0.75,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,"12,50",12.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,"950,00",950.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,"1.250,00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,"48.900,50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,"100.000,00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,"1.234.567,89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,950,950,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,1.250,1250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,48.900,48900,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,100.000,100000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,1.250.000,1250000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,"0,125",0.125,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,"1,250",1.250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,"12,345",12.345,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",German,"1.250,375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"0,75",0.75,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"12,50",12.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"950,00",950.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"1 250,00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"48 900,50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"100 000,00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"1 234 567,89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,950,950,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,1 250,1250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,48 900,48900,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,100 000,100000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,1 250 000,1250000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"0,125",0.125,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"1,250",1.250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"12,345",12.345,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",French,"1 250,375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,0.75,0.75,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,12.50,12.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,950.00,950.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,1’250.00,1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,48’900.50,48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,100’000.00,100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,1’234’567.89,1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,950,950,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,1’250,1250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,48’900,48900,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,100’000,100000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,1’250’000,1250000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,0.125,0.125,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,1.250,1.250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,12.345,12.345,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Swiss,1’250.375,1250.375,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,0.75,0.75,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,12.50,12.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,950.00,950.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,"1,00,000.00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,"12,34,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,950,950,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,"1,250",1250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,"48,900",48900,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,"1,00,000",100000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,"12,50,000",1250000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,0.125,0.125,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,1.250,1.250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,12.345,12.345,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",Indian,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,0.75,0.75,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,12.50,12.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,950.00,950.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,"100,000.00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,"1,234,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,950,950,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,"1,250",1250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,"48,900",48900,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,"100,000",100000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,"1,250,000",1250000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,0.125,0.125,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,1.250,1.250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,12.345,12.345,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",US,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,0.75,0.75,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,12.50,12.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,950.00,950.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,1250.00,1250.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,48900.50,48900.50,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,100000.00,100000.00,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,1234567.89,1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,950,950,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,1250,1250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,48900,48900,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,100000,100000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,1250000,1250000,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,0.125,0.125,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,1.250,1.250,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,12.345,12.345,,rejected
+Pydantic 2.14.4,"float, JSON string, strict",plain,1250.375,1250.375,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"0,75",0.75,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"12,50",12.50,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"950,00",950.00,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"1.250,00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"48.900,50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"100.000,00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"1.234.567,89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON number",German,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON number",German,1.250,1250,1.25,wrong
+Pydantic 2.14.4,"float, JSON number",German,48.900,48900,48.9,wrong
+Pydantic 2.14.4,"float, JSON number",German,100.000,100000,100.0,wrong
+Pydantic 2.14.4,"float, JSON number",German,1.250.000,1250000,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"0,125",0.125,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"1,250",1.250,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"12,345",12.345,,rejected
+Pydantic 2.14.4,"float, JSON number",German,"1.250,375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"0,75",0.75,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"12,50",12.50,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"950,00",950.00,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"1 250,00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"48 900,50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"100 000,00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"1 234 567,89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON number",French,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON number",French,1 250,1250,,rejected
+Pydantic 2.14.4,"float, JSON number",French,48 900,48900,,rejected
+Pydantic 2.14.4,"float, JSON number",French,100 000,100000,,rejected
+Pydantic 2.14.4,"float, JSON number",French,1 250 000,1250000,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"0,125",0.125,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"1,250",1.250,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"12,345",12.345,,rejected
+Pydantic 2.14.4,"float, JSON number",French,"1 250,375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON number",Swiss,0.75,0.75,0.75,right
+Pydantic 2.14.4,"float, JSON number",Swiss,12.50,12.50,12.5,right
+Pydantic 2.14.4,"float, JSON number",Swiss,950.00,950.00,950.0,right
+Pydantic 2.14.4,"float, JSON number",Swiss,1’250.00,1250.00,,rejected
+Pydantic 2.14.4,"float, JSON number",Swiss,48’900.50,48900.50,,rejected
+Pydantic 2.14.4,"float, JSON number",Swiss,100’000.00,100000.00,,rejected
+Pydantic 2.14.4,"float, JSON number",Swiss,1’234’567.89,1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON number",Swiss,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON number",Swiss,1’250,1250,,rejected
+Pydantic 2.14.4,"float, JSON number",Swiss,48’900,48900,,rejected
+Pydantic 2.14.4,"float, JSON number",Swiss,100’000,100000,,rejected
+Pydantic 2.14.4,"float, JSON number",Swiss,1’250’000,1250000,,rejected
+Pydantic 2.14.4,"float, JSON number",Swiss,0.125,0.125,0.125,right
+Pydantic 2.14.4,"float, JSON number",Swiss,1.250,1.250,1.25,right
+Pydantic 2.14.4,"float, JSON number",Swiss,12.345,12.345,12.345,right
+Pydantic 2.14.4,"float, JSON number",Swiss,1’250.375,1250.375,,rejected
+Pydantic 2.14.4,"float, JSON number",Indian,0.75,0.75,0.75,right
+Pydantic 2.14.4,"float, JSON number",Indian,12.50,12.50,12.5,right
+Pydantic 2.14.4,"float, JSON number",Indian,950.00,950.00,950.0,right
+Pydantic 2.14.4,"float, JSON number",Indian,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON number",Indian,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON number",Indian,"1,00,000.00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON number",Indian,"12,34,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON number",Indian,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON number",Indian,"1,250",1250,,rejected
+Pydantic 2.14.4,"float, JSON number",Indian,"48,900",48900,,rejected
+Pydantic 2.14.4,"float, JSON number",Indian,"1,00,000",100000,,rejected
+Pydantic 2.14.4,"float, JSON number",Indian,"12,50,000",1250000,,rejected
+Pydantic 2.14.4,"float, JSON number",Indian,0.125,0.125,0.125,right
+Pydantic 2.14.4,"float, JSON number",Indian,1.250,1.250,1.25,right
+Pydantic 2.14.4,"float, JSON number",Indian,12.345,12.345,12.345,right
+Pydantic 2.14.4,"float, JSON number",Indian,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON number",US,0.75,0.75,0.75,right
+Pydantic 2.14.4,"float, JSON number",US,12.50,12.50,12.5,right
+Pydantic 2.14.4,"float, JSON number",US,950.00,950.00,950.0,right
+Pydantic 2.14.4,"float, JSON number",US,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"float, JSON number",US,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"float, JSON number",US,"100,000.00",100000.00,,rejected
+Pydantic 2.14.4,"float, JSON number",US,"1,234,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"float, JSON number",US,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON number",US,"1,250",1250,,rejected
+Pydantic 2.14.4,"float, JSON number",US,"48,900",48900,,rejected
+Pydantic 2.14.4,"float, JSON number",US,"100,000",100000,,rejected
+Pydantic 2.14.4,"float, JSON number",US,"1,250,000",1250000,,rejected
+Pydantic 2.14.4,"float, JSON number",US,0.125,0.125,0.125,right
+Pydantic 2.14.4,"float, JSON number",US,1.250,1.250,1.25,right
+Pydantic 2.14.4,"float, JSON number",US,12.345,12.345,12.345,right
+Pydantic 2.14.4,"float, JSON number",US,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"float, JSON number",plain,0.75,0.75,0.75,right
+Pydantic 2.14.4,"float, JSON number",plain,12.50,12.50,12.5,right
+Pydantic 2.14.4,"float, JSON number",plain,950.00,950.00,950.0,right
+Pydantic 2.14.4,"float, JSON number",plain,1250.00,1250.00,1250.0,right
+Pydantic 2.14.4,"float, JSON number",plain,48900.50,48900.50,48900.5,right
+Pydantic 2.14.4,"float, JSON number",plain,100000.00,100000.00,100000.0,right
+Pydantic 2.14.4,"float, JSON number",plain,1234567.89,1234567.89,1234567.89,right
+Pydantic 2.14.4,"float, JSON number",plain,950,950,950.0,right
+Pydantic 2.14.4,"float, JSON number",plain,1250,1250,1250.0,right
+Pydantic 2.14.4,"float, JSON number",plain,48900,48900,48900.0,right
+Pydantic 2.14.4,"float, JSON number",plain,100000,100000,100000.0,right
+Pydantic 2.14.4,"float, JSON number",plain,1250000,1250000,1250000.0,right
+Pydantic 2.14.4,"float, JSON number",plain,0.125,0.125,0.125,right
+Pydantic 2.14.4,"float, JSON number",plain,1.250,1.250,1.25,right
+Pydantic 2.14.4,"float, JSON number",plain,12.345,12.345,12.345,right
+Pydantic 2.14.4,"float, JSON number",plain,1250.375,1250.375,1250.375,right
+Pydantic 2.14.4,"Decimal, JSON string",German,"0,75",0.75,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,"12,50",12.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,"950,00",950.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,"1.250,00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,"48.900,50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,"100.000,00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,"1.234.567,89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string",German,1.250,1250,1.250,wrong
+Pydantic 2.14.4,"Decimal, JSON string",German,48.900,48900,48.900,wrong
+Pydantic 2.14.4,"Decimal, JSON string",German,100.000,100000,100.000,wrong
+Pydantic 2.14.4,"Decimal, JSON string",German,1.250.000,1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,"0,125",0.125,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,"1,250",1.250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,"12,345",12.345,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",German,"1.250,375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"0,75",0.75,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"12,50",12.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"950,00",950.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"1 250,00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"48 900,50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"100 000,00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"1 234 567,89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string",French,1 250,1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,48 900,48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,100 000,100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,1 250 000,1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"0,125",0.125,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"1,250",1.250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"12,345",12.345,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",French,"1 250,375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,12.50,12.50,12.50,right
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,950.00,950.00,950.00,right
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,1’250.00,1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,48’900.50,48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,100’000.00,100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,1’234’567.89,1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,1’250,1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,48’900,48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,100’000,100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,1’250’000,1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,1.250,1.250,1.250,right
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON string",Swiss,1’250.375,1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Indian,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON string",Indian,12.50,12.50,12.50,right
+Pydantic 2.14.4,"Decimal, JSON string",Indian,950.00,950.00,950.00,right
+Pydantic 2.14.4,"Decimal, JSON string",Indian,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Indian,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Indian,"1,00,000.00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Indian,"12,34,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Indian,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string",Indian,"1,250",1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Indian,"48,900",48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Indian,"1,00,000",100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Indian,"12,50,000",1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",Indian,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON string",Indian,1.250,1.250,1.250,right
+Pydantic 2.14.4,"Decimal, JSON string",Indian,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON string",Indian,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",US,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON string",US,12.50,12.50,12.50,right
+Pydantic 2.14.4,"Decimal, JSON string",US,950.00,950.00,950.00,right
+Pydantic 2.14.4,"Decimal, JSON string",US,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",US,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",US,"100,000.00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",US,"1,234,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",US,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string",US,"1,250",1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",US,"48,900",48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",US,"100,000",100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",US,"1,250,000",1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",US,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON string",US,1.250,1.250,1.250,right
+Pydantic 2.14.4,"Decimal, JSON string",US,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON string",US,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON string",plain,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,12.50,12.50,12.50,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,950.00,950.00,950.00,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,1250.00,1250.00,1250.00,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,48900.50,48900.50,48900.50,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,100000.00,100000.00,100000.00,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,1234567.89,1234567.89,1234567.89,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,1250,1250,1250,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,48900,48900,48900,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,100000,100000,100000,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,1250000,1250000,1250000,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,1.250,1.250,1.250,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON string",plain,1250.375,1250.375,1250.375,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"0,75",0.75,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"12,50",12.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"950,00",950.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"1.250,00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"48.900,50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"100.000,00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"1.234.567,89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,1.250,1250,1.250,wrong
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,48.900,48900,48.900,wrong
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,100.000,100000,100.000,wrong
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,1.250.000,1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"0,125",0.125,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"1,250",1.250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"12,345",12.345,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",German,"1.250,375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"0,75",0.75,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"12,50",12.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"950,00",950.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"1 250,00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"48 900,50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"100 000,00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"1 234 567,89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,1 250,1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,48 900,48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,100 000,100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,1 250 000,1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"0,125",0.125,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"1,250",1.250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"12,345",12.345,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",French,"1 250,375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,12.50,12.50,12.50,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,950.00,950.00,950.00,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,1’250.00,1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,48’900.50,48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,100’000.00,100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,1’234’567.89,1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,1’250,1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,48’900,48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,100’000,100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,1’250’000,1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,1.250,1.250,1.250,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Swiss,1’250.375,1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,12.50,12.50,12.50,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,950.00,950.00,950.00,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,"1,00,000.00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,"12,34,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,"1,250",1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,"48,900",48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,"1,00,000",100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,"12,50,000",1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,1.250,1.250,1.250,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",Indian,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,12.50,12.50,12.50,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,950.00,950.00,950.00,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,"100,000.00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,"1,234,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,"1,250",1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,"48,900",48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,"100,000",100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,"1,250,000",1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,1.250,1.250,1.250,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",US,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,12.50,12.50,12.50,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,950.00,950.00,950.00,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,1250.00,1250.00,1250.00,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,48900.50,48900.50,48900.50,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,100000.00,100000.00,100000.00,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,1234567.89,1234567.89,1234567.89,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,1250,1250,1250,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,48900,48900,48900,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,100000,100000,100000,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,1250000,1250000,1250000,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,1.250,1.250,1.250,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON string, strict",plain,1250.375,1250.375,1250.375,right
+Pydantic 2.14.4,"Decimal, JSON number",German,"0,75",0.75,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,"12,50",12.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,"950,00",950.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,"1.250,00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,"48.900,50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,"100.000,00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,"1.234.567,89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON number",German,1.250,1250,1.25,wrong
+Pydantic 2.14.4,"Decimal, JSON number",German,48.900,48900,48.9,wrong
+Pydantic 2.14.4,"Decimal, JSON number",German,100.000,100000,100,wrong
+Pydantic 2.14.4,"Decimal, JSON number",German,1.250.000,1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,"0,125",0.125,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,"1,250",1.250,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,"12,345",12.345,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",German,"1.250,375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"0,75",0.75,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"12,50",12.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"950,00",950.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"1 250,00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"48 900,50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"100 000,00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"1 234 567,89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON number",French,1 250,1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,48 900,48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,100 000,100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,1 250 000,1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"0,125",0.125,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"1,250",1.250,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"12,345",12.345,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",French,"1 250,375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,12.50,12.50,12.5,right
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,950.00,950.00,950,right
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,1’250.00,1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,48’900.50,48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,100’000.00,100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,1’234’567.89,1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,1’250,1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,48’900,48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,100’000,100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,1’250’000,1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,1.250,1.250,1.25,right
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON number",Swiss,1’250.375,1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Indian,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON number",Indian,12.50,12.50,12.5,right
+Pydantic 2.14.4,"Decimal, JSON number",Indian,950.00,950.00,950,right
+Pydantic 2.14.4,"Decimal, JSON number",Indian,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Indian,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Indian,"1,00,000.00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Indian,"12,34,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Indian,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON number",Indian,"1,250",1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Indian,"48,900",48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Indian,"1,00,000",100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Indian,"12,50,000",1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",Indian,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON number",Indian,1.250,1.250,1.25,right
+Pydantic 2.14.4,"Decimal, JSON number",Indian,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON number",Indian,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",US,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON number",US,12.50,12.50,12.5,right
+Pydantic 2.14.4,"Decimal, JSON number",US,950.00,950.00,950,right
+Pydantic 2.14.4,"Decimal, JSON number",US,"1,250.00",1250.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",US,"48,900.50",48900.50,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",US,"100,000.00",100000.00,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",US,"1,234,567.89",1234567.89,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",US,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON number",US,"1,250",1250,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",US,"48,900",48900,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",US,"100,000",100000,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",US,"1,250,000",1250000,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",US,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON number",US,1.250,1.250,1.25,right
+Pydantic 2.14.4,"Decimal, JSON number",US,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON number",US,"1,250.375",1250.375,,rejected
+Pydantic 2.14.4,"Decimal, JSON number",plain,0.75,0.75,0.75,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,12.50,12.50,12.5,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,950.00,950.00,950,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,1250.00,1250.00,1250,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,48900.50,48900.50,48900.5,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,100000.00,100000.00,100000,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,1234567.89,1234567.89,1234567.89,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,950,950,950,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,1250,1250,1250,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,48900,48900,48900,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,100000,100000,100000,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,1250000,1250000,1250000,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,0.125,0.125,0.125,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,1.250,1.250,1.25,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,12.345,12.345,12.345,right
+Pydantic 2.14.4,"Decimal, JSON number",plain,1250.375,1250.375,1250.375,right
+json_repair,amount as a JSON number,German,"0,75",0.75,"'0,75'",rejected
+json_repair,amount as a JSON number,German,"12,50",12.50,"'12,50'",rejected
+json_repair,amount as a JSON number,German,"950,00",950.00,"'950,00'",rejected
+json_repair,amount as a JSON number,German,"1.250,00",1250.00,"'1.250,00'",rejected
+json_repair,amount as a JSON number,German,"48.900,50",48900.50,"'48.900,50'",rejected
+json_repair,amount as a JSON number,German,"100.000,00",100000.00,"'100.000,00'",rejected
+json_repair,amount as a JSON number,German,"1.234.567,89",1234567.89,"'1.234.567,89'",rejected
+json_repair,amount as a JSON number,German,950,950,950,right
+json_repair,amount as a JSON number,German,1.250,1250,1.25,wrong
+json_repair,amount as a JSON number,German,48.900,48900,48.9,wrong
+json_repair,amount as a JSON number,German,100.000,100000,100.0,wrong
+json_repair,amount as a JSON number,German,1.250.000,1250000,'1.250.000',rejected
+json_repair,amount as a JSON number,German,"0,125",0.125,"'0,125'",rejected
+json_repair,amount as a JSON number,German,"1,250",1.250,"'1,250'",rejected
+json_repair,amount as a JSON number,German,"12,345",12.345,"'12,345'",rejected
+json_repair,amount as a JSON number,German,"1.250,375",1250.375,"'1.250,375'",rejected
+json_repair,amount as a JSON number,French,"0,75",0.75,"'0,75'",rejected
+json_repair,amount as a JSON number,French,"12,50",12.50,"'12,50'",rejected
+json_repair,amount as a JSON number,French,"950,00",950.00,"'950,00'",rejected
+json_repair,amount as a JSON number,French,"1 250,00",1250.00,1,wrong
+json_repair,amount as a JSON number,French,"48 900,50",48900.50,48,wrong
+json_repair,amount as a JSON number,French,"100 000,00",100000.00,100,wrong
+json_repair,amount as a JSON number,French,"1 234 567,89",1234567.89,1,wrong
+json_repair,amount as a JSON number,French,950,950,950,right
+json_repair,amount as a JSON number,French,1 250,1250,1,wrong
+json_repair,amount as a JSON number,French,48 900,48900,48,wrong
+json_repair,amount as a JSON number,French,100 000,100000,100,wrong
+json_repair,amount as a JSON number,French,1 250 000,1250000,1,wrong
+json_repair,amount as a JSON number,French,"0,125",0.125,"'0,125'",rejected
+json_repair,amount as a JSON number,French,"1,250",1.250,"'1,250'",rejected
+json_repair,amount as a JSON number,French,"12,345",12.345,"'12,345'",rejected
+json_repair,amount as a JSON number,French,"1 250,375",1250.375,1,wrong
+json_repair,amount as a JSON number,Swiss,0.75,0.75,0.75,right
+json_repair,amount as a JSON number,Swiss,12.50,12.50,12.5,right
+json_repair,amount as a JSON number,Swiss,950.00,950.00,950.0,right
+json_repair,amount as a JSON number,Swiss,1’250.00,1250.00,1,wrong
+json_repair,amount as a JSON number,Swiss,48’900.50,48900.50,48,wrong
+json_repair,amount as a JSON number,Swiss,100’000.00,100000.00,100,wrong
+json_repair,amount as a JSON number,Swiss,1’234’567.89,1234567.89,1,wrong
+json_repair,amount as a JSON number,Swiss,950,950,950,right
+json_repair,amount as a JSON number,Swiss,1’250,1250,1,wrong
+json_repair,amount as a JSON number,Swiss,48’900,48900,48,wrong
+json_repair,amount as a JSON number,Swiss,100’000,100000,100,wrong
+json_repair,amount as a JSON number,Swiss,1’250’000,1250000,1,wrong
+json_repair,amount as a JSON number,Swiss,0.125,0.125,0.125,right
+json_repair,amount as a JSON number,Swiss,1.250,1.250,1.25,right
+json_repair,amount as a JSON number,Swiss,12.345,12.345,12.345,right
+json_repair,amount as a JSON number,Swiss,1’250.375,1250.375,1,wrong
+json_repair,amount as a JSON number,Indian,0.75,0.75,0.75,right
+json_repair,amount as a JSON number,Indian,12.50,12.50,12.5,right
+json_repair,amount as a JSON number,Indian,950.00,950.00,950.0,right
+json_repair,amount as a JSON number,Indian,"1,250.00",1250.00,"'1,250.00'",rejected
+json_repair,amount as a JSON number,Indian,"48,900.50",48900.50,"'48,900.50'",rejected
+json_repair,amount as a JSON number,Indian,"1,00,000.00",100000.00,"'1,00,000.00'",rejected
+json_repair,amount as a JSON number,Indian,"12,34,567.89",1234567.89,"'12,34,567.89'",rejected
+json_repair,amount as a JSON number,Indian,950,950,950,right
+json_repair,amount as a JSON number,Indian,"1,250",1250,"'1,250'",rejected
+json_repair,amount as a JSON number,Indian,"48,900",48900,"'48,900'",rejected
+json_repair,amount as a JSON number,Indian,"1,00,000",100000,"'1,00,000'",rejected
+json_repair,amount as a JSON number,Indian,"12,50,000",1250000,"'12,50,000'",rejected
+json_repair,amount as a JSON number,Indian,0.125,0.125,0.125,right
+json_repair,amount as a JSON number,Indian,1.250,1.250,1.25,right
+json_repair,amount as a JSON number,Indian,12.345,12.345,12.345,right
+json_repair,amount as a JSON number,Indian,"1,250.375",1250.375,"'1,250.375'",rejected
+json_repair,amount as a JSON number,US,0.75,0.75,0.75,right
+json_repair,amount as a JSON number,US,12.50,12.50,12.5,right
+json_repair,amount as a JSON number,US,950.00,950.00,950.0,right
+json_repair,amount as a JSON number,US,"1,250.00",1250.00,"'1,250.00'",rejected
+json_repair,amount as a JSON number,US,"48,900.50",48900.50,"'48,900.50'",rejected
+json_repair,amount as a JSON number,US,"100,000.00",100000.00,"'100,000.00'",rejected
+json_repair,amount as a JSON number,US,"1,234,567.89",1234567.89,"'1,234,567.89'",rejected
+json_repair,amount as a JSON number,US,950,950,950,right
+json_repair,amount as a JSON number,US,"1,250",1250,"'1,250'",rejected
+json_repair,amount as a JSON number,US,"48,900",48900,"'48,900'",rejected
+json_repair,amount as a JSON number,US,"100,000",100000,"'100,000'",rejected
+json_repair,amount as a JSON number,US,"1,250,000",1250000,"'1,250,000'",rejected
+json_repair,amount as a JSON number,US,0.125,0.125,0.125,right
+json_repair,amount as a JSON number,US,1.250,1.250,1.25,right
+json_repair,amount as a JSON number,US,12.345,12.345,12.345,right
+json_repair,amount as a JSON number,US,"1,250.375",1250.375,"'1,250.375'",rejected
+json_repair,amount as a JSON number,plain,0.75,0.75,0.75,right
+json_repair,amount as a JSON number,plain,12.50,12.50,12.5,right
+json_repair,amount as a JSON number,plain,950.00,950.00,950.0,right
+json_repair,amount as a JSON number,plain,1250.00,1250.00,1250.0,right
+json_repair,amount as a JSON number,plain,48900.50,48900.50,48900.5,right
+json_repair,amount as a JSON number,plain,100000.00,100000.00,100000.0,right
+json_repair,amount as a JSON number,plain,1234567.89,1234567.89,1234567.89,right
+json_repair,amount as a JSON number,plain,950,950,950,right
+json_repair,amount as a JSON number,plain,1250,1250,1250,right
+json_repair,amount as a JSON number,plain,48900,48900,48900,right
+json_repair,amount as a JSON number,plain,100000,100000,100000,right
+json_repair,amount as a JSON number,plain,1250000,1250000,1250000,right
+json_repair,amount as a JSON number,plain,0.125,0.125,0.125,right
+json_repair,amount as a JSON number,plain,1.250,1.250,1.25,right
+json_repair,amount as a JSON number,plain,12.345,12.345,12.345,right
+json_repair,amount as a JSON number,plain,1250.375,1250.375,1250.375,right
+Number(),,German,"0,75",0.75,NaN,rejected
+Number(),,German,"12,50",12.50,NaN,rejected
+Number(),,German,"950,00",950.00,NaN,rejected
+Number(),,German,"1.250,00",1250.00,NaN,rejected
+Number(),,German,"48.900,50",48900.50,NaN,rejected
+Number(),,German,"100.000,00",100000.00,NaN,rejected
+Number(),,German,"1.234.567,89",1234567.89,NaN,rejected
+Number(),,German,950,950,950,right
+Number(),,German,1.250,1250,1.25,wrong
+Number(),,German,48.900,48900,48.9,wrong
+Number(),,German,100.000,100000,100,wrong
+Number(),,German,1.250.000,1250000,NaN,rejected
+Number(),,German,"0,125",0.125,NaN,rejected
+Number(),,German,"1,250",1.250,NaN,rejected
+Number(),,German,"12,345",12.345,NaN,rejected
+Number(),,German,"1.250,375",1250.375,NaN,rejected
+Number(),,French,"0,75",0.75,NaN,rejected
+Number(),,French,"12,50",12.50,NaN,rejected
+Number(),,French,"950,00",950.00,NaN,rejected
+Number(),,French,"1 250,00",1250.00,NaN,rejected
+Number(),,French,"48 900,50",48900.50,NaN,rejected
+Number(),,French,"100 000,00",100000.00,NaN,rejected
+Number(),,French,"1 234 567,89",1234567.89,NaN,rejected
+Number(),,French,950,950,950,right
+Number(),,French,1 250,1250,NaN,rejected
+Number(),,French,48 900,48900,NaN,rejected
+Number(),,French,100 000,100000,NaN,rejected
+Number(),,French,1 250 000,1250000,NaN,rejected
+Number(),,French,"0,125",0.125,NaN,rejected
+Number(),,French,"1,250",1.250,NaN,rejected
+Number(),,French,"12,345",12.345,NaN,rejected
+Number(),,French,"1 250,375",1250.375,NaN,rejected
+Number(),,Swiss,0.75,0.75,0.75,right
+Number(),,Swiss,12.50,12.50,12.5,right
+Number(),,Swiss,950.00,950.00,950,right
+Number(),,Swiss,1’250.00,1250.00,NaN,rejected
+Number(),,Swiss,48’900.50,48900.50,NaN,rejected
+Number(),,Swiss,100’000.00,100000.00,NaN,rejected
+Number(),,Swiss,1’234’567.89,1234567.89,NaN,rejected
+Number(),,Swiss,950,950,950,right
+Number(),,Swiss,1’250,1250,NaN,rejected
+Number(),,Swiss,48’900,48900,NaN,rejected
+Number(),,Swiss,100’000,100000,NaN,rejected
+Number(),,Swiss,1’250’000,1250000,NaN,rejected
+Number(),,Swiss,0.125,0.125,0.125,right
+Number(),,Swiss,1.250,1.250,1.25,right
+Number(),,Swiss,12.345,12.345,12.345,right
+Number(),,Swiss,1’250.375,1250.375,NaN,rejected
+Number(),,Indian,0.75,0.75,0.75,right
+Number(),,Indian,12.50,12.50,12.5,right
+Number(),,Indian,950.00,950.00,950,right
+Number(),,Indian,"1,250.00",1250.00,NaN,rejected
+Number(),,Indian,"48,900.50",48900.50,NaN,rejected
+Number(),,Indian,"1,00,000.00",100000.00,NaN,rejected
+Number(),,Indian,"12,34,567.89",1234567.89,NaN,rejected
+Number(),,Indian,950,950,950,right
+Number(),,Indian,"1,250",1250,NaN,rejected
+Number(),,Indian,"48,900",48900,NaN,rejected
+Number(),,Indian,"1,00,000",100000,NaN,rejected
+Number(),,Indian,"12,50,000",1250000,NaN,rejected
+Number(),,Indian,0.125,0.125,0.125,right
+Number(),,Indian,1.250,1.250,1.25,right
+Number(),,Indian,12.345,12.345,12.345,right
+Number(),,Indian,"1,250.375",1250.375,NaN,rejected
+Number(),,US,0.75,0.75,0.75,right
+Number(),,US,12.50,12.50,12.5,right
+Number(),,US,950.00,950.00,950,right
+Number(),,US,"1,250.00",1250.00,NaN,rejected
+Number(),,US,"48,900.50",48900.50,NaN,rejected
+Number(),,US,"100,000.00",100000.00,NaN,rejected
+Number(),,US,"1,234,567.89",1234567.89,NaN,rejected
+Number(),,US,950,950,950,right
+Number(),,US,"1,250",1250,NaN,rejected
+Number(),,US,"48,900",48900,NaN,rejected
+Number(),,US,"100,000",100000,NaN,rejected
+Number(),,US,"1,250,000",1250000,NaN,rejected
+Number(),,US,0.125,0.125,0.125,right
+Number(),,US,1.250,1.250,1.25,right
+Number(),,US,12.345,12.345,12.345,right
+Number(),,US,"1,250.375",1250.375,NaN,rejected
+Number(),,plain,0.75,0.75,0.75,right
+Number(),,plain,12.50,12.50,12.5,right
+Number(),,plain,950.00,950.00,950,right
+Number(),,plain,1250.00,1250.00,1250,right
+Number(),,plain,48900.50,48900.50,48900.5,right
+Number(),,plain,100000.00,100000.00,100000,right
+Number(),,plain,1234567.89,1234567.89,1234567.89,right
+Number(),,plain,950,950,950,right
+Number(),,plain,1250,1250,1250,right
+Number(),,plain,48900,48900,48900,right
+Number(),,plain,100000,100000,100000,right
+Number(),,plain,1250000,1250000,1250000,right
+Number(),,plain,0.125,0.125,0.125,right
+Number(),,plain,1.250,1.250,1.25,right
+Number(),,plain,12.345,12.345,12.345,right
+Number(),,plain,1250.375,1250.375,1250.375,right
+parseFloat(),,German,"0,75",0.75,0,wrong
+parseFloat(),,German,"12,50",12.50,12,wrong
+parseFloat(),,German,"950,00",950.00,950,right
+parseFloat(),,German,"1.250,00",1250.00,1.25,wrong
+parseFloat(),,German,"48.900,50",48900.50,48.9,wrong
+parseFloat(),,German,"100.000,00",100000.00,100,wrong
+parseFloat(),,German,"1.234.567,89",1234567.89,1.234,wrong
+parseFloat(),,German,950,950,950,right
+parseFloat(),,German,1.250,1250,1.25,wrong
+parseFloat(),,German,48.900,48900,48.9,wrong
+parseFloat(),,German,100.000,100000,100,wrong
+parseFloat(),,German,1.250.000,1250000,1.25,wrong
+parseFloat(),,German,"0,125",0.125,0,wrong
+parseFloat(),,German,"1,250",1.250,1,wrong
+parseFloat(),,German,"12,345",12.345,12,wrong
+parseFloat(),,German,"1.250,375",1250.375,1.25,wrong
+parseFloat(),,French,"0,75",0.75,0,wrong
+parseFloat(),,French,"12,50",12.50,12,wrong
+parseFloat(),,French,"950,00",950.00,950,right
+parseFloat(),,French,"1 250,00",1250.00,1,wrong
+parseFloat(),,French,"48 900,50",48900.50,48,wrong
+parseFloat(),,French,"100 000,00",100000.00,100,wrong
+parseFloat(),,French,"1 234 567,89",1234567.89,1,wrong
+parseFloat(),,French,950,950,950,right
+parseFloat(),,French,1 250,1250,1,wrong
+parseFloat(),,French,48 900,48900,48,wrong
+parseFloat(),,French,100 000,100000,100,wrong
+parseFloat(),,French,1 250 000,1250000,1,wrong
+parseFloat(),,French,"0,125",0.125,0,wrong
+parseFloat(),,French,"1,250",1.250,1,wrong
+parseFloat(),,French,"12,345",12.345,12,wrong
+parseFloat(),,French,"1 250,375",1250.375,1,wrong
+parseFloat(),,Swiss,0.75,0.75,0.75,right
+parseFloat(),,Swiss,12.50,12.50,12.5,right
+parseFloat(),,Swiss,950.00,950.00,950,right
+parseFloat(),,Swiss,1’250.00,1250.00,1,wrong
+parseFloat(),,Swiss,48’900.50,48900.50,48,wrong
+parseFloat(),,Swiss,100’000.00,100000.00,100,wrong
+parseFloat(),,Swiss,1’234’567.89,1234567.89,1,wrong
+parseFloat(),,Swiss,950,950,950,right
+parseFloat(),,Swiss,1’250,1250,1,wrong
+parseFloat(),,Swiss,48’900,48900,48,wrong
+parseFloat(),,Swiss,100’000,100000,100,wrong
+parseFloat(),,Swiss,1’250’000,1250000,1,wrong
+parseFloat(),,Swiss,0.125,0.125,0.125,right
+parseFloat(),,Swiss,1.250,1.250,1.25,right
+parseFloat(),,Swiss,12.345,12.345,12.345,right
+parseFloat(),,Swiss,1’250.375,1250.375,1,wrong
+parseFloat(),,Indian,0.75,0.75,0.75,right
+parseFloat(),,Indian,12.50,12.50,12.5,right
+parseFloat(),,Indian,950.00,950.00,950,right
+parseFloat(),,Indian,"1,250.00",1250.00,1,wrong
+parseFloat(),,Indian,"48,900.50",48900.50,48,wrong
+parseFloat(),,Indian,"1,00,000.00",100000.00,1,wrong
+parseFloat(),,Indian,"12,34,567.89",1234567.89,12,wrong
+parseFloat(),,Indian,950,950,950,right
+parseFloat(),,Indian,"1,250",1250,1,wrong
+parseFloat(),,Indian,"48,900",48900,48,wrong
+parseFloat(),,Indian,"1,00,000",100000,1,wrong
+parseFloat(),,Indian,"12,50,000",1250000,12,wrong
+parseFloat(),,Indian,0.125,0.125,0.125,right
+parseFloat(),,Indian,1.250,1.250,1.25,right
+parseFloat(),,Indian,12.345,12.345,12.345,right
+parseFloat(),,Indian,"1,250.375",1250.375,1,wrong
+parseFloat(),,US,0.75,0.75,0.75,right
+parseFloat(),,US,12.50,12.50,12.5,right
+parseFloat(),,US,950.00,950.00,950,right
+parseFloat(),,US,"1,250.00",1250.00,1,wrong
+parseFloat(),,US,"48,900.50",48900.50,48,wrong
+parseFloat(),,US,"100,000.00",100000.00,100,wrong
+parseFloat(),,US,"1,234,567.89",1234567.89,1,wrong
+parseFloat(),,US,950,950,950,right
+parseFloat(),,US,"1,250",1250,1,wrong
+parseFloat(),,US,"48,900",48900,48,wrong
+parseFloat(),,US,"100,000",100000,100,wrong
+parseFloat(),,US,"1,250,000",1250000,1,wrong
+parseFloat(),,US,0.125,0.125,0.125,right
+parseFloat(),,US,1.250,1.250,1.25,right
+parseFloat(),,US,12.345,12.345,12.345,right
+parseFloat(),,US,"1,250.375",1250.375,1,wrong
+parseFloat(),,plain,0.75,0.75,0.75,right
+parseFloat(),,plain,12.50,12.50,12.5,right
+parseFloat(),,plain,950.00,950.00,950,right
+parseFloat(),,plain,1250.00,1250.00,1250,right
+parseFloat(),,plain,48900.50,48900.50,48900.5,right
+parseFloat(),,plain,100000.00,100000.00,100000,right
+parseFloat(),,plain,1234567.89,1234567.89,1234567.89,right
+parseFloat(),,plain,950,950,950,right
+parseFloat(),,plain,1250,1250,1250,right
+parseFloat(),,plain,48900,48900,48900,right
+parseFloat(),,plain,100000,100000,100000,right
+parseFloat(),,plain,1250000,1250000,1250000,right
+parseFloat(),,plain,0.125,0.125,0.125,right
+parseFloat(),,plain,1.250,1.250,1.25,right
+parseFloat(),,plain,12.345,12.345,12.345,right
+parseFloat(),,plain,1250.375,1250.375,1250.375,right
+parseFloat(),commas removed first,German,"0,75",0.75,75,wrong
+parseFloat(),commas removed first,German,"12,50",12.50,1250,wrong
+parseFloat(),commas removed first,German,"950,00",950.00,95000,wrong
+parseFloat(),commas removed first,German,"1.250,00",1250.00,1.25,wrong
+parseFloat(),commas removed first,German,"48.900,50",48900.50,48.9005,wrong
+parseFloat(),commas removed first,German,"100.000,00",100000.00,100,wrong
+parseFloat(),commas removed first,German,"1.234.567,89",1234567.89,1.234,wrong
+parseFloat(),commas removed first,German,950,950,950,right
+parseFloat(),commas removed first,German,1.250,1250,1.25,wrong
+parseFloat(),commas removed first,German,48.900,48900,48.9,wrong
+parseFloat(),commas removed first,German,100.000,100000,100,wrong
+parseFloat(),commas removed first,German,1.250.000,1250000,1.25,wrong
+parseFloat(),commas removed first,German,"0,125",0.125,125,wrong
+parseFloat(),commas removed first,German,"1,250",1.250,1250,wrong
+parseFloat(),commas removed first,German,"12,345",12.345,12345,wrong
+parseFloat(),commas removed first,German,"1.250,375",1250.375,1.250375,wrong
+parseFloat(),commas removed first,French,"0,75",0.75,75,wrong
+parseFloat(),commas removed first,French,"12,50",12.50,1250,wrong
+parseFloat(),commas removed first,French,"950,00",950.00,95000,wrong
+parseFloat(),commas removed first,French,"1 250,00",1250.00,1,wrong
+parseFloat(),commas removed first,French,"48 900,50",48900.50,48,wrong
+parseFloat(),commas removed first,French,"100 000,00",100000.00,100,wrong
+parseFloat(),commas removed first,French,"1 234 567,89",1234567.89,1,wrong
+parseFloat(),commas removed first,French,950,950,950,right
+parseFloat(),commas removed first,French,1 250,1250,1,wrong
+parseFloat(),commas removed first,French,48 900,48900,48,wrong
+parseFloat(),commas removed first,French,100 000,100000,100,wrong
+parseFloat(),commas removed first,French,1 250 000,1250000,1,wrong
+parseFloat(),commas removed first,French,"0,125",0.125,125,wrong
+parseFloat(),commas removed first,French,"1,250",1.250,1250,wrong
+parseFloat(),commas removed first,French,"12,345",12.345,12345,wrong
+parseFloat(),commas removed first,French,"1 250,375",1250.375,1,wrong
+parseFloat(),commas removed first,Swiss,0.75,0.75,0.75,right
+parseFloat(),commas removed first,Swiss,12.50,12.50,12.5,right
+parseFloat(),commas removed first,Swiss,950.00,950.00,950,right
+parseFloat(),commas removed first,Swiss,1’250.00,1250.00,1,wrong
+parseFloat(),commas removed first,Swiss,48’900.50,48900.50,48,wrong
+parseFloat(),commas removed first,Swiss,100’000.00,100000.00,100,wrong
+parseFloat(),commas removed first,Swiss,1’234’567.89,1234567.89,1,wrong
+parseFloat(),commas removed first,Swiss,950,950,950,right
+parseFloat(),commas removed first,Swiss,1’250,1250,1,wrong
+parseFloat(),commas removed first,Swiss,48’900,48900,48,wrong
+parseFloat(),commas removed first,Swiss,100’000,100000,100,wrong
+parseFloat(),commas removed first,Swiss,1’250’000,1250000,1,wrong
+parseFloat(),commas removed first,Swiss,0.125,0.125,0.125,right
+parseFloat(),commas removed first,Swiss,1.250,1.250,1.25,right
+parseFloat(),commas removed first,Swiss,12.345,12.345,12.345,right
+parseFloat(),commas removed first,Swiss,1’250.375,1250.375,1,wrong
+parseFloat(),commas removed first,Indian,0.75,0.75,0.75,right
+parseFloat(),commas removed first,Indian,12.50,12.50,12.5,right
+parseFloat(),commas removed first,Indian,950.00,950.00,950,right
+parseFloat(),commas removed first,Indian,"1,250.00",1250.00,1250,right
+parseFloat(),commas removed first,Indian,"48,900.50",48900.50,48900.5,right
+parseFloat(),commas removed first,Indian,"1,00,000.00",100000.00,100000,right
+parseFloat(),commas removed first,Indian,"12,34,567.89",1234567.89,1234567.89,right
+parseFloat(),commas removed first,Indian,950,950,950,right
+parseFloat(),commas removed first,Indian,"1,250",1250,1250,right
+parseFloat(),commas removed first,Indian,"48,900",48900,48900,right
+parseFloat(),commas removed first,Indian,"1,00,000",100000,100000,right
+parseFloat(),commas removed first,Indian,"12,50,000",1250000,1250000,right
+parseFloat(),commas removed first,Indian,0.125,0.125,0.125,right
+parseFloat(),commas removed first,Indian,1.250,1.250,1.25,right
+parseFloat(),commas removed first,Indian,12.345,12.345,12.345,right
+parseFloat(),commas removed first,Indian,"1,250.375",1250.375,1250.375,right
+parseFloat(),commas removed first,US,0.75,0.75,0.75,right
+parseFloat(),commas removed first,US,12.50,12.50,12.5,right
+parseFloat(),commas removed first,US,950.00,950.00,950,right
+parseFloat(),commas removed first,US,"1,250.00",1250.00,1250,right
+parseFloat(),commas removed first,US,"48,900.50",48900.50,48900.5,right
+parseFloat(),commas removed first,US,"100,000.00",100000.00,100000,right
+parseFloat(),commas removed first,US,"1,234,567.89",1234567.89,1234567.89,right
+parseFloat(),commas removed first,US,950,950,950,right
+parseFloat(),commas removed first,US,"1,250",1250,1250,right
+parseFloat(),commas removed first,US,"48,900",48900,48900,right
+parseFloat(),commas removed first,US,"100,000",100000,100000,right
+parseFloat(),commas removed first,US,"1,250,000",1250000,1250000,right
+parseFloat(),commas removed first,US,0.125,0.125,0.125,right
+parseFloat(),commas removed first,US,1.250,1.250,1.25,right
+parseFloat(),commas removed first,US,12.345,12.345,12.345,right
+parseFloat(),commas removed first,US,"1,250.375",1250.375,1250.375,right
+parseFloat(),commas removed first,plain,0.75,0.75,0.75,right
+parseFloat(),commas removed first,plain,12.50,12.50,12.5,right
+parseFloat(),commas removed first,plain,950.00,950.00,950,right
+parseFloat(),commas removed first,plain,1250.00,1250.00,1250,right
+parseFloat(),commas removed first,plain,48900.50,48900.50,48900.5,right
+parseFloat(),commas removed first,plain,100000.00,100000.00,100000,right
+parseFloat(),commas removed first,plain,1234567.89,1234567.89,1234567.89,right
+parseFloat(),commas removed first,plain,950,950,950,right
+parseFloat(),commas removed first,plain,1250,1250,1250,right
+parseFloat(),commas removed first,plain,48900,48900,48900,right
+parseFloat(),commas removed first,plain,100000,100000,100000,right
+parseFloat(),commas removed first,plain,1250000,1250000,1250000,right
+parseFloat(),commas removed first,plain,0.125,0.125,0.125,right
+parseFloat(),commas removed first,plain,1.250,1.250,1.25,right
+parseFloat(),commas removed first,plain,12.345,12.345,12.345,right
+parseFloat(),commas removed first,plain,1250.375,1250.375,1250.375,right
+parseFloat(),all but digits and points removed,German,"0,75",0.75,75,wrong
+parseFloat(),all but digits and points removed,German,"12,50",12.50,1250,wrong
+parseFloat(),all but digits and points removed,German,"950,00",950.00,95000,wrong
+parseFloat(),all but digits and points removed,German,"1.250,00",1250.00,1.25,wrong
+parseFloat(),all but digits and points removed,German,"48.900,50",48900.50,48.9005,wrong
+parseFloat(),all but digits and points removed,German,"100.000,00",100000.00,100,wrong
+parseFloat(),all but digits and points removed,German,"1.234.567,89",1234567.89,1.234,wrong
+parseFloat(),all but digits and points removed,German,950,950,950,right
+parseFloat(),all but digits and points removed,German,1.250,1250,1.25,wrong
+parseFloat(),all but digits and points removed,German,48.900,48900,48.9,wrong
+parseFloat(),all but digits and points removed,German,100.000,100000,100,wrong
+parseFloat(),all but digits and points removed,German,1.250.000,1250000,1.25,wrong
+parseFloat(),all but digits and points removed,German,"0,125",0.125,125,wrong
+parseFloat(),all but digits and points removed,German,"1,250",1.250,1250,wrong
+parseFloat(),all but digits and points removed,German,"12,345",12.345,12345,wrong
+parseFloat(),all but digits and points removed,German,"1.250,375",1250.375,1.250375,wrong
+parseFloat(),all but digits and points removed,French,"0,75",0.75,75,wrong
+parseFloat(),all but digits and points removed,French,"12,50",12.50,1250,wrong
+parseFloat(),all but digits and points removed,French,"950,00",950.00,95000,wrong
+parseFloat(),all but digits and points removed,French,"1 250,00",1250.00,125000,wrong
+parseFloat(),all but digits and points removed,French,"48 900,50",48900.50,4890050,wrong
+parseFloat(),all but digits and points removed,French,"100 000,00",100000.00,10000000,wrong
+parseFloat(),all but digits and points removed,French,"1 234 567,89",1234567.89,123456789,wrong
+parseFloat(),all but digits and points removed,French,950,950,950,right
+parseFloat(),all but digits and points removed,French,1 250,1250,1250,right
+parseFloat(),all but digits and points removed,French,48 900,48900,48900,right
+parseFloat(),all but digits and points removed,French,100 000,100000,100000,right
+parseFloat(),all but digits and points removed,French,1 250 000,1250000,1250000,right
+parseFloat(),all but digits and points removed,French,"0,125",0.125,125,wrong
+parseFloat(),all but digits and points removed,French,"1,250",1.250,1250,wrong
+parseFloat(),all but digits and points removed,French,"12,345",12.345,12345,wrong
+parseFloat(),all but digits and points removed,French,"1 250,375",1250.375,1250375,wrong
+parseFloat(),all but digits and points removed,Swiss,0.75,0.75,0.75,right
+parseFloat(),all but digits and points removed,Swiss,12.50,12.50,12.5,right
+parseFloat(),all but digits and points removed,Swiss,950.00,950.00,950,right
+parseFloat(),all but digits and points removed,Swiss,1’250.00,1250.00,1250,right
+parseFloat(),all but digits and points removed,Swiss,48’900.50,48900.50,48900.5,right
+parseFloat(),all but digits and points removed,Swiss,100’000.00,100000.00,100000,right
+parseFloat(),all but digits and points removed,Swiss,1’234’567.89,1234567.89,1234567.89,right
+parseFloat(),all but digits and points removed,Swiss,950,950,950,right
+parseFloat(),all but digits and points removed,Swiss,1’250,1250,1250,right
+parseFloat(),all but digits and points removed,Swiss,48’900,48900,48900,right
+parseFloat(),all but digits and points removed,Swiss,100’000,100000,100000,right
+parseFloat(),all but digits and points removed,Swiss,1’250’000,1250000,1250000,right
+parseFloat(),all but digits and points removed,Swiss,0.125,0.125,0.125,right
+parseFloat(),all but digits and points removed,Swiss,1.250,1.250,1.25,right
+parseFloat(),all but digits and points removed,Swiss,12.345,12.345,12.345,right
+parseFloat(),all but digits and points removed,Swiss,1’250.375,1250.375,1250.375,right
+parseFloat(),all but digits and points removed,Indian,0.75,0.75,0.75,right
+parseFloat(),all but digits and points removed,Indian,12.50,12.50,12.5,right
+parseFloat(),all but digits and points removed,Indian,950.00,950.00,950,right
+parseFloat(),all but digits and points removed,Indian,"1,250.00",1250.00,1250,right
+parseFloat(),all but digits and points removed,Indian,"48,900.50",48900.50,48900.5,right
+parseFloat(),all but digits and points removed,Indian,"1,00,000.00",100000.00,100000,right
+parseFloat(),all but digits and points removed,Indian,"12,34,567.89",1234567.89,1234567.89,right
+parseFloat(),all but digits and points removed,Indian,950,950,950,right
+parseFloat(),all but digits and points removed,Indian,"1,250",1250,1250,right
+parseFloat(),all but digits and points removed,Indian,"48,900",48900,48900,right
+parseFloat(),all but digits and points removed,Indian,"1,00,000",100000,100000,right
+parseFloat(),all but digits and points removed,Indian,"12,50,000",1250000,1250000,right
+parseFloat(),all but digits and points removed,Indian,0.125,0.125,0.125,right
+parseFloat(),all but digits and points removed,Indian,1.250,1.250,1.25,right
+parseFloat(),all but digits and points removed,Indian,12.345,12.345,12.345,right
+parseFloat(),all but digits and points removed,Indian,"1,250.375",1250.375,1250.375,right
+parseFloat(),all but digits and points removed,US,0.75,0.75,0.75,right
+parseFloat(),all but digits and points removed,US,12.50,12.50,12.5,right
+parseFloat(),all but digits and points removed,US,950.00,950.00,950,right
+parseFloat(),all but digits and points removed,US,"1,250.00",1250.00,1250,right
+parseFloat(),all but digits and points removed,US,"48,900.50",48900.50,48900.5,right
+parseFloat(),all but digits and points removed,US,"100,000.00",100000.00,100000,right
+parseFloat(),all but digits and points removed,US,"1,234,567.89",1234567.89,1234567.89,right
+parseFloat(),all but digits and points removed,US,950,950,950,right
+parseFloat(),all but digits and points removed,US,"1,250",1250,1250,right
+parseFloat(),all but digits and points removed,US,"48,900",48900,48900,right
+parseFloat(),all but digits and points removed,US,"100,000",100000,100000,right
+parseFloat(),all but digits and points removed,US,"1,250,000",1250000,1250000,right
+parseFloat(),all but digits and points removed,US,0.125,0.125,0.125,right
+parseFloat(),all but digits and points removed,US,1.250,1.250,1.25,right
+parseFloat(),all but digits and points removed,US,12.345,12.345,12.345,right
+parseFloat(),all but digits and points removed,US,"1,250.375",1250.375,1250.375,right
+parseFloat(),all but digits and points removed,plain,0.75,0.75,0.75,right
+parseFloat(),all but digits and points removed,plain,12.50,12.50,12.5,right
+parseFloat(),all but digits and points removed,plain,950.00,950.00,950,right
+parseFloat(),all but digits and points removed,plain,1250.00,1250.00,1250,right
+parseFloat(),all but digits and points removed,plain,48900.50,48900.50,48900.5,right
+parseFloat(),all but digits and points removed,plain,100000.00,100000.00,100000,right
+parseFloat(),all but digits and points removed,plain,1234567.89,1234567.89,1234567.89,right
+parseFloat(),all but digits and points removed,plain,950,950,950,right
+parseFloat(),all but digits and points removed,plain,1250,1250,1250,right
+parseFloat(),all but digits and points removed,plain,48900,48900,48900,right
+parseFloat(),all but digits and points removed,plain,100000,100000,100000,right
+parseFloat(),all but digits and points removed,plain,1250000,1250000,1250000,right
+parseFloat(),all but digits and points removed,plain,0.125,0.125,0.125,right
+parseFloat(),all but digits and points removed,plain,1.250,1.250,1.25,right
+parseFloat(),all but digits and points removed,plain,12.345,12.345,12.345,right
+parseFloat(),all but digits and points removed,plain,1250.375,1250.375,1250.375,right
+JSON.parse,amount as a JSON number,German,"0,75",0.75,,rejected
+JSON.parse,amount as a JSON number,German,"12,50",12.50,,rejected
+JSON.parse,amount as a JSON number,German,"950,00",950.00,,rejected
+JSON.parse,amount as a JSON number,German,"1.250,00",1250.00,,rejected
+JSON.parse,amount as a JSON number,German,"48.900,50",48900.50,,rejected
+JSON.parse,amount as a JSON number,German,"100.000,00",100000.00,,rejected
+JSON.parse,amount as a JSON number,German,"1.234.567,89",1234567.89,,rejected
+JSON.parse,amount as a JSON number,German,950,950,950,right
+JSON.parse,amount as a JSON number,German,1.250,1250,1.25,wrong
+JSON.parse,amount as a JSON number,German,48.900,48900,48.9,wrong
+JSON.parse,amount as a JSON number,German,100.000,100000,100,wrong
+JSON.parse,amount as a JSON number,German,1.250.000,1250000,,rejected
+JSON.parse,amount as a JSON number,German,"0,125",0.125,,rejected
+JSON.parse,amount as a JSON number,German,"1,250",1.250,,rejected
+JSON.parse,amount as a JSON number,German,"12,345",12.345,,rejected
+JSON.parse,amount as a JSON number,German,"1.250,375",1250.375,,rejected
+JSON.parse,amount as a JSON number,French,"0,75",0.75,,rejected
+JSON.parse,amount as a JSON number,French,"12,50",12.50,,rejected
+JSON.parse,amount as a JSON number,French,"950,00",950.00,,rejected
+JSON.parse,amount as a JSON number,French,"1 250,00",1250.00,,rejected
+JSON.parse,amount as a JSON number,French,"48 900,50",48900.50,,rejected
+JSON.parse,amount as a JSON number,French,"100 000,00",100000.00,,rejected
+JSON.parse,amount as a JSON number,French,"1 234 567,89",1234567.89,,rejected
+JSON.parse,amount as a JSON number,French,950,950,950,right
+JSON.parse,amount as a JSON number,French,1 250,1250,,rejected
+JSON.parse,amount as a JSON number,French,48 900,48900,,rejected
+JSON.parse,amount as a JSON number,French,100 000,100000,,rejected
+JSON.parse,amount as a JSON number,French,1 250 000,1250000,,rejected
+JSON.parse,amount as a JSON number,French,"0,125",0.125,,rejected
+JSON.parse,amount as a JSON number,French,"1,250",1.250,,rejected
+JSON.parse,amount as a JSON number,French,"12,345",12.345,,rejected
+JSON.parse,amount as a JSON number,French,"1 250,375",1250.375,,rejected
+JSON.parse,amount as a JSON number,Swiss,0.75,0.75,0.75,right
+JSON.parse,amount as a JSON number,Swiss,12.50,12.50,12.5,right
+JSON.parse,amount as a JSON number,Swiss,950.00,950.00,950,right
+JSON.parse,amount as a JSON number,Swiss,1’250.00,1250.00,,rejected
+JSON.parse,amount as a JSON number,Swiss,48’900.50,48900.50,,rejected
+JSON.parse,amount as a JSON number,Swiss,100’000.00,100000.00,,rejected
+JSON.parse,amount as a JSON number,Swiss,1’234’567.89,1234567.89,,rejected
+JSON.parse,amount as a JSON number,Swiss,950,950,950,right
+JSON.parse,amount as a JSON number,Swiss,1’250,1250,,rejected
+JSON.parse,amount as a JSON number,Swiss,48’900,48900,,rejected
+JSON.parse,amount as a JSON number,Swiss,100’000,100000,,rejected
+JSON.parse,amount as a JSON number,Swiss,1’250’000,1250000,,rejected
+JSON.parse,amount as a JSON number,Swiss,0.125,0.125,0.125,right
+JSON.parse,amount as a JSON number,Swiss,1.250,1.250,1.25,right
+JSON.parse,amount as a JSON number,Swiss,12.345,12.345,12.345,right
+JSON.parse,amount as a JSON number,Swiss,1’250.375,1250.375,,rejected
+JSON.parse,amount as a JSON number,Indian,0.75,0.75,0.75,right
+JSON.parse,amount as a JSON number,Indian,12.50,12.50,12.5,right
+JSON.parse,amount as a JSON number,Indian,950.00,950.00,950,right
+JSON.parse,amount as a JSON number,Indian,"1,250.00",1250.00,,rejected
+JSON.parse,amount as a JSON number,Indian,"48,900.50",48900.50,,rejected
+JSON.parse,amount as a JSON number,Indian,"1,00,000.00",100000.00,,rejected
+JSON.parse,amount as a JSON number,Indian,"12,34,567.89",1234567.89,,rejected
+JSON.parse,amount as a JSON number,Indian,950,950,950,right
+JSON.parse,amount as a JSON number,Indian,"1,250",1250,,rejected
+JSON.parse,amount as a JSON number,Indian,"48,900",48900,,rejected
+JSON.parse,amount as a JSON number,Indian,"1,00,000",100000,,rejected
+JSON.parse,amount as a JSON number,Indian,"12,50,000",1250000,,rejected
+JSON.parse,amount as a JSON number,Indian,0.125,0.125,0.125,right
+JSON.parse,amount as a JSON number,Indian,1.250,1.250,1.25,right
+JSON.parse,amount as a JSON number,Indian,12.345,12.345,12.345,right
+JSON.parse,amount as a JSON number,Indian,"1,250.375",1250.375,,rejected
+JSON.parse,amount as a JSON number,US,0.75,0.75,0.75,right
+JSON.parse,amount as a JSON number,US,12.50,12.50,12.5,right
+JSON.parse,amount as a JSON number,US,950.00,950.00,950,right
+JSON.parse,amount as a JSON number,US,"1,250.00",1250.00,,rejected
+JSON.parse,amount as a JSON number,US,"48,900.50",48900.50,,rejected
+JSON.parse,amount as a JSON number,US,"100,000.00",100000.00,,rejected
+JSON.parse,amount as a JSON number,US,"1,234,567.89",1234567.89,,rejected
+JSON.parse,amount as a JSON number,US,950,950,950,right
+JSON.parse,amount as a JSON number,US,"1,250",1250,,rejected
+JSON.parse,amount as a JSON number,US,"48,900",48900,,rejected
+JSON.parse,amount as a JSON number,US,"100,000",100000,,rejected
+JSON.parse,amount as a JSON number,US,"1,250,000",1250000,,rejected
+JSON.parse,amount as a JSON number,US,0.125,0.125,0.125,right
+JSON.parse,amount as a JSON number,US,1.250,1.250,1.25,right
+JSON.parse,amount as a JSON number,US,12.345,12.345,12.345,right
+JSON.parse,amount as a JSON number,US,"1,250.375",1250.375,,rejected
+JSON.parse,amount as a JSON number,plain,0.75,0.75,0.75,right
+JSON.parse,amount as a JSON number,plain,12.50,12.50,12.5,right
+JSON.parse,amount as a JSON number,plain,950.00,950.00,950,right
+JSON.parse,amount as a JSON number,plain,1250.00,1250.00,1250,right
+JSON.parse,amount as a JSON number,plain,48900.50,48900.50,48900.5,right
+JSON.parse,amount as a JSON number,plain,100000.00,100000.00,100000,right
+JSON.parse,amount as a JSON number,plain,1234567.89,1234567.89,1234567.89,right
+JSON.parse,amount as a JSON number,plain,950,950,950,right
+JSON.parse,amount as a JSON number,plain,1250,1250,1250,right
+JSON.parse,amount as a JSON number,plain,48900,48900,48900,right
+JSON.parse,amount as a JSON number,plain,100000,100000,100000,right
+JSON.parse,amount as a JSON number,plain,1250000,1250000,1250000,right
+JSON.parse,amount as a JSON number,plain,0.125,0.125,0.125,right
+JSON.parse,amount as a JSON number,plain,1.250,1.250,1.25,right
+JSON.parse,amount as a JSON number,plain,12.345,12.345,12.345,right
+JSON.parse,amount as a JSON number,plain,1250.375,1250.375,1250.375,right
+Zod,"z.number(), JSON string",German,"0,75",0.75,,rejected
+Zod,"z.number(), JSON string",German,"12,50",12.50,,rejected
+Zod,"z.number(), JSON string",German,"950,00",950.00,,rejected
+Zod,"z.number(), JSON string",German,"1.250,00",1250.00,,rejected
+Zod,"z.number(), JSON string",German,"48.900,50",48900.50,,rejected
+Zod,"z.number(), JSON string",German,"100.000,00",100000.00,,rejected
+Zod,"z.number(), JSON string",German,"1.234.567,89",1234567.89,,rejected
+Zod,"z.number(), JSON string",German,950,950,,rejected
+Zod,"z.number(), JSON string",German,1.250,1250,,rejected
+Zod,"z.number(), JSON string",German,48.900,48900,,rejected
+Zod,"z.number(), JSON string",German,100.000,100000,,rejected
+Zod,"z.number(), JSON string",German,1.250.000,1250000,,rejected
+Zod,"z.number(), JSON string",German,"0,125",0.125,,rejected
+Zod,"z.number(), JSON string",German,"1,250",1.250,,rejected
+Zod,"z.number(), JSON string",German,"12,345",12.345,,rejected
+Zod,"z.number(), JSON string",German,"1.250,375",1250.375,,rejected
+Zod,"z.number(), JSON string",French,"0,75",0.75,,rejected
+Zod,"z.number(), JSON string",French,"12,50",12.50,,rejected
+Zod,"z.number(), JSON string",French,"950,00",950.00,,rejected
+Zod,"z.number(), JSON string",French,"1 250,00",1250.00,,rejected
+Zod,"z.number(), JSON string",French,"48 900,50",48900.50,,rejected
+Zod,"z.number(), JSON string",French,"100 000,00",100000.00,,rejected
+Zod,"z.number(), JSON string",French,"1 234 567,89",1234567.89,,rejected
+Zod,"z.number(), JSON string",French,950,950,,rejected
+Zod,"z.number(), JSON string",French,1 250,1250,,rejected
+Zod,"z.number(), JSON string",French,48 900,48900,,rejected
+Zod,"z.number(), JSON string",French,100 000,100000,,rejected
+Zod,"z.number(), JSON string",French,1 250 000,1250000,,rejected
+Zod,"z.number(), JSON string",French,"0,125",0.125,,rejected
+Zod,"z.number(), JSON string",French,"1,250",1.250,,rejected
+Zod,"z.number(), JSON string",French,"12,345",12.345,,rejected
+Zod,"z.number(), JSON string",French,"1 250,375",1250.375,,rejected
+Zod,"z.number(), JSON string",Swiss,0.75,0.75,,rejected
+Zod,"z.number(), JSON string",Swiss,12.50,12.50,,rejected
+Zod,"z.number(), JSON string",Swiss,950.00,950.00,,rejected
+Zod,"z.number(), JSON string",Swiss,1’250.00,1250.00,,rejected
+Zod,"z.number(), JSON string",Swiss,48’900.50,48900.50,,rejected
+Zod,"z.number(), JSON string",Swiss,100’000.00,100000.00,,rejected
+Zod,"z.number(), JSON string",Swiss,1’234’567.89,1234567.89,,rejected
+Zod,"z.number(), JSON string",Swiss,950,950,,rejected
+Zod,"z.number(), JSON string",Swiss,1’250,1250,,rejected
+Zod,"z.number(), JSON string",Swiss,48’900,48900,,rejected
+Zod,"z.number(), JSON string",Swiss,100’000,100000,,rejected
+Zod,"z.number(), JSON string",Swiss,1’250’000,1250000,,rejected
+Zod,"z.number(), JSON string",Swiss,0.125,0.125,,rejected
+Zod,"z.number(), JSON string",Swiss,1.250,1.250,,rejected
+Zod,"z.number(), JSON string",Swiss,12.345,12.345,,rejected
+Zod,"z.number(), JSON string",Swiss,1’250.375,1250.375,,rejected
+Zod,"z.number(), JSON string",Indian,0.75,0.75,,rejected
+Zod,"z.number(), JSON string",Indian,12.50,12.50,,rejected
+Zod,"z.number(), JSON string",Indian,950.00,950.00,,rejected
+Zod,"z.number(), JSON string",Indian,"1,250.00",1250.00,,rejected
+Zod,"z.number(), JSON string",Indian,"48,900.50",48900.50,,rejected
+Zod,"z.number(), JSON string",Indian,"1,00,000.00",100000.00,,rejected
+Zod,"z.number(), JSON string",Indian,"12,34,567.89",1234567.89,,rejected
+Zod,"z.number(), JSON string",Indian,950,950,,rejected
+Zod,"z.number(), JSON string",Indian,"1,250",1250,,rejected
+Zod,"z.number(), JSON string",Indian,"48,900",48900,,rejected
+Zod,"z.number(), JSON string",Indian,"1,00,000",100000,,rejected
+Zod,"z.number(), JSON string",Indian,"12,50,000",1250000,,rejected
+Zod,"z.number(), JSON string",Indian,0.125,0.125,,rejected
+Zod,"z.number(), JSON string",Indian,1.250,1.250,,rejected
+Zod,"z.number(), JSON string",Indian,12.345,12.345,,rejected
+Zod,"z.number(), JSON string",Indian,"1,250.375",1250.375,,rejected
+Zod,"z.number(), JSON string",US,0.75,0.75,,rejected
+Zod,"z.number(), JSON string",US,12.50,12.50,,rejected
+Zod,"z.number(), JSON string",US,950.00,950.00,,rejected
+Zod,"z.number(), JSON string",US,"1,250.00",1250.00,,rejected
+Zod,"z.number(), JSON string",US,"48,900.50",48900.50,,rejected
+Zod,"z.number(), JSON string",US,"100,000.00",100000.00,,rejected
+Zod,"z.number(), JSON string",US,"1,234,567.89",1234567.89,,rejected
+Zod,"z.number(), JSON string",US,950,950,,rejected
+Zod,"z.number(), JSON string",US,"1,250",1250,,rejected
+Zod,"z.number(), JSON string",US,"48,900",48900,,rejected
+Zod,"z.number(), JSON string",US,"100,000",100000,,rejected
+Zod,"z.number(), JSON string",US,"1,250,000",1250000,,rejected
+Zod,"z.number(), JSON string",US,0.125,0.125,,rejected
+Zod,"z.number(), JSON string",US,1.250,1.250,,rejected
+Zod,"z.number(), JSON string",US,12.345,12.345,,rejected
+Zod,"z.number(), JSON string",US,"1,250.375",1250.375,,rejected
+Zod,"z.number(), JSON string",plain,0.75,0.75,,rejected
+Zod,"z.number(), JSON string",plain,12.50,12.50,,rejected
+Zod,"z.number(), JSON string",plain,950.00,950.00,,rejected
+Zod,"z.number(), JSON string",plain,1250.00,1250.00,,rejected
+Zod,"z.number(), JSON string",plain,48900.50,48900.50,,rejected
+Zod,"z.number(), JSON string",plain,100000.00,100000.00,,rejected
+Zod,"z.number(), JSON string",plain,1234567.89,1234567.89,,rejected
+Zod,"z.number(), JSON string",plain,950,950,,rejected
+Zod,"z.number(), JSON string",plain,1250,1250,,rejected
+Zod,"z.number(), JSON string",plain,48900,48900,,rejected
+Zod,"z.number(), JSON string",plain,100000,100000,,rejected
+Zod,"z.number(), JSON string",plain,1250000,1250000,,rejected
+Zod,"z.number(), JSON string",plain,0.125,0.125,,rejected
+Zod,"z.number(), JSON string",plain,1.250,1.250,,rejected
+Zod,"z.number(), JSON string",plain,12.345,12.345,,rejected
+Zod,"z.number(), JSON string",plain,1250.375,1250.375,,rejected
+Zod,"z.number(), JSON number",German,"0,75",0.75,,rejected
+Zod,"z.number(), JSON number",German,"12,50",12.50,,rejected
+Zod,"z.number(), JSON number",German,"950,00",950.00,,rejected
+Zod,"z.number(), JSON number",German,"1.250,00",1250.00,,rejected
+Zod,"z.number(), JSON number",German,"48.900,50",48900.50,,rejected
+Zod,"z.number(), JSON number",German,"100.000,00",100000.00,,rejected
+Zod,"z.number(), JSON number",German,"1.234.567,89",1234567.89,,rejected
+Zod,"z.number(), JSON number",German,950,950,950,right
+Zod,"z.number(), JSON number",German,1.250,1250,1.25,wrong
+Zod,"z.number(), JSON number",German,48.900,48900,48.9,wrong
+Zod,"z.number(), JSON number",German,100.000,100000,100,wrong
+Zod,"z.number(), JSON number",German,1.250.000,1250000,,rejected
+Zod,"z.number(), JSON number",German,"0,125",0.125,,rejected
+Zod,"z.number(), JSON number",German,"1,250",1.250,,rejected
+Zod,"z.number(), JSON number",German,"12,345",12.345,,rejected
+Zod,"z.number(), JSON number",German,"1.250,375",1250.375,,rejected
+Zod,"z.number(), JSON number",French,"0,75",0.75,,rejected
+Zod,"z.number(), JSON number",French,"12,50",12.50,,rejected
+Zod,"z.number(), JSON number",French,"950,00",950.00,,rejected
+Zod,"z.number(), JSON number",French,"1 250,00",1250.00,,rejected
+Zod,"z.number(), JSON number",French,"48 900,50",48900.50,,rejected
+Zod,"z.number(), JSON number",French,"100 000,00",100000.00,,rejected
+Zod,"z.number(), JSON number",French,"1 234 567,89",1234567.89,,rejected
+Zod,"z.number(), JSON number",French,950,950,950,right
+Zod,"z.number(), JSON number",French,1 250,1250,,rejected
+Zod,"z.number(), JSON number",French,48 900,48900,,rejected
+Zod,"z.number(), JSON number",French,100 000,100000,,rejected
+Zod,"z.number(), JSON number",French,1 250 000,1250000,,rejected
+Zod,"z.number(), JSON number",French,"0,125",0.125,,rejected
+Zod,"z.number(), JSON number",French,"1,250",1.250,,rejected
+Zod,"z.number(), JSON number",French,"12,345",12.345,,rejected
+Zod,"z.number(), JSON number",French,"1 250,375",1250.375,,rejected
+Zod,"z.number(), JSON number",Swiss,0.75,0.75,0.75,right
+Zod,"z.number(), JSON number",Swiss,12.50,12.50,12.5,right
+Zod,"z.number(), JSON number",Swiss,950.00,950.00,950,right
+Zod,"z.number(), JSON number",Swiss,1’250.00,1250.00,,rejected
+Zod,"z.number(), JSON number",Swiss,48’900.50,48900.50,,rejected
+Zod,"z.number(), JSON number",Swiss,100’000.00,100000.00,,rejected
+Zod,"z.number(), JSON number",Swiss,1’234’567.89,1234567.89,,rejected
+Zod,"z.number(), JSON number",Swiss,950,950,950,right
+Zod,"z.number(), JSON number",Swiss,1’250,1250,,rejected
+Zod,"z.number(), JSON number",Swiss,48’900,48900,,rejected
+Zod,"z.number(), JSON number",Swiss,100’000,100000,,rejected
+Zod,"z.number(), JSON number",Swiss,1’250’000,1250000,,rejected
+Zod,"z.number(), JSON number",Swiss,0.125,0.125,0.125,right
+Zod,"z.number(), JSON number",Swiss,1.250,1.250,1.25,right
+Zod,"z.number(), JSON number",Swiss,12.345,12.345,12.345,right
+Zod,"z.number(), JSON number",Swiss,1’250.375,1250.375,,rejected
+Zod,"z.number(), JSON number",Indian,0.75,0.75,0.75,right
+Zod,"z.number(), JSON number",Indian,12.50,12.50,12.5,right
+Zod,"z.number(), JSON number",Indian,950.00,950.00,950,right
+Zod,"z.number(), JSON number",Indian,"1,250.00",1250.00,,rejected
+Zod,"z.number(), JSON number",Indian,"48,900.50",48900.50,,rejected
+Zod,"z.number(), JSON number",Indian,"1,00,000.00",100000.00,,rejected
+Zod,"z.number(), JSON number",Indian,"12,34,567.89",1234567.89,,rejected
+Zod,"z.number(), JSON number",Indian,950,950,950,right
+Zod,"z.number(), JSON number",Indian,"1,250",1250,,rejected
+Zod,"z.number(), JSON number",Indian,"48,900",48900,,rejected
+Zod,"z.number(), JSON number",Indian,"1,00,000",100000,,rejected
+Zod,"z.number(), JSON number",Indian,"12,50,000",1250000,,rejected
+Zod,"z.number(), JSON number",Indian,0.125,0.125,0.125,right
+Zod,"z.number(), JSON number",Indian,1.250,1.250,1.25,right
+Zod,"z.number(), JSON number",Indian,12.345,12.345,12.345,right
+Zod,"z.number(), JSON number",Indian,"1,250.375",1250.375,,rejected
+Zod,"z.number(), JSON number",US,0.75,0.75,0.75,right
+Zod,"z.number(), JSON number",US,12.50,12.50,12.5,right
+Zod,"z.number(), JSON number",US,950.00,950.00,950,right
+Zod,"z.number(), JSON number",US,"1,250.00",1250.00,,rejected
+Zod,"z.number(), JSON number",US,"48,900.50",48900.50,,rejected
+Zod,"z.number(), JSON number",US,"100,000.00",100000.00,,rejected
+Zod,"z.number(), JSON number",US,"1,234,567.89",1234567.89,,rejected
+Zod,"z.number(), JSON number",US,950,950,950,right
+Zod,"z.number(), JSON number",US,"1,250",1250,,rejected
+Zod,"z.number(), JSON number",US,"48,900",48900,,rejected
+Zod,"z.number(), JSON number",US,"100,000",100000,,rejected
+Zod,"z.number(), JSON number",US,"1,250,000",1250000,,rejected
+Zod,"z.number(), JSON number",US,0.125,0.125,0.125,right
+Zod,"z.number(), JSON number",US,1.250,1.250,1.25,right
+Zod,"z.number(), JSON number",US,12.345,12.345,12.345,right
+Zod,"z.number(), JSON number",US,"1,250.375",1250.375,,rejected
+Zod,"z.number(), JSON number",plain,0.75,0.75,0.75,right
+Zod,"z.number(), JSON number",plain,12.50,12.50,12.5,right
+Zod,"z.number(), JSON number",plain,950.00,950.00,950,right
+Zod,"z.number(), JSON number",plain,1250.00,1250.00,1250,right
+Zod,"z.number(), JSON number",plain,48900.50,48900.50,48900.5,right
+Zod,"z.number(), JSON number",plain,100000.00,100000.00,100000,right
+Zod,"z.number(), JSON number",plain,1234567.89,1234567.89,1234567.89,right
+Zod,"z.number(), JSON number",plain,950,950,950,right
+Zod,"z.number(), JSON number",plain,1250,1250,1250,right
+Zod,"z.number(), JSON number",plain,48900,48900,48900,right
+Zod,"z.number(), JSON number",plain,100000,100000,100000,right
+Zod,"z.number(), JSON number",plain,1250000,1250000,1250000,right
+Zod,"z.number(), JSON number",plain,0.125,0.125,0.125,right
+Zod,"z.number(), JSON number",plain,1.250,1.250,1.25,right
+Zod,"z.number(), JSON number",plain,12.345,12.345,12.345,right
+Zod,"z.number(), JSON number",plain,1250.375,1250.375,1250.375,right
+Zod,z.coerce.number(),German,"0,75",0.75,,rejected
+Zod,z.coerce.number(),German,"12,50",12.50,,rejected
+Zod,z.coerce.number(),German,"950,00",950.00,,rejected
+Zod,z.coerce.number(),German,"1.250,00",1250.00,,rejected
+Zod,z.coerce.number(),German,"48.900,50",48900.50,,rejected
+Zod,z.coerce.number(),German,"100.000,00",100000.00,,rejected
+Zod,z.coerce.number(),German,"1.234.567,89",1234567.89,,rejected
+Zod,z.coerce.number(),German,950,950,950,right
+Zod,z.coerce.number(),German,1.250,1250,1.25,wrong
+Zod,z.coerce.number(),German,48.900,48900,48.9,wrong
+Zod,z.coerce.number(),German,100.000,100000,100,wrong
+Zod,z.coerce.number(),German,1.250.000,1250000,,rejected
+Zod,z.coerce.number(),German,"0,125",0.125,,rejected
+Zod,z.coerce.number(),German,"1,250",1.250,,rejected
+Zod,z.coerce.number(),German,"12,345",12.345,,rejected
+Zod,z.coerce.number(),German,"1.250,375",1250.375,,rejected
+Zod,z.coerce.number(),French,"0,75",0.75,,rejected
+Zod,z.coerce.number(),French,"12,50",12.50,,rejected
+Zod,z.coerce.number(),French,"950,00",950.00,,rejected
+Zod,z.coerce.number(),French,"1 250,00",1250.00,,rejected
+Zod,z.coerce.number(),French,"48 900,50",48900.50,,rejected
+Zod,z.coerce.number(),French,"100 000,00",100000.00,,rejected
+Zod,z.coerce.number(),French,"1 234 567,89",1234567.89,,rejected
+Zod,z.coerce.number(),French,950,950,950,right
+Zod,z.coerce.number(),French,1 250,1250,,rejected
+Zod,z.coerce.number(),French,48 900,48900,,rejected
+Zod,z.coerce.number(),French,100 000,100000,,rejected
+Zod,z.coerce.number(),French,1 250 000,1250000,,rejected
+Zod,z.coerce.number(),French,"0,125",0.125,,rejected
+Zod,z.coerce.number(),French,"1,250",1.250,,rejected
+Zod,z.coerce.number(),French,"12,345",12.345,,rejected
+Zod,z.coerce.number(),French,"1 250,375",1250.375,,rejected
+Zod,z.coerce.number(),Swiss,0.75,0.75,0.75,right
+Zod,z.coerce.number(),Swiss,12.50,12.50,12.5,right
+Zod,z.coerce.number(),Swiss,950.00,950.00,950,right
+Zod,z.coerce.number(),Swiss,1’250.00,1250.00,,rejected
+Zod,z.coerce.number(),Swiss,48’900.50,48900.50,,rejected
+Zod,z.coerce.number(),Swiss,100’000.00,100000.00,,rejected
+Zod,z.coerce.number(),Swiss,1’234’567.89,1234567.89,,rejected
+Zod,z.coerce.number(),Swiss,950,950,950,right
+Zod,z.coerce.number(),Swiss,1’250,1250,,rejected
+Zod,z.coerce.number(),Swiss,48’900,48900,,rejected
+Zod,z.coerce.number(),Swiss,100’000,100000,,rejected
+Zod,z.coerce.number(),Swiss,1’250’000,1250000,,rejected
+Zod,z.coerce.number(),Swiss,0.125,0.125,0.125,right
+Zod,z.coerce.number(),Swiss,1.250,1.250,1.25,right
+Zod,z.coerce.number(),Swiss,12.345,12.345,12.345,right
+Zod,z.coerce.number(),Swiss,1’250.375,1250.375,,rejected
+Zod,z.coerce.number(),Indian,0.75,0.75,0.75,right
+Zod,z.coerce.number(),Indian,12.50,12.50,12.5,right
+Zod,z.coerce.number(),Indian,950.00,950.00,950,right
+Zod,z.coerce.number(),Indian,"1,250.00",1250.00,,rejected
+Zod,z.coerce.number(),Indian,"48,900.50",48900.50,,rejected
+Zod,z.coerce.number(),Indian,"1,00,000.00",100000.00,,rejected
+Zod,z.coerce.number(),Indian,"12,34,567.89",1234567.89,,rejected
+Zod,z.coerce.number(),Indian,950,950,950,right
+Zod,z.coerce.number(),Indian,"1,250",1250,,rejected
+Zod,z.coerce.number(),Indian,"48,900",48900,,rejected
+Zod,z.coerce.number(),Indian,"1,00,000",100000,,rejected
+Zod,z.coerce.number(),Indian,"12,50,000",1250000,,rejected
+Zod,z.coerce.number(),Indian,0.125,0.125,0.125,right
+Zod,z.coerce.number(),Indian,1.250,1.250,1.25,right
+Zod,z.coerce.number(),Indian,12.345,12.345,12.345,right
+Zod,z.coerce.number(),Indian,"1,250.375",1250.375,,rejected
+Zod,z.coerce.number(),US,0.75,0.75,0.75,right
+Zod,z.coerce.number(),US,12.50,12.50,12.5,right
+Zod,z.coerce.number(),US,950.00,950.00,950,right
+Zod,z.coerce.number(),US,"1,250.00",1250.00,,rejected
+Zod,z.coerce.number(),US,"48,900.50",48900.50,,rejected
+Zod,z.coerce.number(),US,"100,000.00",100000.00,,rejected
+Zod,z.coerce.number(),US,"1,234,567.89",1234567.89,,rejected
+Zod,z.coerce.number(),US,950,950,950,right
+Zod,z.coerce.number(),US,"1,250",1250,,rejected
+Zod,z.coerce.number(),US,"48,900",48900,,rejected
+Zod,z.coerce.number(),US,"100,000",100000,,rejected
+Zod,z.coerce.number(),US,"1,250,000",1250000,,rejected
+Zod,z.coerce.number(),US,0.125,0.125,0.125,right
+Zod,z.coerce.number(),US,1.250,1.250,1.25,right
+Zod,z.coerce.number(),US,12.345,12.345,12.345,right
+Zod,z.coerce.number(),US,"1,250.375",1250.375,,rejected
+Zod,z.coerce.number(),plain,0.75,0.75,0.75,right
+Zod,z.coerce.number(),plain,12.50,12.50,12.5,right
+Zod,z.coerce.number(),plain,950.00,950.00,950,right
+Zod,z.coerce.number(),plain,1250.00,1250.00,1250,right
+Zod,z.coerce.number(),plain,48900.50,48900.50,48900.5,right
+Zod,z.coerce.number(),plain,100000.00,100000.00,100000,right
+Zod,z.coerce.number(),plain,1234567.89,1234567.89,1234567.89,right
+Zod,z.coerce.number(),plain,950,950,950,right
+Zod,z.coerce.number(),plain,1250,1250,1250,right
+Zod,z.coerce.number(),plain,48900,48900,48900,right
+Zod,z.coerce.number(),plain,100000,100000,100000,right
+Zod,z.coerce.number(),plain,1250000,1250000,1250000,right
+Zod,z.coerce.number(),plain,0.125,0.125,0.125,right
+Zod,z.coerce.number(),plain,1.250,1.250,1.25,right
+Zod,z.coerce.number(),plain,12.345,12.345,12.345,right
+Zod,z.coerce.number(),plain,1250.375,1250.375,1250.375,right
+Sugar,String.toNumber,German,"0,75",0.75,75,wrong
+Sugar,String.toNumber,German,"12,50",12.50,1250,wrong
+Sugar,String.toNumber,German,"950,00",950.00,95000,wrong
+Sugar,String.toNumber,German,"1.250,00",1250.00,1.25,wrong
+Sugar,String.toNumber,German,"48.900,50",48900.50,48.9005,wrong
+Sugar,String.toNumber,German,"100.000,00",100000.00,100,wrong
+Sugar,String.toNumber,German,"1.234.567,89",1234567.89,1.234,wrong
+Sugar,String.toNumber,German,950,950,950,right
+Sugar,String.toNumber,German,1.250,1250,1.25,wrong
+Sugar,String.toNumber,German,48.900,48900,48.9,wrong
+Sugar,String.toNumber,German,100.000,100000,100,wrong
+Sugar,String.toNumber,German,1.250.000,1250000,1.25,wrong
+Sugar,String.toNumber,German,"0,125",0.125,125,wrong
+Sugar,String.toNumber,German,"1,250",1.250,1250,wrong
+Sugar,String.toNumber,German,"12,345",12.345,12345,wrong
+Sugar,String.toNumber,German,"1.250,375",1250.375,1.250375,wrong
+Sugar,String.toNumber,French,"0,75",0.75,75,wrong
+Sugar,String.toNumber,French,"12,50",12.50,1250,wrong
+Sugar,String.toNumber,French,"950,00",950.00,95000,wrong
+Sugar,String.toNumber,French,"1 250,00",1250.00,1,wrong
+Sugar,String.toNumber,French,"48 900,50",48900.50,48,wrong
+Sugar,String.toNumber,French,"100 000,00",100000.00,100,wrong
+Sugar,String.toNumber,French,"1 234 567,89",1234567.89,1,wrong
+Sugar,String.toNumber,French,950,950,950,right
+Sugar,String.toNumber,French,1 250,1250,1,wrong
+Sugar,String.toNumber,French,48 900,48900,48,wrong
+Sugar,String.toNumber,French,100 000,100000,100,wrong
+Sugar,String.toNumber,French,1 250 000,1250000,1,wrong
+Sugar,String.toNumber,French,"0,125",0.125,125,wrong
+Sugar,String.toNumber,French,"1,250",1.250,1250,wrong
+Sugar,String.toNumber,French,"12,345",12.345,12345,wrong
+Sugar,String.toNumber,French,"1 250,375",1250.375,1,wrong
+Sugar,String.toNumber,Swiss,0.75,0.75,0.75,right
+Sugar,String.toNumber,Swiss,12.50,12.50,12.5,right
+Sugar,String.toNumber,Swiss,950.00,950.00,950,right
+Sugar,String.toNumber,Swiss,1’250.00,1250.00,1,wrong
+Sugar,String.toNumber,Swiss,48’900.50,48900.50,48,wrong
+Sugar,String.toNumber,Swiss,100’000.00,100000.00,100,wrong
+Sugar,String.toNumber,Swiss,1’234’567.89,1234567.89,1,wrong
+Sugar,String.toNumber,Swiss,950,950,950,right
+Sugar,String.toNumber,Swiss,1’250,1250,1,wrong
+Sugar,String.toNumber,Swiss,48’900,48900,48,wrong
+Sugar,String.toNumber,Swiss,100’000,100000,100,wrong
+Sugar,String.toNumber,Swiss,1’250’000,1250000,1,wrong
+Sugar,String.toNumber,Swiss,0.125,0.125,0.125,right
+Sugar,String.toNumber,Swiss,1.250,1.250,1.25,right
+Sugar,String.toNumber,Swiss,12.345,12.345,12.345,right
+Sugar,String.toNumber,Swiss,1’250.375,1250.375,1,wrong
+Sugar,String.toNumber,Indian,0.75,0.75,0.75,right
+Sugar,String.toNumber,Indian,12.50,12.50,12.5,right
+Sugar,String.toNumber,Indian,950.00,950.00,950,right
+Sugar,String.toNumber,Indian,"1,250.00",1250.00,1250,right
+Sugar,String.toNumber,Indian,"48,900.50",48900.50,48900.5,right
+Sugar,String.toNumber,Indian,"1,00,000.00",100000.00,100000,right
+Sugar,String.toNumber,Indian,"12,34,567.89",1234567.89,1234567.89,right
+Sugar,String.toNumber,Indian,950,950,950,right
+Sugar,String.toNumber,Indian,"1,250",1250,1250,right
+Sugar,String.toNumber,Indian,"48,900",48900,48900,right
+Sugar,String.toNumber,Indian,"1,00,000",100000,100000,right
+Sugar,String.toNumber,Indian,"12,50,000",1250000,1250000,right
+Sugar,String.toNumber,Indian,0.125,0.125,0.125,right
+Sugar,String.toNumber,Indian,1.250,1.250,1.25,right
+Sugar,String.toNumber,Indian,12.345,12.345,12.345,right
+Sugar,String.toNumber,Indian,"1,250.375",1250.375,1250.375,right
+Sugar,String.toNumber,US,0.75,0.75,0.75,right
+Sugar,String.toNumber,US,12.50,12.50,12.5,right
+Sugar,String.toNumber,US,950.00,950.00,950,right
+Sugar,String.toNumber,US,"1,250.00",1250.00,1250,right
+Sugar,String.toNumber,US,"48,900.50",48900.50,48900.5,right
+Sugar,String.toNumber,US,"100,000.00",100000.00,100000,right
+Sugar,String.toNumber,US,"1,234,567.89",1234567.89,1234567.89,right
+Sugar,String.toNumber,US,950,950,950,right
+Sugar,String.toNumber,US,"1,250",1250,1250,right
+Sugar,String.toNumber,US,"48,900",48900,48900,right
+Sugar,String.toNumber,US,"100,000",100000,100000,right
+Sugar,String.toNumber,US,"1,250,000",1250000,1250000,right
+Sugar,String.toNumber,US,0.125,0.125,0.125,right
+Sugar,String.toNumber,US,1.250,1.250,1.25,right
+Sugar,String.toNumber,US,12.345,12.345,12.345,right
+Sugar,String.toNumber,US,"1,250.375",1250.375,1250.375,right
+Sugar,String.toNumber,plain,0.75,0.75,0.75,right
+Sugar,String.toNumber,plain,12.50,12.50,12.5,right
+Sugar,String.toNumber,plain,950.00,950.00,950,right
+Sugar,String.toNumber,plain,1250.00,1250.00,1250,right
+Sugar,String.toNumber,plain,48900.50,48900.50,48900.5,right
+Sugar,String.toNumber,plain,100000.00,100000.00,100000,right
+Sugar,String.toNumber,plain,1234567.89,1234567.89,1234567.89,right
+Sugar,String.toNumber,plain,950,950,950,right
+Sugar,String.toNumber,plain,1250,1250,1250,right
+Sugar,String.toNumber,plain,48900,48900,48900,right
+Sugar,String.toNumber,plain,100000,100000,100000,right
+Sugar,String.toNumber,plain,1250000,1250000,1250000,right
+Sugar,String.toNumber,plain,0.125,0.125,0.125,right
+Sugar,String.toNumber,plain,1.250,1.250,1.25,right
+Sugar,String.toNumber,plain,12.345,12.345,12.345,right
+Sugar,String.toNumber,plain,1250.375,1250.375,1250.375,right
+compromise,numbers().get(),German,"0,75",0.75,75,wrong
+compromise,numbers().get(),German,"12,50",12.50,1250,wrong
+compromise,numbers().get(),German,"950,00",950.00,95000,wrong
+compromise,numbers().get(),German,"1.250,00",1250.00,1.25,wrong
+compromise,numbers().get(),German,"48.900,50",48900.50,48.9005,wrong
+compromise,numbers().get(),German,"100.000,00",100000.00,100,wrong
+compromise,numbers().get(),German,"1.234.567,89",1234567.89,,rejected
+compromise,numbers().get(),German,950,950,950,right
+compromise,numbers().get(),German,1.250,1250,1.25,wrong
+compromise,numbers().get(),German,48.900,48900,48.9,wrong
+compromise,numbers().get(),German,100.000,100000,100,wrong
+compromise,numbers().get(),German,1.250.000,1250000,,rejected
+compromise,numbers().get(),German,"0,125",0.125,125,wrong
+compromise,numbers().get(),German,"1,250",1.250,1250,wrong
+compromise,numbers().get(),German,"12,345",12.345,12345,wrong
+compromise,numbers().get(),German,"1.250,375",1250.375,1.250375,wrong
+compromise,numbers().get(),French,"0,75",0.75,75,wrong
+compromise,numbers().get(),French,"12,50",12.50,1250,wrong
+compromise,numbers().get(),French,"950,00",950.00,95000,wrong
+compromise,numbers().get(),French,"1 250,00",1250.00,,rejected
+compromise,numbers().get(),French,"48 900,50",48900.50,,rejected
+compromise,numbers().get(),French,"100 000,00",100000.00,,rejected
+compromise,numbers().get(),French,"1 234 567,89",1234567.89,,rejected
+compromise,numbers().get(),French,950,950,950,right
+compromise,numbers().get(),French,1 250,1250,,rejected
+compromise,numbers().get(),French,48 900,48900,,rejected
+compromise,numbers().get(),French,100 000,100000,,rejected
+compromise,numbers().get(),French,1 250 000,1250000,,rejected
+compromise,numbers().get(),French,"0,125",0.125,125,wrong
+compromise,numbers().get(),French,"1,250",1.250,1250,wrong
+compromise,numbers().get(),French,"12,345",12.345,12345,wrong
+compromise,numbers().get(),French,"1 250,375",1250.375,,rejected
+compromise,numbers().get(),Swiss,0.75,0.75,0.75,right
+compromise,numbers().get(),Swiss,12.50,12.50,12.5,right
+compromise,numbers().get(),Swiss,950.00,950.00,950,right
+compromise,numbers().get(),Swiss,1’250.00,1250.00,,rejected
+compromise,numbers().get(),Swiss,48’900.50,48900.50,,rejected
+compromise,numbers().get(),Swiss,100’000.00,100000.00,,rejected
+compromise,numbers().get(),Swiss,1’234’567.89,1234567.89,,rejected
+compromise,numbers().get(),Swiss,950,950,950,right
+compromise,numbers().get(),Swiss,1’250,1250,,rejected
+compromise,numbers().get(),Swiss,48’900,48900,,rejected
+compromise,numbers().get(),Swiss,100’000,100000,,rejected
+compromise,numbers().get(),Swiss,1’250’000,1250000,,rejected
+compromise,numbers().get(),Swiss,0.125,0.125,0.125,right
+compromise,numbers().get(),Swiss,1.250,1.250,1.25,right
+compromise,numbers().get(),Swiss,12.345,12.345,12.345,right
+compromise,numbers().get(),Swiss,1’250.375,1250.375,,rejected
+compromise,numbers().get(),Indian,0.75,0.75,0.75,right
+compromise,numbers().get(),Indian,12.50,12.50,12.5,right
+compromise,numbers().get(),Indian,950.00,950.00,950,right
+compromise,numbers().get(),Indian,"1,250.00",1250.00,1250,right
+compromise,numbers().get(),Indian,"48,900.50",48900.50,48900.5,right
+compromise,numbers().get(),Indian,"1,00,000.00",100000.00,100000,right
+compromise,numbers().get(),Indian,"12,34,567.89",1234567.89,1234567.89,right
+compromise,numbers().get(),Indian,950,950,950,right
+compromise,numbers().get(),Indian,"1,250",1250,1250,right
+compromise,numbers().get(),Indian,"48,900",48900,48900,right
+compromise,numbers().get(),Indian,"1,00,000",100000,100000,right
+compromise,numbers().get(),Indian,"12,50,000",1250000,1250000,right
+compromise,numbers().get(),Indian,0.125,0.125,0.125,right
+compromise,numbers().get(),Indian,1.250,1.250,1.25,right
+compromise,numbers().get(),Indian,12.345,12.345,12.345,right
+compromise,numbers().get(),Indian,"1,250.375",1250.375,1250.375,right
+compromise,numbers().get(),US,0.75,0.75,0.75,right
+compromise,numbers().get(),US,12.50,12.50,12.5,right
+compromise,numbers().get(),US,950.00,950.00,950,right
+compromise,numbers().get(),US,"1,250.00",1250.00,1250,right
+compromise,numbers().get(),US,"48,900.50",48900.50,48900.5,right
+compromise,numbers().get(),US,"100,000.00",100000.00,100000,right
+compromise,numbers().get(),US,"1,234,567.89",1234567.89,1234567.89,right
+compromise,numbers().get(),US,950,950,950,right
+compromise,numbers().get(),US,"1,250",1250,1250,right
+compromise,numbers().get(),US,"48,900",48900,48900,right
+compromise,numbers().get(),US,"100,000",100000,100000,right
+compromise,numbers().get(),US,"1,250,000",1250000,1250000,right
+compromise,numbers().get(),US,0.125,0.125,0.125,right
+compromise,numbers().get(),US,1.250,1.250,1.25,right
+compromise,numbers().get(),US,12.345,12.345,12.345,right
+compromise,numbers().get(),US,"1,250.375",1250.375,1250.375,right
+compromise,numbers().get(),plain,0.75,0.75,0.75,right
+compromise,numbers().get(),plain,12.50,12.50,12.5,right
+compromise,numbers().get(),plain,950.00,950.00,950,right
+compromise,numbers().get(),plain,1250.00,1250.00,1250,right
+compromise,numbers().get(),plain,48900.50,48900.50,48900.5,right
+compromise,numbers().get(),plain,100000.00,100000.00,100000,right
+compromise,numbers().get(),plain,1234567.89,1234567.89,1234567.89,right
+compromise,numbers().get(),plain,950,950,950,right
+compromise,numbers().get(),plain,1250,1250,1250,right
+compromise,numbers().get(),plain,48900,48900,48900,right
+compromise,numbers().get(),plain,100000,100000,100000,right
+compromise,numbers().get(),plain,1250000,1250000,1250000,right
+compromise,numbers().get(),plain,0.125,0.125,0.125,right
+compromise,numbers().get(),plain,1.250,1.250,1.25,right
+compromise,numbers().get(),plain,12.345,12.345,12.345,right
+compromise,numbers().get(),plain,1250.375,1250.375,1250.375,right

@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 72
 group: Engineering
 services: ai-automation, architecture-review
-related: agent-tool-approval-unlisted-tools-run, human-checks-every-ai-answer-time-saved-mistakes-missed, ai-agent-shows-wrong-customer-data, employee-leaves-ai-agent-automation-connections-stop-working, ai-agent-booked-meeting-customer-got-no-calendar-invite
+related: agent-tool-approval-unlisted-tools-run, human-checks-every-ai-answer-time-saved-mistakes-missed, ai-agent-shows-wrong-customer-data, employee-leaves-ai-agent-automation-connections-stop-working, ai-agent-booked-meeting-customer-got-no-calendar-invite, ai-email-agent-fake-sender-pretending-to-be-customer
 ---
 
 Yes, with the right permission. In Outlook, grant `Mail.ReadWrite` and leave out `Mail.Send`. In Gmail, the usual draft permission, `gmail.compose`, can also send. Google now documents a narrower one, `gmail.drafts.create`, that only creates drafts, but it's missing from Google's main scopes page and I haven't tested it on a real account. If you can't get it, put a small gateway in front that has no way to send.

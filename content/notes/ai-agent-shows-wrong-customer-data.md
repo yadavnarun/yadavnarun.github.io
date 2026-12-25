@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 64
 group: Engineering
 services: architecture-review, llm-application-development, voice-ai-agents
-related: agent-tests-that-pass-without-testing, ai-phone-agent-last-four-digits-identify-caller, ai-agent-traces-customer-data-default-settings, ai-agent-draft-emails-but-not-send-permissions, ai-agent-still-gives-old-answer-after-help-article-update, ai-phone-agent-duplicate-contacts-crm-phone-number-match
+related: agent-tests-that-pass-without-testing, ai-phone-agent-last-four-digits-identify-caller, ai-agent-traces-customer-data-default-settings, ai-agent-draft-emails-but-not-send-permissions, ai-agent-still-gives-old-answer-after-help-article-update, ai-phone-agent-duplicate-contacts-crm-phone-number-match, ai-email-agent-fake-sender-pretending-to-be-customer
 ---
 
 Yes. The simplest way is to let the model fill in the customer ID. When I did that, the wrong ID reached the tool in every framework I tried. When the ID came from the login and the framework ran the tool, the wrong one didn't get through, except in one open LangGraph bug. That closes one door. Unchecked order numbers, reused chat IDs, shared variables, caches and search can still mix customers up, with a model that behaves perfectly.

@@ -1,10 +1,10 @@
 {
-  "/": 7619,
+  "/": 7930,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 12424,
-  "/about": 6026,
+  "/notes": 12996,
+  "/about": 6305,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -105,5 +105,9 @@
   "/notes/ai-agent-booked-meeting-customer-got-no-calendar-invite": 5488,
   "/notes/nobody-approves-ai-agent-action-timeout-default": 5154,
   "/notes/ai-agent-swaps-day-and-month-03-04-date-format": 3076,
-  "/notes/langgraph-deserializing-unregistered-type-blocked-becomes-dict": 4242
+  "/notes/langgraph-deserializing-unregistered-type-blocked-becomes-dict": 4242,
+  "/notes/ai-agent-was-down-are-missed-messages-lost-by-channel": 5967,
+  "/notes/does-ai-agent-reply-count-as-first-response-time": 5766,
+  "/notes/ai-email-agent-fake-sender-pretending-to-be-customer": 4599,
+  "/notes/ai-invoice-extraction-1-250-becomes-1-25-decimal-comma": 4058
 }

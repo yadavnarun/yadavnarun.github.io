@@ -1359,5 +1359,65 @@
   "services": [
    "llm-application-development"
   ]
+ },
+ {
+  "slug": "ai-agent-was-down-are-missed-messages-lost-by-channel",
+  "name": "Which messages an outage loses",
+  "kind": "Method",
+  "short": "Your agent was down. A table by channel of what arrives late, what you have to fetch and what's gone, plus a small tested guard against answering two day old questions.",
+  "h1": "Our AI agent was down. Which messages are lost, and which arrive late?",
+  "updated": "2026-12-26",
+  "minutes": 14,
+  "order": 91,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "does-ai-agent-reply-count-as-first-response-time",
+  "name": "Does the AI reply count as first response",
+  "kind": "Rules",
+  "short": "What 14 help desks' own pages say about AI replies and first response time, plus one made-up log scored eight ways. The average went from 6 to 74 minutes.",
+  "h1": "Does the AI agent's reply count as our first response time?",
+  "updated": "2026-12-26",
+  "minutes": 13,
+  "order": 92,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "ai-email-agent-fake-sender-pretending-to-be-customer",
+  "name": "Fake senders and AI email agents",
+  "kind": "Experiment",
+  "short": "What seven inbound email routes tell your agent about the sender, which of 25 made-up emails fool a plain From match, and which actions need more than a match.",
+  "h1": "Can someone fool our AI email agent by pretending to be a customer?",
+  "updated": "2026-12-26",
+  "minutes": 11,
+  "order": 93,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "ai-invoice-extraction-1-250-becomes-1-25-decimal-comma",
+  "name": "1.250 became 1.25",
+  "kind": "Debugging",
+  "short": "1.250 means 1,250 on a German invoice and 1.25 on a US one. What number parsers do with it, how often the sums on the invoice settle it, and a script that says when it can't tell.",
+  "h1": "Why does AI invoice extraction turn 1.250 into 1.25?",
+  "updated": "2026-12-26",
+  "minutes": 11,
+  "order": 94,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
  }
 ]

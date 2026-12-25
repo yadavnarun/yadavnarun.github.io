@@ -1213,4 +1213,40 @@ Nothing raises when LangGraph blocks an unregistered type. A Pydantic model, dat
 
 Full text: https://narun.in/notes/langgraph-deserializing-unregistered-type-blocked-becomes-dict.md
 
+## Note: Our AI agent was down. Which messages are lost, and which arrive late?
+
+URL: https://narun.in/notes/ai-agent-was-down-are-missed-messages-lost-by-channel
+Updated: 2026-12-26
+
+After two hours down, WhatsApp, HubSpot, Stripe, Shopify and inbound email arrive late by themselves. So does Outlook, unless your server kept timing out. Slack on its default settings, Twilio SMS, Intercom and Zendesk mostly don't: you fetch those. Messenger unsubscribes you after an hour, so fix that first. LINE messages are gone unless you turned redelivery on. That's from the official docs, and only if your server didn't answer 200 while it was broken.
+
+Full text: https://narun.in/notes/ai-agent-was-down-are-missed-messages-lost-by-channel.md
+
+## Note: Does the AI agent's reply count as our first response time?
+
+URL: https://narun.in/notes/does-ai-agent-reply-count-as-first-response-time
+Updated: 2026-12-26
+
+It depends on your help desk, and sometimes on which report you open. BoldDesk, Intercom and Plain say an AI reply doesn't stop the first response clock. SleekFlow says it does. Zendesk says an AI reply on an email ticket can meet the SLA target. Gorgias has help pages saying both. So put your own rule in the agreement, and report the first answer from anyone next to the wait for a person.
+
+Full text: https://narun.in/notes/does-ai-agent-reply-count-as-first-response-time.md
+
+## Note: Can someone fool our AI email agent by pretending to be a customer?
+
+URL: https://narun.in/notes/ai-email-agent-fake-sender-pretending-to-be-customer
+Updated: 2026-12-26
+
+Yes, if the agent finds the account by matching the From address. In my test that match accepted 9 of 14 made-up emails the customer never sent. A stricter check, built on a DMARC pass from your own mail server, cut it to 3. It also held back 4 real emails the plain match let through. DMARC proves the domain and never the person, so a hijacked mailbox still passes. Anything that changes an account needs a second check.
+
+Full text: https://narun.in/notes/ai-email-agent-fake-sender-pretending-to-be-customer.md
+
+## Note: Why does AI invoice extraction turn 1.250 into 1.25?
+
+URL: https://narun.in/notes/ai-invoice-extraction-1-250-becomes-1-25-decimal-comma
+Updated: 2026-12-26
+
+Because 1.250 is two numbers. A German invoice means 1,250, a US one means 1.25, and something in your pipeline picks one without telling you. Python's `float()` and JavaScript's `Number()` always pick 1.25. No parser can know from that text alone. The fix: have the model return each amount exactly as printed plus the currency, choose the decimal mark from the whole invoice, check the sums, and send what's still open to a person.
+
+Full text: https://narun.in/notes/ai-invoice-extraction-1-250-becomes-1-25-decimal-comma.md
+
 _Last updated 2026-12-23._

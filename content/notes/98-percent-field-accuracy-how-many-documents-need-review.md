@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 85
 group: Engineering
 services: ai-automation, llm-application-development
-related: extraction-accuracy-fresh-samples, human-checks-every-ai-answer-time-saved-mistakes-missed, ai-agent-acceptance-criteria-pass-mark-contract
+related: extraction-accuracy-fresh-samples, human-checks-every-ai-answer-time-saved-mistakes-missed, ai-agent-acceptance-criteria-pass-mark-contract, ai-invoice-extraction-1-250-becomes-1-25-decimal-comma
 ---
 
 At 98% per field and 20 fields per document, between 2 and 40 of every 100 documents have at least one wrong field. That one number can't narrow it down. The usual formula says 33. And those are only the documents that are wrong: if the system can't point at them, a person has to open all 100. Ask for the share of documents with zero errors instead.
