@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 5
 group: Engineering
 services: voice-ai-agents
-related: 200ms-human-response-time-voice-ai-source, voice-agent-sentence-splitter-test, asyncio-event-loop-blocked, voice-agent-call-drops-after-exact-seconds, voice-agent-end-of-turn-defaults
+related: 200ms-human-response-time-voice-ai-source, voice-agent-sentence-splitter-test, asyncio-event-loop-blocked, voice-agent-call-drops-after-exact-seconds, voice-agent-end-of-turn-defaults, opentelemetry-failed-to-detach-context-llm-streaming
 ---
 
 Time your voice agent from the caller's side: last word out, first sound back. Then make the server's number match it. In the small simulation below, the dashboard says 585 ms at the median while the caller waits 877, on the same 30 calls. The dashboard starts its clock when the turn is handed to the LLM. By then the silence check and the speech-to-text have already used up a good part of the wait.

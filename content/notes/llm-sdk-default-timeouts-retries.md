@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 15
 group: Engineering
 services: llm-application-development, architecture-review, voice-ai-agents
-related: llm-stream-cut-off-no-error, llm-failover-lost-tool-calls, mcp-tool-timeout, asyncio-event-loop-blocked
+related: llm-stream-cut-off-no-error, llm-failover-lost-tool-calls, mcp-tool-timeout, asyncio-event-loop-blocked, langgraph-retry-policy-default-errors-tool-runs-twice
 ---
 
 The OpenAI and Anthropic Python SDKs default to a 600 second read timeout and 2 retries, so a server that never answers holds your call for about 30 minutes. LangChain's wrappers for both switch that timeout off, and Google's `google-genai` never sets one, so those can wait forever. And that 600 seconds only limits the silence between bytes. A server that keeps sending pings never triggers it.

@@ -1198,7 +1198,8 @@
   "related": [
    "how-many-eval-runs",
    "ai-agent-test-cases",
-   "ticket-to-pr-agents"
+   "ticket-to-pr-agents",
+   "langgraph-retry-policy-default-errors-tool-runs-twice"
   ]
  },
  {
@@ -1561,7 +1562,8 @@
    "llm-stream-cut-off-no-error",
    "voice-agent-latency-wrong-span",
    "agent-tests-that-pass-without-testing",
-   "ai-voice-agent-uptime-sla-what-vendors-commit-to"
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to",
+   "trim-chat-history-tool-use-without-tool-result"
   ]
  },
  {
@@ -1860,7 +1862,8 @@
    "voice-agent-sentence-splitter-test",
    "asyncio-event-loop-blocked",
    "voice-agent-call-drops-after-exact-seconds",
-   "voice-agent-end-of-turn-defaults"
+   "voice-agent-end-of-turn-defaults",
+   "opentelemetry-failed-to-detach-context-llm-streaming"
   ]
  },
  {
@@ -2301,7 +2304,8 @@
    "voice-agent-latency-wrong-span",
    "mcp-tool-timeout",
    "llm-failover-lost-tool-calls",
-   "coding-agents-one-laptop"
+   "coding-agents-one-laptop",
+   "opentelemetry-failed-to-detach-context-llm-streaming"
   ]
  },
  {
@@ -5108,7 +5112,8 @@
    "llm-stream-cut-off-no-error",
    "llm-failover-lost-tool-calls",
    "mcp-tool-timeout",
-   "asyncio-event-loop-blocked"
+   "asyncio-event-loop-blocked",
+   "langgraph-retry-policy-default-errors-tool-runs-twice"
   ]
  },
  {
@@ -5561,7 +5566,8 @@
    "llm-sdk-default-timeouts-retries",
    "json-repair-truncated-output-wrong-values",
    "llm-failover-lost-tool-calls",
-   "agent-tests-that-pass-without-testing"
+   "agent-tests-that-pass-without-testing",
+   "opentelemetry-failed-to-detach-context-llm-streaming"
   ]
  },
  {
@@ -5720,7 +5726,7 @@
        "**Codex's docs and code disagree.** [The docs](https://learn.chatgpt.com/docs/extend/mcp) say the default is 60. The source at 0.180.0 says 300. At 0.140.0 it was 120. Set `tool_timeout_sec` yourself and stop caring.",
        "**Seconds or milliseconds.** `\"timeout\": 60000` is a minute in Gemini CLI and Claude Code. In Cline it's 60,000 seconds, which gets cut to an hour.",
        "**In TypeScript, `resetTimeoutOnProgress` does nothing alone.** The SDK only asks the server for progress if you also pass an `onprogress` callback. Add `maxTotalTimeout` too, because with the reset on there's no upper limit by default.",
-       "**\"No timeout\" in Python isn't quite true over HTTP.** My silent 7 minute call died after 300.0 seconds with `SSE stream ended without a response`. That's the read limit of the HTTP client underneath. I set it to 3 seconds and sent progress every second, and an 8 second call went through, so any traffic keeps it alive.",
+       "**\"No timeout\" in Python isn't quite true over HTTP.** My silent 7 minute call died after 300.0 seconds with `SSE stream ended without a response`. That's the read limit of the HTTP client underneath. I set it to 3 seconds and sent progress every second, and an 8 second call went through, so any traffic keeps it alive. My test server stays completely silent. The Python SDK's own server [pings every 15 seconds](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/_streamable_http_modern.py#L146) on protocol 2026-07-28, so there I'd expect the call to survive. I read that part and didn't run it.",
        "**Claude Code has a third timer.** HTTP servers get [60 seconds to start responding](https://code.claude.com/docs/en/mcp). And after two minutes, a call in the main conversation moves to the background. The call is still alive then."
       ]
      }
@@ -5988,7 +5994,9 @@
   "related": [
    "llm-sdk-default-timeouts-retries",
    "llm-stream-cut-off-no-error",
-   "asyncio-event-loop-blocked"
+   "asyncio-event-loop-blocked",
+   "mcp-tool-result-too-large-1048576-byte-limit",
+   "langgraph-retry-policy-default-errors-tool-runs-twice"
   ]
  },
  {
@@ -6981,7 +6989,8 @@
   "related": [
    "hindi-text-breaks-python-search-libraries",
    "llm-stream-cut-off-no-error",
-   "llm-failover-lost-tool-calls"
+   "llm-failover-lost-tool-calls",
+   "mcp-tool-result-too-large-1048576-byte-limit"
   ]
  },
  {
@@ -10434,7 +10443,8 @@
   "related": [
    "llm-stream-cut-off-no-error",
    "extraction-accuracy-fresh-samples",
-   "llm-failover-lost-tool-calls"
+   "llm-failover-lost-tool-calls",
+   "trim-chat-history-tool-use-without-tool-result"
   ]
  },
  {
@@ -13960,6 +13970,1851 @@
    "questions-to-ask-ai-consultant",
    "how-many-eval-runs",
    "ai-agent-test-cases"
+  ]
+ },
+ {
+  "slug": "langgraph-retry-policy-default-errors-tool-runs-twice",
+  "name": "LangGraph retries, tested",
+  "kind": "Experiment",
+  "short": "Which errors LangGraph's RetryPolicy retries depends on your HTTP client. I ran 50 real errors through it and counted the double orders.",
+  "metaTitle": "LangGraph RetryPolicy: What It Retries by Default, Tested",
+  "metaDesc": "Real errors from requests, httpx, OpenAI and Anthropic run through LangGraph's default_retry_on, the double orders it causes, and a safe retry_on.",
+  "h1": "What LangGraph's RetryPolicy retries by default, and when your tool runs twice",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 35,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "LangGraph's default `RetryPolicy()` retries every error it has no rule against, so the answer depends on your HTTP client. In 1.3.6 a read timeout is retried with `httpx` and not with `requests`. A 400 is retried with `requests` and not with `httpx`. And yes, it can run your tool twice: if the server commits and the reply gets lost, the retry places a second order. Nodes without a retry policy don't retry.",
+  "sections": [
+   {
+    "id": "the-table",
+    "h": "The table",
+    "blocks": [
+     {
+      "p": "I made each client fail for real against a small server on my laptop, then passed the exception to `default_retry_on`. That's the function behind `RetryPolicy()`."
+     },
+     {
+      "table": {
+       "caption": "Does RetryPolicy() retry it? langgraph 1.3.6, 25 December 2026. SDKs = anthropic and openai, which gave the same answers.",
+       "head": [
+        "What happened",
+        "aiohttp",
+        "httpx",
+        "httpx2",
+        "requests",
+        "urllib",
+        "SDKs"
+       ],
+       "rows": [
+        [
+         "Status 400",
+         "**yes**",
+         "no",
+         "**yes**",
+         "**yes**",
+         "no",
+         "**yes**"
+        ],
+        [
+         "Status 429",
+         "yes",
+         "no",
+         "yes",
+         "yes",
+         "no",
+         "yes"
+        ],
+        [
+         "Status 503",
+         "yes",
+         "yes",
+         "yes",
+         "yes",
+         "no",
+         "yes"
+        ],
+        [
+         "No reply in time",
+         "no",
+         "yes",
+         "yes",
+         "no",
+         "no",
+         "yes"
+        ],
+        [
+         "Connection dropped, no reply",
+         "yes",
+         "yes",
+         "yes",
+         "no",
+         "yes",
+         "yes"
+        ],
+        [
+         "Connection refused",
+         "no",
+         "yes",
+         "yes",
+         "no",
+         "no",
+         "yes"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Versions: aiohttp 3.14.5, anthropic 2.25.0, httpx 0.29.0, httpx2 2.18.2, openai 3.76.1, requests 2.34.2, Python 3.12."
+     },
+     {
+      "p": "The rest, same test:"
+     },
+     {
+      "list": [
+       "**Retried:** a 401 from the OpenAI or Anthropic SDK, LangGraph's own `NodeTimeoutError`, a duplicate key in `sqlite3`, a `subprocess` command that exits with 1.",
+       "**Not retried:** bad JSON, `KeyError`, `FileNotFoundError`, a timeout from `asyncio.wait_for`."
+      ]
+     },
+     {
+      "p": "So a wrong API key gets three tries, and a plain Python timeout gets one."
+     },
+     {
+      "p": "[langgraph-retry-check.py](/notes/langgraph-retry-check.py) prints this table for the versions you have installed, and the order counts further down. One file, no API key, about 20 seconds."
+     }
+    ]
+   },
+   {
+    "id": "why-it-comes-out-like-this",
+    "h": "Why it comes out like this",
+    "blocks": [
+     {
+      "p": "[The function](https://github.com/langchain-ai/langgraph/blob/1.3.6/libs/langgraph/langgraph/_internal/_retry.py#L1-L29) is 29 lines. On 25 December the copy on `main` was identical to the 1.3.6 release. The checks run in this order:"
+     },
+     {
+      "diagram": {
+       "caption": "default_retry_on, top to bottom",
+       "text": " built-in ConnectionError?      ──► retry\n httpx.HTTPStatusError?         ──► retry if 5xx\n requests.HTTPError?            ──► meant to be \"retry if 5xx\", always retries\n ValueError, RuntimeError,\n OSError and 9 more?            ──► don't retry\n anything else                  ──► retry"
+      }
+     },
+     {
+      "p": "**The `requests` 400 is a bug.** Line 10 says `if exc.response else True`. In `requests`, a response with an error status counts as false, so the 5xx check never runs. It was reported in [issue 8802](https://github.com/langchain-ai/langgraph/issues/8802) on 2 September 2026, which is still open. A comment there has a smaller table for `requests` and `httpx`, and mine matches it. The [unit test](https://github.com/langchain-ai/langgraph/blob/1.3.6/libs/langgraph/tests/test_retry.py#L203-L208) for this case uses a `Mock()` as the response. A mock counts as true, so the test passes."
+     },
+     {
+      "p": "**The timeouts come down to family trees.** Every `requests` exception is an `OSError`, and `OSError` is on the deny list. `httpx` errors aren't, so they fall through to the last line. The same goes for the OpenAI and Anthropic SDKs, whatever the status code is."
+     },
+     {
+      "p": "**`httpx2` isn't `httpx`.** It's a separate package with its own classes, and both SDKs I tested depend on it now. The `httpx` check doesn't recognise its errors. Move a tool from one to the other and a 400 starts getting retried."
+     }
+    ]
+   },
+   {
+    "id": "what-the-docs-say",
+    "h": "What the docs say",
+    "blocks": [
+     {
+      "p": "The [fault tolerance page](https://docs.langchain.com/oss/python/langgraph/fault-tolerance), read on 25 December 2026, says that for libraries \"such as `requests` and `httpx`, it only retries on 5xx status codes\". My runs disagree in two places:"
+     },
+     {
+      "list": [
+       "`requests` errors with a 4xx status are retried too.",
+       "`httpx` timeouts and dropped connections are retried, and those have no status code at all."
+      ]
+     },
+     {
+      "p": "The page also lists `OSError` and its subclasses as not retried. The built-in `ConnectionError` is a subclass of `OSError`, and it's checked first, so it is retried."
+     },
+     {
+      "p": "The same page has a good section on idempotency, and it says clearly that a retry runs the whole node again. The part that's off is which errors get you there."
+     }
+    ]
+   },
+   {
+    "id": "when-one-order-becomes-two",
+    "h": "When one order becomes two",
+    "blocks": [
+     {
+      "p": "Next, a made-up order server on 127.0.0.1. It saves the order first and misbehaves after that, but only on the first request. I wanted one order. This is what the server had at the end:"
+     },
+     {
+      "table": {
+       "caption": "Orders on the server with RetryPolicy(). One wanted, the first attempt goes wrong.",
+       "head": [
+        "First attempt",
+        "aiohttp",
+        "httpx",
+        "httpx2",
+        "requests",
+        "urllib"
+       ],
+       "rows": [
+        [
+         "Order saved, reply lost",
+         "**2**",
+         "**2**",
+         "**2**",
+         "1, error",
+         "**2**"
+        ],
+        [
+         "Order saved, reply too slow",
+         "1, error",
+         "**2**",
+         "**2**",
+         "1, error",
+         "1, error"
+        ],
+        [
+         "Order saved, then a 503",
+         "**2**",
+         "**2**",
+         "**2**",
+         "**2**",
+         "1, error"
+        ],
+        [
+         "Connection refused, nothing saved",
+         "0, error",
+         "1",
+         "1",
+         "0, error",
+         "0, error"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Every 2 in there finished without an error. The graph says it went fine, and the customer has two orders. When every reply got lost, `httpx` made three, because `max_attempts` is 3 and includes the first try."
+     },
+     {
+      "p": "[Issue 9622](https://github.com/langchain-ai/langgraph/issues/9622) reported this for `httpx` on 7 November 2026 and has a short repro. It also suggests the rule I use below: retry only if the connection failed. It's open too. I saw no maintainer reply in either issue."
+     },
+     {
+      "p": "Look at the last row as well. A refused connection is the one failure here that's safe to retry, and three of the five clients give up on it."
+     }
+    ]
+   },
+   {
+    "id": "a-retry-on-you-can-copy",
+    "h": "A retry_on you can copy",
+    "blocks": [
+     {
+      "p": "For a node that changes something, the useful question is \"could the request have arrived?\" Retry only if it couldn't:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "for nodes that write",
+       "text": "def retry_writes(exc):\n    \"\"\"For nodes that change something: True only if no connection was ever made.\n    One write per node, no redirects (aiohttp, requests: allow_redirects=False), no POST retries in the client.\"\"\"\n    if isinstance(exc, (httpx.ConnectError, httpx.ConnectTimeout, httpx2.ConnectError,\n                        httpx2.ConnectTimeout, requests.ConnectTimeout,\n                        aiohttp.ClientConnectorError, ConnectionRefusedError)):\n        return True\n    if isinstance(exc, requests.ConnectionError):       # also covers lost replies, so look inside\n        cause = exc.args[0] if exc.args else None\n        return isinstance(getattr(cause, \"reason\", None), NewConnectionError)\n    if isinstance(exc, urllib.error.URLError):\n        return isinstance(exc.reason, (ConnectionRefusedError, socket.gaierror))\n    return False\n\nbuilder.add_node(\"order\", place_order, retry_policy=RetryPolicy(retry_on=retry_writes))"
+      }
+     },
+     {
+      "p": "`NewConnectionError` comes from `urllib3.exceptions`. Delete the clients you don't use."
+     },
+     {
+      "p": "In the same test it made one order for all five clients when the connection was refused, and never a second one in the other three rows. There you get the exception, and you should read it as \"I don't know\", not as \"it failed\"."
+     },
+     {
+      "p": "Three ways to break it, all of which I tried:"
+     },
+     {
+      "list": [
+       "**Retrying every `requests.ConnectionError`.** That's part of a fix [proposed in issue 8802](https://github.com/langchain-ai/langgraph/issues/8802), and it's fine for reads. But `requests` uses that class for a refused connection and for a lost reply. With that rule, the lost reply gave me two orders.",
+       "**Redirects.** `aiohttp`, `requests` and `urllib` follow them on a POST. My server saved the order and redirected to a dead host. That's a refused connection, so `retry_writes` said yes: two orders with each of the three. Pass `allow_redirects=False` to `aiohttp` and `requests`. `urllib` has no such option, it needs its own `HTTPRedirectHandler`. `httpx` and `httpx2` don't follow redirects unless you turn that on.",
+       "**Retries inside the HTTP client.** I set up `urllib3`'s `Retry` to repeat POSTs. The first reply got lost, the second try was refused, and all my function saw was the refusal, so it said yes. That one was a separate quick check, it isn't in the script."
+      ]
+     },
+     {
+      "p": "Reads and plain model calls can be generous. `retry_reads` in the script retries 408, 429, 5xx, timeouts and connection errors, and skips the other 4xx, for every client in the table. Set `max_retries=0` in the SDK if you use it. The OpenAI SDK has its own retries, and with `RetryPolicy()` on top, one node sent 9 requests on a 500."
+     }
+    ]
+   },
+   {
+    "id": "then-add-an-idempotency-key",
+    "h": "Then add an idempotency key",
+    "blocks": [
+     {
+      "p": "`retry_writes` lowers the odds. A key fixes the cause, if the server supports it: send the same key again and you get the first order back. The key has to be the same on every attempt:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "a key that survives the retry",
+       "text": "@tool\ndef place_order(sku: str, runtime: ToolRuntime) -> str:\n    \"\"\"Place an order.\"\"\"\n    thread = runtime.config[\"configurable\"][\"thread_id\"]\n    key = f\"{thread}:{runtime.tool_call_id}\"\n    httpx.post(URL, json={\"sku\": sku}, headers={\"Idempotency-Key\": key}).raise_for_status()\n    return \"ordered\""
+      }
+     },
+     {
+      "p": "`ToolRuntime` comes from `langgraph.prebuilt`. The key needs a `thread_id` in your config. With it, the lost reply left one order. With `uuid4()` inside the tool it left two, because each attempt makes a new key. The docs warn about that one as well."
+     },
+     {
+      "p": "If your state already has an order id, use that. A tool call id only covers retries of the same call. If the model sees an error and asks for the tool again, that's normally a new call with a new id."
+     },
+     {
+      "p": "Read how your provider handles repeats, too. [Stripe's v1 API](https://docs.stripe.com/api/idempotent_requests) saves the first result for a key and returns it again, \"including `500` errors\", and removes keys after at least 24 hours. So retrying a 500 there with the same key gets you the same 500."
+     }
+    ]
+   },
+   {
+    "id": "toolnode-and-agents-have-their-own-traps",
+    "h": "ToolNode and agents have their own traps",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Same order server, one order wanted. langchain 1.7.1 for the agent row.",
+       "head": [
+        "Setup",
+        "Orders"
+       ],
+       "rows": [
+        [
+         "Two tool calls in one `ToolNode`, the order worked, the other tool couldn't connect, `retry_writes`",
+         "**2**"
+        ],
+        [
+         "Same, with one `Send` per tool call",
+         "1"
+        ],
+        [
+         "`ToolNode(handle_tool_errors=True)`, reply lost, `RetryPolicy()`",
+         "1"
+        ],
+        [
+         "`create_agent` with `ToolRetryMiddleware()`, `requests`, reply too slow",
+         "**2**"
+        ],
+        [
+         "`add_node(..., timeout=0.3)`, async, reply too slow, `RetryPolicy()`",
+         "**2**"
+        ],
+        [
+         "`asyncio.wait_for(..., 0.3)` inside the node instead",
+         "1, error"
+        ]
+       ]
+      }
+     },
+     {
+      "list": [
+       "**The first row is the nasty one.** The retry covers the node, and `ToolNode` runs [all calls in the message](https://github.com/langchain-ai/langgraph/blob/1.3.6/libs/prebuilt/langgraph/prebuilt/tool_node.py#L865) as one node. A finished order runs again because its neighbour failed (a comment on issue 9622 showed this first). A smarter `retry_on` doesn't help, since it only sees the neighbour's error. Send each call to its own task, which is what `create_agent` [does](https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/factory.py), or use a key.",
+       "**`handle_tool_errors=True` switches the policy off.** The error turns into a message for the model, so the node never fails. Now the model decides whether to try again.",
+       "**`ToolRetryMiddleware` has different defaults.** Its function is also called [`default_retry_on`](https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/middleware/_retry.py#L70-L76), but it retries nearly everything, including the `requests` timeout that LangGraph's version skips. You can pass it `retry_on=retry_writes`. In a separate check that left one order, and the timeout came out of `agent.invoke()` as an exception.",
+       "**A node timeout is retried, your own timeout isn't.** Both mean the same thing to the order server."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "after-a-crash-its-the-same-problem",
+    "h": "After a crash it's the same problem",
+    "blocks": [
+     {
+      "p": "Refusing to retry doesn't protect you from resuming. After `retry_writes` stopped at one order, I resumed the thread with `invoke(None, config)`, and the node ran again: two orders without a key, one with it. LangGraph treats that as expected. [Issue 9185](https://github.com/langchain-ai/langgraph/issues/9185) was closed with the advice to use an idempotency key, and the [docs](https://docs.langchain.com/oss/python/langgraph/fault-tolerance#retry-boundaries-and-idempotency) cover it well."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "One version of each package, on one Mac. A fix for issue 8802 would change the `requests` column, so run the script on your own versions.",
+       "The server, orders and model replies are made up, and it all runs on localhost. No proxies, no TLS, no HTTP/2.",
+       "I shortened the wait between attempts to keep the test fast. Everything else in the policy is the default.",
+       "`retry_writes` says no when it isn't sure, for example with a proxy or TLS error in `requests`."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does LangGraph retry nodes by default?",
+    "a": "No. A node is retried only if you give it a `retry_policy`, or set one for the whole graph with `set_node_defaults`. With `RetryPolicy()` you get up to three attempts in total."
+   },
+   {
+    "q": "Does RetryPolicy retry OpenAI and Anthropic errors?",
+    "a": "Yes, all the ones I tried: 400, 401, 429, 503, timeouts and connection errors. The SDK's own retries run first, so the attempts multiply."
+   },
+   {
+    "q": "Is LangGraph for JavaScript the same?",
+    "a": "No. I only read [its source](https://github.com/langchain-ai/langgraphjs/blob/main/libs/langgraph-core/src/pregel/retry.ts) (`main`, 25 December 2026), I didn't run it. It skips a list of status codes (400 to 407 and 409), aborted requests and a few other cases, and retries the rest."
+   }
+  ],
+  "sources": [
+   [
+    "LangGraph 1.3.6 source: default_retry_on",
+    "https://github.com/langchain-ai/langgraph/blob/1.3.6/libs/langgraph/langgraph/_internal/_retry.py"
+   ],
+   [
+    "LangGraph docs: fault tolerance",
+    "https://docs.langchain.com/oss/python/langgraph/fault-tolerance"
+   ],
+   [
+    "LangGraph issue 8802: requests errors are handled the wrong way round",
+    "https://github.com/langchain-ai/langgraph/issues/8802"
+   ],
+   [
+    "LangGraph issue 9622: a ToolNode runs again after the server committed",
+    "https://github.com/langchain-ai/langgraph/issues/9622"
+   ],
+   [
+    "LangGraph issue 9185: resuming repeats a side effect",
+    "https://github.com/langchain-ai/langgraph/issues/9185"
+   ],
+   [
+    "LangChain 1.7.1 source: retry defaults for middleware",
+    "https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/middleware/_retry.py"
+   ],
+   [
+    "Stripe API: idempotent requests",
+    "https://docs.stripe.com/api/idempotent_requests"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ],
+  "related": [
+   "llm-sdk-default-timeouts-retries",
+   "mcp-tool-timeout",
+   "llm-stream-cut-off-no-error"
+  ]
+ },
+ {
+  "slug": "mcp-tool-result-too-large-1048576-byte-limit",
+  "name": "MCP results and the 1 MiB limit",
+  "kind": "Debugging",
+  "short": "Why a 600 KB MCP tool result breaks a 1 MiB limit, why the same tool only fails sometimes, and how to get big results through.",
+  "metaTitle": "MCP: Server-Sent Event Exceeded the 1048576 Byte Limit",
+  "metaDesc": "A 600 KB MCP tool result fails because the Python SDK sends it twice. Exact limits per transport, why it only fails sometimes, and the fixes.",
+  "h1": "\"Server-sent event exceeded the 1048576 byte limit\" with a 600 KB MCP result",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 36,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "Your text is in that message twice. The MCP Python SDK 2.x puts a tool's string into `content` and again into `structuredContent`, and its client refuses any single SSE event over 1,048,576 bytes. So a default tool fails at 524,217 plain ASCII characters. Set `structured_output=False` on the tool and it gets to 1,048,467. You can also raise the cap in the client with `max_sse_event_size`, but a smaller result is usually the better fix.",
+  "sections": [
+   {
+    "id": "the-exact-size-where-it-breaks",
+    "h": "The exact size where it breaks",
+    "blocks": [
+     {
+      "p": "I ran server and client on my laptop with mcp 2.4.1 and searched for the largest result that still arrives, down to one character."
+     },
+     {
+      "table": {
+       "caption": "Largest tool result that arrives, in ASCII characters. mcp 2.4.1, httpx2 2.18.2, Python 3.12, default client settings. I stopped at 8 MiB (8,388,608 characters)",
+       "head": [
+        "Transport",
+        "Default tool",
+        "`structured_output=False`"
+       ],
+       "rows": [
+        [
+         "Streamable HTTP, protocol 2025-11-25",
+         "**524,216**",
+         "1,048,467"
+        ],
+        [
+         "Streamable HTTP, protocol 2026-07-28, plain call",
+         "8 MiB still fine",
+         "8 MiB still fine"
+        ],
+        [
+         "Streamable HTTP, protocol 2026-07-28, tool sent progress first",
+         "**524,164**",
+         "1,048,362"
+        ],
+        [
+         "Streamable HTTP, server with `json_response=True`",
+         "8 MiB still fine",
+         "8 MiB still fine"
+        ],
+        [
+         "Old SSE transport",
+         "**524,216**",
+         "1,048,467"
+        ],
+        [
+         "stdio",
+         "8 MiB still fine",
+         "8 MiB still fine"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The math for the first row: 2 × 524,216 characters plus 144 bytes of JSON and SSE around them is 1,048,576. One more character is over. I also looked at the raw response, and a 1,000 character result is in there two times by default and once with structured output off."
+     },
+     {
+      "p": "These ASCII numbers aren't new. Somebody [measured the 2025-11-25 and old SSE limits](https://github.com/modelcontextprotocol/python-sdk/issues/3803) in the SDK's issue tracker in November, and mine match to the byte. The two \"plain call\" and \"progress\" rows, and the languages below, are what I was missing there."
+     },
+     {
+      "p": "The duplicate is on purpose. The [spec says](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) a tool with structured content SHOULD also return it as text, for older clients. The SDK [does both](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/mcpserver/utilities/func_metadata.py#L277) as soon as your function has a return type like `-> str`."
+     }
+    ]
+   },
+   {
+    "id": "why-the-same-tool-only-fails-sometimes",
+    "h": "Why the same tool only fails sometimes",
+    "blocks": [
+     {
+      "p": "Look at rows 2 and 3. Same server, same tool, same client. With protocol 2026-07-28, the Python server waits before it picks a response format:"
+     },
+     {
+      "list": [
+       "The tool finishes quickly and sends nothing in between: the answer is plain JSON. The cap is only for SSE events, so it doesn't apply.",
+       "The tool sends a progress message first, or runs longer than [15 seconds](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/_streamable_http_modern.py#L146): the answer is an SSE stream, and the cap is back."
+      ]
+     },
+     {
+      "p": "I returned the same 600,000 characters after 1 second and after 16:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "from mcp-result-size.py",
+       "text": "600,000 characters, 2026-07-28, no progress\n  tool takes 1 s: ok\n  tool takes 16 s: SSE stream failed: Server-sent event exceeded the 1048576 byte limit."
+      }
+     },
+     {
+      "p": "So this can pass every test on your machine and fail in production on the day the database is slow. The error talks about size, but what changed is the time. The people behind [indico-mcp](https://github.com/cohm/indico-mcp/issues/67) found the same 15 seconds with attachments in December."
+     },
+     {
+      "p": "Which protocol you get depends on the client. `Client(url)` picked 2026-07-28 with my server. `ClientSession` with `initialize()` got 2025-11-25, and there the default server streams every answer. The TypeScript SDK's server [documents](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/packages/server/src/server/createMcpHandler.ts) a similar default: JSON, unless the tool sends a message before its result."
+     }
+    ]
+   },
+   {
+    "id": "hindi-accents-and-emoji-hit-it-much-earlier",
+    "h": "Hindi, accents and emoji hit it much earlier",
+    "blocks": [
+     {
+      "p": "The limit counts bytes, after JSON encoding. And the two protocol versions encode differently."
+     },
+     {
+      "table": {
+       "caption": "Largest result over SSE, in characters of one kind. Same setup as above",
+       "head": [
+        "Text is all",
+        "2025-11-25, default",
+        "2025-11-25, text only",
+        "2026-07-28, default",
+        "2026-07-28, text only"
+       ],
+       "rows": [
+        [
+         "`x`",
+         "524,216",
+         "1,048,467",
+         "524,164",
+         "1,048,362"
+        ],
+        [
+         "`é`",
+         "262,108",
+         "524,233",
+         "**87,360**",
+         "174,727"
+        ],
+        [
+         "`क`",
+         "174,738",
+         "349,489",
+         "**87,360**",
+         "174,727"
+        ],
+        [
+         "😀",
+         "131,054",
+         "262,116",
+         "**43,680**",
+         "87,363"
+        ],
+        [
+         "`\"`",
+         "262,108",
+         "524,233",
+         "262,082",
+         "524,181"
+        ],
+        [
+         "newline",
+         "262,108",
+         "524,233",
+         "262,082",
+         "524,181"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "On 2025-11-25 the server writes real UTF-8, so `क` is 3 bytes. On 2026-07-28 it uses Python's [plain `json.dumps`](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/_streamable_http_modern.py#L157), which turns `क` into `\\u0915`. That's 6 bytes, sent twice. Real text has spaces, and those stay 1 byte. A normal Hindi sentence, repeated, got to 106,118 characters over SSE before it broke the 1 MiB limit."
+     },
+     {
+      "p": "This doesn't cost you tokens. The client parses the JSON and gets normal Hindi back. The escapes that do cost tokens are the ones inside your string, and that's [another note](/notes/json-dumps-unicode-tool-result-tokens)."
+     },
+     {
+      "p": "Real results aren't all one character. I made up 500 orders with a short Hindi note each, 70,012 bytes as compact JSON, and returned them in five ways:"
+     },
+     {
+      "table": {
+       "caption": "Bytes on the wire for the same 500 orders, from mcp-result-fixes.py",
+       "head": [
+        "Tool returns",
+        "2025-11-25",
+        "2026-07-28, SSE"
+       ],
+       "rows": [
+        [
+         "`str`, `json.dumps` with `indent=2`",
+         "190,155 (2.7x)",
+         "268,376 (3.8x)"
+        ],
+        [
+         "`str`, `json.dumps`",
+         "162,149 (2.3x)",
+         "240,370 (3.4x)"
+        ],
+        [
+         "`list[dict[str, Any]]`",
+         "159,622 (2.3x)",
+         "237,843 (3.4x)"
+        ],
+        [
+         "`dict[str, Any]`",
+         "147,162 (2.1x)",
+         "225,383 (3.2x)"
+        ],
+        [
+         "`dict[str, Any]`, `structured_output=False`",
+         "77,129 (1.1x)",
+         "116,350 (1.7x)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Every quote in JSON needs a backslash once the JSON sits inside a string. That's why it's more than 2x."
+     }
+    ]
+   },
+   {
+    "id": "which-versions-have-the-cap",
+    "h": "Which versions have the cap",
+    "blocks": [
+     {
+      "p": "The cap comes from `httpx2`, the HTTP library under the SDK. It [arrived in httpx2 2.10.0](https://github.com/pydantic/httpx2/releases/tag/v2.10.0) on 9 August 2026, so a server that never finishes an event can't fill your memory."
+     },
+     {
+      "table": {
+       "caption": "Python SDK as a client. I ran 2.4.1 and read the source for the others",
+       "head": [
+        "mcp version",
+        "Cap per SSE event",
+        "Can you change it?",
+        "What the error says"
+       ],
+       "rows": [
+        [
+         "1.30.0",
+         "None that I found, it uses `httpx-sse`",
+         "Nothing to change",
+         ""
+        ],
+        [
+         "2.0.0, 2.1.1, 2.2.0",
+         "1 MiB if httpx2 is 2.10.0 or newer",
+         "No setting",
+         "`SSE stream ended without a response`"
+        ],
+        [
+         "2.3.0",
+         "1 MiB",
+         "Streamable HTTP only",
+         "Names the limit"
+        ],
+        [
+         "2.4.0, 2.4.1",
+         "1 MiB",
+         "Streamable HTTP and old SSE",
+         "Names the limit"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Row 2 is nasty. mcp 2.0.0 [only asks for](https://github.com/modelcontextprotocol/python-sdk/blob/v2.0.0/pyproject.toml#L127) `httpx2>=2.5.0`. If your lock file moves httpx2 past 2.10, big results should start failing with the same mcp version and the same code. I didn't run that, it's my reading of the two repos. But the [same issue](https://github.com/modelcontextprotocol/python-sdk/issues/3803) reports the failure on mcp 2.0.0 with httpx2 2.13.0. And the message there doesn't mention size. You get the same words [when a call dies from silence](/notes/mcp-tool-timeout), so check how big the result is before you touch a timeout."
+     },
+     {
+      "p": "On the old SSE transport the damage is bigger. The event kills the whole session, and your call only says `Connection closed`. The real reason is in the exception you get when the client closes. On Streamable HTTP only that one call fails, and mine kept working on the same connection."
+     }
+    ]
+   },
+   {
+    "id": "fixes-in-the-order-id-try-them",
+    "h": "Fixes, in the order I'd try them",
+    "blocks": [
+     {
+      "p": "**1. Return less.** Even when half a megabyte arrives, somebody has to put it into a model. A page with a cursor works on every transport:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "from mcp-result-fixes.py",
+       "text": "PAGE = 40_000                               # characters of JSON per page\n\n@app.tool()\ndef list_orders(cursor: int = 0) -> dict[str, Any]:\n    \"\"\"Orders, one page at a time. Call again with next_cursor until it is null.\"\"\"\n    page, size = [], 0\n    for order in ORDERS[cursor:]:\n        size += len(json.dumps(order))      # escaped on purpose, that's the worst case on the wire\n        if page and size > PAGE:\n            break\n        page.append(order)\n    end = cursor + len(page)\n    return {\"orders\": page, \"next_cursor\": end if end < len(ORDERS) else None, \"total\": len(ORDERS)}"
+      }
+     },
+     {
+      "p": "Cut by size, not by row count, or one customer with long notes breaks it again. A single row bigger than the page still goes out alone. MCP's own pagination is for lists like `tools/list`, so inside a tool result you build the cursor yourself. My 8,000 orders took 45 calls, which also shows when paging is wrong: if the model needs all of it, give it a filter or a total."
+     },
+     {
+      "p": "**2. Return a link.** When the user wants the file and the model doesn't need to read it, send a [resource link](https://modelcontextprotocol.io/specification/2026-07-28/server/tools#resource-links):"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "from mcp-result-fixes.py",
+       "text": "@app.tool()\ndef export_orders() -> list[TextContent | ResourceLink]:\n    \"\"\"Export all orders as files of 1,000.\"\"\"\n    links = [ResourceLink(type=\"resource_link\", name=f\"orders from {n}\", uri=f\"orders://export/{n}\")\n             for n in range(0, len(ORDERS), 1000)]\n    return [TextContent(type=\"text\", text=f\"{len(ORDERS)} orders in {len(links)} files\"), *links]\n\n@app.resource(\"orders://export/{start}\", mime_type=\"application/json\")\ndef orders_file(start: int) -> str:\n    return json.dumps(ORDERS[start:start + 1000], ensure_ascii=False)"
+      }
+     },
+     {
+      "p": "The tool result was 772 bytes. But reading a resource has the same cap. It's only sent once, so on 2025-11-25 my limit was 1,048,447 characters. That's why the export is split. A normal HTTPS download link avoids MCP completely. And check that your client does something with links, because not every client has to follow them."
+     },
+     {
+      "p": "**3. Send it once.** `@app.tool(structured_output=False)`. This removes `structuredContent` and the output schema, so code that reads `result.structured_content` gets `None`. Clients that only read the text won't notice. In my test a plain `-> dict` was also sent only once, because the SDK [only structures typed dicts](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/mcpserver/utilities/func_metadata.py#L362) on its own."
+     },
+     {
+      "p": "**4. Raise the cap,** if you own the client and trust the server:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "mcp 2.3.0 or newer",
+       "text": "from mcp import Client\nfrom mcp.client.streamable_http import streamable_http_client\n\nbig = streamable_http_client(url, max_sse_event_size=16 * 1024 * 1024)   # None removes the cap\nasync with Client(big) as client:\n    ..."
+      }
+     },
+     {
+      "p": "From 2.4.0 on, `sse_client` takes the same option. In FastMCP it's on [`StreamableHttpTransport`](https://gofastmcp.com/clients/transports)."
+     },
+     {
+      "p": "The OpenAI Agents SDK 0.30.0 [doesn't pass it on](https://github.com/openai/openai-agents-python/blob/v0.30.0/src/agents/mcp/_compat.py#L94), and I found no parameter for it. A subclass got my 600,000 characters through after 16 seconds, where the normal class failed:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "OpenAI Agents SDK 0.30.0 with mcp 2.4.1",
+       "text": "class BigResults(MCPServerStreamableHttp):\n    def create_streams(self):\n        return streamable_http_client(self.params[\"url\"], max_sse_event_size=16 * 1024 * 1024)"
+      }
+     },
+     {
+      "p": "This version ignores your `headers`, `auth` and HTTP timeouts. If you use those, pass your own `http_client` as well."
+     },
+     {
+      "p": "**5. Switch the server to JSON,** with `json_response=True`. No SSE events, no cap. You pay for it: the [docs say](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/docs/run/index.md) progress messages for the call get dropped, and a tool that asks the user something in the middle raises an error. I'd only do this for simple request and answer servers."
+     }
+    ]
+   },
+   {
+    "id": "documented-limits-per-client-and-transport",
+    "h": "Documented limits per client and transport",
+    "blocks": [
+     {
+      "p": "Raising the Python cap doesn't raise anybody else's. This is what I found written down."
+     },
+     {
+      "table": {
+       "caption": "Limits on one tool result unless the row says otherwise. Docs and source read on 25 December 2026. Only the two MCP Python SDK rows were run",
+       "head": [
+        "Client or SDK",
+        "Where",
+        "Limit",
+        "What happens above it",
+        "Setting"
+       ],
+       "rows": [
+        [
+         "AgentCore Gateway",
+         "Gateway",
+         "[6 MB payload](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html)",
+         "Not stated there",
+         "Adjustable quota"
+        ],
+        [
+         "Claude Code",
+         "HTTP and SSE",
+         "[16 MiB](https://code.claude.com/docs/en/mcp) per JSON body or event",
+         "The request fails",
+         "None listed"
+        ],
+        [
+         "Claude Code",
+         "WebSocket",
+         "[16 MiB](https://code.claude.com/docs/en/mcp) per message",
+         "Connection closes",
+         "None listed"
+        ],
+        [
+         "Claude Code",
+         "Text shown to the model",
+         "[50,000 characters or 25,000 tokens](https://code.claude.com/docs/en/mcp)",
+         "Saved to a file, Claude gets the path",
+         "`anthropic/maxResultSizeChars` on the tool, `MAX_MCP_OUTPUT_TOKENS`"
+        ],
+        [
+         "claude.ai, Claude Desktop",
+         "Tool result",
+         "[About 150,000 characters](https://claude.com/docs/connectors/building)",
+         "Not stated there",
+         "None listed"
+        ],
+        [
+         "Codex",
+         "Text shown to the model",
+         "[A token budget](https://learn.chatgpt.com/docs/extend/mcp), no number given",
+         "Truncated",
+         "`output_token_limit` per tool"
+        ],
+        [
+         "FastMCP client",
+         "Streamable HTTP",
+         "[1 MiB](https://gofastmcp.com/clients/transports) per SSE event",
+         "Not stated there",
+         "`max_sse_event_size`"
+        ],
+        [
+         "Gemini CLI 0.74.1",
+         "Text shown to the model",
+         "[40,000 characters](https://github.com/google-gemini/gemini-cli/blob/v0.74.1/docs/reference/configuration.md)",
+         "Truncated",
+         "`tools.truncateToolOutputThreshold`"
+        ],
+        [
+         "MCP Python SDK 2.4.1, client",
+         "SSE, both HTTP transports",
+         "[1 MiB](https://py.sdk.modelcontextprotocol.io/client/transports/) per event",
+         "The call fails, on old SSE the session too",
+         "`max_sse_event_size`"
+        ],
+        [
+         "MCP Python SDK 2.4.1, server",
+         "HTTP request, so tool **arguments**",
+         "[4 MiB](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/transport_security.py#L15)",
+         "HTTP 413",
+         "`max_request_body_size`"
+        ],
+        [
+         "MCP Rust SDK, rmcp 3.17.0",
+         "SSE event, JSON body, stdio line",
+         "[16 MiB](https://github.com/modelcontextprotocol/rust-sdk/blob/rmcp-v3.17.0/crates/rmcp/src/transport/common/client_side_sse.rs#L18) each",
+         "Error on HTTP, line dropped on stdio",
+         "`max_sse_event_size` and others"
+        ],
+        [
+         "MCP TypeScript SDK 2.6.0",
+         "stdio",
+         "[10 MiB](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/packages/core-internal/src/shared/stdio.ts#L4)",
+         "Error, and the transport closes",
+         "`maxBufferSize`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Some gaps, so nobody reads too much into this. I saw no size cap in the TypeScript SDK's HTTP client code, but I only read it. The MCP pages of Cursor and VS Code don't mention a result limit. That means undocumented, it doesn't mean unlimited."
+     },
+     {
+      "p": "Two kinds of numbers are mixed in there. The MiB ones decide if the message arrives. The character and token ones decide how much of it the model sees, and they're far smaller. If you're anywhere near 1 MiB, you've already passed most of them."
+     }
+    ]
+   },
+   {
+    "id": "measure-your-own-setup",
+    "h": "Measure your own setup",
+    "blocks": [
+     {
+      "p": "[mcp-result-size.py](/notes/mcp-result-size.py) runs the first two tables, in a minute or two:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "",
+       "text": "uv run --python 3.12 --with mcp==2.4.1 mcp-result-size.py"
+      }
+     },
+     {
+      "p": "With `serve` at the end it becomes a server on `http://127.0.0.1:8765/mcp`, and with `stdio` a stdio one, so you can point another client at it. Ask for the tool `text` with `size=524216`, then `524217`. Add `wait=16` to see the slow case. The tool `text_once` is the same without structured output."
+     },
+     {
+      "p": "[mcp-result-fixes.py](/notes/mcp-result-fixes.py) has the orders, the paging and the links."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "One laptop, loopback, no proxy. A gateway or proxy in the middle can have its own limits.",
+       "Only Python on both ends. A server in another language may send the text once, or encode it differently.",
+       "\"8 MiB still fine\" means I stopped there. It doesn't mean there's no limit.",
+       "This moves. The cap came in August and the settings for it in October and December. Check your version before you trust my numbers."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What is 1048576 bytes in MB?",
+    "a": "Exactly 1 MiB, or about 1.05 MB. With the MCP Python SDK's defaults, the text you return only gets about half of that, because it's sent twice."
+   },
+   {
+    "q": "Does the MCP spec set a maximum tool result size?",
+    "a": "I found none in the tools and Streamable HTTP pages of revision 2026-07-28. The limits come from clients, SDKs and gateways."
+   },
+   {
+    "q": "How big can an image or PDF in a tool result be?",
+    "a": "Around 786 KB of original file for a default Python client over SSE. Files travel as base64, which adds a third. When I returned an `Image`, it was sent once, without a structured copy."
+   }
+  ],
+  "sources": [
+   [
+    "Python SDK issue 3803: results over 1 MiB over SSE and Streamable HTTP",
+    "https://github.com/modelcontextprotocol/python-sdk/issues/3803"
+   ],
+   [
+    "Python SDK pull request 3600: max_sse_event_size for Streamable HTTP",
+    "https://github.com/modelcontextprotocol/python-sdk/pull/3600"
+   ],
+   [
+    "Python SDK pull request 4051: the same for the old SSE client",
+    "https://github.com/modelcontextprotocol/python-sdk/pull/4051"
+   ],
+   [
+    "Python SDK docs: client transports",
+    "https://py.sdk.modelcontextprotocol.io/client/transports/"
+   ],
+   [
+    "httpx2 pull request 1071: max_event_size",
+    "https://github.com/pydantic/httpx2/pull/1071"
+   ],
+   [
+    "MCP specification 2026-07-28: tools",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+   ],
+   [
+    "MCP specification 2026-07-28: Streamable HTTP",
+    "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http"
+   ],
+   [
+    "MCP specification 2026-07-28: pagination",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/utilities/pagination"
+   ],
+   [
+    "Claude Code docs: MCP output limits",
+    "https://code.claude.com/docs/en/mcp"
+   ],
+   [
+    "Claude docs: build an MCP server",
+    "https://claude.com/docs/connectors/building"
+   ],
+   [
+    "Codex docs: MCP",
+    "https://learn.chatgpt.com/docs/extend/mcp"
+   ],
+   [
+    "Gemini CLI 0.74.1: configuration reference",
+    "https://github.com/google-gemini/gemini-cli/blob/v0.74.1/docs/reference/configuration.md"
+   ],
+   [
+    "AWS docs: AgentCore quotas",
+    "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html"
+   ],
+   [
+    "FastMCP docs: client transports",
+    "https://gofastmcp.com/clients/transports"
+   ],
+   [
+    "indico-mcp issue 67: attachments that fail only on slow calls",
+    "https://github.com/cohm/indico-mcp/issues/67"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "architecture-review"
+  ],
+  "related": [
+   "mcp-tool-timeout",
+   "json-dumps-unicode-tool-result-tokens",
+   "llm-stream-cut-off-no-error"
+  ]
+ },
+ {
+  "slug": "opentelemetry-failed-to-detach-context-llm-streaming",
+  "name": "The span that never let go",
+  "kind": "Debugging",
+  "short": "What \"Failed to detach context\" means when you stream from an LLM, when you can ignore it, and when it files your next spans under a stream you already dropped.",
+  "metaTitle": "OpenTelemetry \"Failed to detach context\" in LLM Streaming",
+  "metaDesc": "The log line itself is harmless. The span it leaves active isn't. 13 ways a stream can end, tested sync and async, with the real parent of each span.",
+  "h1": "\"Failed to detach context\" when you stream from an LLM: harmless or not?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 37,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "A generator made its span current, and somebody else had to clean up after it. The cleanup failed, so that span is still current where you started reading. If nothing else runs in that task, ignore the log line. If you leave an async stream early (a `break`, an error in your loop, a timeout) and your code goes on, the next spans land under it. Close the stream with `aclosing`, and never hold a span across a `yield`.",
+  "sections": [
+   {
+    "id": "what-i-tested",
+    "h": "What I tested",
+    "blocks": [
+     {
+      "p": "I streamed made-up tokens through a traced generator, ended the stream in 13 different ways, then opened a span called `tool`. It should sit under `request`. In the worst cases it sat under `llm-stream`. No network, an in-memory exporter, and I read the parent from the finished spans."
+     },
+     {
+      "p": "The generator does what most people write first:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the pattern that causes it",
+       "text": "async def tokens():\n    with tracer.start_as_current_span(\"llm-stream\"):\n        async for token in model_stream():\n            yield token          # llm-stream is now current in the caller too"
+      }
+     },
+     {
+      "table": {
+       "caption": "Where the next span landed. \"Log\" means the line \"Failed to detach context\" showed up",
+       "head": [
+        "How the stream ended",
+        "Normal generator",
+        "Async generator"
+       ],
+       "rows": [
+        [
+         "Read to the end",
+         "right parent",
+         "right parent"
+        ],
+        [
+         "The provider raises mid-stream",
+         "right parent",
+         "right parent"
+        ],
+        [
+         "Cancelled while waiting for a token",
+         "n/a",
+         "right parent"
+        ],
+        [
+         "`break`",
+         "right parent",
+         "**wrong parent**, log"
+        ],
+        [
+         "`break`, a variable still holds the stream",
+         "**wrong parent**, no log",
+         "**wrong parent**, log"
+        ],
+        [
+         "My own loop raises",
+         "right parent",
+         "**wrong parent**, log"
+        ],
+        [
+         "Cancelled while my loop handles a token",
+         "n/a",
+         "**wrong parent**, log"
+        ],
+        [
+         "`break`, garbage collector closes it from elsewhere",
+         "**wrong parent**, log",
+         "**wrong parent**, log"
+        ],
+        [
+         "`break`, another generator passes the tokens on",
+         "right parent",
+         "**wrong parent**, log"
+        ],
+        [
+         "`break`, the loop sits in a span of its own",
+         "right parent",
+         "right parent, log"
+        ],
+        [
+         "`break`, the loop runs in a task of its own",
+         "n/a",
+         "right parent, log"
+        ],
+        [
+         "Started in one task, finished in another",
+         "not tested",
+         "**wrong parent**, log"
+        ],
+        [
+         "Every step runs in another task or context",
+         "right parent, log, but spans made inside the stream lose theirs",
+         "same"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So the log line is a bad alarm. Out of 22 runs, 9 put `tool` under the wrong parent. One of those logged nothing. And four runs logged the error while `tool` was fine."
+     },
+     {
+      "p": "The core problem isn't my discovery. [Logfire's docs](https://pydantic.dev/docs/logfire/reference/generators/) show the wrong parent after a `break`, for normal and async generators, and Alex Mojaki posted [the shortest async repro](https://github.com/open-telemetry/opentelemetry-python/issues/2606#issuecomment-2102790265) in the OpenTelemetry issue. What I couldn't find was which endings do damage, and which fixes hold."
+     }
+    ]
+   },
+   {
+    "id": "what-the-line-means",
+    "h": "What the line means",
+    "blocks": [
+     {
+      "p": "OpenTelemetry keeps the current span in a Python context variable. `start_as_current_span` sets it and gets a token. On the way out it hands the token back, and that only works in the same context."
+     },
+     {
+      "p": "A generator runs in the context of whoever reads it. So when yours sets the current span and then yields, it's set in your code too."
+     },
+     {
+      "p": "Now you `break` out of an async generator. Python can't finish it on the spot, so asyncio [schedules `aclose()` as a new task](https://peps.python.org/pep-0525/). A new task gets a copy of the context. The token doesn't belong to the copy, you get the `ValueError`, and OpenTelemetry [catches and logs it](https://github.com/open-telemetry/opentelemetry-python/blob/main/opentelemetry-api/src/opentelemetry/context/__init__.py):"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "the end of the traceback, shortened",
+       "text": "Failed to detach context\n  ...\nValueError: <Token var=<ContextVar name='current_context' ...> was created in a different Context"
+      }
+     },
+     {
+      "p": "The failure happened in that throwaway task. Your task never got its detach at all. That's the part that hurts, and the log doesn't mention it."
+     },
+     {
+      "p": "A normal generator is different: on CPython, leaving a plain `for` loop with a `break` or an exception closes it right away, in your context, if nothing else holds it. Keep it in a variable and it stays open. No log, because nobody has tried to detach yet."
+     }
+    ]
+   },
+   {
+    "id": "how-far-it-leaks",
+    "h": "How far it leaks",
+    "blocks": [
+     {
+      "p": "An enclosing span limits it. When that span's `with` ends, it puts back what was there before:"
+     },
+     {
+      "table": {
+       "caption": "Several requests in one task, with one abandoned stream",
+       "head": [
+        "Where the stream was abandoned",
+        "Later requests",
+        "Log lines"
+       ],
+       "rows": [
+        [
+         "Async, inside a request that has its own span",
+         "Fine, each in its own trace",
+         "1"
+        ],
+        [
+         "Async, where no span was open",
+         "All three under the abandoned `llm-stream`, in one trace",
+         "1"
+        ],
+        [
+         "Sync, kept and closed while request 2 runs",
+         "The rest of request 2 goes into request 1's trace",
+         "0"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The middle row is the one to worry about in a long-running task, like a chat session or a worker loop. It's reported from real libraries too. An open OpenInference issue on its Google ADK instrumentation shows [Bob's run nested under Alice's, with Alice's session id](https://github.com/Arize-ai/openinference/issues/4826). Another shows [three Claude Agent SDK turns chained into one trace](https://github.com/Arize-ai/openinference/issues/4874). I read those two and didn't run them."
+     },
+     {
+      "p": "The last row is the strange one. The token is valid, so the detach works, and \"back to before\" means back to a request that's already over. [This script](/notes/otel-next-request.py) prints all three."
+     }
+    ]
+   },
+   {
+    "id": "when-you-can-ignore-it",
+    "h": "When you can ignore it",
+    "blocks": [
+     {
+      "list": [
+       "**Nothing runs after it in that task.** The stream was the last thing, or it had its own task.",
+       "**The loop sits in its own span,** and you open nothing between the `break` and the end of that span.",
+       "**Every step runs in a copied context.** Starlette does this with a normal generator in `StreamingResponse`: each step [goes through a thread pool](https://github.com/Kludex/starlette/blob/main/starlette/concurrency.py). I got the log line even for a stream that was read to the end, and the next span was fine. But a span made inside the generator after the first `yield` lost its parent, so \"harmless\" only covers what comes later. [An unanswered OpenTelemetry thread](https://github.com/open-telemetry/opentelemetry-python/discussions/3792) shows a relative of this: merge two traced generators, and one sees a different current span once it resumes after its first `yield`."
+      ]
+     },
+     {
+      "p": "Even then, one thing is still off: after a `break` the stream's span ends when something finally closes the generator. So its duration can be wrong. If something keeps holding it, the span isn't exported until that lets go."
+     }
+    ]
+   },
+   {
+    "id": "the-fix",
+    "h": "The fix",
+    "blocks": [
+     {
+      "p": "Two parts. The caller closes the stream:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the caller",
+       "text": "from contextlib import aclosing        # closing() for a normal generator\n\nasync with aclosing(tokens()) as stream:\n    async for token in stream:\n        if done(token):\n            break"
+      }
+     },
+     {
+      "p": "Python's docs [recommend this](https://docs.python.org/3/library/asyncio-dev.html#close-asynchronous-generators-explicitly) for async generators anyway. And whoever makes the span keeps it current only while a token is being produced, never across the `yield`:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the wrapper from otel-stream-parents.py",
+       "text": "async def atraced(stream, name=\"llm-stream\"):\n    span = tracer.start_span(name)\n    ctx = trace.set_span_in_context(span)\n\n    async def step(func, *args):\n        nonlocal ctx\n        token = context.attach(ctx)\n        try:\n            return await func(*args)\n        finally:\n            ctx = context.get_current()  # keep what the stream itself made current\n            context.detach(token)\n\n    try:\n        while True:\n            try:\n                item = await step(anext, stream)\n            except StopAsyncIteration:\n                return\n            yield item\n    except Exception as exc:\n        span.record_exception(exc)\n        span.set_status(trace.StatusCode.ERROR)\n        raise\n    finally:\n        try:\n            # an SDK's stream object may only have close()\n            await step(getattr(stream, \"aclose\", None) or stream.close)\n        finally:\n            span.end()"
+      }
+     },
+     {
+      "p": "I reran every case with every fix:"
+     },
+     {
+      "table": {
+       "caption": "22 runs per row, normal and async together. \"Still open\" means the stream's span hadn't ended when the next one started",
+       "head": [
+        "Way to trace the stream",
+        "Next span under wrong parent",
+        "Spans inside the stream lost their parent",
+        "Logged",
+        "Still open"
+       ],
+       "rows": [
+        [
+         "`yield` inside `start_as_current_span`",
+         "**9**",
+         "2",
+         "12",
+         "10"
+        ],
+        [
+         "Same, caller uses `aclosing`",
+         "**2**",
+         "2",
+         "4",
+         "1"
+        ],
+        [
+         "Same, detach error swallowed",
+         "**9**",
+         "2",
+         "0",
+         "10"
+        ],
+        [
+         "Attach per step",
+         "0",
+         "0",
+         "0",
+         "10"
+        ],
+        [
+         "Attach per step, caller uses `aclosing`",
+         "0",
+         "0",
+         "0",
+         "1"
+        ],
+        [
+         "Span never made current",
+         "0",
+         "8",
+         "0",
+         "10"
+        ],
+        [
+         "Attach per step and `aclosing`, around a library that yields inside its own span",
+         "0",
+         "0",
+         "4",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "**`aclosing` alone has two holes.** It closes the generator you hand it. If that one reads another generator with a bare `async for`, the inner one is still abandoned, so every layer needs its own `aclosing`. Strands Agents had [exactly this bug](https://github.com/strands-agents/harness-sdk/issues/5331) (I read the issue, I didn't run it). And it can't help when one task starts the stream and another finishes it."
+     },
+     {
+      "p": "**Swallowing the error only removes the log.** Same 9 wrong parents, now silent. You'll find versions of this in libraries: Langfuse has [a helper that ignores the failed detach](https://github.com/langfuse/langfuse-python/blob/main/langfuse/_client/propagation.py), and OpenInference's Agno wrapper [skips the detach](https://github.com/Arize-ai/openinference/blob/main/python/instrumentation/openinference-instrumentation-agno/src/openinference/instrumentation/agno/_runs_wrapper.py) when another task closes the stream. I only read those two. It can be the right call when nothing runs afterwards. But a quiet log doesn't mean your trace is right."
+     },
+     {
+      "p": "**Never making the span current** is the simplest fix, if nothing inside the stream makes spans. If something does, pass the context by hand or they end up one level too high."
+     },
+     {
+      "p": "**The wrapper also works from outside.** The last row is a library with the bug, wrapped in `atraced`. The log line still showed up in four runs, and every parent was right. Those four are truly harmless."
+     },
+     {
+      "p": "One change to know about: with the wrapper, spans you open inside your own `async for` body are no longer children of the stream. They go under the request."
+     },
+     {
+      "p": "There's an open pull request to add [`wrap_generator` and `wrap_async_generator`](https://github.com/open-telemetry/opentelemetry-python/pull/6072) to OpenTelemetry itself, built on the same idea. When I read it on 2026-12-25 it wasn't merged."
+     }
+    ]
+   },
+   {
+    "id": "real-libraries-same-test",
+    "h": "Real libraries, same test",
+    "blocks": [
+     {
+      "p": "I ran three packages against a fake local server or their own test model, with a `break` after the first token (Starlette read to the end):"
+     },
+     {
+      "table": {
+       "caption": "Anthropic SDK 2.25.0, Pydantic AI 2.84.0, Starlette 1.11.2",
+       "head": [
+        "What I called",
+        "Next span under",
+        "\"Failed to detach\" lines"
+       ],
+       "rows": [
+        [
+         "Anthropic `messages.create(stream=True)`, sync and async",
+         "request",
+         "0"
+        ],
+        [
+         "Anthropic `messages.stream()` inside my own async generator",
+         "request",
+         "0"
+        ],
+        [
+         "Pydantic AI `run_stream_events()` and `run_stream()`",
+         "request",
+         "0"
+        ],
+        [
+         "Pydantic AI `run_stream()` inside my own async generator",
+         "**the `chat` span of the run I dropped**",
+         "0"
+        ],
+        [
+         "Same, with `aclosing` around my generator",
+         "request",
+         "0"
+        ],
+        [
+         "Starlette `StreamingResponse` with a traced normal generator",
+         "request, but the span inside lost its parent",
+         "1"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The Anthropic SDK has spans built in, and makes its span current only while the request is sent, not while you read. Pydantic AI wants you to use `async with`, and then it cleans up properly."
+     },
+     {
+      "p": "The fourth row is my own fault, and probably the most common mistake here: a helper with `async with agent.run_stream(...)` that yields text to an endpoint. Break out of the helper and the `async with` hangs with it. Pydantic AI [puts the old context back with a plain `attach`](https://github.com/pydantic/pydantic-ai/pull/6572) instead of a detach, so there's no \"Failed to detach\" line. I did get a long traceback about a cancel scope closed in a different task. Same cause, different message."
+     }
+    ]
+   },
+   {
+    "id": "find-it-in-your-code",
+    "h": "Find it in your code",
+    "blocks": [
+     {
+      "steps": [
+       "Search for a `yield` inside `start_as_current_span`, `use_span`, or an `async with` of an agent library. `@contextmanager` functions are fine.",
+       "Search for `async for` with a `break`, a `return` or a timeout around it, and no `aclosing`.",
+       "In your traces, look for tool calls or whole requests sitting under an LLM stream span, and for stream spans that last much longer than the answer took.",
+       "Add a test: break out of your stream, open a span, assert its parent."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "Made-up tokens, small generators, one process. The two main scripts gave identical output five times each on Python 3.11, 3.12 and 3.13, with OpenTelemetry API and SDK 1.45.3.",
+       "The library run used API 1.46.2 with SDK 1.45.3, on 3.12. The context code in both API versions is the same.",
+       "Garbage collection timing is up to Python. If it happens to run in the same task that started the stream, the detach can work and you get no log. The spans before it are still misfiled.",
+       "CPython only. The clean results for a normal generator after a `break` or an exception depend on it closing objects right away."
+      ]
+     },
+     {
+      "p": "Three files: [otel-stream-parents.py](/notes/otel-stream-parents.py) is the big table (`--spans` prints every span with its parent), [otel-next-request.py](/notes/otel-next-request.py) is the leak across requests, and [otel-stream-libraries.py](/notes/otel-stream-libraries.py) is the library test."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is \"Failed to detach context\" safe to ignore?",
+    "a": "Only if nothing else runs in the task that was reading the stream, or a span around the loop ends right after it. Otherwise check the parent of the next span. In my test the async log line came with a wrong parent in 7 of 10 cases."
+   },
+   {
+    "q": "Why does it only show up with streaming?",
+    "a": "It doesn't, but streaming is an easy way to get it. A generator can be paused with its span still current, and closed later by someone else. A normal function finishes in the context it started in. Moving a token between threads causes the same error."
+   },
+   {
+    "q": "Does try/except around detach fix it?",
+    "a": "No. It removes the log line. The span stays current in the task that read the stream, and my wrong-parent count stayed at 9 out of 22."
+   }
+  ],
+  "sources": [
+   [
+    "Logfire docs: generators",
+    "https://pydantic.dev/docs/logfire/reference/generators/"
+   ],
+   [
+    "opentelemetry-python issue 2606: runtime context fails to detach token",
+    "https://github.com/open-telemetry/opentelemetry-python/issues/2606"
+   ],
+   [
+    "opentelemetry-python discussion 3792: span issues when merging async generators",
+    "https://github.com/open-telemetry/opentelemetry-python/discussions/3792"
+   ],
+   [
+    "opentelemetry-python pull request 6072: context scoping helpers",
+    "https://github.com/open-telemetry/opentelemetry-python/pull/6072"
+   ],
+   [
+    "Python docs: close asynchronous generators explicitly",
+    "https://docs.python.org/3/library/asyncio-dev.html#close-asynchronous-generators-explicitly"
+   ],
+   [
+    "Python docs: contextlib.aclosing",
+    "https://docs.python.org/3/library/contextlib.html#contextlib.aclosing"
+   ],
+   [
+    "PEP 525: asynchronous generators",
+    "https://peps.python.org/pep-0525/"
+   ],
+   [
+    "OpenInference issue 4826: Google ADK, the next run nests under the last",
+    "https://github.com/Arize-ai/openinference/issues/4826"
+   ],
+   [
+    "OpenInference issue 4874: Claude Agent SDK, same leak",
+    "https://github.com/Arize-ai/openinference/issues/4874"
+   ],
+   [
+    "Strands Agents issue 5331: nested generators left to the garbage collector",
+    "https://github.com/strands-agents/harness-sdk/issues/5331"
+   ],
+   [
+    "Pydantic AI pull request 6572: re-attach the old context instead of detaching",
+    "https://github.com/pydantic/pydantic-ai/pull/6572"
+   ],
+   [
+    "Langfuse Python SDK: propagation.py",
+    "https://github.com/langfuse/langfuse-python/blob/main/langfuse/_client/propagation.py"
+   ],
+   [
+    "OpenInference Agno instrumentation: _runs_wrapper.py",
+    "https://github.com/Arize-ai/openinference/blob/main/python/instrumentation/openinference-instrumentation-agno/src/openinference/instrumentation/agno/_runs_wrapper.py"
+   ],
+   [
+    "Starlette: concurrency.py",
+    "https://github.com/Kludex/starlette/blob/main/starlette/concurrency.py"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "architecture-review"
+  ],
+  "related": [
+   "asyncio-event-loop-blocked",
+   "llm-stream-cut-off-no-error",
+   "voice-agent-latency-wrong-span"
+  ]
+ },
+ {
+  "slug": "trim-chat-history-tool-use-without-tool-result",
+  "name": "Trimming history without breaking tool calls",
+  "kind": "Experiment",
+  "short": "I ran every window size through eight history trimmers. Some send a tool result without its call, one hides half of a parallel call, and the usual fix can hand you an empty list.",
+  "metaTitle": "Trim Chat History Without Breaking Tool Calls (Tested)",
+  "metaDesc": "Every window size through LangChain, LiteLLM, OpenAI Agents, Pydantic AI and LiveKit trimmers. What breaks tool calls, plus a checker and a safe trimmer.",
+  "h1": "How to trim chat history without breaking tool calls",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 38,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "Cut the history at a user message, never at a message count. A cut by count can keep a tool result and lose its call, and the provider answers with a 400. In LangChain that means `trim_messages(..., start_on=\"human\")`. It has one trap: inside a long agent turn it can return an empty list. So when the newest turn doesn't fit, keep its question plus the last complete tool steps.",
+  "sections": [
+   {
+    "id": "eight-trimmers-every-window-size",
+    "h": "Eight trimmers, every window size",
+    "blocks": [
+     {
+      "p": "I made up four healthy histories: one call per turn, two parallel calls per turn, a chain of three calls, and one caught in the middle of an agent loop, where the last thing in it is a tool result. Then I ran every window size from 1 up to one less than the full history through each trimmer, and counted three kinds of damage:"
+     },
+     {
+      "list": [
+       "**Rejected:** a result without its call, or a call without its result.",
+       "**Half a parallel call:** the pairs match, but the model made two calls together and only one is left.",
+       "**Question gone:** the user message the agent is working on isn't in the list any more."
+      ]
+     },
+     {
+      "table": {
+       "caption": "Damaged windows out of all windows tried, on the four healthy histories",
+       "head": [
+        "Trimmer",
+        "Windows",
+        "Rejected",
+        "Half a parallel call",
+        "Question gone"
+       ],
+       "rows": [
+        [
+         "LangChain `ClearToolUsesEdit`, keep=n",
+         "13",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "LangChain `SummarizationMiddleware`, keep n messages",
+         "37",
+         "0",
+         "0",
+         "7, but the summarizer still sees it (not with long results, see below)"
+        ],
+        [
+         "LangChain `trim_messages`, defaults",
+         "37",
+         "**13**",
+         "0",
+         "7"
+        ],
+        [
+         "LangChain `trim_messages`, `start_on=\"human\"`",
+         "37",
+         "0",
+         "0",
+         "**7, all empty lists**"
+        ],
+        [
+         "LiteLLM `trim_messages`, n tokens",
+         "556",
+         "**326**",
+         "0",
+         "137"
+        ],
+        [
+         "LiveKit `ChatContext.truncate`",
+         "40",
+         "0",
+         "0",
+         "**8, all empty lists**"
+        ],
+        [
+         "OpenAI Agents SDK, `SessionSettings(limit=n)`",
+         "37",
+         "0",
+         "**3**",
+         "8"
+        ],
+        [
+         "Plain `messages[-n:]`, Anthropic shape",
+         "34",
+         "**10**",
+         "0",
+         "6"
+        ],
+        [
+         "Plain `messages[-n:]`, OpenAI Chat shape",
+         "37",
+         "**13**",
+         "0",
+         "7"
+        ],
+        [
+         "Plain `messages[-n:]`, OpenAI Responses shape",
+         "40",
+         "**16**",
+         "0",
+         "8"
+        ],
+        [
+         "Pydantic AI, `messages[-n:]` in `ProcessHistory`",
+         "34",
+         "0",
+         "0",
+         "6"
+        ],
+        [
+         "`trim()` from this note, all three shapes",
+         "111",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Don't read the counts as failure rates. The histories have 9 to 13 messages, so the windows are tiny, and LiteLLM counts tokens where the others count messages. What matters is which columns are zero. The LangChain defaults row has been [an open issue](https://github.com/langchain-ai/langchain/issues/33245) since October 2025. The versions are at the bottom."
+     }
+    ]
+   },
+   {
+    "id": "what-the-provider-rejects",
+    "h": "What the provider rejects",
+    "blocks": [
+     {
+      "p": "Anthropic writes the rule down. Results [\"must immediately follow their corresponding tool use blocks\"](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls), all of them in the next message. The [troubleshooting page](https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use) lists `tool_use ids were found without tool_result blocks immediately after` under errors at request time. The cause is a missing result, or text in front of the result in the same user message."
+     },
+     {
+      "p": "OpenAI's guide only says [\"return a result for each call\"](https://developers.openai.com/api/docs/guides/function-calling). I found no page there that spells out the error, so these come from people who hit it:"
+     },
+     {
+      "list": [
+       "Chat Completions: [`An assistant message with 'tool_calls' must be followed by tool messages responding to each 'tool_call_id'`](https://github.com/pydantic/pydantic-ai/issues/3197)",
+       "Responses, result without call: [`400 No tool call found for function call output with call_id ...`](https://community.openai.com/t/1142327)",
+       "Responses, call without result: [`No tool output found for function call ...`](https://community.openai.com/t/1245970)"
+      ]
+     },
+     {
+      "p": "I didn't send anything to a real API. \"Rejected\" in my table means the list breaks these rules."
+     }
+    ]
+   },
+   {
+    "id": "what-nobody-rejects",
+    "h": "What nobody rejects",
+    "blocks": [
+     {
+      "p": "This one gets through, so you won't see it in your error logs. The OpenAI Agents SDK takes the last n stored items and then [removes calls and results that lost their partner](https://github.com/openai/openai-agents-python/issues/4322). In the Responses format every call is its own item, so a cut can land between two parallel calls:"
+     },
+     {
+      "diagram": {
+       "caption": "Two parallel calls, SessionSettings(limit=4)",
+       "text": " stored:   ... user | call c | call d | result c | result d | assistant\n                               └──────────── last 4 items ────────────┘\n repaired:                     call d |            result d | assistant"
+      }
+     },
+     {
+      "p": "A perfectly valid request, about a turn that never happened. The model called two tools and now sees one. If that was \"look up two orders\", the other order is just missing. My guess is that a model in that spot may repeat the call or talk about only one order, but I didn't run a model, so treat that as a guess."
+     },
+     {
+      "p": "The same SDK has a second cut to worry about. With a reasoning model, the call also needs [the reasoning item that came with it](https://developers.openai.com/api/docs/guides/function-calling). When I added reasoning items, 9 of 40 windows sent a call whose reasoning had been cut off. The SDK's [Sessions guide](https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md#limiting-retrieved-history) says the API can reject that. The maintainers [decided in December](https://github.com/openai/openai-agents-python/issues/5507) not to repair it automatically, since the SDK can't always tell which items belong together. Their guide has a callback that starts at the first user message. With it I got 0 bad windows, and an exception in 23 of 40, whenever no user message was in reach. That's on purpose: it tells you the limit is too small."
+     }
+    ]
+   },
+   {
+    "id": "the-usual-fix-has-a-hole",
+    "h": "The usual fix has a hole",
+    "blocks": [
+     {
+      "p": "`start_on=\"human\"` works because a user message is never in the middle of a call. But look at an agent in the middle of a long turn:"
+     },
+     {
+      "diagram": {
+       "caption": "Inside the agent loop",
+       "text": " user | assistant | user | call a | result a | calls b, c | result b | result c | call d | result d\n                     ▲\n                     the last place start_on=\"human\" may start"
+      }
+     },
+     {
+      "p": "Any window that doesn't reach back to that question has no user message in it, so LangChain drops everything. 7 of the 9 window sizes gave me `[]`. With `include_system=True` you'd have the system prompt and nothing else. LiveKit's `truncate` did the same in 8 of 10, because it removes leading calls and results until it finds a normal message."
+     },
+     {
+      "p": "`SummarizationMiddleware` has the same hole one step later. Before it summarizes, it cuts its own input to 4,000 tokens with `start_on=\"human\"`. With short tool results the summarizer saw the question in all 7 windows. With results of 18,600 characters it wasn't called at all in 5 of 7, and the \"summary\" was `Previous conversation was too long to summarize.` The limit is a setting, `trim_tokens_to_summarize`."
+     },
+     {
+      "p": "If you trim once per user message, you'll never see this. If you trim before every model call, one turn with enough tool calls gets you there."
+     }
+    ]
+   },
+   {
+    "id": "three-more-traps",
+    "h": "Three more traps",
+    "blocks": [
+     {
+      "p": "**LangChain's own example breaks on parallel calls.** The [short-term memory page](https://docs.langchain.com/oss/python/langchain/short-term-memory) keeps the first message plus the last 3 or 4, depending on whether the count is even. I put it in a real `create_agent` with a fake model and four user messages. With one call at a time it was fine, 0 of 8 requests broken, and chains were fine too. With two calls at once, 3 of 8 were broken, starting with the third request. The even/odd trick only works while calls and results alternate. The page does warn you to check that the history is valid, one section further down."
+     },
+     {
+      "p": "**LiteLLM can cut holes.** Its `trim_messages` goes from new to old, shortens what doesn't fit, skips it if that didn't help, and carries on with older messages. So you can lose a call from the middle and keep what's around it. It also shortens tool results: `order 1042: shipped on Monday, two parcels, ...` came out as `order .. first`. The pairing is fine there, the data isn't. LiteLLM has a [separate clean-up](https://docs.litellm.ai/docs/completion/message_sanitization) behind `litellm.modify_params = True`. The docs say it only runs for Claude models so far. I didn't run it."
+     },
+     {
+      "p": "**Trimming doesn't heal.** If a tool crashed and its call never got a result, the history is broken before you trim it. I tried three of those. LangChain, LiveKit, LiteLLM and plain slicing, with the settings in the table, passed the damage on in most windows. (LiveKit has a later step that drops lonely halves while it builds the request. I read that part and didn't run it.) The OpenAI Agents SDK removed the lonely call. Pydantic AI [fills in an \"interrupted\" result](https://pydantic.dev/docs/ai/core-concepts/message-history/), or raises when the user has already moved on."
+     }
+    ]
+   },
+   {
+    "id": "a-checker-and-a-trimmer-you-can-copy",
+    "h": "A checker and a trimmer you can copy",
+    "blocks": [
+     {
+      "p": "[trim_tool_history.py](/notes/trim_tool_history.py) is one file without dependencies. It reads OpenAI Chat, OpenAI Responses and Anthropic messages, as dicts or SDK objects. LangChain messages go through `convert_to_openai_messages()` first, otherwise you get an error that says so."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "use it",
+       "text": "from trim_tool_history import check, trim\n\ncheck(messages)\n# [{'problem': 'result without call', 'id': 'call_7', 'index': 0}]\n\nif len(messages) > 80:\n    messages = trim(messages, 40)"
+      }
+     },
+     {
+      "p": "You can also point it at a saved request: `python3 trim_tool_history.py request.json`."
+     },
+     {
+      "p": "What `trim()` does:"
+     },
+     {
+      "steps": [
+       "It refuses a history that's already broken, and says where.",
+       "It starts at the oldest user message that fits. A turn stays whole, so parallel calls and reasoning items stay together.",
+       "If the newest turn alone is too big, it keeps the question and as many of the last complete steps as fit.",
+       "It always keeps at least one step. So the result can be bigger than your limit if one step is. System messages at the top also stay, and don't count. Check the size if the limit is a hard one."
+      ]
+     },
+     {
+      "p": "Pass `size=` to measure tokens instead of messages. The [tests](/notes/trim_tool_history_test.py) try 23,518 windows on 900 made-up histories and judge them without using `check()`. I also broke the trimmer in 15 ways on purpose, and the tests caught all 15."
+     },
+     {
+      "p": "Put `check()` right before the request, whatever trimmer you use. A line in your log with the message index beats a 400 with an id in it."
+     }
+    ]
+   },
+   {
+    "id": "pairs-are-fine-and-it-still-fails",
+    "h": "Pairs are fine and it still fails",
+    "blocks": [
+     {
+      "p": "Newer models also look at what came before their own reasoning, and every trim changes that."
+     },
+     {
+      "list": [
+       "**Claude:** on Opus 5.6, Sonnet 5.6 and some others, a thinking block you send back after cutting earlier messages [gives a 400](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks): `The block is bound to a different conversation`. That page has the list of models. Anthropic says to [remove the thinking from the turns you kept, or send `\"drop_block\"`](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#trim-or-summarize-older-turns). `\"drop_block\"` is a beta setting.",
+       "**OpenAI:** newer models [drop the reasoning items](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged) that come after the change. The page mentions no error. It says the model may have to redo some reasoning, and that the answers can get worse if it can't."
+      ]
+     },
+     {
+      "p": "My `trim()` leaves thinking blocks alone, so on those Claude models you need one of the two. And don't let it cut inside a turn there: while you're returning tool results, Anthropic wants [every thinking block of the turn in progress](https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks#send-thinking-blocks-back), and step 3 above removes some. So with thinking on, trim between turns, and in the loop clear old results instead."
+     },
+     {
+      "p": "Every new cut makes the thinking you kept invalid again, so Anthropic's advice is to [\"cut rarely, in large steps\"](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#trim-or-summarize-older-turns). A cut can also [cost you the prompt cache](https://developers.openai.com/api/docs/guides/keep-prefix-unchanged) from that point on. That's why the example above waits for 80 messages and then goes down to 40, and doesn't shave one off every turn."
+     },
+     {
+      "p": "If old tool results are what fills your window, you don't have to delete messages at all. Blank the results and keep the pairs. Anthropic can do that on its side with [context editing](https://platform.claude.com/docs/en/build-with-claude/context-editing) (also a beta), which doesn't count as a change for the thinking check. LangChain's `ClearToolUsesEdit` does it in your code, so there it's a change like any other."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "No model saw any of this. I counted broken lists, not bad answers.",
+       "The histories are small and made up. Other shapes can fail in other ways.",
+       "One version each: langchain-core 1.9.6, langchain 1.7.1, litellm 1.115.0, livekit-agents 1.9.7, openai-agents 0.30.0, pydantic-ai 2.84.0.",
+       "For the loop history I resumed the OpenAI Agents SDK with an empty input. Normally the limit applies when a run starts, so you'd rarely get there. That's where 1 of its 3 half calls and all 8 lost questions come from.",
+       "The checker doesn't know Gemini, or tools the provider runs itself, like web search. The header of the file lists the rest.",
+       "If you put new user text in the same Anthropic message as a tool result, `trim()` doesn't see it as a question and can cut it."
+      ]
+     },
+     {
+      "p": "[trimmer-window-sweep.py](/notes/trimmer-window-sweep.py) prints the table and the window counts in the text, and skips what you don't have installed. Put it next to `trim_tool_history.py`, the command is in the first lines. Add `-v` to see each history separately."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Why do I get \"tool_use ids were found without tool_result blocks\" after trimming?",
+    "a": "A call is in the history and its result isn't in the very next message, or there's text in front of the result. The trimmer may have kept the start of the history and cut the end, or a tool crashed and never wrote its result. If you cut old messages from the front, you get the opposite: a result whose call is gone."
+   },
+   {
+    "q": "Is start_on=\"human\" enough in LangChain?",
+    "a": "Between turns, yes: 0 of 28 windows broke in my three histories that end with a user message. Inside an agent loop it can return an empty list, so check for that before you call the model. If the history can end on an unanswered call, add `end_on=(\"human\", \"tool\")`. That still doesn't catch a parallel call with only one of two results."
+   },
+   {
+    "q": "Can I just delete the orphaned tool result?",
+    "a": "That satisfies the pairing rule again. But if it belonged to a parallel call, delete the whole group, calls and results. Otherwise the model sees half of what it did."
+   }
+  ],
+  "sources": [
+   [
+    "Anthropic: Handle tool calls",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+   ],
+   [
+    "Anthropic: Troubleshooting tool use",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use"
+   ],
+   [
+    "Anthropic: Prefix checks on thinking blocks",
+    "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/prefix-checks"
+   ],
+   [
+    "Anthropic: Trim or summarize older turns",
+    "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/change-tools-or-instructions#trim-or-summarize-older-turns"
+   ],
+   [
+    "Anthropic: Context editing",
+    "https://platform.claude.com/docs/en/build-with-claude/context-editing"
+   ],
+   [
+    "OpenAI: Function calling",
+    "https://developers.openai.com/api/docs/guides/function-calling"
+   ],
+   [
+    "OpenAI: Keep the prefix unchanged",
+    "https://developers.openai.com/api/docs/guides/keep-prefix-unchanged"
+   ],
+   [
+    "OpenAI Agents SDK: Sessions, limiting retrieved history",
+    "https://github.com/openai/openai-agents-python/blob/main/docs/sessions/index.md#limiting-retrieved-history"
+   ],
+   [
+    "OpenAI Agents SDK issue 5507: a session limit cuts inside a response",
+    "https://github.com/openai/openai-agents-python/issues/5507"
+   ],
+   [
+    "OpenAI Agents SDK issue 4322: unmatched function_call_output",
+    "https://github.com/openai/openai-agents-python/issues/4322"
+   ],
+   [
+    "Anthropic: Thinking blocks reference",
+    "https://platform.claude.com/docs/en/build-with-claude/thinking/reference/blocks"
+   ],
+   [
+    "LangChain docs: Short-term memory",
+    "https://docs.langchain.com/oss/python/langchain/short-term-memory"
+   ],
+   [
+    "LangChain issue 33245: trim_messages returning invalid history",
+    "https://github.com/langchain-ai/langchain/issues/33245"
+   ],
+   [
+    "LiteLLM docs: Message sanitization",
+    "https://docs.litellm.ai/docs/completion/message_sanitization"
+   ],
+   [
+    "Pydantic AI docs: Messages and chat history",
+    "https://pydantic.dev/docs/ai/core-concepts/message-history/"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ],
+  "related": [
+   "llm-failover-lost-tool-calls",
+   "llm-stream-cut-off-no-error",
+   "mcp-tool-timeout"
   ]
  }
 ]

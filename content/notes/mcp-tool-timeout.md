@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 17
 group: Engineering
 services: llm-application-development, ai-automation
-related: llm-sdk-default-timeouts-retries, llm-stream-cut-off-no-error, asyncio-event-loop-blocked
+related: llm-sdk-default-timeouts-retries, llm-stream-cut-off-no-error, asyncio-event-loop-blocked, mcp-tool-result-too-large-1048576-byte-limit, langgraph-retry-policy-default-errors-tool-runs-twice
 ---
 
 There is no standard MCP tool timeout. The TypeScript SDK gives up after 60 seconds, the OpenAI Agents SDK after 5, Codex after 300, Gemini CLI after 10 minutes. Progress messages usually don't extend it. And the tool can keep running after the client has left: in my tests with the Python SDK, sync tools finished their work as long as the server stayed up, and async tools stopped halfway whenever the cancel reached them.
@@ -44,7 +44,7 @@ Five things in there that are easy to miss:
 - **Codex's docs and code disagree.** [The docs](https://learn.chatgpt.com/docs/extend/mcp) say the default is 60. The source at 0.180.0 says 300. At 0.140.0 it was 120. Set `tool_timeout_sec` yourself and stop caring.
 - **Seconds or milliseconds.** `"timeout": 60000` is a minute in Gemini CLI and Claude Code. In Cline it's 60,000 seconds, which gets cut to an hour.
 - **In TypeScript, `resetTimeoutOnProgress` does nothing alone.** The SDK only asks the server for progress if you also pass an `onprogress` callback. Add `maxTotalTimeout` too, because with the reset on there's no upper limit by default.
-- **"No timeout" in Python isn't quite true over HTTP.** My silent 7 minute call died after 300.0 seconds with `SSE stream ended without a response`. That's the read limit of the HTTP client underneath. I set it to 3 seconds and sent progress every second, and an 8 second call went through, so any traffic keeps it alive.
+- **"No timeout" in Python isn't quite true over HTTP.** My silent 7 minute call died after 300.0 seconds with `SSE stream ended without a response`. That's the read limit of the HTTP client underneath. I set it to 3 seconds and sent progress every second, and an 8 second call went through, so any traffic keeps it alive. My test server stays completely silent. The Python SDK's own server [pings every 15 seconds](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/_streamable_http_modern.py#L146) on protocol 2026-07-28, so there I'd expect the call to survive. I read that part and didn't run it.
 - **Claude Code has a third timer.** HTTP servers get [60 seconds to start responding](https://code.claude.com/docs/en/mcp). And after two minutes, a call in the main conversation moves to the background. The call is still alive then.
 
 ## Measure your own client

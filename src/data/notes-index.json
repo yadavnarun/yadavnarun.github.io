@@ -516,5 +516,65 @@
    "voice-ai-agents",
    "architecture-review"
   ]
+ },
+ {
+  "slug": "langgraph-retry-policy-default-errors-tool-runs-twice",
+  "name": "LangGraph retries, tested",
+  "kind": "Experiment",
+  "short": "Which errors LangGraph's RetryPolicy retries depends on your HTTP client. I ran 50 real errors through it and counted the double orders.",
+  "h1": "What LangGraph's RetryPolicy retries by default, and when your tool runs twice",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 35,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "mcp-tool-result-too-large-1048576-byte-limit",
+  "name": "MCP results and the 1 MiB limit",
+  "kind": "Debugging",
+  "short": "Why a 600 KB MCP tool result breaks a 1 MiB limit, why the same tool only fails sometimes, and how to get big results through.",
+  "h1": "\"Server-sent event exceeded the 1048576 byte limit\" with a 600 KB MCP result",
+  "updated": "2026-12-25",
+  "minutes": 11,
+  "order": 36,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "opentelemetry-failed-to-detach-context-llm-streaming",
+  "name": "The span that never let go",
+  "kind": "Debugging",
+  "short": "What \"Failed to detach context\" means when you stream from an LLM, when you can ignore it, and when it files your next spans under a stream you already dropped.",
+  "h1": "\"Failed to detach context\" when you stream from an LLM: harmless or not?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 37,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "trim-chat-history-tool-use-without-tool-result",
+  "name": "Trimming history without breaking tool calls",
+  "kind": "Experiment",
+  "short": "I ran every window size through eight history trimmers. Some send a tool result without its call, one hides half of a parallel call, and the usual fix can hand you an empty list.",
+  "h1": "How to trim chat history without breaking tool calls",
+  "updated": "2026-12-25",
+  "minutes": 11,
+  "order": 38,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
  }
 ]

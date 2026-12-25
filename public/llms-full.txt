@@ -709,4 +709,40 @@ There's no shared definition of "resolved", so ask for the rule before you trust
 
 Full text: https://narun.in/notes/what-counts-as-resolved-ai-agent-same-logs.md
 
+## Note: What LangGraph's RetryPolicy retries by default, and when your tool runs twice
+
+URL: https://narun.in/notes/langgraph-retry-policy-default-errors-tool-runs-twice
+Updated: 2026-12-25
+
+LangGraph's default `RetryPolicy()` retries every error it has no rule against, so the answer depends on your HTTP client. In 1.3.6 a read timeout is retried with `httpx` and not with `requests`. A 400 is retried with `requests` and not with `httpx`. And yes, it can run your tool twice: if the server commits and the reply gets lost, the retry places a second order. Nodes without a retry policy don't retry.
+
+Full text: https://narun.in/notes/langgraph-retry-policy-default-errors-tool-runs-twice.md
+
+## Note: "Server-sent event exceeded the 1048576 byte limit" with a 600 KB MCP result
+
+URL: https://narun.in/notes/mcp-tool-result-too-large-1048576-byte-limit
+Updated: 2026-12-25
+
+Your text is in that message twice. The MCP Python SDK 2.x puts a tool's string into `content` and again into `structuredContent`, and its client refuses any single SSE event over 1,048,576 bytes. So a default tool fails at 524,217 plain ASCII characters. Set `structured_output=False` on the tool and it gets to 1,048,467. You can also raise the cap in the client with `max_sse_event_size`, but a smaller result is usually the better fix.
+
+Full text: https://narun.in/notes/mcp-tool-result-too-large-1048576-byte-limit.md
+
+## Note: "Failed to detach context" when you stream from an LLM: harmless or not?
+
+URL: https://narun.in/notes/opentelemetry-failed-to-detach-context-llm-streaming
+Updated: 2026-12-25
+
+A generator made its span current, and somebody else had to clean up after it. The cleanup failed, so that span is still current where you started reading. If nothing else runs in that task, ignore the log line. If you leave an async stream early (a `break`, an error in your loop, a timeout) and your code goes on, the next spans land under it. Close the stream with `aclosing`, and never hold a span across a `yield`.
+
+Full text: https://narun.in/notes/opentelemetry-failed-to-detach-context-llm-streaming.md
+
+## Note: How to trim chat history without breaking tool calls
+
+URL: https://narun.in/notes/trim-chat-history-tool-use-without-tool-result
+Updated: 2026-12-25
+
+Cut the history at a user message, never at a message count. A cut by count can keep a tool result and lose its call, and the provider answers with a 400. In LangChain that means `trim_messages(..., start_on="human")`. It has one trap: inside a long agent turn it can return an empty list. So when the newest turn doesn't fit, keep its question plus the last complete tool steps.
+
+Full text: https://narun.in/notes/trim-chat-history-tool-use-without-tool-result.md
+
 _Last updated 2026-12-23._

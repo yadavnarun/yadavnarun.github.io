@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 6
 group: Engineering
 services: voice-ai-agents, llm-application-development
-related: voice-agent-latency-wrong-span, mcp-tool-timeout, llm-failover-lost-tool-calls, coding-agents-one-laptop
+related: voice-agent-latency-wrong-span, mcp-tool-timeout, llm-failover-lost-tool-calls, coding-agents-one-laptop, opentelemetry-failed-to-detach-context-llm-streaming
 ---
 
 Re-arm Python's `faulthandler` from a coroutine that ticks every 20 ms. When the loop freezes, the timer runs out and you get the stack of every thread, with the guilty function in it. It takes four lines. Then check what kind of function it is before you wrap it in `asyncio.to_thread`: `json.loads`, `re`, `pickle` and `sorted` froze my loop just as long from a thread. And moving them to another process only helped when little had to travel, in both directions.
