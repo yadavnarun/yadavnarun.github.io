@@ -54,6 +54,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [How many agent conversations to review](https://narun.in/notes/how-many-ai-agent-conversations-to-review-each-week): About 75 random conversations a week, plus the flagged ones. Why a percentage is the wrong unit, and what happens when your reviewer misses things.
 - [What zero data retention leaves out](https://narun.in/notes/zero-data-retention-features-that-still-store-data): Which AI agent features keep customer data even with zero data retention, by provider, with the sentence in the docs that decides it and the setting to change.
 - [Does input_tokens include the cache?](https://narun.in/notes/input-tokens-include-cached-tokens-by-sdk): I sent the same made-up Claude answer through the raw SDK and the big frameworks. The SDK says 1,000 input tokens, most of the others say 9,500, and both are right.
+- [People needed after AI takes calls](https://narun.in/notes/how-many-human-agents-after-ai-takes-calls): If AI finishes 60% of the calls, how many people do the rest need? A grid, the break-even, and a simulation of the messy parts.
+- [The filter that eats the code](https://narun.in/notes/voice-agent-tts-text-filter-removes-words): I ran 49 phone replies through the text filters that sit in front of the TTS. Some words vanish, some symbols survive, and the transcript shows neither.
+- [The pass mark in an AI agent contract](https://narun.in/notes/ai-agent-acceptance-criteria-pass-mark-contract): A pass mark of 95 out of 100 lets an 8% failure agent through 18% of the time and fails a true 95% agent 38% of the time. Better numbers, a calculator and clause wording.
+- [Where long IDs lose their last digits](https://narun.in/notes/ai-agent-tool-call-long-id-last-digits-wrong): I sent a 19-digit ID through eleven Python and Node agent SDKs and a pile of JSON parsers. Every Python SDK kept it. JavaScript and protobuf didn't, and nothing raised an error.
 
 ## Profiles
 

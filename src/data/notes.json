@@ -812,7 +812,8 @@
    "extraction-accuracy-fresh-samples",
    "what-counts-as-resolved-ai-agent-same-logs",
    "rag-ndcg-above-1-duplicate-chunks",
-   "how-many-ai-agent-conversations-to-review-each-week"
+   "how-many-ai-agent-conversations-to-review-each-week",
+   "ai-agent-acceptance-criteria-pass-mark-contract"
   ]
  },
  {
@@ -3956,7 +3957,8 @@
    "extraction-accuracy-fresh-samples",
    "what-counts-as-resolved-ai-agent-same-logs",
    "how-many-past-tickets-to-scope-ai-agent",
-   "legal-right-to-human-instead-of-ai-agent"
+   "legal-right-to-human-instead-of-ai-agent",
+   "ai-agent-acceptance-criteria-pass-mark-contract"
   ]
  },
  {
@@ -4623,7 +4625,8 @@
    "customer-service-ai-statistics-checked",
    "how-many-past-tickets-to-scope-ai-agent",
    "ai-agent-traces-customer-data-default-settings",
-   "zero-data-retention-features-that-still-store-data"
+   "zero-data-retention-features-that-still-store-data",
+   "ai-agent-acceptance-criteria-pass-mark-contract"
   ]
  },
  {
@@ -6437,7 +6440,8 @@
    "json-dumps-unicode-tool-result-tokens",
    "parse-spoken-phone-number-double-triple-hindi",
    "search-that-says-nothing",
-   "extraction-accuracy-fresh-samples"
+   "extraction-accuracy-fresh-samples",
+   "voice-agent-tts-text-filter-removes-words"
   ]
  },
  {
@@ -10464,7 +10468,8 @@
    "extraction-accuracy-fresh-samples",
    "llm-failover-lost-tool-calls",
    "trim-chat-history-tool-use-without-tool-result",
-   "pydantic-field-constraints-structured-output-by-sdk"
+   "pydantic-field-constraints-structured-output-by-sdk",
+   "ai-agent-tool-call-long-id-last-digits-wrong"
   ]
  },
  {
@@ -10890,7 +10895,8 @@
   "related": [
    "hindi-text-breaks-python-search-libraries",
    "next-friday-date-parser-test",
-   "ai-voice-agent-card-payments"
+   "ai-voice-agent-card-payments",
+   "voice-agent-tts-text-filter-removes-words"
   ]
  },
  {
@@ -11460,7 +11466,8 @@
    "voice-agent-latency-wrong-span",
    "phone-audio-sounds-wrong-voice-agent",
    "hindi-text-breaks-python-search-libraries",
-   "voice-agent-end-of-turn-defaults"
+   "voice-agent-end-of-turn-defaults",
+   "voice-agent-tts-text-filter-removes-words"
   ]
  },
  {
@@ -13001,7 +13008,8 @@
    "voice-agent-rollback-calls-in-progress",
    "questions-to-ask-ai-consultant",
    "voice-agent-stops-hearing-caller-silent-websocket",
-   "legal-right-to-human-instead-of-ai-agent"
+   "legal-right-to-human-instead-of-ai-agent",
+   "how-many-human-agents-after-ai-takes-calls"
   ]
  },
  {
@@ -13996,7 +14004,9 @@
    "how-many-eval-runs",
    "ai-agent-test-cases",
    "how-many-past-tickets-to-scope-ai-agent",
-   "how-many-ai-agent-conversations-to-review-each-week"
+   "how-many-ai-agent-conversations-to-review-each-week",
+   "how-many-human-agents-after-ai-takes-calls",
+   "ai-agent-acceptance-criteria-pass-mark-contract"
   ]
  },
  {
@@ -14980,7 +14990,8 @@
    "mcp-tool-timeout",
    "json-dumps-unicode-tool-result-tokens",
    "llm-stream-cut-off-no-error",
-   "agent-tool-raises-exception-crash-or-message"
+   "agent-tool-raises-exception-crash-or-message",
+   "ai-agent-tool-call-long-id-last-digits-wrong"
   ]
  },
  {
@@ -17719,7 +17730,8 @@
   "related": [
    "pydantic-dict-field-empty-structured-output",
    "json-repair-truncated-output-wrong-values",
-   "extraction-accuracy-fresh-samples"
+   "extraction-accuracy-fresh-samples",
+   "ai-agent-tool-call-long-id-last-digits-wrong"
   ]
  },
  {
@@ -18532,7 +18544,8 @@
    "ai-agent-test-cases",
    "what-counts-as-resolved-ai-agent-same-logs",
    "questions-to-ask-ai-consultant",
-   "how-many-ai-agent-conversations-to-review-each-week"
+   "how-many-ai-agent-conversations-to-review-each-week",
+   "how-many-human-agents-after-ai-takes-calls"
   ]
  },
  {
@@ -21873,6 +21886,2082 @@
    "llm-stream-cut-off-no-error",
    "json-dumps-unicode-tool-result-tokens",
    "trim-chat-history-tool-use-without-tool-result"
+  ]
+ },
+ {
+  "slug": "how-many-human-agents-after-ai-takes-calls",
+  "name": "People needed after AI takes calls",
+  "kind": "Method",
+  "short": "If AI finishes 60% of the calls, how many people do the rest need? A grid, the break-even, and a simulation of the messy parts.",
+  "metaTitle": "How Many Human Agents Do You Need After AI Takes Calls?",
+  "metaDesc": "At 30 calls an hour, AI finishing 60% takes you from 5 people on the phones to 3, or 4 if calls run longer. Full grid, break-even, two free scripts.",
+  "h1": "AI takes 60% of the calls. How many people do you still need?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 51,
+  "group": "Engineering",
+  "minutes": 13,
+  "answer": "More than the percentage suggests. At 30 calls an hour of 5 minutes each, an AI that finishes 60% of them takes you from 5 people on the phones to 3, or to 4 if the remaining calls run 50% longer. At 120 calls an hour it's 14 down to 7, or 9. The saving is gone when the remaining calls take a bit over twice as long.",
+  "sections": [
+   {
+    "id": "the-grid-people-on-the-phones",
+    "h": "The grid: people on the phones",
+    "blocks": [
+     {
+      "p": "Every input here is an example: 5-minute calls before AI, and a target of 80% answered within 20 seconds. \"AI finishes\" means the call never reaches a person, today or on a second call."
+     },
+     {
+      "table": {
+       "caption": "People needed on the phones in one hour. Bold means no saving compared with having no AI.",
+       "head": [
+        "Calls an hour (without AI)",
+        "AI finishes",
+        "Rest same length",
+        "25% longer",
+        "50% longer",
+        "Twice as long"
+       ],
+       "rows": [
+        [
+         "10 (3 people)",
+         "20%",
+         "2",
+         "**3**",
+         "**3**",
+         "**3**"
+        ],
+        [
+         "10 (3 people)",
+         "40%",
+         "2",
+         "2",
+         "2",
+         "**3**"
+        ],
+        [
+         "10 (3 people)",
+         "60%",
+         "2",
+         "2",
+         "2",
+         "2"
+        ],
+        [
+         "10 (3 people)",
+         "80%",
+         "1",
+         "1",
+         "2",
+         "2"
+        ],
+        [
+         "30 (5 people)",
+         "20%",
+         "4",
+         "**5**",
+         "**6**",
+         "**7**"
+        ],
+        [
+         "30 (5 people)",
+         "40%",
+         "4",
+         "4",
+         "**5**",
+         "**6**"
+        ],
+        [
+         "30 (5 people)",
+         "60%",
+         "3",
+         "3",
+         "4",
+         "4"
+        ],
+        [
+         "30 (5 people)",
+         "80%",
+         "2",
+         "2",
+         "2",
+         "3"
+        ],
+        [
+         "60 (8 people)",
+         "20%",
+         "7",
+         "**8**",
+         "**9**",
+         "**12**"
+        ],
+        [
+         "60 (8 people)",
+         "40%",
+         "6",
+         "7",
+         "7",
+         "**9**"
+        ],
+        [
+         "60 (8 people)",
+         "60%",
+         "4",
+         "5",
+         "6",
+         "7"
+        ],
+        [
+         "60 (8 people)",
+         "80%",
+         "3",
+         "3",
+         "4",
+         "4"
+        ],
+        [
+         "120 (14 people)",
+         "20%",
+         "12",
+         "**14**",
+         "**16**",
+         "**21**"
+        ],
+        [
+         "120 (14 people)",
+         "40%",
+         "9",
+         "11",
+         "13",
+         "**16**"
+        ],
+        [
+         "120 (14 people)",
+         "60%",
+         "7",
+         "8",
+         "9",
+         "12"
+        ],
+        [
+         "120 (14 people)",
+         "80%",
+         "4",
+         "5",
+         "6",
+         "7"
+        ],
+        [
+         "300 (30 people)",
+         "20%",
+         "25",
+         "**30**",
+         "**36**",
+         "**47**"
+        ],
+        [
+         "300 (30 people)",
+         "40%",
+         "19",
+         "24",
+         "28",
+         "**36**"
+        ],
+        [
+         "300 (30 people)",
+         "60%",
+         "14",
+         "17",
+         "20",
+         "25"
+        ],
+        [
+         "300 (30 people)",
+         "80%",
+         "8",
+         "10",
+         "11",
+         "14"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "This counts people on the phones in one hour. It says nothing about who should have a job. The people freed up in that hour might be doing callbacks, email, or checking what the AI said."
+     },
+     {
+      "p": "For your own numbers, [people-after-ai-calls.py](/notes/people-after-ai-calls.py) is one file and only needs Python:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "run it",
+       "text": "python3 people-after-ai-calls.py plan --calls 30 --minutes 5 --share 60 --longer 50"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output",
+       "text": "Target: 80% of calls answered in 20 seconds. All inputs are examples.\n\n                       calls/h  min each  on phones  answered   busy  employed\nNo AI, or AI is down      30.0       5.0          5       89%    50%         9\nAI working                12.0       7.5          4       93%    38%         8\n\nBreak-even: the saving is gone once the remaining calls take more than 114% longer.\n'Employed' assumes the same team size for all 50 open hours a week."
+      }
+     }
+    ]
+   },
+   {
+    "id": "the-break-even",
+    "h": "The break-even",
+    "blocks": [
+     {
+      "p": "Work is calls times minutes. If AI finishes 60% of the calls, 40% are left, and at 2.5 times the length they're the same amount of work as before. So the rule of thumb is **1 / (1 - AI share)**. The real limit comes a bit earlier, because people come in whole numbers and because long calls free somebody up less often."
+     },
+     {
+      "table": {
+       "caption": "The most the remaining calls can grow while you still save at least one person. 5-minute calls, 80% in 20 seconds.",
+       "head": [
+        "Calls an hour",
+        "AI finishes 20%",
+        "40%",
+        "60%",
+        "80%"
+       ],
+       "rows": [
+        [
+         "10",
+         "+15%",
+         "+52%",
+         "+126%",
+         "+348%"
+        ],
+        [
+         "30",
+         "+9%",
+         "+44%",
+         "+114%",
+         "+324%"
+        ],
+        [
+         "60",
+         "+14%",
+         "+51%",
+         "+124%",
+         "+344%"
+        ],
+        [
+         "120",
+         "+21%",
+         "+60%",
+         "+138%",
+         "+373%"
+        ],
+        [
+         "300",
+         "+21%",
+         "+60%",
+         "+138%",
+         "+373%"
+        ],
+        [
+         "1,000",
+         "+23%",
+         "+63%",
+         "+143%",
+         "+384%"
+        ],
+        [
+         "Rule of thumb",
+         "+25%",
+         "+67%",
+         "+150%",
+         "+400%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "At 20% you have almost no room. At 60% you have a lot."
+     },
+     {
+      "h3": "How much longer will they get?"
+     },
+     {
+      "p": "I looked for a solid measured number and didn't find one. The planning pages I read say calls get longer, or assume a figure. The closest is secondhand: [CX Today](https://cxtoday.com/handle-time-rose-and-nobody-complained-heres-why) reports that one unnamed customer of an AI vendor cut its calls by two-thirds over a few years, and total handle minutes by only 50%. That works out to about 50% longer per call. It's one company, told by the vendor, and it also fixed the reasons people were calling, so don't plan on it. You can estimate it from your own call log, before anything goes live."
+     },
+     {
+      "p": "Here's a made-up log of 1,000 calls that average 5 minutes. 600 are easy ones at 3 minutes, and 400 are hard ones at 8. AI takes all the easy ones. The rest now average 8 minutes, so they're 60% longer, and nobody got slower. **The AI took 60% of the calls and 36% of the work.** At 30 calls an hour that's 4 people."
+     },
+     {
+      "p": "So: group last month's calls by reason, mark the reasons you'd give the AI, and divide the average length of the others by the average of all of them. If you don't have reasons yet, [read some tickets first](/notes/how-many-past-tickets-to-scope-ai-agent)."
+     },
+     {
+      "p": "There's a nice limit hiding in there. Those hard calls were already in your old average, so sorting alone can never leave you with more work than you started with. At 60% and 30 calls an hour, the easy calls would have to average 1.2 minutes or less before sorting used up the whole saving. At 20% it happens easily: 30 calls an hour, AI takes 3-minute ones, the rest go up 10%, and you still need 5 people."
+     },
+     {
+      "p": "To go past the limit, something has to add new work. Callers explaining everything twice. People fixing what the AI got wrong. Second calls. That part is worth measuring from week one."
+     },
+     {
+      "p": "Same for the share. If 1 in 10 of the \"finished\" calls comes back to a person, your 60% is 54%. At 120 calls an hour and 50% longer, that's 10 people and not 9. Vendors count this very differently, so [check what \"resolved\" means](/notes/what-counts-as-resolved-ai-agent-same-logs) before you type it in."
+     }
+    ]
+   },
+   {
+    "id": "the-small-team-floor",
+    "h": "The small-team floor",
+    "blocks": [
+     {
+      "p": "You can't put 0.6 of a person on the phones. And one person alone can't take many calls if callers expect a fast answer, because every call that lands during another call waits."
+     },
+     {
+      "table": {
+       "caption": "Most calls an hour a team can take and still answer 80% within 20 seconds",
+       "head": [
+        "People on the phones",
+        "3-minute calls",
+        "5-minute",
+        "7.5-minute",
+        "10-minute"
+       ],
+       "rows": [
+        [
+         "1",
+         "4.4",
+         "2.5",
+         "1.7",
+         "1.2"
+        ],
+        [
+         "2",
+         "16.0",
+         "9.3",
+         "6.1",
+         "4.5"
+        ],
+        [
+         "3",
+         "30.0",
+         "17.5",
+         "11.5",
+         "8.6"
+        ],
+        [
+         "4",
+         "45.1",
+         "26.3",
+         "17.3",
+         "12.9"
+        ],
+        [
+         "5",
+         "61.0",
+         "35.6",
+         "23.4",
+         "17.5"
+        ],
+        [
+         "6",
+         "77.4",
+         "45.3",
+         "29.8",
+         "22.2"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "One person can do 2.5 five-minute calls an hour at that target, and is on a call 21% of the time. Going from one to two almost quadruples it. That's why small teams save less: they were already paying for coverage more than for calls. A slower target barely helps a lone person: give them 2 minutes instead of 20 seconds and it's 3.2 calls an hour instead of 2.5. For a tiny team, agreed callbacks are the way out, because then calls can queue up without anyone holding the line."
+     }
+    ]
+   },
+   {
+    "id": "on-the-phones-is-not-employed",
+    "h": "On the phones is not employed",
+    "blocks": [
+     {
+      "p": "The grid is seats. People also have breaks, leave, training and sick days, which planners call shrinkage. [Call Centre Helper](https://www.callcentrehelper.com/erlang-c-formula-example-121281.htm) puts the industry average at about 30 to 35%, and [Ger Koole's book](https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf) says 40% \"is not exceptional\". Use your own."
+     },
+     {
+      "p": "People employed = seats × open hours a week ÷ (hours one person works × share of those on the phones). With 50 open hours, 40-hour weeks and 30% away, 5 seats is 9 people and 4 seats is 8. **One seat, 24 hours a day, 7 days a week, is 6 people.**"
+     },
+     {
+      "p": "That formula uses your busiest hour all week. A real rota runs the grid hour by hour."
+     }
+    ]
+   },
+   {
+    "id": "after-hours",
+    "h": "After hours",
+    "blocks": [
+     {
+      "p": "Say 4 calls an hour from 7pm to 9am, 5 minutes each. AI finishes 60%, and the rest run 50% longer. That leaves 1.6 calls an hour."
+     },
+     {
+      "list": [
+       "**Staff it:** 1 person on the phones instead of 2, and 81% get answered in 20 seconds. For 14 hours, 7 nights a week, one seat is 4 people employed. When that person takes a break, there's nobody.",
+       "**Call them back:** about 22 calls a night, which is 2.8 hours of calls waiting at 9am. Add that to your morning, on top of the normal rush.",
+       "**Split it:** urgent reasons ring someone, everything else gets a callback time."
+      ]
+     },
+     {
+      "p": "Whichever you pick, the AI has to know. A transfer into an empty room is worse than \"we'll call you at 9\". LiveKit's [transfer docs](https://docs.livekit.io/telephony/features/transfers/warm) describe one way: if the person isn't available, the agent goes back to the caller, explains, and tries again or ends the call."
+     }
+    ]
+   },
+   {
+    "id": "the-day-the-ai-is-down",
+    "h": "The day the AI is down",
+    "blocks": [
+     {
+      "p": "Now every call comes to the team you sized for 40% of them. I simulated that, with callers who hang up after 2 minutes on average (also an example):"
+     },
+     {
+      "table": {
+       "caption": "Made-up calls. AI off all day, average call back to 5 minutes. Team sized for AI finishing 60%, rest 50% longer.",
+       "head": [
+        "Calls an hour",
+        "Team with AI",
+        "Answered in 20 s",
+        "Hang up",
+        "Team without AI",
+        "Answered in 20 s",
+        "Hang up"
+       ],
+       "rows": [
+        [
+         "30",
+         "4",
+         "82%",
+         "9.6%",
+         "5",
+         "92%",
+         "3.8%"
+        ],
+        [
+         "120",
+         "9",
+         "55%",
+         "21%",
+         "14",
+         "92%",
+         "2.8%"
+        ],
+        [
+         "300",
+         "20",
+         "42%",
+         "23%",
+         "30",
+         "92%",
+         "2.6%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The small team had slack, so it still clears 80%, but about 1 in 10 callers hang up. The big one loses almost a quarter of its callers. The first row of `plan` is the number you need that day, so decide now where those people come from: other teams, an on-call list, or a message that offers a callback. It'll happen, since [vendors don't promise 100% either](/notes/ai-voice-agent-uptime-sla-what-vendors-commit-to)."
+     }
+    ]
+   },
+   {
+    "id": "what-erlang-c-leaves-out",
+    "h": "What Erlang C leaves out",
+    "blocks": [
+     {
+      "p": "All the grid numbers come from Erlang C, a formula from 1917. [It assumes](https://aviman.technion.ac.il/files/References/Gans-Koole-Mandelbaum-CCReview.pdf) calls come at random at a steady rate, and it ignores people who hang up or call again. So I built a [queue simulation](/notes/handover-queue-sim.py) and broke those rules one at a time."
+     },
+     {
+      "h3": "Callers who hang up"
+     },
+     {
+      "table": {
+       "caption": "Made-up calls, 5 minutes each, no AI, average patience 2 minutes. Hanging up counts as not answered.",
+       "head": [
+        "Calls an hour",
+        "Erlang C team",
+        "Answered in 20 s",
+        "Hang up",
+        "Smallest team that still hits 80%",
+        "Hang up"
+       ],
+       "rows": [
+        [
+         "10",
+         "3",
+         "96%",
+         "2.4%",
+         "2",
+         "11%"
+        ],
+        [
+         "30",
+         "5",
+         "92%",
+         "3.9%",
+         "4",
+         "9.7%"
+        ],
+        [
+         "60",
+         "8",
+         "91%",
+         "3.7%",
+         "7",
+         "7.2%"
+        ],
+        [
+         "120",
+         "14",
+         "92%",
+         "2.9%",
+         "12",
+         "7.1%"
+        ],
+        [
+         "300",
+         "30",
+         "92%",
+         "2.6%",
+         "27",
+         "6.1%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Erlang C asks for 1 to 3 people too many here, because everyone who gives up shortens the line for the rest. You can run the smaller team and still hit 80%. Look at the last column first though. You hit the target *because* more people gave up."
+     },
+     {
+      "h3": "Handovers in bunches"
+     },
+     {
+      "p": "I expected handovers to be bunchy by nature. They aren't. If callers ring at random and the AI passes on 40% of them after a chat, the result is still random: 95%, 90% and 93% answered in time at 30, 120 and 300 calls an hour, the same as a plain steady queue."
+     },
+     {
+      "p": "They bunch up when something makes them. A lookup breaks, and suddenly the AI hands over *every* call. I simulated bad spells of about 10 minutes, roughly every two hours, with the same 40% handed over on average:"
+     },
+     {
+      "table": {
+       "caption": "Made-up calls. AI finishes 60% on average, the rest run 50% longer, average patience 2 minutes. Team from the grid.",
+       "head": [
+        "Calls an hour",
+        "People",
+        "Answered in 20 s, steady",
+        "Whole day, with bad spells",
+        "During a bad spell",
+        "Hang up during one"
+       ],
+       "rows": [
+        [
+         "30",
+         "4",
+         "95%",
+         "92%",
+         "76%",
+         "15%"
+        ],
+        [
+         "120",
+         "9",
+         "90%",
+         "83%",
+         "45%",
+         "31%"
+        ],
+        [
+         "300",
+         "20",
+         "93%",
+         "83%",
+         "32%",
+         "34%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The daily number still clears 80% and everybody's happy. Meanwhile, at the two bigger volumes, about a third of the callers in those bad spells hung up. **Put an alert on the handover rate per 5 minutes,** and give the AI a second option for when the line is long, like a callback."
+     }
+    ]
+   },
+   {
+    "id": "fill-this-in-before-you-launch",
+    "h": "Fill this in before you launch",
+    "blocks": [
+     {
+      "steps": [
+       "Calls in your busiest hour, and average minutes including notes afterwards.",
+       "The share that never reaches a person. Use the low end of what you've measured, minus the ones who call back.",
+       "Length of the reasons you're keeping, divided by the overall average.",
+       "Run `plan`. Then run it again with the share 10 points lower and the calls 25% longer. If that changes the team, keep the bigger one until you have a month of real data.",
+       "Seats to people, with your own shrinkage.",
+       "One line each for after hours and for AI down: who picks up, and what the AI says if nobody does."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "how-i-checked-it",
+    "h": "How I checked it",
+    "blocks": [
+     {
+      "list": [
+       "**Published examples.** The script matches [Call Centre Helper's](https://www.callcentrehelper.com/erlang-c-formula-example-121281.htm) four steps (39.0%, 64.0%, 79.6%, 88.8% for 11 to 14 people), Koole's 28 people for 100 calls in 15 minutes, and [Rework's](https://resources.rework.com/libraries/ai-for-customer-service/ai-support-volume-forecasting) table. Rework also has the one worked example I found where the calls left after AI get longer: 30% fewer calls, 30% longer, 25 people down to 23. I get 23 too.",
+       "**Simulation against formula.** With nobody hanging up, within 0.2 points on three cases. With hang-ups, a [2005 paper](https://aviman.technion.ac.il/files/References/Erlang_A.pdf) says 3.1% give up and the average wait is 3.7 seconds for 50 people. The simulation says the same. Each table is a fresh run, so the same case can differ by 0.1 point between two of them.",
+       "**Grid against exact fractions.** I recalculated all 100 combinations with the textbook formula. No differences."
+      ]
+     },
+     {
+      "p": "Not covered: people who hang up and ring straight back, several skills or languages (each one is its own small team, with its own floor), chat, and forecasts that are wrong. The 2-minute patience and the bad spells are invented, so change them at the top of the file. In a bad spell I kept every call at the longer length, which is a bit harsh, since some of those would be easy ones."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does 60% fewer calls mean 60% fewer people?",
+    "a": "No. At the same call length, 60% fewer calls means 40% fewer people on the phones at 30 calls an hour, 50% fewer at 120 and 53% fewer at 300. If the remaining calls run 50% longer, it's 20%, 36% and 33%."
+   },
+   {
+    "q": "What's the minimum number of people if AI answers first?",
+    "a": "One per hour you promise a live person, and two if someone has to be there during breaks. One person can take about 2.5 five-minute calls an hour with 80% answered in 20 seconds. Around the clock, one seat is about 6 people employed at 40 hours a week and 30% away."
+   },
+   {
+    "q": "Can I use an online Erlang calculator for this?",
+    "a": "Yes. Put in the calls that are left and their new, longer average. If you keep the old average, the answer comes out too low."
+   }
+  ],
+  "sources": [
+   [
+    "Call Centre Helper: Erlang C formula with a worked example, modified 29 July 2026",
+    "https://www.callcentrehelper.com/erlang-c-formula-example-121281.htm"
+   ],
+   [
+    "Gans, Koole and Mandelbaum: Telephone Call Centers, 2003",
+    "https://aviman.technion.ac.il/files/References/Gans-Koole-Mandelbaum-CCReview.pdf"
+   ],
+   [
+    "Mandelbaum and Zeltyn: The Palm/Erlang-A Queue, 19 June 2005",
+    "https://aviman.technion.ac.il/files/References/Erlang_A.pdf"
+   ],
+   [
+    "Ger Koole: Call Center Optimization, first chapters, 2013",
+    "https://www.gerkoole.com/CCO/downloads/CCO_Koole_first_chapters.pdf"
+   ],
+   [
+    "Rework: AI forecasting for support volume and staffing, 11 October 2026",
+    "https://resources.rework.com/libraries/ai-for-customer-service/ai-support-volume-forecasting"
+   ],
+   [
+    "CX Today: Average handle time rose and nobody complained, 9 November 2026",
+    "https://cxtoday.com/handle-time-rose-and-nobody-complained-heres-why"
+   ],
+   [
+    "LiveKit docs: agent-assisted warm transfer",
+    "https://docs.livekit.io/telephony/features/transfers/warm"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "what-counts-as-resolved-ai-agent-same-logs",
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to",
+   "how-many-past-tickets-to-scope-ai-agent"
+  ]
+ },
+ {
+  "slug": "voice-agent-tts-text-filter-removes-words",
+  "name": "The filter that eats the code",
+  "kind": "Experiment",
+  "short": "I ran 49 phone replies through the text filters that sit in front of the TTS. Some words vanish, some symbols survive, and the transcript shows neither.",
+  "metaTitle": "Voice Agent Skips Words or Says \"Asterisk\": TTS Filters",
+  "metaDesc": "What LiveKit and Pipecat text filters delete before text to speech, which symbols they leave in, and a test set plus a small filter to fix it.",
+  "h1": "Why your voice agent skips words or reads symbols aloud",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 52,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "If your voice agent skips a word, check the text filter between the LLM and the TTS. It removes Markdown, and some of what it removes was content: a minus sign at the start of a line, the star key in a phone menu, a code in triple backticks. If the agent says \"asterisk\" or \"pipe\", the filter is off or missed that symbol. Log the text right before the TTS and you'll see which one you have.",
+  "sections": [
+   {
+    "id": "what-i-ran",
+    "h": "What I ran",
+    "blocks": [
+     {
+      "p": "I made up 49 short replies a phone agent could give, wrote down what should be spoken for each, and ran them through two filters. LiveKit's I ran for real, version 1.9.7, with the two filters it [turns on by default](https://docs.livekit.io/agents/multimodality/text/). Pipecat isn't installed here. I read [`strip_markdown` at v1.19.0](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/utils/text/transforms/strip_markdown.py) and ran a copy of its regexes, after checking the copy against 47 of the project's own test cases."
+     },
+     {
+      "p": "**No speech engine was involved.** I looked at the text a TTS would get. How yours says a leftover `**` depends on the engine."
+     },
+     {
+      "table": {
+       "caption": "49 made-up replies, each given whole. The set is full of traps on purpose, so these are not error rates. LiveKit is its default pair of filters, Pipecat is my copy of one opt-in transform.",
+       "head": [
+        "Filter",
+        "Right",
+        "Lost something",
+        "Left a symbol in"
+       ],
+       "rows": [
+        [
+         "LiveKit 1.9.7 defaults",
+         "31",
+         "9",
+         "9"
+        ],
+        [
+         "Pipecat 1.19.0 `strip_markdown`, copy",
+         "31",
+         "8",
+         "10"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Most everyday Markdown came out clean in both: bold totals, headings, dash lists, links, emails with underscores, `Press * to repeat or # to finish` in the middle of a line."
+     }
+    ]
+   },
+   {
+    "id": "failure-one-words-that-vanish",
+    "h": "Failure one: words that vanish",
+    "blocks": [
+     {
+      "p": "This is the bad one. Nobody hears an error, they hear a wrong sentence."
+     },
+     {
+      "table": {
+       "caption": "Content that didn't reach the TTS",
+       "head": [
+        "In the reply",
+        "LiveKit defaults",
+        "Pipecat copy"
+       ],
+       "rows": [
+        [
+         "`- 5 degrees outside right now.`",
+         "minus gone",
+         "minus gone"
+        ],
+        [
+         "`> 5 kg costs more.`",
+         "\"more than\" gone",
+         "\"more than\" gone"
+        ],
+        [
+         "`>5 kg costs more.`",
+         "kept",
+         "\"more than\" gone"
+        ],
+        [
+         "`* to hear this again` and `# to finish`, each on its own line",
+         "both keys gone",
+         "both keys gone"
+        ],
+        [
+         "`+ ₹50 refund` and `- ₹20 fee`, each on its own line",
+         "both signs gone",
+         "both signs gone"
+        ],
+        [
+         "`[our helpline](tel:+15555550123)`",
+         "number gone",
+         "number gone"
+        ],
+        [
+         "A code in triple backticks, on the same line",
+         "**code gone**",
+         "**code gone**"
+        ],
+        [
+         "A code in triple backticks, on lines of its own",
+         "kept",
+         "**code gone**"
+        ],
+        [
+         "`_guest_` in single backticks",
+         "underscores gone",
+         "kept"
+        ],
+        [
+         "`rated 5★`",
+         "star gone",
+         "kept"
+        ],
+        [
+         "`Wi-Fi ✓, parking ✗`",
+         "both marks gone",
+         "kept"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "And what comes out, for a few of them:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "LiveKit 1.9.7, text handed to a fake TTS",
+       "text": "'- 5 degrees outside right now.'   ->  '5 degrees outside right now.'\n'Wi-Fi ✓, parking ✗.'              ->  'Wi-Fi , parking .'\n'The hotel is rated 5★.'           ->  'The hotel is rated 5.'\n'Press 1 for sales\\n* to hear this again\\n# to finish'\n                                   ->  'Press 1 for sales\\nto hear this again\\nto finish'"
+      }
+     },
+     {
+      "p": "Each one has a boring reason."
+     },
+     {
+      "list": [
+       "**Line starts are ambiguous.** `- ` is a bullet, `> ` a quote, `# ` a heading. The filter can't know that yours was a minus sign or a key on a phone. `-5 degrees`, without the space, is safe in both.",
+       "**Triple backticks.** LiveKit's rule removes the backticks plus everything stuck to them, because a language name like `python` usually sits there. When a six-digit code sits there, it goes too. Pipecat drops fenced code on purpose, which makes sense for Python and not for a booking code.",
+       "**Single backticks.** LiveKit strips the underscores inside them too. [A fix is open](https://github.com/livekit/agents/pull/9496) since 24 December.",
+       "**Stars and ticks count as emoji.** LiveKit's emoji filter removes [whole Unicode blocks](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/voice/transcription/filters.py), and ★, ✓ and ✗ live in those. A reply that is only 👍 comes out empty."
+      ]
+     },
+     {
+      "p": "Struck-through text goes as well: `~~₹500~~ ₹300` becomes `₹300`. Both projects do that on purpose, and I agree with it."
+     }
+    ]
+   },
+   {
+    "id": "the-transcript-wont-show-you",
+    "h": "The transcript won't show you",
+    "blocks": [
+     {
+      "p": "In both frameworks the filter only touches the text for the TTS. Pipecat's [source says so](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/services/tts_service.py): \"The context keeps the text as it arrived.\" In LiveKit's [source](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/voice/generation.py), the raw LLM text goes to the chat history. (I didn't check the option that builds the transcript from TTS timestamps.) So your log can say \"Your code is\" with the code right there, while the caller got silence."
+     },
+     {
+      "p": "Look at the last stop instead. In LiveKit, put a tap at the end of the list:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "print what the TTS really gets",
+       "text": "async def tap(text):\n    async for t in text:\n        print(\"to TTS:\", repr(t))\n        yield t\n\nsession = AgentSession(..., tts_text_transforms=[\"filter_markdown\", \"filter_emoji\", tap])"
+      }
+     },
+     {
+      "p": "In Pipecat, the TTS service fires an `on_tts_request` event with the final text. I read that one, I didn't run it."
+     },
+     {
+      "p": "Missing in the tap means the filter ate it. There but not spoken means it's the TTS, and this note can't help you."
+     }
+    ]
+   },
+   {
+    "id": "failure-two-symbols-that-survive",
+    "h": "Failure two: symbols that survive",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Formatting still in the text the TTS gets",
+       "head": [
+        "In the reply",
+        "LiveKit defaults",
+        "Pipecat copy"
+       ],
+       "rows": [
+        [
+         "`**500**rs`",
+         "asterisks left",
+         "clean"
+        ],
+        [
+         "`**आप**का बिल`",
+         "asterisks left",
+         "clean"
+        ],
+        [
+         "`**₹500` with no closing mark, a reply that got cut off",
+         "left",
+         "left"
+        ],
+        [
+         "`• Dosa`",
+         "bullet left",
+         "bullet left"
+        ],
+        [
+         "A Markdown table",
+         "all pipes and dashes left",
+         "all pipes and dashes left"
+        ],
+        [
+         "`[1]` citation marks",
+         "left",
+         "left"
+        ],
+        [
+         "`<b>`, `<br>`, `&amp;`",
+         "left",
+         "left"
+        ],
+        [
+         "Emoji and keycaps such as 1️⃣",
+         "clean",
+         "left"
+        ]
+       ]
+      }
+     },
+     {
+      "list": [
+       "**Hindi suffixes.** LiveKit leaves bold alone if a letter or digit touches the marks from outside, with exceptions for Chinese, Japanese, Korean and Thai. With a space, as in `**बिल** ₹500`, Hindi is fine. [A pull request from 25 December](https://github.com/livekit/agents/pull/9509) adds the Indic scripts. It was open when I wrote this.",
+       "**Pipecat's transform has no emoji rule.** It's a Markdown filter and doesn't claim more. It's also opt-in: with no `text_transforms` set, nothing gets stripped.",
+       "**Tags may be left in for a reason.** `<break time=\"1s\"/>` also passes through LiveKit untouched, and some engines want it. That's why I don't score it."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "does-it-break-when-the-text-is-streamed",
+    "h": "Does it break when the text is streamed?",
+    "blocks": [
+     {
+      "p": "LLM text arrives in pieces, and `**` can be cut in half. So I also fed every reply in chunks of 1, 2, 3, 5 and 7 characters, word by word, and in 20 random splits."
+     },
+     {
+      "p": "**LiveKit gave the same text every time**, on all 49 replies. It holds text back until a mark can't pair up any more, and its [own tests](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/tests/test_transcription_filter.py) check several chunk sizes. That has a price. `Dial *121# for your balance.` looks like italics that never close, so everything after the star waited until the end of the line."
+     },
+     {
+      "p": "A filter without memory can't do that. Called once per chunk, my Pipecat copy changed its answer on 33 of the 49 replies in at least one split. Even word by word, 9 came out with different words or symbols. By default Pipecat hands it whole sentences, so you mostly don't hit this. From the [source](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/utils/string.py), bold that runs over two sentences still gets cut in half. In token mode every mark is at risk, and [its docs say so](https://docs.pipecat.ai/pipecat/learn/text-to-speech): a pattern that spans tokens \"never matches\"."
+     },
+     {
+      "p": "So if you write your own `re.sub`, don't put it straight on the token stream."
+     }
+    ]
+   },
+   {
+    "id": "the-old-pipecat-filter-turns-100000-into-1",
+    "h": "The old Pipecat filter turns 100000 into 1",
+    "blocks": [
+     {
+      "p": "If your code still uses `MarkdownTextFilter`, check this first. It's [deprecated since 1.14.0](https://docs.pipecat.ai/api-reference/server/utilities/text/markdown-text-filter), and by default it deletes any character repeated five times or more. I ran only that one regex:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "the repeated-character rule from Pipecat 1.19.0",
+       "text": "'Your loan is 100000 rupees.'  ->  'Your loan is 1 rupees.'\n'Call 98000 00000.'            ->  'Call 98000 .'\n'Extension 22222.'             ->  'Extension .'"
+      }
+     },
+     {
+      "p": "[Someone reported it](https://github.com/pipecat-ai/pipecat/pull/5900) in September with a fix that wasn't merged. The rule is still in 1.19.0. Set `filter_repeated_sequences=False` or move to `strip_markdown`."
+     },
+     {
+      "p": "Vapi users have a different one to check. Its [formatting plan](https://docs.vapi.ai/assistants/voice-formatting-plan) removes anything inside `<...>` by default, with a few exceptions. From that description, \"kids < 5 and adults > 60\" looks risky. I haven't tested it."
+     }
+    ]
+   },
+   {
+    "id": "the-fix",
+    "h": "The fix",
+    "blocks": [
+     {
+      "p": "Start with the prompt: no Markdown, write \"minus\", \"more than\" and \"press star\" as words. I didn't measure how well models obey, so keep a filter behind it."
+     },
+     {
+      "p": "[voice_tts_safe_filter.py](/notes/voice_tts_safe_filter.py) is mine, one file, standard library. It turns the risky signs into words before it strips anything:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the line-start rules",
+       "text": "if keypad:                                                   # the reply said press, dial or keypad\n    s = re.sub(r\"^\\s*([*#])\\s+(?=(?:to|for)\\b)\", lambda m: {\"*\": \"star \", \"#\": \"hash \"}[m[1]], s)\ns = re.sub(r\"^\\s*-\\s+(?=\\d+(?:\\.\\d+)?\\s*(?:°|degrees?\\b))\", \"minus \", s)\ns = re.sub(rf\"^\\s*\\+\\s+(?=[{MONEY}\\d])\", \"plus \", s)\ns = re.sub(rf\"^\\s*>\\s*(?=[{MONEY}\\d])\", \"more than \", s)"
+      }
+     },
+     {
+      "p": "It works one character at a time, so chunk size can't change the result, and it never holds more than 160 characters. In LiveKit it replaces the defaults. I ran it through LiveKit's own TTS step with a fake TTS behind it, not in a live call:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "LiveKit",
+       "text": "from voice_tts_safe_filter import stream\nsession = AgentSession(..., tts_text_transforms=[stream])"
+      }
+     },
+     {
+      "p": "For Pipecat in sentence mode, wrap `speakable(text)` in an async function that takes `(text, text_type)`. I haven't run that inside Pipecat. Each sentence is on its own there, so after \"Press 1 for sales.\" with a full stop, a `* to hear this again` line loses its star."
+     },
+     {
+      "table": {
+       "caption": "The same replies, plus 24 new ones written after the filter was finished",
+       "head": [
+        "Filter",
+        "First 49, right",
+        "24 new, right"
+       ],
+       "rows": [
+        [
+         "LiveKit 1.9.7 defaults",
+         "31",
+         "15"
+        ],
+        [
+         "Pipecat 1.19.0 `strip_markdown`, copy",
+         "31",
+         "17"
+        ],
+        [
+         "My filter",
+         "48",
+         "21"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The 48 means little, since I wrote the filter against that set. The 21 is a bit more honest, but I still knew my own rules when I wrote those replies. I corrected one expected answer after the run and left the filter alone."
+     },
+     {
+      "p": "What it still gets wrong:"
+     },
+     {
+      "list": [
+       "**`- ₹20 fee`** loses its minus. `- ₹499 plan` is a list item and looks the same. No regex can tell them apart.",
+       "**A list of temperatures** goes negative. `- 5 degrees on Monday` as a list item becomes \"minus 5 degrees on Monday\". If your agent reads forecasts, take that rule out.",
+       "**✅ and ❌** used as yes and no are dropped. ✓ and ✗ are read as \"yes\" and \"no\" inside a line, but at the start of one they count as bullets, so `✗ Parking` becomes \"Parking\".",
+       "**Links over 160 characters** stay in whole, address included, because the filter stops waiting. LiveKit's default handles those. Long italics and long code keep their marks too.",
+       "**`2**3`** becomes `23`, and a lone `**` disappears. Both other filters keep them.",
+       "**`→`** stays in.",
+       "**`# to go back, or press 9`** loses the hash, because \"press\" comes too late.",
+       "**The words are English.** For a Hindi bot, change them."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "test-your-own-filter",
+    "h": "Test your own filter",
+    "blocks": [
+     {
+      "p": "Three files in one folder: [voice_tts_filter_check.py](/notes/voice_tts_filter_check.py), [voice-tts-replies.json](/notes/voice-tts-replies.json) and, for the second set, [voice-tts-replies-2.json](/notes/voice-tts-replies-2.json)."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "any function, as module:name",
+       "text": "python voice_tts_filter_check.py livekit\npython voice_tts_filter_check.py mymodule:clean\npython voice_tts_filter_check.py voice_tts_safe_filter:stream --set voice-tts-replies-2.json"
+      }
+     },
+     {
+      "p": "It prints what was lost, what was left and whether chunking changes the result, and exits with 1 if anything fails. The expected texts are my opinion. Edit them, and add the replies your agent really gives."
+     },
+     {
+      "p": "If the words are all there and the pause is in the wrong place, that's a different bug: [the sentence splitter](/notes/voice-agent-sentence-splitter-test)."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Why does my voice agent say \"asterisk\"?",
+    "a": "Markdown reached the TTS. Either no filter is on, or the bold mark didn't match: never closed, stuck to a letter, or split across tokens in a filter that sees one token at a time."
+   },
+   {
+    "q": "Can I turn LiveKit's filters off?",
+    "a": "Yes, `tts_text_transforms=None`. Then nothing is deleted, and every asterisk your LLM writes goes to the TTS."
+   }
+  ],
+  "sources": [
+   [
+    "LiveKit docs: text transforms",
+    "https://docs.livekit.io/agents/multimodality/text/"
+   ],
+   [
+    "LiveKit Agents 1.9.7: filters.py",
+    "https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/voice/transcription/filters.py"
+   ],
+   [
+    "LiveKit pull request 9509: emphasis before Indic suffixes",
+    "https://github.com/livekit/agents/pull/9509"
+   ],
+   [
+    "LiveKit pull request 9496: content of inline code",
+    "https://github.com/livekit/agents/pull/9496"
+   ],
+   [
+    "Pipecat 1.19.0: strip_markdown.py",
+    "https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/utils/text/transforms/strip_markdown.py"
+   ],
+   [
+    "Pipecat 1.19.0: markdown_text_filter.py",
+    "https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/utils/text/markdown_text_filter.py"
+   ],
+   [
+    "Pipecat docs: text to speech",
+    "https://docs.pipecat.ai/pipecat/learn/text-to-speech"
+   ],
+   [
+    "Pipecat pull request 5900: repeated letters and digits",
+    "https://github.com/pipecat-ai/pipecat/pull/5900"
+   ],
+   [
+    "Vapi docs: voice formatting plan",
+    "https://docs.vapi.ai/assistants/voice-formatting-plan"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "llm-application-development"
+  ],
+  "related": [
+   "voice-agent-sentence-splitter-test",
+   "parse-spoken-phone-number-double-triple-hindi",
+   "hindi-text-breaks-python-search-libraries"
+  ]
+ },
+ {
+  "slug": "ai-agent-acceptance-criteria-pass-mark-contract",
+  "name": "The pass mark in an AI agent contract",
+  "kind": "Method",
+  "short": "A pass mark of 95 out of 100 lets an 8% failure agent through 18% of the time and fails a true 95% agent 38% of the time. Better numbers, a calculator and clause wording.",
+  "metaTitle": "AI Agent Acceptance Criteria: Pass Mark and Test Size",
+  "metaDesc": "What pass mark to put in an AI agent contract, how often a bad agent passes anyway, and how often a good one fails. Exact tables, calculator and clause.",
+  "h1": "What pass mark should go in an AI agent contract?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 53,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "Write down two failure rates, one you'd accept and one you'd refuse, and put the pass mark between them. For 5% and 10%, test 298 different cases and allow 21 failures, which is 93%. Then a bad agent passes 4.9% of the time and a good one fails 4.6% of the time. \"95 out of 100\" passes an agent that really fails 8% of the time 18% of the time.",
+  "sections": [
+   {
+    "id": "what-common-clauses-let-through",
+    "h": "What common clauses let through",
+    "blocks": [
+     {
+      "p": "Pick the clause closest to yours and read across. The top row is how often the agent really fails, which nobody in the room knows."
+     },
+     {
+      "table": {
+       "caption": "Chance that the agent passes. Exact binomial, different random cases, each run once.",
+       "head": [
+        "Clause",
+        "Really fails 2%",
+        "5%",
+        "8%",
+        "10%",
+        "15%"
+       ],
+       "rows": [
+        [
+         "20 cases, 1 failure allowed",
+         "94.0%",
+         "73.6%",
+         "51.7%",
+         "39.2%",
+         "17.6%"
+        ],
+        [
+         "50 cases, 2 allowed",
+         "92.2%",
+         "54.1%",
+         "22.6%",
+         "11.2%",
+         "1.4%"
+        ],
+        [
+         "100 cases, 2 allowed",
+         "67.7%",
+         "11.8%",
+         "1.1%",
+         "0.2%",
+         "under 0.1%"
+        ],
+        [
+         "**100 cases, 5 allowed**",
+         "98.5%",
+         "**61.6%**",
+         "**18.0%**",
+         "5.8%",
+         "0.2%"
+        ],
+        [
+         "200 cases, 10 allowed",
+         "99.7%",
+         "58.3%",
+         "6.9%",
+         "0.8%",
+         "under 0.1%"
+        ],
+        [
+         "400 cases, 20 allowed",
+         "over 99.9%",
+         "55.9%",
+         "1.3%",
+         "under 0.1%",
+         "under 0.1%"
+        ],
+        [
+         "100 cases, 10 allowed",
+         "over 99.9%",
+         "98.9%",
+         "82.4%",
+         "58.3%",
+         "9.9%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Look at the 5% column. If you want a 95% agent and write \"95%\" as the pass mark, an agent that is exactly that good fails about 4 times in 10. Going from 100 to 400 cases doesn't fix it. More cases make the test better at telling 5% from 8%. They can't help an agent sitting right on the line."
+     },
+     {
+      "p": "So the number you want and the number you write shouldn't be the same number."
+     }
+    ]
+   },
+   {
+    "id": "pick-two-rates-get-the-test",
+    "h": "Pick two rates, get the test",
+    "blocks": [
+     {
+      "p": "Factories have done this for decades. NIST's handbook calls the two mistakes [producer's risk and consumer's risk](https://itl.nist.gov/div898/handbook/pmc/section2/pmc22.htm), and says typical values run from 1% to 20%. I'll call them builder's risk (a good agent fails) and buyer's risk (a bad one passes)."
+     },
+     {
+      "table": {
+       "caption": "Smallest test that keeps both risks under the limit",
+       "head": [
+        "You'd accept",
+        "You'd refuse",
+        "Both risks at most 5%",
+        "Both risks at most 10%"
+       ],
+       "rows": [
+        [
+         "1% failures",
+         "5%",
+         "181 cases, 4 allowed",
+         "105 cases, 2 allowed"
+        ],
+        [
+         "2%",
+         "5%",
+         "386 cases, 12 allowed",
+         "258 cases, 8 allowed"
+        ],
+        [
+         "2%",
+         "10%",
+         "89 cases, 4 allowed",
+         "52 cases, 2 allowed"
+        ],
+        [
+         "5%",
+         "10%",
+         "298 cases, 21 allowed",
+         "187 cases, 13 allowed"
+        ],
+        [
+         "5%",
+         "15%",
+         "93 cases, 8 allowed",
+         "60 cases, 5 allowed"
+        ],
+        [
+         "10%",
+         "20%",
+         "135 cases, 19 allowed",
+         "86 cases, 12 allowed"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The gap is what costs you. An agent between your two rates can go either way, so both sides should know that before the test starts."
+     },
+     {
+      "p": "Get the two rates from what a failure costs you and how often your current process fails. I can't pick them for you, and I'd be suspicious of anyone who does it without asking."
+     },
+     {
+      "p": "[agent-pass-mark.py](/notes/agent-pass-mark.py) does this for any pair. One file, plain Python."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "run it",
+       "text": "python3 agent-pass-mark.py plan --fine 5% --bad 10%\npython3 agent-pass-mark.py risk --cases 100 --allowed 5"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output of the first one",
+       "text": "Test 298 different cases. Pass = at most 21 failures (277 of 298 right, 93.0%).\n  Fine agent (5% failures) fails anyway:  4.6%\n  Bad agent (10% failures) passes anyway:  4.9%"
+      }
+     },
+     {
+      "p": "I checked it against exact fractions, against [NIST's printed table](https://itl.nist.gov/div898/handbook/pmc/section2/pmc232.htm) for 52 cases with 3 allowed (within 0.001), and against 20,000 simulated tests for each of 16 combinations. The biggest gap in the simulation was 0.6 points."
+     }
+    ]
+   },
+   {
+    "id": "how-the-same-clause-gets-weaker",
+    "h": "How the same clause gets weaker",
+    "blocks": [
+     {
+      "p": "All of those numbers assume different cases, picked at random, run once, never seen by the builder. Break one of those and the clause still reads the same."
+     },
+     {
+      "bars": {
+       "caption": "Chance that an agent failing 10% of the time passes \"100 results, at most 5 failures\". Made-up agents.",
+       "rows": [
+        {
+         "label": "Done properly",
+         "value": 5.8,
+         "note": "5.8%"
+        },
+        {
+         "label": "20 cases run 5 times each",
+         "value": 15.5,
+         "note": "15.5%"
+        },
+        {
+         "label": "5 tries, new cases each time",
+         "value": 25.7,
+         "note": "25.7%"
+        },
+        {
+         "label": "Builder has seen half the cases",
+         "value": 61.6,
+         "note": "61.6%"
+        },
+        {
+         "label": "Failed cases get one rerun",
+         "value": 83.4,
+         "note": "83.4%"
+        }
+       ]
+      }
+     },
+     {
+      "p": "[agent-pass-mark-mistakes.py](/notes/agent-pass-mark-mistakes.py) prints all of these and more. Bars two and five use a setting where repeats of one case are 0.3 alike, on a scale from 0 (fresh draw) to 1 (copies). A [voice agent benchmark](https://arxiv.org/html/2605.13841) measured 0.27 to 0.31 for task completion. Yours may differ."
+     },
+     {
+      "h3": "Running the same cases several times"
+     },
+     {
+      "p": "20 cases run 5 times gives 100 results and only 20 customers."
+     },
+     {
+      "table": {
+       "caption": "\"100 results, at most 5 failures\", by how the 100 are made up. Exact, and confirmed by simulation.",
+       "head": [
+        "How",
+        "Bad agent (10%) passes, 0.3 alike",
+        "0.7 alike",
+        "Good agent (2%) fails, 0.3 alike",
+        "0.7 alike"
+       ],
+       "rows": [
+        [
+         "100 cases, once",
+         "5.8%",
+         "5.8%",
+         "1.5%",
+         "1.5%"
+        ],
+        [
+         "20 cases, 5 times",
+         "15.5%",
+         "24.2%",
+         "7.0%",
+         "9.5%"
+        ],
+        [
+         "10 cases, 10 times",
+         "23.9%",
+         "34.1%",
+         "11.2%",
+         "16.6%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Both sides lose, so this one should be easy to agree on. Count cases, not runs."
+     },
+     {
+      "p": "You may also see \"[36 of 40 scenarios pass on all three runs](https://www.retellai.com/learn/ai-voice-agent-rfp-template)\", which Retell gives as an example of wording and not as a standard. That's a fair rule and it asks for something stricter: being right three times in a row. An agent that fails 5% of single runs passes it 31% of the time if repeats are unrelated and 56% at 0.3 alike. Use it if consistency is what you're buying, and set the number for that."
+     },
+     {
+      "h3": "Trying again until it passes"
+     },
+     {
+      "p": "With new cases every time, a 10% agent that nobody improved gets through within five tries 25.7% of the time. For an 8% agent it's 62.9%."
+     },
+     {
+      "p": "Rerunning only the failed cases is far worse. It sounds reasonable (\"those three were flaky\") and one round of it takes the bad agent from 5.8% to 83.4%. Even at 0.7 alike it's 25.4%. The passes never get a second chance to fail."
+     },
+     {
+      "p": "A second attempt is still fair, as long as you plan for it. `--attempts 2` gives 218 cases, 13 allowed, new cases for the second try. Over both tries, a 5% agent ends up failing 4.2% of the time and a 10% agent gets through 4.8% of the time."
+     },
+     {
+      "h3": "The builder has seen the cases"
+     },
+     {
+      "p": "Say the builder fixed exactly the cases they saw and nothing else. That's the worst case on purpose. Seen a quarter of them: a 10% agent passes 22.7% of the time. Half: 61.6%. Three quarters: 96.7%."
+     },
+     {
+      "p": "No cheating needed. Fixing the examples you were given is what builders do. The US government's [April 2025 memo on buying AI](https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf) says data for independent evaluations \"should not be accessible to the vendor\". Give the builder a separate practice set of the same kind."
+     },
+     {
+      "h3": "One average hiding a broken group"
+     },
+     {
+      "p": "Suppose every caller who wants to change a booking gets a wrong answer, and everything else fails 1% of the time. If 4 of the 100 cases are booking changes, the agent passes 75% of the time. If it's 3, it's 93%."
+     },
+     {
+      "p": "So give each important group its own cases and its own limit. Don't make that limit zero:"
+     },
+     {
+      "table": {
+       "caption": "Ten groups, 20 cases each, a separate limit per group",
+       "head": [
+        "Allowed per group",
+        "Agent failing 2% everywhere clears all ten",
+        "Agent failing 5% clears all ten",
+        "One group failing 30% slips through",
+        "One group failing 50%"
+       ],
+       "rows": [
+        [
+         "0",
+         "1.8%",
+         "under 0.1%",
+         "0.1%",
+         "under 0.1%"
+        ],
+        [
+         "1",
+         "53.9%",
+         "4.7%",
+         "0.8%",
+         "under 0.1%"
+        ],
+        [
+         "2",
+         "93.2%",
+         "45.6%",
+         "3.5%",
+         "under 0.1%"
+        ],
+        [
+         "3",
+         "99.4%",
+         "85.2%",
+         "10.7%",
+         "0.1%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Every extra gate is one more way for a good agent to fail. Pick the few groups that matter."
+     },
+     {
+      "h3": "Things that must never happen"
+     },
+     {
+      "p": "\"Zero failures in 100 cases\" sounds strict. An agent that does the terrible thing 1% of the time passes it 36.6% of the time. You need 299 clean cases to get that under 5%, and then an agent that does it once in 1,000 fails the test 26% of the time."
+     },
+     {
+      "p": "So don't leave it to a pass mark. Have code block the action, test the block, and keep a separate list of cases that try to trigger it. Repeats are fine on that list, because you're hunting for one failure and not measuring a rate. One hit means no sign-off."
+     }
+    ]
+   },
+   {
+    "id": "clause-wording-to-take-to-your-lawyer",
+    "h": "Clause wording to take to your lawyer",
+    "blocks": [
+     {
+      "p": "This is an engineer's draft. **It isn't legal advice**, and it doesn't cover liability, payment law or what your lawyer will spot in ten seconds. The numbers fit \"accept 5%, refuse 10%, two attempts\". Change the brackets with the calculator."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "acceptance-clause-draft.txt",
+       "text": "1. Failure. A case fails if anything on the failure list in Schedule A happens.\n   [Name] marks every case. A second person marks [all failures and 50 randomly\n   chosen passes]. Disagreements go to [name] before the total is known.\n\n2. Cases. The Buyer picks [218] different cases at random from [real\n   conversations between dates]. Each case is run once and counts once.\n\n3. Pass mark. The agent passes if at most [13] of the [218] cases fail.\n\n4. Unseen. The Builder gets a separate practice set. The Builder doesn't see the\n   test cases, or anything drawn from them, before the attempt is finished.\n\n5. Attempts. At most [2]. Each attempt uses a full new set of cases picked the\n   same way. Failed cases aren't rerun on their own. If the test equipment\n   breaks, the case is replaced only if both sides agree before it is marked.\n\n6. Groups. Each group in Schedule B also gets [20] cases of its own, with at\n   most [3] failures. These don't count towards clause 3.\n\n7. Never events. Actions in Schedule C are blocked by software and tested\n   separately. If one happens during an attempt, that attempt is failed.\n\n8. Version. The test runs on the exact setup that goes live: model, prompts,\n   tools and documents. Both sides record it. After a change to any of them,\n   [the test is repeated / a smaller test in Schedule D is run].\n\n9. After the last failed attempt, the Buyer may [end the contract / pay a\n   reduced price of X / agree a new test in writing]."
+      }
+     },
+     {
+      "p": "I ran the numbers on clauses 3, 5 and 6 together. With five groups, and the agent failing equally often in each, a 5% agent fails both attempts 7.1% of the time, up from 4.2%. A 10% agent gets through 2.4% of the time. If the builder thinks 7% is too much, that's a fair thing to argue about, and now you can argue with a number."
+     },
+     {
+      "p": "Clause 1 needs a real definition behind it. For support agents, [what counts as resolved](/notes/what-counts-as-resolved-ai-agent-same-logs) moves the score a lot before anyone picks a pass mark."
+     }
+    ]
+   },
+   {
+    "id": "what-this-leaves-out",
+    "h": "What this leaves out",
+    "blocks": [
+     {
+      "list": [
+       "**Wrong marking.** If the person or model marking misses 1 failure in 5, a 10% agent passes the 298-case test 32% of the time, not 4.9%.",
+       "**Your cases against your traffic.** The rate you test is the rate on the cases you picked. Random picks from real conversations tell you about real conversations. Hard cases [chosen by hand](/notes/ai-agent-test-cases) belong on their own list.",
+       "**Life after sign-off.** This is one decision on one day. For finding bugs or comparing two versions, use [how many eval runs you need](/notes/how-many-eval-runs).",
+       "**My agents are made up.** The maths is exact, but how alike your repeats are is something only your agent can tell you."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "who-already-covers-part-of-this",
+    "h": "Who already covers part of this",
+    "blocks": [
+     {
+      "p": "I read what comes up for this question. [SFAI Labs](https://sfailabs.com/guides/the-eval-bound-sow-what-to-look-for-in-your-contract) has good contract framing: a frozen set, a mark per capability, testing before payment. [Tian Pan](https://tianpan.co/blog/2026/07/02/acceptance-sampling-for-agent-output-manufacturing-qa) explains factory sampling for agent output. [Wavect](https://wavect.io/blog/ai-mvp-scope-template/) has a scope template, margins by test size, and a real test where one small model scored between 17 and 24 out of 50 on the same cases. I didn't find one that gives both risks for a clause, so that's what I added."
+     },
+     {
+      "p": "Not everyone has a number yet. Philadelphia's [chatbot Q&A for vendors](https://www.phila.gov/media/20261211123537/ai-chatbot-rfi-vendor-q-and-a-121126.pdf) from December 2026 says the City \"will build a test question set and set the accuracy threshold before go-live\". Buyer builds the set, and the mark is fixed before launch. I'd copy both."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What is a good pass mark for an AI agent?",
+    "a": "There's no universal one. If you'd accept 5% failures and refuse 10%, it's 93% on 298 different cases. If you'd accept 2% and refuse 10%, it's 95.5% on 89 cases. The mark means nothing without the test size next to it."
+   },
+   {
+    "q": "How many test cases do I need for acceptance testing?",
+    "a": "It depends on the gap between the failure rate you'd accept and the one you'd refuse. With both risks at 5%, telling 5% from 15% takes 93 cases, 5% from 10% takes 298, and 2% from 5% takes 386."
+   },
+   {
+    "q": "Can the vendor run the acceptance test?",
+    "a": "They can host the agent. You should pick the cases, send them in yourself, keep them private until the attempt is over, and have someone on your side mark the results or check the marking."
+   },
+   {
+    "q": "Should the contract say 100% accuracy?",
+    "a": "Only for actions that code can block. For anything the model decides, an agent that fails once in 100 cases still passes a clean run of 100 with a 36.6% chance, and a very good one can fail on bad luck."
+   }
+  ],
+  "sources": [
+   [
+    "NIST/SEMATECH handbook: lot acceptance sampling terms, producer's and consumer's risk",
+    "https://itl.nist.gov/div898/handbook/pmc/section2/pmc22.htm"
+   ],
+   [
+    "NIST/SEMATECH handbook: choosing a sampling plan with a given OC curve",
+    "https://itl.nist.gov/div898/handbook/pmc/section2/pmc232.htm"
+   ],
+   [
+    "OMB memo M-25-22, Driving Efficient Acquisition of Artificial Intelligence in Government, 3 April 2025",
+    "https://www.whitehouse.gov/wp-content/uploads/2025/02/M-25-22-Driving-Efficient-Acquisition-of-Artificial-Intelligence-in-Government.pdf"
+   ],
+   [
+    "EVA-Bench, evaluating voice agents end to end, v3, 2026",
+    "https://arxiv.org/html/2605.13841"
+   ],
+   [
+    "City of Philadelphia: AI chatbot RFI, vendor questions and answers, December 2026",
+    "https://www.phila.gov/media/20261211123537/ai-chatbot-rfi-vendor-q-and-a-121126.pdf"
+   ],
+   [
+    "Retell AI: voice agent RFP template and pilot scorecard",
+    "https://www.retellai.com/learn/ai-voice-agent-rfp-template"
+   ],
+   [
+    "SFAI Labs: the eval-bound SOW, 17 July 2026",
+    "https://sfailabs.com/guides/the-eval-bound-sow-what-to-look-for-in-your-contract"
+   ],
+   [
+    "Tian Pan: acceptance sampling for agent output, 2 July 2026",
+    "https://tianpan.co/blog/2026/07/02/acceptance-sampling-for-agent-output-manufacturing-qa"
+   ],
+   [
+    "Wavect: AI MVP scope template, reviewed 30 November 2026",
+    "https://wavect.io/blog/ai-mvp-scope-template/"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "architecture-review",
+   "voice-ai-agents"
+  ],
+  "related": [
+   "how-many-eval-runs",
+   "what-counts-as-resolved-ai-agent-same-logs",
+   "ai-agent-test-cases"
+  ]
+ },
+ {
+  "slug": "ai-agent-tool-call-long-id-last-digits-wrong",
+  "name": "Where long IDs lose their last digits",
+  "kind": "Debugging",
+  "short": "I sent a 19-digit ID through eleven Python and Node agent SDKs and a pile of JSON parsers. Every Python SDK kept it. JavaScript and protobuf didn't, and nothing raised an error.",
+  "metaTitle": "AI Agent Changes the Last Digits of a Long ID: Why and Fix",
+  "metaDesc": "A 19-digit ID sent through Python and Node agent SDKs, MCP, protobuf and JSON repair. Which step rounds it, how to tell, and a scanner for your tools.",
+  "h1": "Why your AI agent changes the last digits of a long ID",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 54,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "If the last digits of a long ID turn into zeros, a parser probably did it. JavaScript and protobuf's `Struct` store JSON numbers as doubles, which are only exact up to 9,007,199,254,740,991 (2^53 - 1). Above that, `1915883588174806058` quietly becomes `1915883588174806000`. Every Python SDK I tested kept it exact. The fix is to make IDs strings, in the tool's schema and in its results.",
+  "sections": [
+   {
+    "id": "read-the-wrong-id-first",
+    "h": "Read the wrong ID first",
+    "blocks": [
+     {
+      "p": "The wrong value often tells you who broke it. For the real ID `1915883588174806058`:"
+     },
+     {
+      "table": {
+       "caption": "What the damaged ID looks like, and where I'd look",
+       "head": [
+        "You see",
+        "Look at"
+       ],
+       "rows": [
+        [
+         "`1915883588174806000`",
+         "JavaScript: `JSON.parse`, or anything built on it. jq 1.7.1 does the same once you calculate with the number"
+        ],
+        [
+         "`1915883588174806016`",
+         "A double turned back into an integer in Python"
+        ],
+        [
+         "`1.915883588174806e+18`",
+         "Still a double. protobuf `Struct`, or a Python `float`"
+        ],
+        [
+         "`1915883588174800000`",
+         "Excel, which [keeps 15 digits](https://support.microsoft.com/topic/1bf7b935-36e1-4985-842f-5dfa51f85fe7) (documented, I didn't run it)"
+        ],
+        [
+         "`71234` where it was `00071234`",
+         "A tool argument declared as an integer"
+        ],
+        [
+         "A digit swapped or missing in the middle",
+         "Probably the model. That's an inference, none of my parsers did this"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "`...000` and `...016` are the same double. JavaScript prints the shortest number that leads back to it, Python's `int()` prints all of it."
+     },
+     {
+      "p": "I also put 100,000 random IDs of each length through Node. At 19 digits (up to 2^63) 99.8% changed, by as much as 1,023, and every changed one ended in `00`. At 16 digits, just above 2^53, only half changed, and by 1. So a test with one ID can pass by luck. And 1,000 IDs in a row, starting at this one, came out as 5 different values. If yours are handed out in order, the rounded one can be somebody else's record."
+     }
+    ]
+   },
+   {
+    "id": "every-hop-tested",
+    "h": "Every hop, tested",
+    "blocks": [
+     {
+      "p": "A fake model on my laptop writes the tool call byte for byte, the tool notes what it got and returns a long integer, and I read the digits in the SDK's next request. LiveKit and MCP have no model request in this test, so there I called the tool through the library and read its result. In the two Node rows the tool hands back the number it got. No real model ran. The long ID is the one from the Claude Code bug report further down, the rest is made up."
+     },
+     {
+      "table": {
+       "caption": "Agent SDKs, default settings. Long number means 1915883588174806058 without quotes",
+       "head": [
+        "SDK",
+        "Long number to an integer tool",
+        "Integer result back to the model",
+        "\"00071234\" to an integer tool",
+        "Long number to a string tool"
+       ],
+       "rows": [
+        [
+         "Anthropic Python 2.25.0",
+         "exact",
+         "exact",
+         "**71234**",
+         "error"
+        ],
+        [
+         "Google Gen AI Python 3.12.0",
+         "exact, but see below",
+         "exact",
+         "error",
+         "error"
+        ],
+        [
+         "Instructor 1.18.0",
+         "exact",
+         "not tested",
+         "error",
+         "error"
+        ],
+        [
+         "LangChain 1.7.1",
+         "exact",
+         "exact",
+         "**71234**",
+         "error"
+        ],
+        [
+         "LiteLLM 1.115.0, own loop",
+         "exact",
+         "exact",
+         "exact",
+         "exact"
+        ],
+        [
+         "LiveKit Agents Node 1.12.1, `z.number()`",
+         "**rounded**",
+         "**rounded**",
+         "error",
+         "error"
+        ],
+        [
+         "LiveKit Agents Python 1.9.7",
+         "exact",
+         "exact",
+         "**71234**",
+         "error"
+        ],
+        [
+         "MCP Python 2.4.1, both ends",
+         "exact",
+         "exact",
+         "**71234**",
+         "error"
+        ],
+        [
+         "OpenAI Agents Python 0.30.0",
+         "exact",
+         "exact",
+         "**71234**",
+         "error"
+        ],
+        [
+         "OpenAI Node 6.49.0, `runTools` with `parse: JSON.parse`",
+         "**rounded**",
+         "**rounded**",
+         "exact",
+         "rounded"
+        ],
+        [
+         "Pydantic AI 2.84.0",
+         "exact",
+         "exact",
+         "**71234**",
+         "error"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "\"Error\" is the good outcome: the tool doesn't run. Apart from Instructor with its retries off, which raises, the model gets told and can try again. LiteLLM and OpenAI Node don't check arguments against the schema in this setup. OpenAI Node's rounding comes from the `JSON.parse` you give it. Leave `parse` out and your tool gets the raw text, every digit intact. I also streamed the Anthropic, LangChain and OpenAI Agents calls with the ID cut in half, and it survived."
+     },
+     {
+      "p": "`9007199254740993`, which is 2^53 + 1, gave the same picture everywhere. It's just off by 1."
+     },
+     {
+      "table": {
+       "caption": "Parsers and converters on their own, given an unquoted number",
+       "head": [
+        "Step",
+        "1915883588174806058",
+        "00071234"
+       ],
+       "rows": [
+        [
+         "`@bufbuild/protobuf` 1.10.1, `Struct`",
+         "**rounded**",
+         "error"
+        ],
+        [
+         "`destr` 2.0.5",
+         "**rounded**",
+         "returns the text unparsed"
+        ],
+        [
+         "`jiter` 0.18.0 and 0.21.0",
+         "exact",
+         "error"
+        ],
+        [
+         "`jq .` 1.7.1",
+         "exact",
+         "**71234**"
+        ],
+        [
+         "`jq '.id + 0'` 1.7.1",
+         "**rounded**",
+         "**71234**"
+        ],
+        [
+         "`json.loads`, Python",
+         "exact",
+         "error"
+        ],
+        [
+         "`JSON.parse`, Node 24.15",
+         "**rounded**",
+         "error"
+        ],
+        [
+         "`json_repair` 0.63.5, Python",
+         "exact",
+         "**71234**"
+        ],
+        [
+         "`jsonrepair` 3.15.0, then `JSON.parse`",
+         "**rounded**",
+         "exact, as a string"
+        ],
+        [
+         "LangGraph checkpoint 4.4.2",
+         "exact",
+         "not tested"
+        ],
+        [
+         "numpy 2.5.5, one missing value in the array",
+         "**rounded**",
+         "not tested"
+        ],
+        [
+         "`partial-json` 0.1.7, Node",
+         "**rounded**",
+         "**the field is gone**"
+        ],
+        [
+         "`partial_json_parser` 0.2.1, Python",
+         "exact",
+         "error"
+        ],
+        [
+         "protobuf 7.37.1 `Struct`, Python",
+         "**rounded**",
+         "error"
+        ],
+        [
+         "PyYAML 6.0.5",
+         "exact",
+         "**29340**, read as octal"
+        ],
+        [
+         "`secure-json-parse` 2.7.0",
+         "**rounded**",
+         "error"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Both sides follow the rules. [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259#section-6) only promises that parsers agree on integers up to 2^53 - 1."
+     }
+    ]
+   },
+   {
+    "id": "three-places-it-hits-agents",
+    "h": "Three places it hits agents",
+    "blocks": [
+     {
+      "p": "**Gemini function calls.** The API defines a call's `args` and a tool's `response` [as a protobuf `Struct`](https://github.com/googleapis/googleapis/blob/master/google/ai/generativelanguage/v1beta/content.proto), and a `Struct` number [is a double](https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/struct.proto). In [ADK issue 3592](https://github.com/google/adk-python/issues/3592), a project collaborator's plain curl request to `gemini-2.5-flash` on Vertex AI, [same `Struct` there](https://github.com/googleapis/googleapis/blob/master/google/cloud/aiplatform/v1/tool.proto), came back with `1e+16` for `10000000000000001` in November 2025. So it's gone before any SDK sees it. When I sent that float form, Google's SDK turned it into a clean-looking integer, `1915883588174806016`, and called my tool. The issue was closed on 13 October 2026 with \"declare the tool parameter as `str`\". An [earlier pull request](https://github.com/google/adk-python/pull/3594) that would have done it for you was closed without merging. Results sent to Gemini use the same type, so I'd expect the same loss there, but I couldn't test Google's side."
+     },
+     {
+      "p": "**MCP clients written in JavaScript.** The TypeScript SDK reads messages with plain `JSON.parse`. [Issue 3150](https://github.com/modelcontextprotocol/typescript-sdk/issues/3150) is open, and the code on `main` still did it when I read it on 25 December. Claude Code has [its own open issue](https://github.com/anthropics/claude-code/issues/78762), which collaborators reproduced on 2.1.233 and 2.1.237. I didn't rerun it, and I found no changelog entry that says it's fixed. The [Go SDK had it too](https://github.com/modelcontextprotocol/go-sdk/issues/1236) and fixed it in September."
+     },
+     {
+      "p": "There's a twist in that Claude Code thread: a result with only text survives, and one with `structuredContent` doesn't. Digits inside a text block are just characters. With the MCP Python SDK 2.4.1, your return type decides which one you send:"
+     },
+     {
+      "table": {
+       "caption": "The same Python tool returning the same integer ID",
+       "head": [
+        "Return type",
+        "Sends structuredContent",
+        "After JSON.parse"
+       ],
+       "rows": [
+        [
+         "none, or `dict`",
+         "no",
+         "exact, it's text"
+        ],
+        [
+         "`int`, `dict[str, int]`, `dict[str, Any]`, a Pydantic model",
+         "yes",
+         "text exact, **structuredContent rounded**"
+        ],
+        [
+         "a Pydantic model with the ID as `str`",
+         "yes",
+         "exact"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So adding a type hint can break your IDs."
+     },
+     {
+      "p": "**Your own Node code.** The API response is rounded the moment you call `await res.json()`, before the agent is involved."
+     }
+    ]
+   },
+   {
+    "id": "what-the-model-can-get-wrong",
+    "h": "What the model can get wrong",
+    "blocks": [
+     {
+      "p": "Strings stop the rounding. They don't make a model copy 19 digits correctly. I ran no model, so here's somebody else's number: [BoundaryML](https://boundaryml.com/blog/uuid-swap) had Claude Haiku add up 200 items by ID in October 2025. With raw UUIDs it made 29 and 68 errors in two runs, with small integers 7 and 5. Those are UUIDs, one model and two runs, so take the direction and not the size."
+     },
+     {
+      "p": "To tell the two apart, log the raw arguments before anything parses them. If the digits are right there and wrong in your tool, it's a parser. For anything that writes or pays, also refuse an ID that never showed up in a tool result or a user message."
+     }
+    ]
+   },
+   {
+    "id": "the-fix",
+    "h": "The fix",
+    "blocks": [
+     {
+      "code": {
+       "lang": "python",
+       "title": "IDs as strings, both ways",
+       "text": "from typing import Annotated\nfrom mcp.server.mcpserver import MCPServer\nfrom pydantic import Field\n\nserver = MCPServer(\"shop\")\nOrderId = Annotated[str, Field(pattern=r\"^[0-9]{1,20}$\", description=\"Order ID, digits in quotes. Copy every digit.\")]\n\n@server.tool()\ndef next_order(order_id: OrderId) -> dict[str, str]:\n    \"\"\"The order that comes after this one.\"\"\"\n    row = {\"id\": 1915883588174806058}      # what your database gives you\n    return {\"next_id\": str(row[\"id\"])}"
+      }
+     },
+     {
+      "p": "I ran this one. Long IDs and leading zeros come through, and an unquoted number gets an error."
+     },
+     {
+      "steps": [
+       "**Declare every ID as a string in the schema.** Convert to an integer inside the tool, right before the database call.",
+       "**Return IDs as strings too.** Convert all of them, or the field changes type depending on the row. Discord [always returns its IDs as strings](https://docs.discord.com/developers/reference#snowflakes) for this reason.",
+       "**In Zod 4, never use a bare `z.number()` for an ID.** `z.number().int()` at least fails loudly above 2^53. `z.string()` is the one that works.",
+       "**If an API gives your Node code long numbers,** read them from the source text:"
+      ]
+     },
+     {
+      "code": {
+       "lang": "js",
+       "title": "needs a runtime with context.source, I ran it on Node 24.15",
+       "text": "const keepDigits = (key, value, context) =>\n  typeof value === 'number' && Number.isInteger(value) && !Number.isSafeInteger(value) &&\n  /^-?\\d+$/.test(context?.source ?? '') ? context.source : value\n\nconst data = JSON.parse(await res.text(), keepDigits)   // long integers arrive as strings"
+      }
+     },
+     {
+      "p": "The third argument is [the source text of the value](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse). On an older runtime it's missing, and this quietly gives you the rounded number again. Test it with one long ID."
+     }
+    ]
+   },
+   {
+    "id": "scan-your-tools",
+    "h": "Scan your tools",
+    "blocks": [
+     {
+      "p": "[tool-id-scan.py](/notes/tool-id-scan.py) reads tool lists in OpenAI, Anthropic, Gemini or MCP format, plus saved results. Two small made-up files:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python tool-id-scan.py order-tool.json order-result.json",
+       "text": "SCHEMA   order-tool.json $.tools[0].input_schema.properties.order_id: declared as integer. Make it a string\nIN TEXT  order-result.json $.content[0].text (text).next_id: 1915883588174806058, JavaScript prints 1915883588174806000\nNUMBER   order-result.json $.structuredContent.next_id: 1915883588174806058, JavaScript prints 1915883588174806000\n3 found"
+      }
+     },
+     {
+      "p": "It left `quantity` alone, and a long `customer_id` in quotes. The [tests](/notes/tool-id-scan-tests.py) have 25 things it must find and 17 lookalikes it must ignore, like `width`, `page_number` and an integer with a safe maximum. It exits with 1 when it finds something, so you can put it in CI. Files over 5 MB get refused, and a scan that had to stop early never exits with 0."
+     },
+     {
+      "p": "It guesses IDs by field name. It'll flag an `order_id` that never gets past 5,000, and it can't know that `ref` is a long ID unless your sample has one. Feed it real results, not only schemas."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "No real model and no real Gemini, OpenAI or Anthropic endpoint. The Gemini rounding is from Google's issue and API definition.",
+       "I didn't run the MCP TypeScript SDK or Claude Code. I read the SDK's source and put a real Python MCP server's output through the same `JSON.parse`.",
+       "pandas wasn't installed. The numpy row shows the mechanism, an array that turns into floats because one value is missing.",
+       "Only two Node agent SDKs, and nothing from Vercel or LangChain's JavaScript side.",
+       "One version of each package. Rerun it on yours: [long-id-hops.py](/notes/long-id-hops.py) for Python, [long-id-hops.mjs](/notes/long-id-hops.mjs) for Node. They skip what you don't have."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Do 10-digit phone numbers or order numbers have this problem?",
+    "a": "Not the rounding. Every integer up to 9,007,199,254,740,991 is exact, so anything with 15 digits or fewer is safe. Leading zeros still disappear when the field is an integer, so phone numbers should be strings anyway."
+   },
+   {
+    "q": "Can I tell the model in the prompt to copy the ID exactly?",
+    "a": "It won't help with rounding. The parser changes the number after the model has written it, or before the model gets to see it."
+   },
+   {
+    "q": "Can I get the lost digits back?",
+    "a": "Not from the rounded number. At 19 digits, roughly 128 to 1,024 different IDs end up as the same double. Go back to the raw response, or look the record up by something else."
+   }
+  ],
+  "sources": [
+   [
+    "RFC 8259, section 6: numbers in JSON",
+    "https://www.rfc-editor.org/rfc/rfc8259#section-6"
+   ],
+   [
+    "protobuf struct.proto: number_value is a double",
+    "https://github.com/protocolbuffers/protobuf/blob/main/src/google/protobuf/struct.proto"
+   ],
+   [
+    "Gemini API definition: FunctionCall and FunctionResponse",
+    "https://github.com/googleapis/googleapis/blob/master/google/ai/generativelanguage/v1beta/content.proto"
+   ],
+   [
+    "Vertex AI API definition: FunctionCall and FunctionResponse",
+    "https://github.com/googleapis/googleapis/blob/master/google/cloud/aiplatform/v1/tool.proto"
+   ],
+   [
+    "Google ADK issue 3592: big integer precision loss in tool calling",
+    "https://github.com/google/adk-python/issues/3592"
+   ],
+   [
+    "Google ADK pull request 3594, closed without merging",
+    "https://github.com/google/adk-python/pull/3594"
+   ],
+   [
+    "MCP TypeScript SDK issue 3150: client rounds large integers",
+    "https://github.com/modelcontextprotocol/typescript-sdk/issues/3150"
+   ],
+   [
+    "Claude Code issue 78762: MCP client loses precision above 2^53",
+    "https://github.com/anthropics/claude-code/issues/78762"
+   ],
+   [
+    "MCP Go SDK issue 1236: structuredContent loses precision",
+    "https://github.com/modelcontextprotocol/go-sdk/issues/1236"
+   ],
+   [
+    "MDN: JSON.parse and context.source",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/parse"
+   ],
+   [
+    "Discord developer docs: snowflakes",
+    "https://docs.discord.com/developers/reference#snowflakes"
+   ],
+   [
+    "Microsoft: last digits change to zeros in Excel",
+    "https://support.microsoft.com/topic/1bf7b935-36e1-4985-842f-5dfa51f85fe7"
+   ],
+   [
+    "BoundaryML: UUID swapping, October 2025",
+    "https://boundaryml.com/blog/uuid-swap"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ],
+  "related": [
+   "json-repair-truncated-output-wrong-values",
+   "pydantic-field-constraints-structured-output-by-sdk",
+   "mcp-tool-result-too-large-1048576-byte-limit"
   ]
  }
 ]

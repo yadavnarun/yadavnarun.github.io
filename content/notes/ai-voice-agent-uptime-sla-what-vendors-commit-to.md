@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 32
 group: Reference
 services: voice-ai-agents, architecture-review, ai-automation
-related: llm-failover-lost-tool-calls, voice-agent-rollback-calls-in-progress, questions-to-ask-ai-consultant, voice-agent-stops-hearing-caller-silent-websocket, legal-right-to-human-instead-of-ai-agent
+related: llm-failover-lost-tool-calls, voice-agent-rollback-calls-in-progress, questions-to-ask-ai-consultant, voice-agent-stops-hearing-caller-silent-websocket, legal-right-to-human-instead-of-ai-agent, how-many-human-agents-after-ai-takes-calls
 ---
 
 Chain five layers that each keep a typical written number and the whole call comes out at 99.15% to 99.5% a month. That's roughly 3.6 to 6 hours of allowed downtime. A perfect LLM backup gets my example to 99.65%. Plenty of vendors publish less than you'd think: of 23 services I checked on 25 December 2026, I found both an uptime number and a credit percentage for 11. None of those 11 is an agent platform.

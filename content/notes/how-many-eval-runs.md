@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 2
 group: Engineering
 services: llm-application-development, ai-automation
-related: agent-tests-that-pass-without-testing, ai-agent-test-cases, extraction-accuracy-fresh-samples, what-counts-as-resolved-ai-agent-same-logs, rag-ndcg-above-1-duplicate-chunks, how-many-ai-agent-conversations-to-review-each-week
+related: agent-tests-that-pass-without-testing, ai-agent-test-cases, extraction-accuracy-fresh-samples, what-counts-as-resolved-ai-agent-same-logs, rag-ndcg-above-1-duplicate-chunks, how-many-ai-agent-conversations-to-review-each-week, ai-agent-acceptance-criteria-pass-mark-contract
 ---
 
 If your agent breaks on 3% of calls, 25 test runs come back all green 47% of the time. You need 53 runs for an 80% chance of seeing that bug once, 99 runs for 95%, and about 1,500 runs of each version to show you halved it. So find out how often it fails in real use first. That number decides how many runs mean anything.

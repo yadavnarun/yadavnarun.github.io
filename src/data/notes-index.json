@@ -762,5 +762,67 @@
    "llm-application-development",
    "ai-automation"
   ]
+ },
+ {
+  "slug": "how-many-human-agents-after-ai-takes-calls",
+  "name": "People needed after AI takes calls",
+  "kind": "Method",
+  "short": "If AI finishes 60% of the calls, how many people do the rest need? A grid, the break-even, and a simulation of the messy parts.",
+  "h1": "AI takes 60% of the calls. How many people do you still need?",
+  "updated": "2026-12-25",
+  "minutes": 13,
+  "order": 51,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "voice-agent-tts-text-filter-removes-words",
+  "name": "The filter that eats the code",
+  "kind": "Experiment",
+  "short": "I ran 49 phone replies through the text filters that sit in front of the TTS. Some words vanish, some symbols survive, and the transcript shows neither.",
+  "h1": "Why your voice agent skips words or reads symbols aloud",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 52,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "llm-application-development"
+  ]
+ },
+ {
+  "slug": "ai-agent-acceptance-criteria-pass-mark-contract",
+  "name": "The pass mark in an AI agent contract",
+  "kind": "Method",
+  "short": "A pass mark of 95 out of 100 lets an 8% failure agent through 18% of the time and fails a true 95% agent 38% of the time. Better numbers, a calculator and clause wording.",
+  "h1": "What pass mark should go in an AI agent contract?",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 53,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review",
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "ai-agent-tool-call-long-id-last-digits-wrong",
+  "name": "Where long IDs lose their last digits",
+  "kind": "Debugging",
+  "short": "I sent a 19-digit ID through eleven Python and Node agent SDKs and a pile of JSON parsers. Every Python SDK kept it. JavaScript and protobuf didn't, and nothing raised an error.",
+  "h1": "Why your AI agent changes the last digits of a long ID",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 54,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
  }
 ]

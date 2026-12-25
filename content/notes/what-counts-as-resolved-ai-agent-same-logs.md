@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 34
 group: Engineering
 services: ai-automation, voice-ai-agents, architecture-review
-related: questions-to-ask-ai-consultant, how-many-eval-runs, ai-agent-test-cases, how-many-past-tickets-to-scope-ai-agent, how-many-ai-agent-conversations-to-review-each-week
+related: questions-to-ask-ai-consultant, how-many-eval-runs, ai-agent-test-cases, how-many-past-tickets-to-scope-ai-agent, how-many-ai-agent-conversations-to-review-each-week, how-many-human-agents-after-ai-takes-calls, ai-agent-acceptance-criteria-pass-mark-contract
 ---
 
 There's no shared definition of "resolved", so ask for the rule before you trust the rate. I scored one log of 1,000 made-up conversations with six vendors' published rules and got anything from 37.5% to 68.8%. The bot had really solved 31.2%. What matters most is whether a customer who goes quiet counts as a yes. There's a definition to paste into your scope document below.

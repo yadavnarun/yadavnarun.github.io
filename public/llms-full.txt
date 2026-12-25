@@ -853,4 +853,40 @@ In the raw Anthropic SDK, no: `input_tokens` is only the new part, and you add c
 
 Full text: https://narun.in/notes/input-tokens-include-cached-tokens-by-sdk.md
 
+## Note: AI takes 60% of the calls. How many people do you still need?
+
+URL: https://narun.in/notes/how-many-human-agents-after-ai-takes-calls
+Updated: 2026-12-25
+
+More than the percentage suggests. At 30 calls an hour of 5 minutes each, an AI that finishes 60% of them takes you from 5 people on the phones to 3, or to 4 if the remaining calls run 50% longer. At 120 calls an hour it's 14 down to 7, or 9. The saving is gone when the remaining calls take a bit over twice as long.
+
+Full text: https://narun.in/notes/how-many-human-agents-after-ai-takes-calls.md
+
+## Note: Why your voice agent skips words or reads symbols aloud
+
+URL: https://narun.in/notes/voice-agent-tts-text-filter-removes-words
+Updated: 2026-12-25
+
+If your voice agent skips a word, check the text filter between the LLM and the TTS. It removes Markdown, and some of what it removes was content: a minus sign at the start of a line, the star key in a phone menu, a code in triple backticks. If the agent says "asterisk" or "pipe", the filter is off or missed that symbol. Log the text right before the TTS and you'll see which one you have.
+
+Full text: https://narun.in/notes/voice-agent-tts-text-filter-removes-words.md
+
+## Note: What pass mark should go in an AI agent contract?
+
+URL: https://narun.in/notes/ai-agent-acceptance-criteria-pass-mark-contract
+Updated: 2026-12-25
+
+Write down two failure rates, one you'd accept and one you'd refuse, and put the pass mark between them. For 5% and 10%, test 298 different cases and allow 21 failures, which is 93%. Then a bad agent passes 4.9% of the time and a good one fails 4.6% of the time. "95 out of 100" passes an agent that really fails 8% of the time 18% of the time.
+
+Full text: https://narun.in/notes/ai-agent-acceptance-criteria-pass-mark-contract.md
+
+## Note: Why your AI agent changes the last digits of a long ID
+
+URL: https://narun.in/notes/ai-agent-tool-call-long-id-last-digits-wrong
+Updated: 2026-12-25
+
+If the last digits of a long ID turn into zeros, a parser probably did it. JavaScript and protobuf's `Struct` store JSON numbers as doubles, which are only exact up to 9,007,199,254,740,991 (2^53 - 1). Above that, `1915883588174806058` quietly becomes `1915883588174806000`. Every Python SDK I tested kept it exact. The fix is to make IDs strings, in the tool's schema and in its results.
+
+Full text: https://narun.in/notes/ai-agent-tool-call-long-id-last-digits-wrong.md
+
 _Last updated 2026-12-23._

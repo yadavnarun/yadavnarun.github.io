@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 27
 group: Engineering
 services: llm-application-development, ai-automation
-related: llm-stream-cut-off-no-error, extraction-accuracy-fresh-samples, llm-failover-lost-tool-calls, trim-chat-history-tool-use-without-tool-result, pydantic-field-constraints-structured-output-by-sdk
+related: llm-stream-cut-off-no-error, extraction-accuracy-fresh-samples, llm-failover-lost-tool-calls, trim-chat-history-tool-use-without-tool-result, pydantic-field-constraints-structured-output-by-sdk, ai-agent-tool-call-long-id-last-digits-wrong
 ---
 
 Don't run a tool on JSON that was cut off and then repaired. If the model was halfway through writing `12500`, `json_repair`, `jsonrepair`, `partial-json`, `partial_json_parser` and `jiter` in partial mode all hand you a normal-looking `125`. When I cut sample JSON inside its numbers, they returned a wrong number 80% to 100% of the time. Check the finish signal first. If you have to use a cut document, keep only the fields whose end arrived.

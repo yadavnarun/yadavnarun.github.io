@@ -1,10 +1,10 @@
 {
-  "/": 4458,
+  "/": 4745,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 6847,
-  "/about": 3235,
+  "/notes": 7337,
+  "/about": 3501,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -65,5 +65,9 @@
   "/notes/legal-right-to-human-instead-of-ai-agent": 5478,
   "/notes/how-many-ai-agent-conversations-to-review-each-week": 4662,
   "/notes/zero-data-retention-features-that-still-store-data": 7048,
-  "/notes/input-tokens-include-cached-tokens-by-sdk": 4402
+  "/notes/input-tokens-include-cached-tokens-by-sdk": 4402,
+  "/notes/how-many-human-agents-after-ai-takes-calls": 3939,
+  "/notes/voice-agent-tts-text-filter-removes-words": 3568,
+  "/notes/ai-agent-acceptance-criteria-pass-mark-contract": 3705,
+  "/notes/ai-agent-tool-call-long-id-last-digits-wrong": 3673
 }

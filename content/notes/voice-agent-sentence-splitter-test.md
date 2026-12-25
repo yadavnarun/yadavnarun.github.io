@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 29
 group: Engineering
 services: voice-ai-agents
-related: voice-agent-latency-wrong-span, phone-audio-sounds-wrong-voice-agent, hindi-text-breaks-python-search-libraries, voice-agent-end-of-turn-defaults
+related: voice-agent-latency-wrong-span, phone-audio-sounds-wrong-voice-agent, hindi-text-breaks-python-search-libraries, voice-agent-end-of-turn-defaults, voice-agent-tts-text-filter-removes-words
 ---
 
 If your voice agent pauses inside a name, an address or an amount, look at the sentence splitter between the LLM and the TTS. It can take the full stop in "Shri." or "Opp." for the end of a sentence and send the two halves separately. All the framework splitters I tested do this on some Indian English and Hindi short forms. A small rule on top of the splitter removes most of those cuts.
