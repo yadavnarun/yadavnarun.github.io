@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 57
 group: Engineering
 services: llm-application-development
-related: pydantic-dict-field-empty-structured-output, agent-tests-that-pass-without-testing, llm-failover-lost-tool-calls
+related: pydantic-dict-field-empty-structured-output, agent-tests-that-pass-without-testing, llm-failover-lost-tool-calls, langgraph-deserializing-unregistered-type-blocked-becomes-dict
 ---
 
 Probably not. `PydanticSerializationUnexpectedValue` means a value didn't match its field's type, so Pydantic dumped it by its real type. On pydantic 2.14.4, 10 of my 11 cases that warned kept the data. The exception had a wrong model nested inside a union member. The silent dumps are worse: 10 of the 12 cases with no warning lost data. So compare the object with its dump, and don't trust the warning either way.

@@ -1177,4 +1177,40 @@ You're most likely on `method="function_calling"`, and the reply had no usable t
 
 Full text: https://narun.in/notes/langchain-with-structured-output-returns-none-no-error.md
 
+## Note: Your AI agent booked the meeting. Why did the customer get no calendar invite?
+
+URL: https://narun.in/notes/ai-agent-booked-meeting-customer-got-no-calendar-invite
+Updated: 2026-12-26
+
+If your agent books through Google Calendar, check the request for `sendUpdates` first. When it's missing, Google's documented default is `externalOnly`: guests who use another calendar get an email, guests on Google Calendar don't. Add `sendUpdates=all` to the URL. If it's already there, check that the customer is really in `attendees`, and that the tool in the middle passes the setting on.
+
+Full text: https://narun.in/notes/ai-agent-booked-meeting-customer-got-no-calendar-invite.md
+
+## Note: What happens if nobody approves the AI agent's action: does it wait, expire or go ahead?
+
+URL: https://narun.in/notes/nobody-approves-ai-agent-action-timeout-default
+Updated: 2026-12-26
+
+It depends on the tool, and some go ahead. By default, HiveMQ's supervised agents act after 5 minutes of silence, HubSpot's blocking workflow action moves on after a week, Power Automate fails after 28 or 30 days, and n8n waits until the year 3000. A saved pause in LangGraph, the OpenAI Agents SDK or Pydantic AI has no time limit by default. In my test, a yes given 90 days later still ran the refund.
+
+Full text: https://narun.in/notes/nobody-approves-ai-agent-action-timeout-default.md
+
+## Note: Why did our AI agent book 4 March instead of 3 April?
+
+URL: https://narun.in/notes/ai-agent-swaps-day-and-month-03-04-date-format
+Updated: 2026-12-26
+
+Your customer wrote 03/04/2027 with the day first, and something behind the agent read the month first. No error, just the wrong day. It can happen on 132 days of the year, whenever day and month are both 12 or less and different. On 25/04 many parsers quietly switch to day first, so your test passes. The fix: the tool only takes dates like 2027-04-03, and the agent repeats the date with the month as a word.
+
+Full text: https://narun.in/notes/ai-agent-swaps-day-and-month-03-04-date-format.md
+
+## Note: LangGraph's "Deserializing unregistered type" warning: what breaks when it's blocked
+
+URL: https://narun.in/notes/langgraph-deserializing-unregistered-type-blocked-becomes-dict
+Updated: 2026-12-26
+
+Nothing raises when LangGraph blocks an unregistered type. A Pydantic model, dataclass or NamedTuple comes back from the checkpoint as a dict, and an enum as its raw value. You get one log line, then a crash somewhere later, or an enum check that quietly turns false. To fix it, set `LANGGRAPH_STRICT_MSGPACK=true` now, which registers most classes named in your state, and list the rest in `allowed_msgpack_modules`.
+
+Full text: https://narun.in/notes/langgraph-deserializing-unregistered-type-blocked-becomes-dict.md
+
 _Last updated 2026-12-23._

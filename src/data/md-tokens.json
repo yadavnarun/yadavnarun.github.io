@@ -1,10 +1,10 @@
 {
-  "/": 7284,
+  "/": 7619,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 11857,
-  "/about": 5739,
+  "/notes": 12424,
+  "/about": 6026,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -101,5 +101,9 @@
   "/notes/employee-leaves-ai-agent-automation-connections-stop-working": 5497,
   "/notes/ai-misreads-small-print-scanned-invoice-dpi-after-resizing": 4312,
   "/notes/98-percent-field-accuracy-how-many-documents-need-review": 3556,
-  "/notes/langchain-with-structured-output-returns-none-no-error": 4396
+  "/notes/langchain-with-structured-output-returns-none-no-error": 4396,
+  "/notes/ai-agent-booked-meeting-customer-got-no-calendar-invite": 5488,
+  "/notes/nobody-approves-ai-agent-action-timeout-default": 5154,
+  "/notes/ai-agent-swaps-day-and-month-03-04-date-format": 3076,
+  "/notes/langgraph-deserializing-unregistered-type-blocked-becomes-dict": 4242
 }

@@ -3967,7 +3967,8 @@
    "legal-right-to-human-instead-of-ai-agent",
    "ai-agent-acceptance-criteria-pass-mark-contract",
    "ai-booking-agent-wrong-hour-timezone-clock-change",
-   "ai-agent-still-gives-old-answer-after-help-article-update"
+   "ai-agent-still-gives-old-answer-after-help-article-update",
+   "ai-agent-swaps-day-and-month-03-04-date-format"
   ]
  },
  {
@@ -7935,7 +7936,8 @@
    "parse-spoken-phone-number-double-triple-hindi",
    "ai-agent-test-cases",
    "agent-tests-that-pass-without-testing",
-   "ai-booking-agent-wrong-hour-timezone-clock-change"
+   "ai-booking-agent-wrong-hour-timezone-clock-change",
+   "ai-agent-swaps-day-and-month-03-04-date-format"
   ]
  },
  {
@@ -14455,7 +14457,8 @@
    "ai-agent-infinite-loop-default-step-limits",
    "event-loop-is-closed-asyncopenai-asyncanthropic-second-call",
    "user-closes-chat-does-ai-agent-keep-running",
-   "ai-agent-refund-limit-what-api-keys-can-restrict"
+   "ai-agent-refund-limit-what-api-keys-can-restrict",
+   "langgraph-deserializing-unregistered-type-blocked-becomes-dict"
   ]
  },
  {
@@ -16793,7 +16796,8 @@
    "human-checks-every-ai-answer-time-saved-mistakes-missed",
    "ai-agent-draft-emails-but-not-send-permissions",
    "ai-agent-refund-limit-what-api-keys-can-restrict",
-   "undo-ai-agent-changes-crm-records-restore-window"
+   "undo-ai-agent-changes-crm-records-restore-window",
+   "nobody-approves-ai-agent-action-timeout-default"
   ]
  },
  {
@@ -25821,7 +25825,8 @@
   "related": [
    "pydantic-dict-field-empty-structured-output",
    "agent-tests-that-pass-without-testing",
-   "llm-failover-lost-tool-calls"
+   "llm-failover-lost-tool-calls",
+   "langgraph-deserializing-unregistered-type-blocked-becomes-dict"
   ]
  },
  {
@@ -29660,7 +29665,9 @@
    "next-friday-date-parser-test",
    "ai-agent-test-cases",
    "ai-agent-tool-call-long-id-last-digits-wrong",
-   "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words"
+   "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words",
+   "ai-agent-booked-meeting-customer-got-no-calendar-invite",
+   "ai-agent-swaps-day-and-month-03-04-date-format"
   ]
  },
  {
@@ -31110,7 +31117,8 @@
    "ai-agent-rollout-how-long-at-5-percent",
    "ai-agent-draft-emails-but-not-send-permissions",
    "bot-still-replies-after-human-takes-over-chat",
-   "98-percent-field-accuracy-how-many-documents-need-review"
+   "98-percent-field-accuracy-how-many-documents-need-review",
+   "nobody-approves-ai-agent-action-timeout-default"
   ]
  },
  {
@@ -31602,7 +31610,8 @@
    "agent-tool-approval-unlisted-tools-run",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
    "ai-agent-refund-limit-what-api-keys-can-restrict",
-   "bot-still-replies-after-human-takes-over-chat"
+   "bot-still-replies-after-human-takes-over-chat",
+   "langgraph-deserializing-unregistered-type-blocked-becomes-dict"
   ]
  },
  {
@@ -32949,7 +32958,8 @@
    "agent-tool-approval-unlisted-tools-run",
    "human-checks-every-ai-answer-time-saved-mistakes-missed",
    "ai-agent-shows-wrong-customer-data",
-   "employee-leaves-ai-agent-automation-connections-stop-working"
+   "employee-leaves-ai-agent-automation-connections-stop-working",
+   "ai-agent-booked-meeting-customer-got-no-calendar-invite"
   ]
  },
  {
@@ -37120,7 +37130,8 @@
   "related": [
    "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments",
    "agent-tool-approval-unlisted-tools-run",
-   "delete-customer-data-from-ai-agent-what-stays"
+   "delete-customer-data-from-ai-agent-what-stays",
+   "nobody-approves-ai-agent-action-timeout-default"
   ]
  },
  {
@@ -40143,6 +40154,1852 @@
    "json-repair-truncated-output-wrong-values",
    "llm-stream-cut-off-no-error",
    "claude-reply-cut-off-default-max-tokens-by-framework"
+  ]
+ },
+ {
+  "slug": "ai-agent-booked-meeting-customer-got-no-calendar-invite",
+  "name": "Booked, but no invite",
+  "kind": "Debugging",
+  "short": "Why a meeting sits in your calendar while the customer gets nothing. What twelve booking routes document, a request checker, and a four-address test.",
+  "metaTitle": "AI Agent Booked the Meeting but No Calendar Invite Sent",
+  "metaDesc": "Google's default emails guests on other calendars and skips guests on Google Calendar. What 12 booking routes document, plus a four-address test.",
+  "h1": "Your AI agent booked the meeting. Why did the customer get no calendar invite?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 87,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "If your agent books through Google Calendar, check the request for `sendUpdates` first. When it's missing, Google's documented default is `externalOnly`: guests who use another calendar get an email, guests on Google Calendar don't. Add `sendUpdates=all` to the URL. If it's already there, check that the customer is really in `attendees`, and that the tool in the middle passes the setting on.",
+  "sections": [
+   {
+    "id": "what-google-says-today-and-what-it-said-in-november",
+    "h": "What Google says today, and what it said in November",
+    "blocks": [
+     {
+      "p": "Google has two pages on this, and they agree. Both now say something else than they did in November."
+     },
+     {
+      "table": {
+       "caption": "Google's own words on sendUpdates, before and after the pages were updated on 4 December 2026",
+       "head": [
+        "Page",
+        "Archived in November",
+        "Read on 26 December"
+       ],
+       "rows": [
+        [
+         "[Insert reference](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert)",
+         "\"Whether to send notifications about the creation of the new event. Note that some emails might still be sent. The default is `false`.\" ([6 November](https://web.archive.org/web/20261106060617/https://developers.google.com/workspace/calendar/api/v3/reference/events/insert))",
+         "\"Guests who should receive notifications about the creation of the new event. The default is `externalOnly`.\""
+        ],
+        [
+         "[Notifications guide](https://developers.google.com/workspace/calendar/api/concepts/reminders)",
+         "\"To send email notifications to attendees\", call insert or update \"and set the sendUpdates parameter to \"all\" or \"externalOnly\".\" ([27 November](https://web.archive.org/web/20261127155520/https://developers.google.com/workspace/calendar/api/concepts/reminders))",
+         "\"the sendUpdates parameter defaults to \"externalOnly\", which sends email notifications to non-Google Calendar attendees only.\""
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The old guide sounds like nothing goes out unless you ask. The old reference gave `false` as the default, which isn't even one of the three allowed values: `all`, `externalOnly` and `none`."
+     },
+     {
+      "p": "So older answers can be wrong about this. A [Power Platform issue from January 2024](https://github.com/microsoft/PowerPlatformConnectors/issues/3185), still open, says the default is \"none\"."
+     },
+     {
+      "p": "I can't tell if the behaviour changed too, or only the text. Google [announced in 2018](https://workspaceupdates.googleblog.com/2018/10/non-google-calendar-users-receive-email-updates.html) that people who don't use Google Calendar \"will now always be sent an email\", so my guess is that the text caught up."
+     }
+    ]
+   },
+   {
+    "id": "why-your-test-passed",
+    "h": "Why your test passed",
+    "blocks": [
+     {
+      "p": "You tested with one address. It could only show you one side of the split."
+     },
+     {
+      "list": [
+       "**You used an Outlook address.** It gets the email. Then a customer on Google Calendar books and gets none.",
+       "**You used a colleague's Google account.** No email, but the event shows up in their calendar, because [Google adds it directly](https://developers.google.com/workspace/calendar/api/concepts/inviting-attendees-to-events) when the organizer is a contact, a coworker or someone they've dealt with before. It does the same for anyone if the guest's setting is \"From everyone\". Looks fine. Your customer might fit none of those."
+      ]
+     },
+     {
+      "p": "The second one is nasty. If the customer's setting is \"Only if the sender is known\" and they don't know you, the event isn't added until they click a button in the invitation email. Under the default, the API docs say Google Calendar guests aren't sent that email. So they could end up with nothing at all."
+     },
+     {
+      "p": "*Could*, because Google's own pages don't line up here. [Calendar Help](https://support.google.com/calendar/answer/13159188?hl=en) says about that same setting: \"If an event isn't added to your calendar, you get an invitation email.\" It doesn't mention API bookings. That's why the test plan below has a stranger's Gmail in it."
+     },
+     {
+      "p": "You also can't tell from the address. A company domain can run on Google Calendar, and `externalOnly` is described by calendar, not by the part after the @."
+     }
+    ]
+   },
+   {
+    "id": "what-each-route-documents",
+    "h": "What each route documents",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Documented behaviour when a booking is created, in alphabetical order. Read on 26 December 2026, not tested on a live calendar.",
+       "head": [
+        "Route",
+        "Invite email by default?",
+        "What changes it",
+        "Where that sits"
+       ],
+       "rows": [
+        [
+         "Cal.com",
+         "Yes. It [\"emails a calendar invite to the hosts and guests\"](https://cal.com/help/event-types/calendar-invites.md)",
+         "[Disable default confirmation emails](https://cal.com/help/event-types/disable-confirmation.md), or [guest notifications](https://cal.com/help/enterprise/guest-notification-settings.md) for an organization",
+         "Booking link, Confirmation tab. Organization settings"
+        ],
+        [
+         "Calendly",
+         "Yes, as a calendar invitation or as an email with an event file. The help page calls the first [\"most common\"](https://calendly.com/help/calendly-scheduling-notifications), the API docs say the default is [`email`](https://developer.calendly.com/docs/api-guides/event-type-notifications.md)",
+         "Switch the type. Neither can be turned off",
+         "Event type, Notifications and automations. `confirmation_type` in the API"
+        ],
+        [
+         "Flowise, Google Calendar tool",
+         "Yes, all guests. The [source](https://github.com/FlowiseAI/Flowise/blob/main/packages/components/nodes/tools/GoogleCalendar/core.ts) defaults to `all`",
+         "Send Updates to",
+         "Additional parameters of the tool"
+        ],
+        [
+         "Google Calendar API",
+         "[Only guests outside Google Calendar](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert)",
+         "`sendUpdates`",
+         "Query parameter, in the URL"
+        ],
+        [
+         "Google Calendar MCP server",
+         "Yes. [\"Default: ALL\"](https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/create_event). The same page says an unspecified level \"depends on the action\", so set it",
+         "`notificationLevel`",
+         "Argument of the `create_event` tool"
+        ],
+        [
+         "LangChain, `CalendarCreateEvent`",
+         "Google's default. The [source](https://github.com/langchain-ai/langchain-google/blob/main/libs/community/langchain_google_community/calendar/create_event.py) sends no value",
+         "Nothing in the create tool. Update, move and delete do have `send_updates`",
+         "You'd have to write your own tool"
+        ],
+        [
+         "Make, Google Calendar",
+         "I found no statement. The [app page](https://apps.make.com/google-calendar) lists the modules, not their fields",
+         "I found no statement",
+         "Look inside the module"
+        ],
+        [
+         "Microsoft Graph",
+         "Yes, [\"the server sends invitations to all attendees\"](https://learn.microsoft.com/en-us/graph/api/user-post-events?view=graph-rest-1.0)",
+         "Nothing, it \"can't be configured\"",
+         "Nowhere"
+        ],
+        [
+         "n8n, Google Calendar node",
+         "Google's default. The field starts empty and the [source](https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Google/Calendar/GoogleCalendar.node.ts) only passes it on when it's set",
+         "Send Updates",
+         "Additional Fields"
+        ],
+        [
+         "Power Automate, Google Calendar",
+         "I found no statement. The [connector page](https://learn.microsoft.com/en-us/connectors/googlecalendar/) lists an attendees field and no notification field",
+         "I found nothing",
+         "I found nothing"
+        ],
+        [
+         "Power Automate, Office 365 Outlook",
+         "I found no statement for [Create event (V4)](https://learn.microsoft.com/en-us/connectors/office365/). Graph's rule may apply, but the page doesn't say so",
+         "I found nothing",
+         "I found nothing"
+        ],
+        [
+         "Zapier, Google Calendar",
+         "Depends on the action. Quick Add: [\"no invitation is sent\"](https://help.zapier.com/hc/en-us/articles/8495964746381-Common-Problems-with-Google-Calendar). For an invitation, the same page points to Create Detailed Event",
+         "The action you pick. I found no notification field [listed](https://zapier.com/apps/google-calendar/integrations) for either",
+         "The action step"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Two rows deserve a second look."
+     },
+     {
+      "p": "**Google against Google.** The plain API defaults to `externalOnly`, Google's own MCP server to `ALL`. Try the idea in a chat over MCP, rebuild it on the API, and by the docs your Google guests stop getting emails. Also, `notificationLevel` is a tool argument, so the model can fill it in. Pin it in code if you can."
+     },
+     {
+      "p": "This matters more soon. Google says that from 1 February 2027 external AI agents [must use its Workspace MCP servers or its command-line tool](https://developers.google.com/workspace/tools-safety) to get at Workspace data. \"Internal agentic use cases\" can stay on the REST API. I can't tell you which one yours is. If it's external, the setting to check becomes `notificationLevel`."
+     },
+     {
+      "p": "**Cal.diy on purpose.** That's the open source fork of Cal.com, so the hosted product may differ. Its [source](https://github.com/calcom/cal.diy/blob/main/packages/app-store/googlecalendar/lib/CalendarService.ts) writes to Google with `sendUpdates: \"none\"`, and its [booking email](https://github.com/calcom/cal.diy/blob/main/packages/emails/templates/attendee-scheduled-email.ts) carries the calendar file. That's fine too. Someone has to send the email, just decide who."
+     }
+    ]
+   },
+   {
+    "id": "the-fix-and-four-things-that-look-like-a-fix",
+    "h": "The fix, and four things that look like a fix",
+    "blocks": [
+     {
+      "code": {
+       "lang": "text",
+       "title": "what the request should look like",
+       "text": "POST https://www.googleapis.com/calendar/v3/calendars/primary/events?sendUpdates=all\n\n{\"summary\": \"Demo call\",\n \"start\": {...}, \"end\": {...},\n \"attendees\": [{\"email\": \"customer@example.com\"}]}"
+      }
+     },
+     {
+      "p": "Don't count on these:"
+     },
+     {
+      "list": [
+       "**`sendUpdates` in the JSON body.** It's documented as a query parameter.",
+       "**`sendNotifications=true`.** Google marks it \"Deprecated. Please use sendUpdates instead.\" I didn't test what it still does.",
+       "**The customer's email in the description.** That's a note to yourself. Without `attendees` there's no guest, so there's nobody to invite. An agent can end up doing this when its tool has no guest field.",
+       "**`events.import`.** It puts a copy in a calendar. Google says the attendee [\"doesn't receive an invitation email\"](https://developers.google.com/workspace/calendar/api/concepts/inviting-attendees-to-events)."
+      ]
+     },
+     {
+      "h3": "If you use a service account"
+     },
+     {
+      "p": "The reference has one line on it: \"Service accounts need to use domain-wide delegation of authority to populate the attendee list.\" So a bot account on its own can't add guests. Either a Workspace admin grants the delegation, or your agent signs in as a real user. Google's admin help says to [avoid delegation if you can](https://support.google.com/a/answer/14437356)."
+     },
+     {
+      "p": "Watch what your agent does when adding guests fails. If it retries without `attendees`, the booking works and the customer never hears about it."
+     }
+    ]
+   },
+   {
+    "id": "moved-and-cancelled-meetings-need-it-too",
+    "h": "Moved and cancelled meetings need it too",
+    "blocks": [
+     {
+      "p": "`sendUpdates` belongs to one request. [Update](https://developers.google.com/workspace/calendar/api/v3/reference/events/update), [patch](https://developers.google.com/workspace/calendar/api/v3/reference/events/patch) and [delete](https://developers.google.com/workspace/calendar/api/v3/reference/events/delete) each have their own, with the same `externalOnly` default. Fix only the booking call, and a cancelled customer on Google Calendar gets no email about it."
+     },
+     {
+      "list": [
+       "**Google, patch:** array fields \"overwrite the existing arrays\". Patch in one new guest and the others are gone.",
+       "**Google MCP server:** update and delete also say \"Default: ALL\".",
+       "**Microsoft Graph:** deleting from the organizer's calendar [sends a cancellation](https://learn.microsoft.com/en-us/graph/api/event-delete?view=graph-rest-1.0). If an update only touches `attendees`, [only the changed ones hear about it](https://learn.microsoft.com/en-us/graph/api/event-update?view=graph-rest-1.0).",
+       "**Power Automate, Outlook:** with Update event (V4), if you're the organizer, [\"all the attendees will receive meeting updates\"](https://learn.microsoft.com/en-us/connectors/office365/).",
+       "**Flowise:** create and update default to `all`. The delete tool has no such setting in the source, so it gets Google's default.",
+       "**Zapier:** Update Event has Notify Attendees, \"Enabled by default\". Delete Event has the field too, but I found no default for it.",
+       "**Calendly:** a calendar invitation follows changes. The email version is \"a static file\".",
+       "**Cal.com:** Cancel event notifies everyone. Delete booking works [\"without notifying attendees\"](https://cal.com/help/bookings/manage-a-booking.md)."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "it-arrived-but-not-in-the-calendar",
+    "h": "It arrived, but not in the calendar",
+    "blocks": [
+     {
+      "p": "Sometimes the email is there and the calendar is empty. That's the \"Unknown sender\" case. [Calendly describes it](https://calendly.com/help/how-to-allow-google-calendar-invitations-from-unknown-senders) for first-time bookings: a grey banner, and the person has to click \"I know the sender\" and then Yes."
+     },
+     {
+      "p": "You can't switch that off from your side, unless they give you write access to their calendar. What Google suggests:"
+     },
+     {
+      "list": [
+       "Tell people to look for the email and answer Yes right after booking.",
+       "Or ask them to add your sending address to their contacts first.",
+       "Don't invite from something generic like `invitation@`."
+      ]
+     },
+     {
+      "p": "Setting the guest's `responseStatus` to accepted yourself doesn't help. Google says it \"doesn't automatically add the event to the guests' calendars\"."
+     },
+     {
+      "p": "So the agent shouldn't say \"you're all set\". Better: \"You're booked for Tuesday at 3. The invitation comes from ana@example.com. Please press Yes in it, otherwise it might not show up in your calendar.\""
+     }
+    ]
+   },
+   {
+    "id": "check-the-request-your-agent-really-sends",
+    "h": "Check the request your agent really sends",
+    "blocks": [
+     {
+      "p": "[calendar_invite_check.py](/notes/calendar_invite_check.py) reads one saved Google Calendar request and tells you who gets left out. One file, standard library only, never contacts Google."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "one saved request, or a stand-in server",
+       "text": "python3 calendar_invite_check.py check request.json\npython3 calendar_invite_check.py serve --port 8765"
+      }
+     },
+     {
+      "p": "The file needs `method`, `url` and `body`. If your client lets you change the base URL, point it at the stand-in instead. It listens on 127.0.0.1, answers with a fake event and prints what it got. It only knows requests that write an event, so an availability check gets an error."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "demo output, made-up requests",
+       "text": "the usual one: events.insert, guests: 2 (1 on gmail.com, 1 the address doesn't tell), flagged: 1\n  NOT_SET: no sendUpdates in the URL. Documented default: externalOnly, so guests on Google Calendar get no email\nin the body: events.insert, guests: 2 (1 on gmail.com, 1 the address doesn't tell), flagged: 2\n  WRONG_PLACE: the notification setting is in the JSON body. It's a query parameter, so it belongs in the URL\n  NOT_SET: no sendUpdates in the URL. Documented default: externalOnly, so guests on Google Calendar get no email\nemail in the notes: events.insert, guests: 0, flagged: 1\n  NO_GUESTS: no attendees, so there is nobody to invite. There is an email address in the event text, which invites nobody\ncancellation: events.delete, guests: not in this request, flagged: 1\n  NOT_SET: no sendUpdates in the URL. Documented default: externalOnly, so guests on Google Calendar get no email\nasks for everyone: events.insert, guests: 2 (1 on gmail.com, 1 the address doesn't tell), flagged: 0\n  asks Google to email all guests"
+      }
+     },
+     {
+      "p": "The [tests](/notes/calendar_invite_check_test.py) pass on Python 3.9 and 3.15. A clean result means the request asks for the emails. It can't tell you they arrived."
+     }
+    ]
+   },
+   {
+    "id": "the-four-address-test",
+    "h": "The four-address test",
+    "blocks": [
+     {
+      "p": "Use four inboxes you own. Book through the agent, not by hand in the calendar."
+     },
+     {
+      "table": {
+       "caption": "What the docs lead me to expect from the Google Calendar API. Fill in what you really see.",
+       "head": [
+        "Test address",
+        "With no sendUpdates",
+        "With sendUpdates=all"
+       ],
+       "rows": [
+        [
+         "Gmail that knows your sending address",
+         "No email. Event appears in the calendar",
+         "Email, and the event appears"
+        ],
+        [
+         "Fresh Gmail, never in contact, set to \"Only if the sender is known\"",
+         "Unclear, Google's pages disagree",
+         "Email. In the calendar only after they respond"
+        ],
+        [
+         "Company address on Google Workspace",
+         "Like the Gmail rows, even though it looks external",
+         "Email"
+        ],
+        [
+         "Outlook.com or Microsoft 365 address",
+         "Email",
+         "Email"
+        ]
+       ]
+      }
+     },
+     {
+      "steps": [
+       "Book one meeting per address through the agent.",
+       "Check the inbox, the spam folder and the calendar. Write down all three.",
+       "Have the agent move each meeting by an hour. Check again.",
+       "Have it cancel each one. Check again.",
+       "Repeat after you change the calendar tool, the connector or the sending account."
+      ]
+     },
+     {
+      "p": "That's twelve checks. While you're there, make sure [the hour is right](/notes/ai-booking-agent-wrong-hour-timezone-clock-change) as well."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does the Google Calendar API send invites by default?",
+    "a": "Partly. Google's reference, updated on 4 December 2026, says the default for `sendUpdates` is `externalOnly`, so only guests who don't use Google Calendar are notified. Set `sendUpdates=all` to notify everyone."
+   },
+   {
+    "q": "Why is the event in the guest's calendar but there's no email?",
+    "a": "That fits a guest on Google Calendar who already knows the sender, or whose setting is \"From everyone\". Google adds the event directly, and under the default it sends that guest no email."
+   },
+   {
+    "q": "Can I stop Microsoft Graph from sending invitations?",
+    "a": "Not when the event has attendees. Microsoft says the server sends invitations to all of them and that it can't be configured. Leave the attendees out and there's nobody to invite."
+   },
+   {
+    "q": "Should I use sendUpdates=none and send my own email?",
+    "a": "You can, Cal.diy (the open source fork of Cal.com) does it. But Google warns that `none` can lead to \"events not syncing to external calendars or events being lost altogether for some users\". If you do it, your email has to carry the calendar file, and so does every change and cancellation."
+   }
+  ],
+  "sources": [
+   [
+    "Google Calendar API: Events: insert (updated 4 December 2026)",
+    "https://developers.google.com/workspace/calendar/api/v3/reference/events/insert"
+   ],
+   [
+    "Google Calendar API: Events: update (updated 4 December 2026)",
+    "https://developers.google.com/workspace/calendar/api/v3/reference/events/update"
+   ],
+   [
+    "Google Calendar API: Events: patch (updated 4 December 2026)",
+    "https://developers.google.com/workspace/calendar/api/v3/reference/events/patch"
+   ],
+   [
+    "Google Calendar API: Events: delete (updated 4 December 2026)",
+    "https://developers.google.com/workspace/calendar/api/v3/reference/events/delete"
+   ],
+   [
+    "Google Calendar API: Reminders and notifications (updated 4 December 2026)",
+    "https://developers.google.com/workspace/calendar/api/concepts/reminders"
+   ],
+   [
+    "Google Calendar API: Invite users to an event (updated 3 September 2026)",
+    "https://developers.google.com/workspace/calendar/api/concepts/inviting-attendees-to-events"
+   ],
+   [
+    "Google Calendar MCP server: create_event",
+    "https://developers.google.com/workspace/calendar/api/v3/reference/mcp/tools_list/create_event"
+   ],
+   [
+    "Google Workspace: model for agent tools and APIs (updated 9 December 2026)",
+    "https://developers.google.com/workspace/tools-safety"
+   ],
+   [
+    "Archived insert reference, 6 November 2026",
+    "https://web.archive.org/web/20261106060617/https://developers.google.com/workspace/calendar/api/v3/reference/events/insert"
+   ],
+   [
+    "Archived notifications guide, 27 November 2026",
+    "https://web.archive.org/web/20261127155520/https://developers.google.com/workspace/calendar/api/concepts/reminders"
+   ],
+   [
+    "Google Calendar Help: Manage invitations",
+    "https://support.google.com/calendar/answer/13159188?hl=en"
+   ],
+   [
+    "Google Workspace Admin Help: Domain-wide delegation best practices",
+    "https://support.google.com/a/answer/14437356"
+   ],
+   [
+    "Google Workspace Updates, October 2018",
+    "https://workspaceupdates.googleblog.com/2018/10/non-google-calendar-users-receive-email-updates.html"
+   ],
+   [
+    "Microsoft Graph: Create event (updated 3 August 2026)",
+    "https://learn.microsoft.com/en-us/graph/api/user-post-events?view=graph-rest-1.0"
+   ],
+   [
+    "Microsoft Graph: Update event",
+    "https://learn.microsoft.com/en-us/graph/api/event-update?view=graph-rest-1.0"
+   ],
+   [
+    "Microsoft Graph: Delete event",
+    "https://learn.microsoft.com/en-us/graph/api/event-delete?view=graph-rest-1.0"
+   ],
+   [
+    "Microsoft connectors: Google Calendar",
+    "https://learn.microsoft.com/en-us/connectors/googlecalendar/"
+   ],
+   [
+    "Microsoft connectors: Office 365 Outlook",
+    "https://learn.microsoft.com/en-us/connectors/office365/"
+   ],
+   [
+    "PowerPlatformConnectors issue 3185",
+    "https://github.com/microsoft/PowerPlatformConnectors/issues/3185"
+   ],
+   [
+    "n8n source: Google Calendar node",
+    "https://github.com/n8n-io/n8n/blob/master/packages/nodes-base/nodes/Google/Calendar/GoogleCalendar.node.ts"
+   ],
+   [
+    "Make: Google Calendar app",
+    "https://apps.make.com/google-calendar"
+   ],
+   [
+    "Zapier: Common problems with Google Calendar",
+    "https://help.zapier.com/hc/en-us/articles/8495964746381-Common-Problems-with-Google-Calendar"
+   ],
+   [
+    "Zapier: Google Calendar actions and fields",
+    "https://zapier.com/apps/google-calendar/integrations"
+   ],
+   [
+    "Cal.com: Calendar invites",
+    "https://cal.com/help/event-types/calendar-invites.md"
+   ],
+   [
+    "Cal.com: Disable confirmation email",
+    "https://cal.com/help/event-types/disable-confirmation.md"
+   ],
+   [
+    "Cal.com: Guest notification settings",
+    "https://cal.com/help/enterprise/guest-notification-settings.md"
+   ],
+   [
+    "Cal.com: Manage a booking",
+    "https://cal.com/help/bookings/manage-a-booking.md"
+   ],
+   [
+    "Cal.diy source: CalendarService.ts",
+    "https://github.com/calcom/cal.diy/blob/main/packages/app-store/googlecalendar/lib/CalendarService.ts"
+   ],
+   [
+    "Cal.diy source: attendee-scheduled-email.ts",
+    "https://github.com/calcom/cal.diy/blob/main/packages/emails/templates/attendee-scheduled-email.ts"
+   ],
+   [
+    "Calendly: Scheduling notifications (updated 17 September 2026)",
+    "https://calendly.com/help/calendly-scheduling-notifications"
+   ],
+   [
+    "Calendly API: Event type notifications",
+    "https://developer.calendly.com/docs/api-guides/event-type-notifications.md"
+   ],
+   [
+    "Calendly: Invitations from unknown senders (updated 1 September 2026)",
+    "https://calendly.com/help/how-to-allow-google-calendar-invitations-from-unknown-senders"
+   ],
+   [
+    "Flowise source: Google Calendar tool",
+    "https://github.com/FlowiseAI/Flowise/blob/main/packages/components/nodes/tools/GoogleCalendar/core.ts"
+   ],
+   [
+    "LangChain source: Google Calendar create tool",
+    "https://github.com/langchain-ai/langchain-google/blob/main/libs/community/langchain_google_community/calendar/create_event.py"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "llm-application-development"
+  ],
+  "related": [
+   "ai-booking-agent-wrong-hour-timezone-clock-change",
+   "ai-agent-draft-emails-but-not-send-permissions",
+   "ai-agent-test-cases"
+  ]
+ },
+ {
+  "slug": "nobody-approves-ai-agent-action-timeout-default",
+  "name": "When nobody answers the approval",
+  "kind": "Experiment",
+  "short": "Your agent asks a person, and the person is on holiday. What 17 approval features say happens next, what three agent SDKs did in my test, and a small approval desk where silence means no.",
+  "metaTitle": "What If Nobody Approves the AI Agent's Action?",
+  "metaDesc": "Some tools wait for ever, some fail, some go ahead without a yes. 17 approval features from official docs, three SDKs tested, and a tested expiry wrapper.",
+  "h1": "What happens if nobody approves the AI agent's action: does it wait, expire or go ahead?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 88,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "It depends on the tool, and some go ahead. By default, HiveMQ's supervised agents act after 5 minutes of silence, HubSpot's blocking workflow action moves on after a week, Power Automate fails after 28 or 30 days, and n8n waits until the year 3000. A saved pause in LangGraph, the OpenAI Agents SDK or Pydantic AI has no time limit by default. In my test, a yes given 90 days later still ran the refund.",
+  "sections": [
+   {
+    "id": "what-each-tool-says",
+    "h": "What each tool says",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Every row is read, not tested. Official pages and source code, opened on 26 December 2026. Alphabetical, no ranking. No statement means I found none on the pages I opened.",
+       "head": [
+        "Tool and feature",
+        "How long it waits",
+        "When time is up",
+        "A click after that",
+        "Default stated?"
+       ],
+       "rows": [
+        [
+         "Cloudflare Agents, `waitForApproval`",
+         "[24 hours](https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/index.md), up to 365 days",
+         "Throws an error. \"If you do not catch the error, the workflow fails.\"",
+         "No statement",
+         "Yes"
+        ],
+        [
+         "Elastic Workflows, `waitForApproval`",
+         "[24 hours](https://www.elastic.co/docs/explore-analyze/workflows/steps/wait-for-approval), or your own timeout. Older versions differ",
+         "\"the step fails\"",
+         "[External links](https://www.elastic.co/docs/explore-analyze/workflows/authoring-techniques/human-in-the-loop) stop working",
+         "Yes"
+        ],
+        [
+         "HITL Platform, review step (usable from Make, n8n, Zapier)",
+         "A deadline [you set](https://docs.hitl.sh/responses/types)",
+         "Your default answer is used. Without one, the run ends as [`timed_out`](https://docs.hitl.sh/concepts/executions)",
+         "No statement",
+         "No"
+        ],
+        [
+         "HiveMQ agents, Controlled lane",
+         "[5 minutes](https://docs.hivemq.com/hivemq-platform/act/set-human-oversight.html)",
+         "\"the agent does not run the action\". But the built-in fallback for all lanes is Continue, and the page says to set `reject`",
+         "No statement",
+         "Yes"
+        ],
+        [
+         "HiveMQ agents, Supervised lane",
+         "[5 minutes](https://docs.hivemq.com/hivemq-platform/act/set-human-oversight.html)",
+         "**Runs** \"as if a person approved it\", unless you change the setting",
+         "No statement. [Another page](https://docs.hivemq.com/hivemq-platform/act/respond-to-feedback.html) says it ran before you were asked",
+         "Yes"
+        ],
+        [
+         "HubSpot, custom workflow action that blocks",
+         "[1 week](https://developers.hubspot.com/docs/api-reference/latest/automation/workflow-actions/custom-action-reference), or your own time",
+         "**Goes on.** The next actions run \"even if the blocked action is not completed\"",
+         "No statement",
+         "Yes"
+        ],
+        [
+         "HubSpot, quote approvals",
+         "No statement of a limit",
+         "With all approvers required, the quote [\"can't proceed\"](https://knowledge.hubspot.com/quotes/set-up-quote-approvals) without each one",
+         "No stated end to be late for",
+         "No"
+        ],
+        [
+         "Make, Human in the Loop app",
+         "[No statement](https://apps.make.com/human-in-the-loop-enterprise). Enterprise only, closed beta",
+         "No statement",
+         "No statement",
+         "No"
+        ],
+        [
+         "Microsoft Copilot Studio, computer use",
+         "Until the time in the [request email](https://learn.microsoft.com/en-us/microsoft-copilot-studio/human-supervision-computer-use). No statement of its length",
+         "\"automatically stops\"",
+         "No statement",
+         "No"
+        ],
+        [
+         "Microsoft Power Automate, Approvals",
+         "[28 days](https://learn.microsoft.com/en-us/power-automate/approvals-known-issues) on one page, [30 for the whole run](https://learn.microsoft.com/en-us/power-automate/limits-and-config) on another",
+         "\"that flow fails\"",
+         "The request is still in the action center, but no flow waits for it",
+         "Yes"
+        ],
+        [
+         "n8n, Send and Wait and human review for tools",
+         "Docs: an optional [Limit Wait Time](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chat). Source: [no limit](https://github.com/n8n-io/n8n/blob/n8n%403.8.2/packages/nodes-base/utils/sendAndWait/configureWaitTillDate.util.ts) until you set one",
+         "The workflow resumes. An agent's tool [doesn't run](https://github.com/n8n-io/n8n/blob/n8n%403.8.2/packages/%40n8n/nodes-langchain/utils/agent-execution/processHitlResponses.ts) (source)",
+         "No statement for this case",
+         "Only in the source"
+        ],
+        [
+         "Slack Workflow Builder, button in a step",
+         "[\"won’t proceed until someone clicks\"](https://slack.com/help/articles/17542172840595-Build-a-workflow--Create-a-workflow-in-Slack)",
+         "You can set a date that disables the button. No statement on what the run does then",
+         "Not after that date",
+         "Yes"
+        ],
+        [
+         "Workato, Assign task to user (agents)",
+         "A time you pick, [30 days at most](https://docs.workato.com/en/agentic/agent-studio/workato-genie-connector/actions/assign-task-to-user)",
+         "The recipe **goes on**, with the task marked expired",
+         "No statement",
+         "No"
+        ],
+        [
+         "Zapier Agents, approval in the instructions",
+         "[No statement](https://help.zapier.com/hc/en-us/articles/41776074420493)",
+         "No statement",
+         "No statement",
+         "No"
+        ],
+        [
+         "Zapier, Human in the Loop",
+         "A time [you enter](https://help.zapier.com/hc/en-us/articles/38731463206029), from 1 minute up",
+         "You choose: \"Skip and continue\" or \"End run\"",
+         "No statement",
+         "No"
+        ],
+        [
+         "Zapier, Slack app's Request Approval",
+         "[30 days](https://help.zapier.com/hc/en-us/articles/35891060646413)",
+         "The request expires. No statement on the later steps",
+         "No statement",
+         "Yes"
+        ],
+        [
+         "Zapier, Zaps in code, `createCallback`",
+         "[For ever](https://github.com/zapier/zapier-durable#ctxcreatecallback), unless you set `timeoutSeconds`",
+         "Your code gets `expired` and decides",
+         "\"cannot flip it back\"",
+         "Yes"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "[Download the table as CSV](/notes/approval-timeout-table.csv). It has the exact quotes, every source and the page dates where one was shown."
+     }
+    ]
+   },
+   {
+    "id": "four-places-where-silence-looks-like-a-yes",
+    "h": "Four places where silence looks like a yes",
+    "blocks": [
+     {
+      "list": [
+       "**HiveMQ's safe lane isn't the default.** \"By default, a new agent executes every action immediately and requests no approval.\" If you switch to Supervised, the built-in timeout action is Continue. Controlled is the lane that should block, but the same page lists Continue as the fallback for every lane and tells you to set `reject` for controlled actions. So set it yourself. Its two pages also disagree on whether a supervised action waits at all, so test yours with something harmless.",
+       "**Zapier paints it green.** With \"Skip and continue\", a step that timed out gets the status [`Success`](https://help.zapier.com/hc/en-us/articles/38838306755981), same as an approved one. Zapier's own tip is to filter on the Decision field being `approved`. Do that.",
+       "**Continuing tools need a check behind the approval.** Workato tells you to add an [expired branch](https://docs.workato.com/en/agentic/agent-studio/business-approvals.html) that doesn't write anything. In n8n, the Slack node [passes on its own input](https://github.com/n8n-io/n8n/blob/n8n%403.8.2/packages/nodes-base/nodes/Slack/V2/SlackV2.node.ts) after the time limit, so I'd expect no `approved` field at all. Check for \"approved is true\". A check for \"not rejected\" lets silence through. Two approvals in a row need more: from the source, a second one that times out passes on the first one's `approved: true`. Remove that field in between.",
+       "**Power Automate leaves the button up.** The request is still there on day 35, and no flow is listening. If you need longer waits, Microsoft describes [two flows](https://learn.microsoft.com/en-us/power-automate/modern-approvals), one that asks and one that acts on answers. Then a very late yes does work, so you want the check further down."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "three-sdks-one-yes-90-days-late",
+    "h": "Three SDKs, one yes, 90 days late",
+    "blocks": [
+     {
+      "p": "I built a fake shop with one tool, `refund_order`, and a fake model that always asks for the same refund. All of it is made up and runs on 127.0.0.1. One process pauses for approval, saves its state and ends. I move the dates in that saved state back 90 days. Meanwhile \"support\" refunds the order by hand. Then a new process loads the state and says yes."
+     },
+     {
+      "table": {
+       "caption": "langgraph 1.3.6, openai-agents 0.30.0, pydantic-ai-slim 2.84.0, on 26 December 2026. Five runs, same result.",
+       "head": [
+        "What I did",
+        "LangGraph",
+        "OpenAI Agents",
+        "Pydantic AI"
+       ],
+       "rows": [
+        [
+         "Yes after 90 days, order already refunded",
+         "refund sent",
+         "refund sent",
+         "refund sent"
+        ],
+        [
+         "With which arguments",
+         "the old ones",
+         "the old ones",
+         "the old ones"
+        ],
+        [
+         "Model calls before the refund",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "Total refunded on an order of 40",
+         "80",
+         "80",
+         "80"
+        ],
+        [
+         "Two yeses at the same moment",
+         "2 refunds",
+         "2 refunds",
+         "2 refunds"
+        ],
+        [
+         "A second yes after the first has finished",
+         "no new refund",
+         "2 refunds",
+         "2 refunds"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The zero matters most to me. You might hope the agent wakes up, looks around and notices the order is settled. It doesn't get a turn. The tool runs first, and the model hears about it afterwards."
+     },
+     {
+      "p": "This isn't a bug. LangGraph's docs say it [\"waits indefinitely\"](https://docs.langchain.com/oss/python/langgraph/interrupts) until you resume. If you deploy on LangSmith, you can switch on [a TTL](https://docs.langchain.com/langsmith/configure-ttl) that deletes old threads. I didn't test that. The pause saved by OpenAI Agents had no date in it at all, so nothing in it could tell you how old the question is. And OpenAI's docs say it's your job to make sure [a request can't resume twice](https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/human_in_the_loop.md)."
+     },
+     {
+      "p": "Pydantic AI has one exception. If the run waits for the answer instead of ending, [`HandleDeferredToolCalls`](https://pydantic.dev/docs/ai/capabilities/handle-deferred-tool-calls/) takes a `timeout`. It's off by default. I ran it inside one process, set half a second and didn't answer: no refund, the model was told no decision arrived, and a yes after that raised an error. That's the behaviour I want everywhere."
+     }
+    ]
+   },
+   {
+    "id": "the-rule-no-answer-means-no-action",
+    "h": "The rule: no answer means no action",
+    "blocks": [
+     {
+      "steps": [
+       "**Give every request a deadline.** At the deadline it's a no.",
+       "**Tell somebody.** Someone other than the person who didn't answer, or it gets lost twice.",
+       "**Read the facts again right before acting.** Is the order still not refunded? Is the amount still the same?",
+       "**Let one yes run one action.** The first answer counts, and one worker gets to act on it."
+      ]
+     },
+     {
+      "p": "A yes is about what the person saw. One reply in [a LangChain forum thread](https://forum.langchain.com/t/notifying-humans-from-interrupt-quiet-hours-expiry-and-per-person-limits-across-graphs/4854) puts it well: an approval after two days \"was given against whatever the reviewer saw two days ago\". They block the action if a fact has moved, and I copied that. People in [an n8n forum thread](https://community.n8n.io/t/330283) landed on nearly the same rules. One of them compares only the fields the action touches, because a changed timestamp kept killing good approvals. Do that with `facts` too."
+     },
+     {
+      "p": "[approval_deadline.py](/notes/approval_deadline.py) does all four. One file, one SQLite database, no packages."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the whole flow",
+       "text": "from approval_deadline import Desk\n\ndesk = Desk(\"approvals.db\", tell=send_to_slack)      # your own function, gets the request as a dict\n\nid = desk.ask(\"refund_order\", {\"order\": \"A-100\", \"amount\": 40},\n              facts={\"refunded\": 0, \"status\": \"delivered\"}, ttl=4 * 3600)\n\ndesk.decide(id, True, by=\"sam\")                      # your button: \"approved\", \"expired\" or who was first\ndesk.run(id, read_facts, refund_order)               # your worker: runs once, or not at all\ndesk.sweep()                                         # cron, every minute: closes old ones, calls tell()"
+      }
+     },
+     {
+      "diagram": {
+       "caption": "How a request can end",
+       "text": " ask ──► waiting ──► approved ──► facts the same? ──► run ──► done\n            │            │              │              │\n            │            │              ▼              ▼\n            │            │           changed        unclear\n            ▼            ▼\n         expired      expired (nobody started it within 5 minutes)\n\n expired, changed, unclear: no retry, somebody gets told\n a no from the person ends it at \"rejected\""
+      }
+     },
+     {
+      "p": "Some choices in there:"
+     },
+     {
+      "list": [
+       "**The sweep only tells people.** If your cron job dies, late clicks still get refused, because `decide` and `run` look at the clock themselves.",
+       "**Exactly at the deadline is too late.** The clock is read after the database lock is taken, so a click that had to wait in line can't sneak in with an old time.",
+       "**The action gets the stored arguments.** If the agent changes its mind about the amount, that's a new request.",
+       "**\"Unclear\" stays unclear.** If the payment call times out, the refund may have happened. The desk won't try again by itself."
+      ]
+     },
+     {
+      "p": "With an SDK, keep its approval switched on and let the desk decide what you tell it:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "OpenAI Agents SDK, after somebody clicked or the sweep closed it",
+       "text": "verdict = desk.claim(id, read_facts)\nif verdict == \"go\":\n    state.approve(item)\n    result = await Runner.run(agent, state)          # needs failure_error_function=None on the tool, see below\n    desk.finish(id, True)\nelif verdict in (\"expired\", \"changed\", \"rejected\"):\n    state.reject(item, rejection_message=f\"not done: {verdict}\")\n    result = await Runner.run(agent, state)"
+      }
+     },
+     {
+      "p": "Put `failure_error_function=None` in the tool's `@function_tool(...)`. By default this SDK catches the tool's error and hands it to the model as text. I tried it with a refund that times out: the run ended fine and the desk said `done`. With `None` the error came through, and after 5 minutes the sweep reported it as `unclear`."
+     },
+     {
+      "p": "I put the desk in front of all three SDKs and repeated the bad cases. Yes after 90 days: 0 refunds. Yes in time, but already refunded: 0. Two yeses at once: 1."
+     },
+     {
+      "p": "[The tests](/notes/approval-deadline-tests.py) use a fake clock for everything about time: a millisecond before the deadline, exactly on it, a worker that was down. For the races, four real processes click approve and reject together, then four workers grab the same yes. 17 tests. I also broke the desk in 15 ways, like comparing with `>` instead of `>=`, and the tests went red every time."
+     }
+    ]
+   },
+   {
+    "id": "how-long-should-the-deadline-be",
+    "h": "How long should the deadline be?",
+    "blocks": [
+     {
+      "p": "Shorter than the time your facts stay true. For a refund I'd start with a few hours, for a reply to a waiting customer with minutes. That's my guess, so measure how fast people answer and adjust. If most requests expire, you probably ask about [too many small things](/notes/human-checks-every-ai-answer-time-saved-mistakes-missed)."
+     },
+     {
+      "p": "First make sure the risky tools ask at all. [A tool nobody listed doesn't](/notes/agent-tool-approval-unlisted-tools-run)."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "I didn't run any of the products in the table. Set the shortest timeout on a test workflow, don't answer, and look at what the next step does. Then click late. For n8n, [somebody measured it](https://community.n8n.io/t/328231) on 2.47.7: a late click on Send and Wait got \"No action required\", and limits under a minute fired almost a minute late.",
+       "One version of each SDK, on Chat Completions style calls to a fake model. Temporal, DBOS and other durable engines can add their own limits. OpenAI's beta reasoning deadline is a separate clock, and I didn't test it.",
+       "\"90 days\" means I moved the saved dates. I didn't wait. LangGraph's checkpoint IDs contain a time too, and I left those alone. In LangGraph I used the in-memory store and saved it to a file myself.",
+       "There's still a tiny gap between reading the facts and acting. If your API accepts \"only if the refunded amount is still 0\" or an idempotency key, send that too.",
+       "The desk needs one machine, a correct clock, and your own check of who clicked. It stores the arguments and facts, so treat the file as customer data."
+      ]
+     },
+     {
+      "p": "Run [approval-pause-test.py](/notes/approval-pause-test.py) on your own versions, with `approval_deadline.py` in the same folder. It takes about 20 seconds and needs no API key."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does an n8n approval expire by itself?",
+    "a": "Not in the source of 3.8.2. Without Limit Wait Time, Send and Wait is set to wait until 1 January 3000. The docs describe the option, and I found no default there. When you add the option, it starts at 45 minutes."
+   },
+   {
+    "q": "Can someone still approve a Power Automate request after 30 days?",
+    "a": "The request stays in the action center, but Microsoft says the flow has failed by then. So don't count on the click doing anything, unless you built a second flow that reacts to responses."
+   },
+   {
+    "q": "Should an approval ever continue on timeout?",
+    "a": "Only when doing nothing is worse than doing it wrong, and you'd be fine with no approval step at all. Then call it a delay with a stop button, so nobody thinks a person said yes."
+   }
+  ],
+  "sources": [
+   [
+    "Cloudflare Agents: human in the loop",
+    "https://developers.cloudflare.com/agents/concepts/agentic-patterns/human-in-the-loop/index.md"
+   ],
+   [
+    "Elastic: waitForApproval step",
+    "https://www.elastic.co/docs/explore-analyze/workflows/steps/wait-for-approval"
+   ],
+   [
+    "Elastic: human in the loop",
+    "https://www.elastic.co/docs/explore-analyze/workflows/authoring-techniques/human-in-the-loop"
+   ],
+   [
+    "HITL Platform: answer types and deadline",
+    "https://docs.hitl.sh/responses/types"
+   ],
+   [
+    "HITL Platform: executions",
+    "https://docs.hitl.sh/concepts/executions"
+   ],
+   [
+    "HiveMQ: set human oversight",
+    "https://docs.hivemq.com/hivemq-platform/act/set-human-oversight.html"
+   ],
+   [
+    "HiveMQ: respond to a feedback request",
+    "https://docs.hivemq.com/hivemq-platform/act/respond-to-feedback.html"
+   ],
+   [
+    "HubSpot: custom workflow actions reference",
+    "https://developers.hubspot.com/docs/api-reference/latest/automation/workflow-actions/custom-action-reference"
+   ],
+   [
+    "HubSpot: set up quote approvals (16 December 2026)",
+    "https://knowledge.hubspot.com/quotes/set-up-quote-approvals"
+   ],
+   [
+    "LangChain docs: LangGraph interrupts",
+    "https://docs.langchain.com/oss/python/langgraph/interrupts"
+   ],
+   [
+    "LangChain docs: TTLs on LangSmith",
+    "https://docs.langchain.com/langsmith/configure-ttl"
+   ],
+   [
+    "LangChain forum: notifying humans from interrupt() (November 2026)",
+    "https://forum.langchain.com/t/notifying-humans-from-interrupt-quiet-hours-expiry-and-per-person-limits-across-graphs/4854"
+   ],
+   [
+    "Make: Human in the Loop app",
+    "https://apps.make.com/human-in-the-loop-enterprise"
+   ],
+   [
+    "Microsoft: human supervision for computer use (21 October 2026)",
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/human-supervision-computer-use"
+   ],
+   [
+    "Microsoft: known issues with approvals (30 April 2026)",
+    "https://learn.microsoft.com/en-us/power-automate/approvals-known-issues"
+   ],
+   [
+    "Microsoft: Power Automate limits (10 November 2026)",
+    "https://learn.microsoft.com/en-us/power-automate/limits-and-config"
+   ],
+   [
+    "Microsoft: create and test an approval workflow",
+    "https://learn.microsoft.com/en-us/power-automate/modern-approvals"
+   ],
+   [
+    "n8n: Chat node",
+    "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.chat"
+   ],
+   [
+    "n8n forum: late clicks measured on 2.47.7 (November 2026)",
+    "https://community.n8n.io/t/328231"
+   ],
+   [
+    "n8n forum: what an approval step should do when nobody answers (November 2026)",
+    "https://community.n8n.io/t/330283"
+   ],
+   [
+    "n8n 3.8.2 source: wait limit",
+    "https://github.com/n8n-io/n8n/blob/n8n%403.8.2/packages/nodes-base/utils/sendAndWait/configureWaitTillDate.util.ts"
+   ],
+   [
+    "n8n 3.8.2 source: approval answers for agent tools",
+    "https://github.com/n8n-io/n8n/blob/n8n%403.8.2/packages/%40n8n/nodes-langchain/utils/agent-execution/processHitlResponses.ts"
+   ],
+   [
+    "OpenAI Agents SDK 0.30.0 docs: human in the loop",
+    "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/human_in_the_loop.md"
+   ],
+   [
+    "Pydantic AI docs: HandleDeferredToolCalls",
+    "https://pydantic.dev/docs/ai/capabilities/handle-deferred-tool-calls/"
+   ],
+   [
+    "Pydantic AI docs: deferred tools",
+    "https://pydantic.dev/docs/ai/tools-toolsets/deferred-tools/"
+   ],
+   [
+    "Slack: build a workflow",
+    "https://slack.com/help/articles/17542172840595-Build-a-workflow--Create-a-workflow-in-Slack"
+   ],
+   [
+    "Workato: Assign task to user",
+    "https://docs.workato.com/en/agentic/agent-studio/workato-genie-connector/actions/assign-task-to-user"
+   ],
+   [
+    "Workato: business approvals",
+    "https://docs.workato.com/en/agentic/agent-studio/business-approvals.html"
+   ],
+   [
+    "Zapier: Human in the Loop, Request Approval (1 December 2026)",
+    "https://help.zapier.com/hc/en-us/articles/38731463206029"
+   ],
+   [
+    "Zapier: Human in the Loop statuses (1 December 2026)",
+    "https://help.zapier.com/hc/en-us/articles/38838306755981"
+   ],
+   [
+    "Zapier: Slack Request Approval action (29 May 2026)",
+    "https://help.zapier.com/hc/en-us/articles/35891060646413"
+   ],
+   [
+    "Zapier: approval steps for Agents (1 October 2026)",
+    "https://help.zapier.com/hc/en-us/articles/41776074420493"
+   ],
+   [
+    "Zapier: zapier-durable README",
+    "https://github.com/zapier/zapier-durable"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "agent-tool-approval-unlisted-tools-run",
+   "human-checks-every-ai-answer-time-saved-mistakes-missed",
+   "undo-ai-agent-changes-crm-records-restore-window"
+  ]
+ },
+ {
+  "slug": "ai-agent-swaps-day-and-month-03-04-date-format",
+  "name": "3 April became 4 March",
+  "kind": "Debugging",
+  "short": "Fourteen date parsers, every day of 2027: right, silently wrong or rejected. Why a test on the 25th passes, which day-first setting breaks ISO dates, and a tester for your own parser.",
+  "metaTitle": "AI Agent Swaps Day and Month: 4 March, Not 3 April",
+  "metaDesc": "Many date parsers read 03/04 month first, then switch order when the day is above 12. Counts for all 365 days, the settings, the fix and a free tester.",
+  "h1": "Why did our AI agent book 4 March instead of 3 April?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 89,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "Your customer wrote 03/04/2027 with the day first, and something behind the agent read the month first. No error, just the wrong day. It can happen on 132 days of the year, whenever day and month are both 12 or less and different. On 25/04 many parsers quietly switch to day first, so your test passes. The fix: the tool only takes dates like 2027-04-03, and the agent repeats the date with the month as a word.",
+  "sections": [
+   {
+    "id": "first-find-out-who-swapped-it",
+    "h": "First find out who swapped it",
+    "blocks": [
+     {
+      "p": "Open the log of the tool call and look at the date the model sent:"
+     },
+     {
+      "table": {
+       "caption": "The customer typed 03/04/2027 and meant 3 April",
+       "head": [
+        "Date in the tool call",
+        "Who swapped it"
+       ],
+       "rows": [
+        [
+         "`03/04/2027`",
+         "Your parser, or the API you passed it to"
+        ],
+        [
+         "`2027-03-04`",
+         "The model, before any code ran"
+        ],
+        [
+         "`2027-04-03`, but the calendar has 4 March",
+         "Code after the tool call. Look for `dayfirst=True`"
+        ],
+        [
+         "`2027-04-03`, and the calendar shows 04/03/2027",
+         "Maybe nobody. That's 3 April on a US screen"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "why-the-test-on-the-25th-passes",
+    "h": "Why the test on the 25th passes",
+    "blocks": [
+     {
+      "p": "There's no month 25, so a month-first parser has two choices. Python's `strptime` with the US format raises an error. `new Date()` in Node and Sugar give you an `Invalid Date`, and parsedatetime hands back the current time with an empty flag. That's the lucky case: 221 of 365 dates fail, and you notice if your code checks for it."
+     },
+     {
+      "p": "The others swap the numbers and carry on. For dateparser and compromise-dates that's documented: [dateparser's settings page](https://dateparser.readthedocs.io/en/latest/settings.html) says a 15 that's no valid month \"is swapped with Day's\". So the same parser reads one customer month first and the next one day first."
+     },
+     {
+      "p": "It has bitten real bots. In [a Genesys thread from 2021](https://community.genesys.com/discussion/bot-flow-slot-in-built-date-error), a bot set to UK English read 01/08/2021 as 8 January and 31/08/2021 as 31 August. The product team's best guess, passed on in the thread: it tries US order first, then UK order if that doesn't fit."
+     },
+     {
+      "p": "If you test with random dates from the whole year, this is the chance that all of them miss the bug:"
+     },
+     {
+      "table": {
+       "caption": "(233/365) to the power of n",
+       "head": [
+        "Test dates",
+        "Chance you miss it"
+       ],
+       "rows": [
+        [
+         "1",
+         "63.8%"
+        ],
+        [
+         "3",
+         "26.0%"
+        ],
+        [
+         "5",
+         "10.6%"
+        ],
+        [
+         "7",
+         "4.3%"
+        ],
+        [
+         "10",
+         "1.1%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Real tests aren't random, people type a date from this week. I'm writing this on 26 December 2026. Every date up to 1 January is safe, and the first one that breaks is 2 January, which turns into 1 February."
+     },
+     {
+      "p": "Skip the luck and use these:"
+     },
+     {
+      "steps": [
+       "**3 April, as 03/04/2027.** In everything I ran, either all 132 dates were swapped or none, so one is enough.",
+       "**25 April, as 25/04/2027.** Only useful next to the first one. It shows if your parser refuses or switches order.",
+       "**2027-04-03.** Through the same parser, with the same settings.",
+       "**Not 4 April.** 04/04 is right in both orders. There are 12 of those a year."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "two-traps-in-the-obvious-fixes",
+    "h": "Two traps in the obvious fixes",
+    "blocks": [
+     {
+      "p": "**`dayfirst=True` in dateutil breaks ISO dates.** It fixes 03/04/2027 and then reads `2027-04-03` as 4 March. Same 132 days, same silence, in 2.9.0 and in 4.0.0. So you tell the model to send ISO, somebody turns on day first to be safe, and the bug is back. There's been [an open issue about it](https://github.com/dateutil/dateutil/issues/402) since 2017. For ISO strings use `dateutil.parser.isoparse` or `date.fromisoformat`."
+     },
+     {
+      "p": "**Day first is a preference too.** If a customer writes the US way, `dayfirst=True` and dateparser's `DMY` get 233 right and 132 wrong, the same bug in the mirror. Since [version 1.5.0](https://dateparser.readthedocs.io/en/latest/history.html), dateparser has `STRICT_DATE_ORDER: \"all\"`, which rejects 04/25/2027 under `DMY`. The 132 stay wrong, because no parser can know what 03/04 meant."
+     },
+     {
+      "p": "Dots, dashes, single digits and two-digit years didn't change anything. `3/4/2027`, `03-04-2027`, `03.04.2027` and `03/04/27` gave the same counts in every parser that isn't tied to one exact format. The CSV has them all."
+     },
+     {
+      "p": "One JavaScript extra: `new Date(\"2027-04-03\")` is [midnight UTC](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date). On a machine set to New York time, reading the local day back gave me 2 April, and one day early on all 365 dates. That's a time zone bug, and those have [their own note](/notes/ai-booking-agent-wrong-hour-timezone-clock-change)."
+     }
+    ]
+   },
+   {
+    "id": "whats-known-about-the-models",
+    "h": "What's known about the models",
+    "blocks": [
+     {
+      "p": "I ran no model. [A benchmark from ETH Zurich](https://arxiv.org/html/2612.09501v2), revised on 23 December 2026, did. They took 1,999 dates from the web that can be read two ways, and told each model to answer AMBIGUOUS if the order isn't clear:"
+     },
+     {
+      "table": {
+       "caption": "Reported in MESSY DATETIMES, section 5.6. I read it, I didn't rerun it",
+       "head": [
+        "Model",
+        "Ambiguous dates it flagged"
+       ],
+       "rows": [
+        [
+         "Claude Haiku 5.5",
+         "96.9%"
+        ],
+        [
+         "GPT-5.4 mini",
+         "69.2%"
+        ],
+        [
+         "Qwen3 4B, thinking off",
+         "7.7%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "None of the parsers they tested signals the problem at all. These were single dates with no conversation around them, and the models had been told to look for it. Your agent has more context, but maybe no such instruction. So ask for it, and don't rely on it."
+     }
+    ]
+   },
+   {
+    "id": "the-fix-in-order",
+    "h": "The fix, in order",
+    "blocks": [
+     {
+      "p": "**1. Only take ISO in the tool.** I haven't measured this wording on a model:"
+     },
+     {
+      "code": {
+       "lang": "json",
+       "title": "the date field of a booking tool",
+       "text": "\"date\": {\n  \"type\": \"string\",\n  \"format\": \"date\",\n  \"description\": \"Visit date as YYYY-MM-DD, for example 2027-04-25. If the customer wrote numbers like 03/04 and both are 12 or less, ask which month they mean before calling this tool.\"\n}"
+      }
+     },
+     {
+      "p": "**2. Reject everything else in code.** `format` is [just an annotation by default](https://json-schema.org/understanding-json-schema/reference/type), so check that something enforces it. Python's `jsonschema` 4.26.0 accepted 03/04/2027 against that field until I passed a `FormatChecker`. A Pydantic `date` or Zod's `z.iso.date()` refuses it. Send the refusal back to the model as \"use YYYY-MM-DD, ask if unsure\", and don't repair it with a friendlier parser."
+     },
+     {
+      "p": "**3. Set the order on purpose.** A clean `2027-03-04` can still be a swap the model made, and no schema sees that. Your code can, because it has the customer's message:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "compare what the model sent with what the customer typed",
+       "text": "import re\nfrom datetime import datetime\n\nTYPED = re.compile(r\"(?<![\\d/.-])(\\d{1,2})(?:/|[.-](?=\\d{1,2}[.-]\\d{2}))(\\d{1,2})(?!\\d)\")\n\ndef booking_date(iso, customer_words, day_first):\n    day = datetime.strptime(iso, \"%Y-%m-%d\").date()        # refuses 03/04/2027\n    typed = TYPED.search(customer_words)\n    if typed:\n        a, b = int(typed[1]), int(typed[2])\n        if (day.day, day.month) != ((a, b) if day_first else (b, a)):\n            raise ValueError(\"does not match what they typed, ask which month they mean\")\n    return day, f\"{day:%A} {day.day} {day:%B} {day.year}\""
+      }
+     },
+     {
+      "p": "Over all of 2027 it let 365 of 365 correct dates through and stopped 132 of 132 swapped ones. It also stops 04/25/2027 from a customer you had down as day first, which is a good moment to ask. It only looks at the first thing in the message that looks like a numeric date, so \"24/7\" sets it off too. It skips `03-04` and `03.04` without a year, because those could be a time or a range, and it skips dates with spaces like `03 / 04 / 2027`. A swap in one of those gets through."
+     },
+     {
+      "p": "`day_first` comes from the customer's locale, not from your server. In JavaScript, `Intl.DateTimeFormat(locale).formatToParts()` gives you the order. In Node 24, `en-GB`, `en-IN` and `es-MX` put the day first, `en-US` and `en-PH` the month. Plain `en` means month first, so a site that only stores the language gets US dates. `en-CA` and `en-ZA` start with the year, which tells you nothing about 03/04. Then ask."
+     },
+     {
+      "p": "**4. Limit how far ahead people can book.** A swap moves a date by at least 27 days. If you only take bookings up to 26 days ahead, every swap lands in the past or beyond the limit:"
+     },
+     {
+      "table": {
+       "caption": "Swapped dates that still look bookable. One call on every day of 2027, every distance equally likely",
+       "head": [
+        "Bookable up to",
+        "Still inside the window"
+       ],
+       "rows": [
+        [
+         "26 days ahead",
+         "0%"
+        ],
+        [
+         "30 days",
+         "0.6%"
+        ],
+        [
+         "60 days",
+         "9.1%"
+        ],
+        [
+         "90 days",
+         "17.0%"
+        ],
+        [
+         "365 days",
+         "65.1%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Checking only for dates in the past stops half of them at best. The table assumes the parser keeps the year."
+     },
+     {
+      "p": "**5. Say the month by name.** \"03/04 at 3, correct?\" gets a yes from both customers."
+     },
+     {
+      "list": [
+       "**Chat:** \"Saturday 3 April 2027 at 3 pm. Shall I book it?\"",
+       "**Chat, not sure:** \"Is that 3 April or 4 March?\"",
+       "**Voice:** \"Saturday, the third of April, at three in the afternoon. Is that right?\""
+      ]
+     },
+     {
+      "p": "Build that line from the date you're about to save, not from the conversation. Give the voice the words, not the digits. The weekday helps too: 4 March 2027 is a Thursday. Same rule for the confirmation text and email."
+     }
+    ]
+   },
+   {
+    "id": "test-your-own-parser",
+    "h": "Test your own parser",
+    "blocks": [
+     {
+      "p": "[day_month_test.py](/notes/day_month_test.py) is one file, standard library only. Give it the function that turns text into a date, not the one that books:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "my_dates.py, a common \"be helpful\" parser",
+       "text": "from datetime import datetime\n\ndef parse(text):\n    try:\n        return datetime.strptime(text, \"%m/%d/%Y\")\n    except ValueError:\n        return datetime.strptime(text, \"%d/%m/%Y\")"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 day_month_test.py my_dates.py:parse",
+       "text": "my_dates.py:parse, 365 days of 2027\n  written as   right  wrong  rejected\n  DD/MM/YYYY     233    132         0  03 Apr became 04 Mar 2027\n  D/M/YYYY       233    132         0  03 Apr became 04 Mar 2027\n  DD-MM-YYYY       0      0       365\n  DD.MM.YYYY       0      0       365\n  DD/MM/YY         0      0       365\n  YYYY-MM-DD       0      0       365"
+      }
+     },
+     {
+      "p": "You don't need a clever library to get this bug. Two formats and a `try` will do."
+     },
+     {
+      "p": "For other languages, `--cmd \"node my-dates.mjs\"` sends one date per line and reads one answer per line. `--month-first` is for customers who write the US way. It exits with 1 if anything was silently wrong, so it fits in CI."
+     },
+     {
+      "p": "The rest: [the Python parsers](/notes/day_month_parsers.py) and [the JavaScript ones](/notes/day_month_parsers.mjs) from the first table, and [all counts as CSV](/notes/day-month-parser-results.csv)."
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "All dates are generated. 132 of 365 is how many dates can go wrong, not how many of your bookings do.",
+       "I tested bare dates, no sentences around them, one version of each library except dateutil. \"Next Friday\" is [a different test](/notes/next-friday-date-parser-test).",
+       "I didn't run pandas. [Its docs](https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html) warn that `dayfirst=True` \"is not strict\".",
+       "JavaScript engines may differ. [MDN says](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse) formats like this one are up to the implementation, and I only ran Node."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "sources": [
+   [
+    "MESSY DATETIMES, Gaere and von Wangenheim, version 2, 23 December 2026",
+    "https://arxiv.org/html/2612.09501v2"
+   ],
+   [
+    "dateparser settings",
+    "https://dateparser.readthedocs.io/en/latest/settings.html"
+   ],
+   [
+    "dateparser changelog",
+    "https://dateparser.readthedocs.io/en/latest/history.html"
+   ],
+   [
+    "dateutil parser docs, 4.0.0",
+    "https://dateutil.readthedocs.io/en/stable/parser.html"
+   ],
+   [
+    "dateutil issue 402: ISO-style and European-style dates at the same time",
+    "https://github.com/dateutil/dateutil/issues/402"
+   ],
+   [
+    "compromise-dates README",
+    "https://github.com/spencermountain/compromise/blob/master/plugins/dates/README.md"
+   ],
+   [
+    "chrono-node README",
+    "https://github.com/wanasit/chrono"
+   ],
+   [
+    "JSON Schema: format",
+    "https://json-schema.org/understanding-json-schema/reference/type"
+   ],
+   [
+    "MDN: Date",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date"
+   ],
+   [
+    "MDN: Date.parse",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/parse"
+   ],
+   [
+    "pandas.to_datetime, 3.1.2",
+    "https://pandas.pydata.org/docs/reference/api/pandas.to_datetime.html"
+   ],
+   [
+    "Genesys forum: bot flow date slot error, 2021",
+    "https://community.genesys.com/discussion/bot-flow-slot-in-built-date-error"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "llm-application-development"
+  ],
+  "related": [
+   "next-friday-date-parser-test",
+   "ai-booking-agent-wrong-hour-timezone-clock-change",
+   "ai-agent-test-cases"
+  ]
+ },
+ {
+  "slug": "langgraph-deserializing-unregistered-type-blocked-becomes-dict",
+  "name": "LangGraph's unregistered type warning",
+  "kind": "Experiment",
+  "short": "When LangGraph blocks an unregistered type, nothing raises. Your model comes back as a dict and your enum as a string. I tested which types, and which ones compile() saves for you.",
+  "metaTitle": "LangGraph \"Deserializing Unregistered Type\": What Breaks",
+  "metaDesc": "Blocked types don't raise. Models come back as dicts, enums as strings, and a comparison turns false. Tables, the fix, and a script for your own classes.",
+  "h1": "LangGraph's \"Deserializing unregistered type\" warning: what breaks when it's blocked",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 90,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "Nothing raises when LangGraph blocks an unregistered type. A Pydantic model, dataclass or NamedTuple comes back from the checkpoint as a dict, and an enum as its raw value. You get one log line, then a crash somewhere later, or an enum check that quietly turns false. To fix it, set `LANGGRAPH_STRICT_MSGPACK=true` now, which registers most classes named in your state, and list the rest in `allowed_msgpack_modules`.",
+  "sections": [
+   {
+    "id": "what-comes-back",
+    "h": "What comes back",
+    "blocks": [
+     {
+      "p": "I saved one value of each kind and loaded it with three serializers: the default, one with `LANGGRAPH_STRICT_MSGPACK=true` and nothing registered, and one with the class in `allowed_msgpack_modules`."
+     },
+     {
+      "table": {
+       "caption": "What the serializer gives back. langgraph-checkpoint 4.4.2, 26 December 2026.",
+       "head": [
+        "You saved",
+        "Default",
+        "Blocked",
+        "Class in the list"
+       ],
+       "rows": [
+        [
+         "Custom message class (subclass of `HumanMessage`)",
+         "same",
+         "**dict**",
+         "same"
+        ],
+        [
+         "Dataclass",
+         "same",
+         "**dict**",
+         "same"
+        ],
+        [
+         "Enum with string values, StrEnum",
+         "same",
+         "**str**",
+         "same"
+        ],
+        [
+         "IntEnum, Flag",
+         "same",
+         "**int**",
+         "same"
+        ],
+        [
+         "NamedTuple",
+         "same",
+         "**dict**",
+         "same"
+        ],
+        [
+         "Pydantic model (v1, v2, generic)",
+         "same",
+         "**dict**",
+         "same"
+        ],
+        [
+         "`SecretStr`",
+         "same",
+         "**plain str**",
+         "same"
+        ],
+        [
+         "Set of enums",
+         "same",
+         "**set of str**",
+         "same"
+        ],
+        [
+         "date, datetime, Decimal, IP address, path, regex, set, timedelta, UUID",
+         "same",
+         "same",
+         "same"
+        ],
+        [
+         "`HumanMessage`, `Document`",
+         "same",
+         "same",
+         "same"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The default logs `Deserializing unregistered type ...` for the bold rows. Strict logs `Blocked deserialization of ...`. Both appear once per class and process, so don't count on seeing them again. The last two rows log nothing, they're on a [built-in safe list](https://github.com/langchain-ai/langgraph/blob/checkpoint%3D%3D4.4.2/libs/checkpoint/langgraph/checkpoint/serde/_msgpack.py#L21-L85)."
+     },
+     {
+      "p": "Look at `SecretStr`. Once it's blocked you hold the secret as a normal string, so printing the state prints the secret."
+     },
+     {
+      "p": "Nesting depends on the outer class:"
+     },
+     {
+      "list": [
+       "**Pydantic outside:** registering the outer model was enough. It validates its fields again, so nested models and enums come back if the field names their class. In an `Any` field they don't, and a model or dataclass in there is a dict even today. With `strict=True` on the model the check fails and the enum stays a string, so register the enum too.",
+       "**Dataclass outside:** register every class. With only `Cart` in the list I got a real `Cart` holding a dict and a string."
+      ]
+     },
+     {
+      "p": "Some things already change today, whatever you register: a tuple becomes a list, an exception becomes a string, a `RootModel` becomes its content, a datetime with a `ZoneInfo` keeps only the offset, UUIDs and string enums used as dict keys become plain strings, and a model or dataclass defined inside another class becomes a dict. So does a generic model like `Box[str]` if you first write it inside a function. A plain Python class can't be saved with the default settings, that's a `TypeError`."
+     }
+    ]
+   },
+   {
+    "id": "where-it-hurts",
+    "h": "Where it hurts",
+    "blocks": [
+     {
+      "p": "This is a whole graph that stops for approval and then decides whether to charge a card:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "paid_or_not.py",
+       "text": "import enum\nfrom typing_extensions import TypedDict\nfrom langgraph.checkpoint.memory import InMemorySaver\nfrom langgraph.graph import START, StateGraph\nfrom langgraph.types import Command, interrupt\n\nclass Payment(enum.Enum):\n    OPEN = \"open\"\n    PAID = \"paid\"\n\nclass State(TypedDict, total=False):\n    info: dict\n\ndef load(state):\n    return {\"info\": {\"payment\": Payment.PAID}}\n\ndef approve(state):\n    interrupt(\"Ship it?\")\n    return {}\n\ndef settle(state):\n    payment = state[\"info\"][\"payment\"]\n    print(repr(payment), \"->\", \"nothing to charge\" if payment == Payment.PAID else \"charge the card\")\n    return {}\n\ngraph = StateGraph(State).add_node(load).add_node(approve).add_node(settle)\ngraph.add_edge(START, \"load\").add_edge(\"load\", \"approve\").add_edge(\"approve\", \"settle\")\napp = graph.compile(checkpointer=InMemorySaver())\nconfig = {\"configurable\": {\"thread_id\": \"1\"}}\napp.invoke({}, config)\napp.invoke(Command(resume=True), config)"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "the last line, without and with LANGGRAPH_STRICT_MSGPACK=true",
+       "text": "<Payment.PAID: 'paid'> -> nothing to charge\n'paid' -> charge the card"
+      }
+     },
+     {
+      "p": "The order was paid, and the second run charges it again. No exception, and the graph finishes. A `StrEnum` would survive the `==`, because it's a string anyway, but not `is` or `.value`."
+     },
+     {
+      "p": "The loud version is nicer. In a longer version of this graph, with a `Sequence` of `Line` dataclasses in the state, a node died with `AttributeError: 'dict' object has no attribute 'qty'`. That was three nodes after the one that saved it."
+     },
+     {
+      "p": "Without the interrupt, the same graph passed in strict mode. The values never left memory. So a test only counts if it reads the checkpoint back: stop and resume, or call the graph again on the same thread."
+     }
+    ]
+   },
+   {
+    "id": "the-two-switches-arent-the-same",
+    "h": "The two switches aren't the same",
+    "blocks": [
+     {
+      "p": "The warning offers you two ways out, and they do different things:"
+     },
+     {
+      "table": {
+       "caption": "Same graph, saved, interrupted and resumed. State has order: Order and payment: Payment.",
+       "head": [
+        "Setup",
+        "`order`",
+        "`payment`"
+       ],
+       "rows": [
+        [
+         "Default",
+         "Order",
+         "Payment"
+        ],
+        [
+         "`allowed_msgpack_modules=[Order]`",
+         "Order",
+         "**str**"
+        ],
+        [
+         "Environment variable",
+         "Order",
+         "Payment"
+        ],
+        [
+         "Both",
+         "Order",
+         "Payment"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "**The list alone switches on blocking for everything else.** Register the one class you got a warning for, and all your others turn into dicts. A [forum post](https://forum.langchain.com/t/feature-request-wire-allowed-msgpack-modules-in-langgraph-json/3624) and [issue 7695](https://github.com/langchain-ai/langgraph/issues/7695) both complain about that. An empty list blocks everything too."
+     },
+     {
+      "p": "**The environment variable does more than block.** With it on, `compile()` [walks your state schema](https://github.com/langchain-ai/langgraph/blob/1.3.6/libs/langgraph/langgraph/graph/state.py#L1246-L1267) and registers the classes it finds. So you can get the warning today for a class that strict mode would handle fine."
+     },
+     {
+      "p": "But it doesn't find all of them:"
+     },
+     {
+      "table": {
+       "caption": "Does compile() register a class for you in strict mode? Each one run through interrupt and resume.",
+       "head": [
+        "Where the class shows up",
+        "Comes back the same?"
+       ],
+       "rows": [
+        [
+         "`Line`, `Optional[Line]`, `list[Line]`, `dict[str, Line]`",
+         "yes"
+        ],
+        [
+         "`Annotated[list[Line], operator.add]`",
+         "yes"
+        ],
+        [
+         "A field inside another TypedDict",
+         "yes"
+        ],
+        [
+         "`Any`, plain `dict`, plain `list`",
+         "**no**"
+        ],
+        [
+         "`Sequence[Line]`, `Mapping[str, Line]`, `Iterable[Line]`",
+         "**no**"
+        ],
+        [
+         "`type Alias = Line`",
+         "**no**"
+        ],
+        [
+         "A NamedTuple or `SecretStr`, even as the field's own type",
+         "**no**"
+        ],
+        [
+         "A subclass, when the field names the base class",
+         "**no**"
+        ],
+        [
+         "A custom message class in `MessagesState`",
+         "**no**"
+        ],
+        [
+         "The value you pass to `interrupt()`, read with `get_state()`",
+         "**no**"
+        ],
+        [
+         "What a `@task` returned, after a resume",
+         "**no**"
+        ],
+        [
+         "`structured_response` from `create_agent`, read with `get_state()`",
+         "**no**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "One mention is enough: if `Payment` is a field somewhere in the state, it also comes back inside a plain dict."
+     },
+     {
+      "p": "`Sequence` is in [issue 7601](https://github.com/langchain-ai/langgraph/issues/7601) (there as a crash on Python 3.10, on 3.12 it was silent for me) and subclasses are in [issue 10204](https://github.com/langchain-ai/langgraph/issues/10204). Both were open on 26 December."
+     },
+     {
+      "p": "A Pydantic model as the state schema helps, since it validates the dict back into your class on the way into a node. That fixed `Sequence`, NamedTuple and `SecretStr` in my run. It didn't fix `Any`, and a `Dog` in an `Animal` field came back as an `Animal` with its extra field gone."
+     }
+    ]
+   },
+   {
+    "id": "the-code-path",
+    "h": "The code path",
+    "blocks": [
+     {
+      "diagram": {
+       "caption": "loading one value, langgraph-checkpoint 4.4.2, serde/jsonplus.py",
+       "text": " on the safe list?               line 623  ──► build it\n list is True (the default)?     line 626  ──► log a warning, build it\n (module, name) in your list?    line 649  ──► build it\n anything else                   line 652  ──► log \"Blocked\", return the raw data"
+      }
+     },
+     {
+      "p": "[The raw data](https://github.com/langchain-ai/langgraph/blob/checkpoint%3D%3D4.4.2/libs/checkpoint/langgraph/checkpoint/serde/jsonplus.py#L708-L712) is whatever was stored next to the class name. The comment there says a Pydantic state would validate it again. A TypedDict state doesn't, and that's where you get hurt."
+     }
+    ]
+   },
+   {
+    "id": "why-its-coming",
+    "h": "Why it's coming",
+    "blocks": [
+     {
+      "p": "A checkpoint stores class names, and loading it builds those classes. If someone else can write to your checkpoint database, that's a problem. The March and May advisories call it defence in depth: it takes write access to your checkpoints first, and the maintainers say they have no evidence of it being used."
+     },
+     {
+      "table": {
+       "caption": "LangGraph's own advisories on loading checkpoints, read on 26 December 2026.",
+       "head": [
+        "Advisory",
+        "Published",
+        "Fixed in"
+       ],
+       "rows": [
+        [
+         "[GHSA-wwqv-p2pp-99h5](https://github.com/langchain-ai/langgraph/security/advisories/GHSA-wwqv-p2pp-99h5), CVE-2025-64439",
+         "5 November 2025",
+         "langgraph-checkpoint 3.0.0"
+        ],
+        [
+         "[GHSA-g48c-2wqr-h844](https://github.com/langchain-ai/langgraph/security/advisories/GHSA-g48c-2wqr-h844), CVE-2026-28277",
+         "5 March 2026",
+         "langgraph 1.0.10"
+        ],
+        [
+         "[GHSA-fjqc-hq36-qh5p](https://github.com/langchain-ai/langgraph/security/advisories/GHSA-fjqc-hq36-qh5p), CVE-2026-48775",
+         "22 May 2026",
+         "langgraph-checkpoint 4.1.1"
+        ],
+        [
+         "[GHSA-p437-qqcj-92cc](https://github.com/langchain-ai/langgraph/security/advisories/GHSA-p437-qqcj-92cc)",
+         "17 December 2026",
+         "langgraph-checkpoint 4.4.1"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The March one is about this warning. Its fix added strict mode and left it off, so being on a fixed version doesn't mean blocking is on. The December one closes a gap in strict mode for old JSON checkpoints, so be on 4.4.1 or later before you rely on it."
+     },
+     {
+      "p": "I found no date for the switch. The [pull request that proposed the list](https://github.com/langchain-ai/langgraph/pull/6612) says the default \"will switch to None later\" (it was closed without a merge, the list itself shipped), and `main` was still permissive on 26 December. I also can't tell you whether the `compile()` step will come with the new default. Today it only runs with the environment variable."
+     }
+    ]
+   },
+   {
+    "id": "register-your-types",
+    "h": "Register your types",
+    "blocks": [
+     {
+      "code": {
+       "lang": "python",
+       "title": "",
+       "text": "from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer\n\nserde = JsonPlusSerializer(allowed_msgpack_modules=[Line, Point, (\"app.models\", \"Dog\")])\ncheckpointer = InMemorySaver(serde=serde)      # PostgresSaver and SqliteSaver take serde= too"
+      }
+     },
+     {
+      "p": "Pass classes or `(module, name)` pairs. A module on its own doesn't match, and neither does `\"app.models.Dog\"` as one string. Both are ignored without an error. I ran the in-memory saver and only read the source of the other two."
+     },
+     {
+      "p": "Then set `LANGGRAPH_STRICT_MSGPACK=true` in the shell or container. It's read once, at import, so `os.environ` after the import does nothing ([issue 7847](https://github.com/langchain-ai/langgraph/issues/7847)). `1`, `true` and `yes` work, `on` doesn't."
+     },
+     {
+      "p": "If you've seen `LANGCHAIN_ALLOWED_MSGPACK_MODULES` somewhere: it doesn't exist. Somebody tried it in [this forum thread](https://forum.langchain.com/t/how-to-register-type-in-langgraph/3456), and the reply from pawel-twardziak has the right variable and the serializer fix. That thread got me started."
+     }
+    ]
+   },
+   {
+    "id": "check-your-own-classes",
+    "h": "Check your own classes",
+    "blocks": [
+     {
+      "p": "[langgraph-strict-type-check.py](/notes/langgraph-strict-type-check.py) puts your classes through all of this and prints what to register. Run it from your project folder:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "",
+       "text": "python langgraph-strict-type-check.py --state app.state:State\npython langgraph-strict-type-check.py --state app.state:State --serde app.db:serde app.models:Order"
+      }
+     },
+     {
+      "p": "Without arguments it runs a demo:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python langgraph-strict-type-check.py",
+       "text": "                                    today       blocked     graph\n__main__:Order                      same        -> dict     same\n__main__:Line                       same        -> dict     -> dict\n__main__:Point                      same        -> dict     -> dict\nSAMPLE['sizes']                     -> list     -> list     -> list\nSAMPLE['payment']                   same        -> str      -> str\n\n0 more came back the same in all three.\nAdd to allowed_msgpack_modules:\n  ('__main__', 'Line')\n  ('__main__', 'Point')\n  ('__main__', 'Payment')\nChanges type today already, and registering doesn't help:\n  SAMPLE['sizes']"
+      }
+     },
+     {
+      "p": "The `graph` column is the one that counts: strict mode, plus what `compile()` finds, plus your own serializer. It exits with 1 while a class still needs registering and with 2 if it couldn't test everything, so it works in CI. It can't see what you hide in `Any` or pass to `interrupt()`. Name those classes yourself. It stops at 500 classes, 500 differences or 20 levels of nesting, and says so."
+     },
+     {
+      "p": "For the ones you forgot, load a copy of your real checkpoints with the variable on and let LangGraph tell you:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "with LANGGRAPH_STRICT_MSGPACK=true, on a copy",
+       "text": "from langgraph.checkpoint.serde.event_hooks import register_serde_event_listener\n\nblocked = set()\n\ndef note(event):\n    if event[\"kind\"] == \"msgpack_blocked\":\n        blocked.add((event[\"module\"], event[\"name\"]))\n\nstop = register_serde_event_listener(note)\nfor saved in app.checkpointer.list(None, limit=500):\n    pass\nstop()\nprint(sorted(blocked))"
+      }
+     },
+     {
+      "p": "The hook fires every time, unlike the log line. On my test thread it printed `[('paid', 'Line')]`, the one class I'd left out. Use `app.checkpointer`, not your original one, because `compile()` puts its list on a copy."
+     }
+    ]
+   },
+   {
+    "id": "checkpoints-you-already-have",
+    "h": "Checkpoints you already have",
+    "blocks": [
+     {
+      "p": "The stored bytes are the same in every mode. Blocking happens when you load, so old checkpoints aren't safe from it, and they aren't damaged by it either. I saved a thread with the default, read it in strict mode (dicts), registered the class, and got the objects back."
+     },
+     {
+      "p": "It sticks once a node writes. I resumed that thread in strict mode with an unregistered `Line` in an `operator.add` list. The graph added one item and saved the whole list again. After I registered `Line`, the old item was still a dict and the new one was a `Line`. So register first, then switch on strict."
+     },
+     {
+      "p": "Moved or renamed a class? Old checkpoints have the old path. Keep an alias at the old place and register the old pair, like `(\"app.old\", \"Order\")`. Passing the class registers only its new path, and that stayed blocked for me. Without an alias you get a dict today already."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "One version, one Mac, the in-memory saver. No Postgres, SQLite or LangGraph server.",
+       "The future default doesn't exist yet. I tested strict mode as it works now.",
+       "The script tests classes with empty objects. If yours do odd things when they're built, pass a real object.",
+       "LangGraph for JavaScript."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is it safe to ignore the warning?",
+    "a": "For now your objects come back fine. After an update that blocks by default, unregistered ones would come back as dicts and strings. Pin your version until the script exits with 0."
+   },
+   {
+    "q": "How do I just silence it?",
+    "a": "`allowed_msgpack_modules=[...]` with every class you store, or the environment variable plus the ones `compile()` misses. Don't register only the class from the log line."
+   },
+   {
+    "q": "Does strict mode raise an error for blocked types?",
+    "a": "No. In my runs it logged one line per class and returned the raw data. The error comes later, from your own code, if it comes at all."
+   }
+  ],
+  "sources": [
+   [
+    "LangGraph checkpoint 4.4.2 source: jsonplus.py",
+    "https://github.com/langchain-ai/langgraph/blob/checkpoint%3D%3D4.4.2/libs/checkpoint/langgraph/checkpoint/serde/jsonplus.py"
+   ],
+   [
+    "LangGraph checkpoint 4.4.2 source: the safe list and the environment variable",
+    "https://github.com/langchain-ai/langgraph/blob/checkpoint%3D%3D4.4.2/libs/checkpoint/langgraph/checkpoint/serde/_msgpack.py"
+   ],
+   [
+    "LangGraph 1.3.6 source: how compile() collects your classes",
+    "https://github.com/langchain-ai/langgraph/blob/1.3.6/libs/langgraph/langgraph/_internal/_serde.py"
+   ],
+   [
+    "Advisory GHSA-g48c-2wqr-h844: msgpack checkpoints",
+    "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-g48c-2wqr-h844"
+   ],
+   [
+    "Advisory GHSA-p437-qqcj-92cc: old JSON checkpoints in strict mode",
+    "https://github.com/langchain-ai/langgraph/security/advisories/GHSA-p437-qqcj-92cc"
+   ],
+   [
+    "LangChain forum: How to register type in langgraph",
+    "https://forum.langchain.com/t/how-to-register-type-in-langgraph/3456"
+   ],
+   [
+    "LangChain forum: allowed_msgpack_modules in langgraph.json",
+    "https://forum.langchain.com/t/feature-request-wire-allowed-msgpack-modules-in-langgraph-json/3624"
+   ],
+   [
+    "LangGraph issue 10204: subclasses in strict mode",
+    "https://github.com/langchain-ai/langgraph/issues/10204"
+   ],
+   [
+    "LangGraph issue 7601: Sequence, Mapping and Iterable",
+    "https://github.com/langchain-ai/langgraph/issues/7601"
+   ],
+   [
+    "LangGraph issue 7847: the variable is read at import",
+    "https://github.com/langchain-ai/langgraph/issues/7847"
+   ]
+  ],
+  "services": [
+   "llm-application-development"
+  ],
+  "related": [
+   "langgraph-retry-policy-default-errors-tool-runs-twice",
+   "pydantic-serializer-warnings-unexpected-value-data-lost",
+   "user-closes-chat-does-ai-agent-keep-running"
   ]
  }
 ]

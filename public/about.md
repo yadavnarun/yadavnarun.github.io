@@ -90,6 +90,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [Your scan's DPI after the AI shrinks it](https://narun.in/notes/ai-misreads-small-print-scanned-invoice-dpi-after-resizing): Most AI APIs shrink a page before the model reads it. How many DPI survive on A4 and Letter, how tall small print ends up, and when cutting the page helps.
 - [What 98% extraction accuracy means per document](https://narun.in/notes/98-percent-field-accuracy-how-many-documents-need-review): With 20 fields at 98%, anywhere from 2 to 40 of every 100 documents contain a mistake. The exact range, seven measured systems, and the number to ask for instead.
 - [None, and no reason why](https://narun.in/notes/langchain-with-structured-output-returns-none-no-error): LangChain's with_structured_output can hand you None and never say why. I sent eleven kinds of bad reply through nine setups to see which ones go quiet.
+- [Booked, but no invite](https://narun.in/notes/ai-agent-booked-meeting-customer-got-no-calendar-invite): Why a meeting sits in your calendar while the customer gets nothing. What twelve booking routes document, a request checker, and a four-address test.
+- [When nobody answers the approval](https://narun.in/notes/nobody-approves-ai-agent-action-timeout-default): Your agent asks a person, and the person is on holiday. What 17 approval features say happens next, what three agent SDKs did in my test, and a small approval desk where silence means no.
+- [3 April became 4 March](https://narun.in/notes/ai-agent-swaps-day-and-month-03-04-date-format): Fourteen date parsers, every day of 2027: right, silently wrong or rejected. Why a test on the 25th passes, which day-first setting breaks ISO dates, and a tester for your own parser.
+- [LangGraph's unregistered type warning](https://narun.in/notes/langgraph-deserializing-unregistered-type-blocked-becomes-dict): When LangGraph blocks an unregistered type, nothing raises. Your model comes back as a dict and your enum as a string. I tested which types, and which ones compile() saves for you.
 
 ## Profiles
 

@@ -1300,5 +1300,64 @@
   "services": [
    "llm-application-development"
   ]
+ },
+ {
+  "slug": "ai-agent-booked-meeting-customer-got-no-calendar-invite",
+  "name": "Booked, but no invite",
+  "kind": "Debugging",
+  "short": "Why a meeting sits in your calendar while the customer gets nothing. What twelve booking routes document, a request checker, and a four-address test.",
+  "h1": "Your AI agent booked the meeting. Why did the customer get no calendar invite?",
+  "updated": "2026-12-26",
+  "minutes": 11,
+  "order": 87,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "llm-application-development"
+  ]
+ },
+ {
+  "slug": "nobody-approves-ai-agent-action-timeout-default",
+  "name": "When nobody answers the approval",
+  "kind": "Experiment",
+  "short": "Your agent asks a person, and the person is on holiday. What 17 approval features say happens next, what three agent SDKs did in my test, and a small approval desk where silence means no.",
+  "h1": "What happens if nobody approves the AI agent's action: does it wait, expire or go ahead?",
+  "updated": "2026-12-26",
+  "minutes": 11,
+  "order": 88,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "ai-agent-swaps-day-and-month-03-04-date-format",
+  "name": "3 April became 4 March",
+  "kind": "Debugging",
+  "short": "Fourteen date parsers, every day of 2027: right, silently wrong or rejected. Why a test on the 25th passes, which day-first setting breaks ISO dates, and a tester for your own parser.",
+  "h1": "Why did our AI agent book 4 March instead of 3 April?",
+  "updated": "2026-12-26",
+  "minutes": 9,
+  "order": 89,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "llm-application-development"
+  ]
+ },
+ {
+  "slug": "langgraph-deserializing-unregistered-type-blocked-becomes-dict",
+  "name": "LangGraph's unregistered type warning",
+  "kind": "Experiment",
+  "short": "When LangGraph blocks an unregistered type, nothing raises. Your model comes back as a dict and your enum as a string. I tested which types, and which ones compile() saves for you.",
+  "h1": "LangGraph's \"Deserializing unregistered type\" warning: what breaks when it's blocked",
+  "updated": "2026-12-26",
+  "minutes": 9,
+  "order": 90,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
  }
 ]

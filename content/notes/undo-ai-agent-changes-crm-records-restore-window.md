@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 80
 group: Engineering
 services: ai-automation, architecture-review
-related: ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments, agent-tool-approval-unlisted-tools-run, delete-customer-data-from-ai-agent-what-stays
+related: ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments, agent-tool-approval-unlisted-tools-run, delete-customer-data-from-ai-agent-what-stays, nobody-approves-ai-agent-action-timeout-default
 ---
 
 Deleted records, usually yes. Overwritten fields, often not. I read the official docs of 12 tools that agents write to. Nine keep deleted records for a stated time, from 7 to 90 days. Only two describe a way to put an old value back into the live record: HubSpot, for 14 days, and Google Sheets, by rolling back the whole file. So save the old value yourself before every write.
