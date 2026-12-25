@@ -1,0 +1,10 @@
+check,when_to_check,time_checked_utc,source_last_synced_at,live_page_shows_new_text,new_chat_knows_marker,new_chat_gives_new_fact,old_chat_gives_new_fact,notes
+0,before the edit,,,no,no,no,no,"Open the old chat now, ask the real question, leave it open"
+1,right after saving,,,,,,,"Private browser window for the page"
+2,10 minutes,,,,,,,"New chat every time: real question first, then the marker question in new words"
+3,1 hour,,,,,,,
+4,6 hours,,,,,,,
+5,24 hours,,,,,,,
+6,3 days,,,,,,,
+7,8 days,,,,,,,
+8,15 days,,,,,,,

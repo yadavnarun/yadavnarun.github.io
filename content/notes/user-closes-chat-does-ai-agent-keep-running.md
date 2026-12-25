@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 69
 group: Engineering
 services: llm-application-development, ai-automation
-related: llm-stream-cut-off-no-error, agent-tool-approval-unlisted-tools-run, langgraph-retry-policy-default-errors-tool-runs-twice, ai-agent-refund-limit-what-api-keys-can-restrict
+related: llm-stream-cut-off-no-error, agent-tool-approval-unlisted-tools-run, langgraph-retry-policy-default-errors-tool-runs-twice, ai-agent-refund-limit-what-api-keys-can-restrict, bot-still-replies-after-human-takes-over-chat
 ---
 
 It depends on how your server sends the answer. In my tests an async stream in Starlette stopped at once, even halfway through a refund. A JSON endpoint, a background task and a plain Node `res.write` loop all ran to the end with nobody watching. So decide it yourself: run the agent apart from the connection, let tools that write finish, and choose whether leaving means stop or carry on.

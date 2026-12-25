@@ -1124,5 +1124,64 @@
    "llm-application-development",
    "ai-automation"
   ]
+ },
+ {
+  "slug": "bot-still-replies-after-human-takes-over-chat",
+  "name": "The bot replied after I took over",
+  "kind": "Experiment",
+  "short": "A person took over the chat and the bot answered anyway. How often that happens, seven races I ran on my laptop, and a send guard that stops it as far as the channel allows.",
+  "h1": "A person took over the chat. Why did the bot still reply?",
+  "updated": "2026-12-25",
+  "minutes": 11,
+  "order": 75,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "ai-agent-got-worse-how-many-days-to-notice",
+  "name": "Days until you notice a worse agent",
+  "kind": "Method",
+  "short": "Chats per day against size of the drop gives you days to an alert. Three alert rules with the same false alarm rate, what breaks them, and a script for your numbers.",
+  "h1": "If our AI agent gets worse overnight, how many days until the numbers show it?",
+  "updated": "2026-12-25",
+  "minutes": 13,
+  "order": 76,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "ai-agent-still-gives-old-answer-after-help-article-update",
+  "name": "Fixed article, old answer",
+  "kind": "Debugging",
+  "short": "Documented sync times from nine vendors, the five places an old help article hides, and a marker-sentence test that narrows down which one you have.",
+  "h1": "We updated our help article. Why is the AI agent still giving the old answer?",
+  "updated": "2026-12-25",
+  "minutes": 12,
+  "order": 77,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "llm-application-development"
+  ]
+ },
+ {
+  "slug": "tool-docstring-args-description-sent-to-model-by-framework",
+  "name": "Does the model see your Args section?",
+  "kind": "Experiment",
+  "short": "One tool, twelve ways to document it, eleven setups. I read the schema out of the real request to see where the parameter text lands, and which lines never get sent.",
+  "h1": "Does the model see the Args section of your tool's docstring?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 78,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
  }
 ]

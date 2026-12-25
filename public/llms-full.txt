@@ -1069,4 +1069,40 @@ Your update tool probably writes every argument it gets, where `None` means two 
 
 Full text: https://narun.in/notes/ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments.md
 
+## Note: A person took over the chat. Why did the bot still reply?
+
+URL: https://narun.in/notes/bot-still-replies-after-human-takes-over-chat
+Updated: 2026-12-25
+
+Because the bot checked for a human when the customer's message came in, and the person took over while the model was still writing. Nobody checked again. With a 6 second reply and 30 seconds of silence between messages, that hits about 17% of takeovers at a random moment. Check again before every send and it's about 0.6%. To know when the bot is really quiet, put takeover and send behind the same lock.
+
+Full text: https://narun.in/notes/bot-still-replies-after-human-takes-over-chat.md
+
+## Note: If our AI agent gets worse overnight, how many days until the numbers show it?
+
+URL: https://narun.in/notes/ai-agent-got-worse-how-many-days-to-notice
+Updated: 2026-12-25
+
+Say 80% of chats normally go well and that drops to 70% overnight. At 50 labelled chats a day, an alert tuned for one false alarm a year fires within 3 days half the time and within 6 days in 9 cases out of 10. At 20 a day it's 6 and 14 days. At 200 it's 1 and 2. A small drop, 80% to 77%, takes weeks unless you have hundreds of chats a day.
+
+Full text: https://narun.in/notes/ai-agent-got-worse-how-many-days-to-notice.md
+
+## Note: We updated our help article. Why is the AI agent still giving the old answer?
+
+URL: https://narun.in/notes/ai-agent-still-gives-old-answer-after-help-article-update
+Updated: 2026-12-25
+
+Most agents answer from a copy of your article, and the copy updates on its own schedule. Depending on the platform and the source, the docs say anything from immediately to every 14 days, or monthly if somebody picked that, and some sources wait until you do it by hand. If that time has passed, look for a second copy of the old text, an old chat, a saved answer, or a cached page, in that order.
+
+Full text: https://narun.in/notes/ai-agent-still-gives-old-answer-after-help-article-update.md
+
+## Note: Does the model see the Args section of your tool's docstring?
+
+URL: https://narun.in/notes/tool-docstring-args-description-sent-to-model-by-framework
+Updated: 2026-12-25
+
+Yes, in all 11 setups I tested, if it's a clean Google-style docstring. What changes is where it lands. OpenAI Agents, Pydantic AI, LiveKit and Anthropic's helper put each line on its parameter. MCP, google-genai and LangChain's `@tool` leave it inside the tool description. The text you should worry about is whatever comes after `Args`: in 5 of the 11 setups, a rule written down there never reached the model.
+
+Full text: https://narun.in/notes/tool-docstring-args-description-sent-to-model-by-framework.md
+
 _Last updated 2026-12-23._

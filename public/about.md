@@ -78,6 +78,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [An agent that can draft but not send](https://narun.in/notes/ai-agent-draft-emails-but-not-send-permissions): Which Gmail and Outlook permissions let an AI agent write drafts, which of them quietly allow sending too, and a small gateway that has no send route.
 - [A refund limit for your AI agent](https://narun.in/notes/ai-agent-refund-limit-what-api-keys-can-restrict): What payment keys can limit, from six official docs, and a small tested gate for the part they can't: a daily total that holds when refunds come in parallel.
 - [The agent that wipes fields nobody mentioned](https://narun.in/notes/ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments): You asked for a new email and the phone number vanished. I ran one tool through 22 Python and 6 Node setups, and tested five ways to write the update tool.
+- [The bot replied after I took over](https://narun.in/notes/bot-still-replies-after-human-takes-over-chat): A person took over the chat and the bot answered anyway. How often that happens, seven races I ran on my laptop, and a send guard that stops it as far as the channel allows.
+- [Days until you notice a worse agent](https://narun.in/notes/ai-agent-got-worse-how-many-days-to-notice): Chats per day against size of the drop gives you days to an alert. Three alert rules with the same false alarm rate, what breaks them, and a script for your numbers.
+- [Fixed article, old answer](https://narun.in/notes/ai-agent-still-gives-old-answer-after-help-article-update): Documented sync times from nine vendors, the five places an old help article hides, and a marker-sentence test that narrows down which one you have.
+- [Does the model see your Args section?](https://narun.in/notes/tool-docstring-args-description-sent-to-model-by-framework): One tool, twelve ways to document it, eleven setups. I read the schema out of the real request to see where the parameter text lands, and which lines never get sent.
 
 ## Profiles
 

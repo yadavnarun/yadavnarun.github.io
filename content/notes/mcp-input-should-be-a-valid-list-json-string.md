@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 61
 group: Engineering
 services: llm-application-development, ai-automation
-related: agent-tool-raises-exception-crash-or-message, mcp-tool-timeout, ai-agent-tool-call-long-id-last-digits-wrong, ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments
+related: agent-tool-raises-exception-crash-or-message, mcp-tool-timeout, ai-agent-tool-call-long-id-last-digits-wrong, ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments, tool-docstring-args-description-sent-to-model-by-framework
 ---
 
 The list arrived as text: `"[\"red\", \"blue\"]"` instead of `["red", "blue"]`. Look for `input_type=str` in the error (the MCP Python SDK hides it since 2.4.0). A common trigger is a parameter whose schema has no type, or lost it on the way to the model. So give every parameter a type and update the client: Claude Code repairs most of these since 2.1.246. If you can't, parse the text before validation, but only where the schema doesn't allow a string.

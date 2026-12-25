@@ -1,10 +1,10 @@
 {
-  "/": 6318,
+  "/": 6631,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 10179,
-  "/about": 4887,
+  "/notes": 10719,
+  "/about": 5165,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -89,5 +89,9 @@
   "/notes/agent-tool-return-value-python-repr-instead-of-json": 4080,
   "/notes/ai-agent-draft-emails-but-not-send-permissions": 4817,
   "/notes/ai-agent-refund-limit-what-api-keys-can-restrict": 4111,
-  "/notes/ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments": 3959
+  "/notes/ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments": 3959,
+  "/notes/bot-still-replies-after-human-takes-over-chat": 4119,
+  "/notes/ai-agent-got-worse-how-many-days-to-notice": 3972,
+  "/notes/ai-agent-still-gives-old-answer-after-help-article-update": 5439,
+  "/notes/tool-docstring-args-description-sent-to-model-by-framework": 3898
 }

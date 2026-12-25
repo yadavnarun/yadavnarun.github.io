@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 71
 group: Engineering
 services: llm-application-development
-related: json-dumps-unicode-tool-result-tokens, agent-tool-raises-exception-crash-or-message, mcp-tool-result-too-large-1048576-byte-limit
+related: json-dumps-unicode-tool-result-tokens, agent-tool-raises-exception-crash-or-message, mcp-tool-result-too-large-1048576-byte-limit, tool-docstring-args-description-sent-to-model-by-framework
 ---
 
 It depends on the framework. In LangChain, one `datetime` or `Decimal` inside a dict turns the whole result from JSON into Python repr, like `{'due': datetime.datetime(2026, 12, 25, 9, 30)}`. The OpenAI Agents SDK sends Python text even for a plain dict. Pydantic AI and the MCP Python SDK send JSON. An empty list reaches the model as no text at all in LangChain and Pydantic AI. The safe move is to return a JSON string yourself.
