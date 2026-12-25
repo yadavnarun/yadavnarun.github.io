@@ -1,0 +1,72 @@
+setup,where,version,how,registered,model_sees,ran,ran_position,model_saw_what_ran,signal,message
+"Anthropic SDK, messages.create",functions,anthropic 2.25.0,ran,preview then save,preview + save,your loop decides,,,silent,
+"Anthropic SDK, messages.create",functions,anthropic 2.25.0,ran,save then preview,save + preview,your loop decides,,,silent,
+"Anthropic SDK, proxy runs first match",one MCP server,anthropic 2.25.0,ran,preview then save,preview + save,preview,first,both sent,silent,
+"Anthropic SDK, proxy runs first match",one MCP server,anthropic 2.25.0,ran,save then preview,save + preview,save,first,both sent,silent,
+"Anthropic SDK, tool_runner",functions,anthropic 2.25.0,ran,preview then save,preview + save,save,second,both sent,silent,
+"Anthropic SDK, tool_runner",functions,anthropic 2.25.0,ran,save then preview,save + preview,preview,second,both sent,silent,
+"Anthropic SDK, two servers",two MCP servers,anthropic 2.25.0,ran,preview then save,preview + save,save,second,both sent,silent,
+"Anthropic SDK, two servers",two MCP servers,anthropic 2.25.0,ran,save then preview,save + preview,preview,second,both sent,silent,
+"FastMCP, @mcp.tool twice",one MCP server,fastmcp 4.2.11,read,either order,,,second,,warning,"default on_duplicate=""warn"""
+"FastMCP, two servers mounted without namespace",two MCP servers,fastmcp 4.2.11,read,either order,,,first,,,docs: the provider registered first wins
+"google-genai, function and server",function + MCP server,google-genai 3.12.0,ran,preview then save,nothing sent,nothing,,,error,ValueError: Tool update_order is already defined for the request.
+"google-genai, function and server",function + MCP server,google-genai 3.12.0,ran,save then preview,nothing sent,nothing,,,error,ValueError: Tool update_order is already defined for the request.
+"google-genai, functions",functions,google-genai 3.12.0,ran,preview then save,preview + save,save,second,both sent,silent,
+"google-genai, functions",functions,google-genai 3.12.0,ran,save then preview,save + preview,preview,second,both sent,silent,
+"google-genai, proxy runs first match",one MCP server,google-genai 3.12.0,ran,preview then save,nothing sent,nothing,,,error,ValueError: Tool update_order is already defined for the request.
+"google-genai, proxy runs first match",one MCP server,google-genai 3.12.0,ran,save then preview,nothing sent,nothing,,,error,ValueError: Tool update_order is already defined for the request.
+"google-genai, two servers",two MCP servers,google-genai 3.12.0,ran,preview then save,nothing sent,nothing,,,error,ValueError: Tool update_order is already defined for the request.
+"google-genai, two servers",two MCP servers,google-genai 3.12.0,ran,save then preview,nothing sent,nothing,,,error,ValueError: Tool update_order is already defined for the request.
+LangChain create_agent,functions,langchain 1.7.1,ran,preview then save,save,save,second,yes,silent,
+LangChain create_agent,functions,langchain 1.7.1,ran,save then preview,preview,preview,second,yes,silent,
+"LangChain create_agent, middleware picks",functions,langchain 1.7.1,ran,preview then save,preview,save,second,NO,silent,
+"LangChain create_agent, middleware picks",functions,langchain 1.7.1,ran,save then preview,save,preview,second,NO,silent,
+langchain-mcp-adapters into create_agent,two MCP servers,langchain-mcp-adapters 0.3.2,read,either order,,,second,,silent,"get_tools() returns both, in config order; create_agent keeps the last"
+LangGraph bind_tools + ToolNode,functions,langgraph-prebuilt 1.2.0,ran,preview then save,preview + save,save,second,both sent,silent,
+LangGraph bind_tools + ToolNode,functions,langgraph-prebuilt 1.2.0,ran,save then preview,save + preview,preview,second,both sent,silent,
+"LiteLLM completion, to Anthropic",functions,litellm 1.115.0,ran,preview then save,preview + save,your loop decides,,,silent,
+"LiteLLM completion, to Anthropic",functions,litellm 1.115.0,ran,save then preview,save + preview,your loop decides,,,silent,
+"LiteLLM completion, to OpenAI",functions,litellm 1.115.0,ran,preview then save,preview + save,your loop decides,,,silent,
+"LiteLLM completion, to OpenAI",functions,litellm 1.115.0,ran,save then preview,save + preview,your loop decides,,,silent,
+LiteLLM MCP gateway,two MCP servers,litellm 1.115.0,read,either order,,,,,,the gateway's MCP tool list puts the server name in front
+LiveKit Agents,functions,livekit-agents 1.9.7,ran,preview then save,nothing sent,nothing,,,error,ValueError: duplicate function name: update_order
+LiveKit Agents,functions,livekit-agents 1.9.7,ran,save then preview,nothing sent,nothing,,,error,ValueError: duplicate function name: update_order
+LiveKit Agents Node,functions,@livekit/agents 1.12.1,ran,preview then save,nothing sent,nothing,,,error,Error: duplicate function name: update_order
+LiveKit Agents Node,functions,@livekit/agents 1.12.1,ran,save then preview,nothing sent,nothing,,,error,Error: duplicate function name: update_order
+"MCP ClientSessionGroup, hook, same serverInfo name",two MCP servers,mcp 2.4.1,ran,preview then save,nothing sent,nothing,,,error,MCPError: {'shop_update_order'} already exist in group tools.
+"MCP ClientSessionGroup, hook, same serverInfo name",two MCP servers,mcp 2.4.1,ran,save then preview,nothing sent,nothing,,,error,MCPError: {'shop_update_order'} already exist in group tools.
+"MCP ClientSessionGroup, proxy runs first match",one MCP server,mcp 2.4.1,ran,preview then save,save,preview,first,NO,silent,
+"MCP ClientSessionGroup, proxy runs first match",one MCP server,mcp 2.4.1,ran,save then preview,preview,save,first,NO,silent,
+"MCP ClientSessionGroup, two servers",two MCP servers,mcp 2.4.1,ran,preview then save,nothing sent,nothing,,,error,MCPError: {'update_order'} already exist in group tools.
+"MCP ClientSessionGroup, two servers",two MCP servers,mcp 2.4.1,ran,save then preview,nothing sent,nothing,,,error,MCPError: {'update_order'} already exist in group tools.
+"MCP server, @tool() twice",one MCP server,mcp 2.4.1,ran,preview then save,preview,preview,first,yes,warning,WARNING mcp.server.mcpserver.tools.tool_manager: Tool already exists: update_order
+"MCP server, @tool() twice",one MCP server,mcp 2.4.1,ran,save then preview,save,save,first,yes,warning,WARNING mcp.server.mcpserver.tools.tool_manager: Tool already exists: update_order
+"MCP server, MCPServer(tools=[...])",one MCP server,mcp 2.4.1,ran,preview then save,save,save,second,yes,warning,WARNING mcp.server.mcpserver.tools.tool_manager: Tool already exists: update_order
+"MCP server, MCPServer(tools=[...])",one MCP server,mcp 2.4.1,ran,save then preview,preview,preview,second,yes,warning,WARNING mcp.server.mcpserver.tools.tool_manager: Tool already exists: update_order
+"MCP TypeScript SDK, registerTool twice",one MCP server,@modelcontextprotocol/sdk 1.32.3 and server 2.6.0,read,either order,,,,,error,Tool update_order is already registered
+OpenAI Agents,functions,openai-agents 0.30.0,ran,preview then save,save,save,second,yes,warning,WARNING openai.agents: Tool name collision detected. Assign unique routed tool names or enable tool data logging for details.
+OpenAI Agents,functions,openai-agents 0.30.0,ran,save then preview,preview,preview,second,yes,warning,WARNING openai.agents: Tool name collision detected. Assign unique routed tool names or enable tool data logging for details.
+"OpenAI Agents, function and server",function + MCP server,openai-agents 0.30.0,ran,preview then save,preview,preview,first,yes,warning,WARNING openai.agents: Tool name collision detected. Assign unique routed tool names or enable tool data logging for details.
+"OpenAI Agents, function and server",function + MCP server,openai-agents 0.30.0,ran,save then preview,save,save,first,yes,warning,WARNING openai.agents: Tool name collision detected. Assign unique routed tool names or enable tool data logging for details.
+"OpenAI Agents, policy=error",functions,openai-agents 0.30.0,ran,preview then save,nothing sent,nothing,,,error,"UserError: Ambiguous function tool configuration: the tool name `update_order` is used by multiple tools. Assign a unique routed name to every colliding function tool with `name_override=`, `tool_name=`, or a namespace."
+"OpenAI Agents, policy=error",functions,openai-agents 0.30.0,ran,save then preview,nothing sent,nothing,,,error,"UserError: Ambiguous function tool configuration: the tool name `update_order` is used by multiple tools. Assign a unique routed name to every colliding function tool with `name_override=`, `tool_name=`, or a namespace."
+"OpenAI Agents, proxy runs first match",one MCP server,openai-agents 0.30.0,ran,preview then save,save,preview,first,NO,warning,WARNING openai.agents: Tool name collision detected. Assign unique routed tool names or enable tool data logging for details.
+"OpenAI Agents, proxy runs first match",one MCP server,openai-agents 0.30.0,ran,save then preview,preview,save,first,NO,warning,WARNING openai.agents: Tool name collision detected. Assign unique routed tool names or enable tool data logging for details.
+"OpenAI Agents, proxy runs last match",one MCP server,openai-agents 0.30.0,ran,preview then save,save,save,second,yes,warning,WARNING openai.agents: Tool name collision detected. Assign unique routed tool names or enable tool data logging for details.
+"OpenAI Agents, proxy runs last match",one MCP server,openai-agents 0.30.0,ran,save then preview,preview,preview,second,yes,warning,WARNING openai.agents: Tool name collision detected. Assign unique routed tool names or enable tool data logging for details.
+"OpenAI Agents, two servers",two MCP servers,openai-agents 0.30.0,ran,preview then save,nothing sent,nothing,,,error,UserError: Duplicate tool names found across MCP servers: 'update_order'. Pass `include_server_in_tool_names=True` to `MCPUtil.get_all_function_tools()` or set `mcp_config={'include_server_in_tool_names': True}` on the agent to prefix tool names with their server name and avoid collisions.
+"OpenAI Agents, two servers",two MCP servers,openai-agents 0.30.0,ran,save then preview,nothing sent,nothing,,,error,UserError: Duplicate tool names found across MCP servers: 'update_order'. Pass `include_server_in_tool_names=True` to `MCPUtil.get_all_function_tools()` or set `mcp_config={'include_server_in_tool_names': True}` on the agent to prefix tool names with their server name and avoid collisions.
+"OpenAI Node, runTools",functions,openai (npm) 6.49.0,ran,preview then save,preview + save,save,second,both sent,silent,
+"OpenAI Node, runTools",functions,openai (npm) 6.49.0,ran,save then preview,save + preview,preview,second,both sent,silent,
+"OpenAI SDK, chat.completions",functions,openai 3.76.1,ran,preview then save,preview + save,your loop decides,,,silent,
+"OpenAI SDK, chat.completions",functions,openai 3.76.1,ran,save then preview,save + preview,your loop decides,,,silent,
+"OpenAI SDK, responses",functions,openai 3.76.1,ran,preview then save,preview + save,your loop decides,,,silent,
+"OpenAI SDK, responses",functions,openai 3.76.1,ran,save then preview,save + preview,your loop decides,,,silent,
+"Plain JavaScript, {...first, ...second}",functions,Node 24.15.0,ran,preview then save,save,save,second,yes,silent,
+"Plain JavaScript, {...first, ...second}",functions,Node 24.15.0,ran,save then preview,preview,preview,second,yes,silent,
+"Pydantic AI MCPToolset, server lists a name twice",one MCP server,pydantic-ai-slim 2.84.0,read,either order,,,,,silent,"the last description is sent, the server picks what runs"
+"Pydantic AI, tools=",functions,pydantic-ai-slim 2.84.0,ran,preview then save,nothing sent,nothing,,,error,UserError: Tool name conflicts with existing tool: 'update_order'
+"Pydantic AI, tools=",functions,pydantic-ai-slim 2.84.0,ran,save then preview,nothing sent,nothing,,,error,UserError: Tool name conflicts with existing tool: 'update_order'
+"Pydantic AI, two toolsets",functions,pydantic-ai-slim 2.84.0,ran,preview then save,nothing sent,nothing,,,error,UserError: FunctionToolset 'save' defines a tool whose name conflicts with existing tool from FunctionToolset 'preview': 'update_order'. Rename the tool or wrap the toolset in a `PrefixedToolset` to avoid name conflicts.
+"Pydantic AI, two toolsets",functions,pydantic-ai-slim 2.84.0,ran,save then preview,nothing sent,nothing,,,error,UserError: FunctionToolset 'preview' defines a tool whose name conflicts with existing tool from FunctionToolset 'save': 'update_order'. Rename the tool or wrap the toolset in a `PrefixedToolset` to avoid name conflicts.
+"Vercel AI SDK, {...one, ...two}",two MCP servers,ai 7.1.20,read,either order,,,second,,silent,cookbook: later tool sets override tools with the same name

@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 38
 group: Engineering
 services: llm-application-development, ai-automation
-related: llm-failover-lost-tool-calls, llm-stream-cut-off-no-error, mcp-tool-timeout, whatsapp-bot-wait-time-multiple-messages, user-closes-chat-does-ai-agent-keep-running
+related: llm-failover-lost-tool-calls, llm-stream-cut-off-no-error, mcp-tool-timeout, whatsapp-bot-wait-time-multiple-messages, user-closes-chat-does-ai-agent-keep-running, no-low-surrogate-in-string-surrogates-not-allowed-llm-api
 ---
 
 Cut the history at a user message, never at a message count. A cut by count can keep a tool result and lose its call, and the provider answers with a 400. In LangChain that means `trim_messages(..., start_on="human")`. It has one trap: inside a long agent turn it can return an empty list. So when the newest turn doesn't fit, keep its question plus the last complete tool steps.

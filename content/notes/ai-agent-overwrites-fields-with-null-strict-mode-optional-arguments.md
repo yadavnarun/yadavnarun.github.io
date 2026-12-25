@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 74
 group: Engineering
 services: llm-application-development, ai-automation
-related: mcp-input-should-be-a-valid-list-json-string, pydantic-dict-field-empty-structured-output, agent-tool-raises-exception-crash-or-message, undo-ai-agent-changes-crm-records-restore-window
+related: mcp-input-should-be-a-valid-list-json-string, pydantic-dict-field-empty-structured-output, agent-tool-raises-exception-crash-or-message, undo-ai-agent-changes-crm-records-restore-window, ai-agent-overwrote-colleague-change-crm-last-write-wins
 ---
 
 Your update tool probably writes every argument it gets, where `None` means two things: "not mentioned" and "clear this". OpenAI's strict mode makes that worse. It marks every optional argument as required, so the model has to send something, often null or an empty string, for fields nobody talked about. Turning strict off isn't enough if your defaults are `None`. Ignore nulls and blanks, and let the model clear a field only by naming it in a separate `clear_fields` list.

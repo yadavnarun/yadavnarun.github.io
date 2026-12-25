@@ -1249,4 +1249,40 @@ Because 1.250 is two numbers. A German invoice means 1,250, a US one means 1.25,
 
 Full text: https://narun.in/notes/ai-invoice-extraction-1-250-becomes-1-25-decimal-comma.md
 
+## Note: No low surrogate in string, surrogates not allowed: half an emoji broke your LLM call
+
+URL: https://narun.in/notes/no-low-surrogate-in-string-surrogates-not-allowed-llm-api
+Updated: 2026-12-26
+
+Your messages contain half an emoji. Something cut a string between the two units that make up one character, and the leftover (a lone surrogate) isn't valid Unicode. Most Python SDKs crash on it before sending, with `surrogates not allowed`. OpenAI's Node SDK, google-genai and LiteLLM's `completion()` for Claude send it, and a strict server answers 400, `no low surrogate in string`. Replace the half with `�` right before the request, then repair the saved chat.
+
+Full text: https://narun.in/notes/no-low-surrogate-in-string-surrogates-not-allowed-llm-api.md
+
+## Note: Our AI agent ran out of credit. Will customers notice before we do?
+
+URL: https://narun.in/notes/ai-agent-stopped-credits-ran-out-zero-balance
+Updated: 2026-12-26
+
+Probably yes. When one account behind an AI agent hits zero, calls go unanswered or replies stop, while your site and dashboards can still look healthy. Zapier holds the work, and so does Make until its queue is full. n8n Cloud fails every run a trigger starts. Auto top-up helps, but a monthly cap or a declined card can switch it off. So alert on the "no money" error itself, and send a real test message on a schedule.
+
+Full text: https://narun.in/notes/ai-agent-stopped-credits-ran-out-zero-balance.md
+
+## Note: Can our AI agent overwrite a change a colleague made a minute ago?
+
+URL: https://narun.in/notes/ai-agent-overwrote-colleague-change-crm-last-write-wins
+Updated: 2026-12-26
+
+Yes. The agent reads the record, thinks for a while, then writes from its old copy. If a colleague saved in between, their change can vanish with no error. Of 12 tools I read up on, eight document a way to refuse such a write, at least for some records, and most of them only do it if you ask. Sending only the changed fields helps, but it still leaves wrong records behind.
+
+Full text: https://narun.in/notes/ai-agent-overwrote-colleague-change-crm-last-write-wins.md
+
+## Note: Two tools have the same name. Which one runs?
+
+URL: https://narun.in/notes/duplicate-tool-names-mcp-servers-which-one-runs
+Updated: 2026-12-26
+
+Usually the last one you registered, and often nobody tells you. LangChain, LangGraph, the Anthropic tool runner and google-genai functions ran the second tool in silence. OpenAI Agents does it with a warning, but refuses two MCP servers that clash. Pydantic AI and LiveKit raise an error. An MCP Python server keeps the first or the last, depending on how you add them. Put your own prefix on every server's tools, and stop at startup if two names still match.
+
+Full text: https://narun.in/notes/duplicate-tool-names-mcp-servers-which-one-runs.md
+
 _Last updated 2026-12-23._

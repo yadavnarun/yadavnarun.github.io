@@ -1,0 +1,65 @@
+[
+ {
+  "role": "user",
+  "content": "Hi, where is order 1042?"
+ },
+ {
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "Let me look. \ud83d\ude00"
+   },
+   {
+    "type": "tool_use",
+    "id": "t1",
+    "name": "find_order",
+    "input": {
+     "id": 1042
+    }
+   }
+  ]
+ },
+ {
+  "role": "user",
+  "content": [
+   {
+    "type": "tool_result",
+    "tool_use_id": "t1",
+    "content": [
+     {
+      "type": "text",
+      "text": "note from courier: left it with the neighbour \ud83d"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "role": "assistant",
+  "content": [
+   {
+    "type": "text",
+    "text": "It is with your neighbour \ud83d"
+   },
+   {
+    "type": "text",
+    "text": "\ude00 Anything else?"
+   }
+  ]
+ },
+ {
+  "role": "assistant",
+  "content": null,
+  "tool_calls": [
+   {
+    "id": "c2",
+    "type": "function",
+    "function": {
+     "name": "save_note",
+     "arguments": "{\"note\": \"customer says thanks \\ud83d\", \"price\": 1.10}"
+    }
+   }
+  ]
+ }
+]

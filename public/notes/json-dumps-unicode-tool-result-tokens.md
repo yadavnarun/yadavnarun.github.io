@@ -133,7 +133,7 @@ For your own tools it's one argument:
 return json.dumps(result, ensure_ascii=False)
 ```
 
-There's one trap. Half an emoji, usually left over from cutting a string in the wrong place, is legal as an escape and illegal as UTF-8. With the default, the OpenAI Python client (3.76.1) sent it fine. With `ensure_ascii=False`, it raised `UnicodeEncodeError: surrogates not allowed` before anything left. So one broken character in one customer's message can kill the turn.
+There's one trap. Half an emoji, usually left over from cutting a string in the wrong place, is legal as an escape and illegal as UTF-8. With the default, the OpenAI Python client (3.76.1) sent it fine. With `ensure_ascii=False`, it raised `UnicodeEncodeError: surrogates not allowed` before anything left. So one broken character in one customer's message can kill the turn. [What each LLM client does with half an emoji](https://narun.in/notes/no-low-surrogate-in-string-surrogates-not-allowed-llm-api) has the full table and a repair script for saved chats.
 
 This version survives that, and also cleans up a JSON string that arrives already escaped. It only unpacks the outer layer, so JSON inside JSON keeps its escapes:
 

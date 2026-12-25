@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 16
 group: Engineering
 services: llm-application-development, voice-ai-agents
-related: llm-sdk-default-timeouts-retries, json-repair-truncated-output-wrong-values, llm-failover-lost-tool-calls, agent-tests-that-pass-without-testing, opentelemetry-failed-to-detach-context-llm-streaming, input-tokens-include-cached-tokens-by-sdk, user-closes-chat-does-ai-agent-keep-running, langchain-with-structured-output-returns-none-no-error
+related: llm-sdk-default-timeouts-retries, json-repair-truncated-output-wrong-values, llm-failover-lost-tool-calls, agent-tests-that-pass-without-testing, opentelemetry-failed-to-detach-context-llm-streaming, input-tokens-include-cached-tokens-by-sdk, user-closes-chat-does-ai-agent-keep-running, langchain-with-structured-output-returns-none-no-error, no-low-surrogate-in-string-surrogates-not-allowed-llm-api
 ---
 
 It depends on how the stream dies. When the connection broke in the middle of a chunked response, every SDK call I tested raised an error. When the HTTP response ended cleanly but too early, most stayed quiet and handed me half an answer. With a tool call in flight that's dangerous: a streamed LangChain agent ran `refund(amount=12)` when the model was still writing `1250`. Before you run a tool, check for the finish signal and parse the arguments strictly.

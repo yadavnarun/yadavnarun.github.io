@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 91
 group: Engineering
 services: ai-automation, architecture-review
-related: whatsapp-bot-wait-time-multiple-messages, bot-still-replies-after-human-takes-over-chat, ai-voice-agent-uptime-sla-what-vendors-commit-to
+related: whatsapp-bot-wait-time-multiple-messages, bot-still-replies-after-human-takes-over-chat, ai-voice-agent-uptime-sla-what-vendors-commit-to, ai-agent-stopped-credits-ran-out-zero-balance
 ---
 
 After two hours down, WhatsApp, HubSpot, Stripe, Shopify and inbound email arrive late by themselves. So does Outlook, unless your server kept timing out. Slack on its default settings, Twilio SMS, Intercom and Zendesk mostly don't: you fetch those. Messenger unsubscribes you after an hour, so fix that first. LINE messages are gone unless you turned redelivery on. That's from the official docs, and only if your server didn't answer 200 while it was broken.

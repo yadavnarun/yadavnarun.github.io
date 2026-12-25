@@ -1,10 +1,10 @@
 {
-  "/": 7930,
+  "/": 8262,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 12996,
-  "/about": 6305,
+  "/notes": 13576,
+  "/about": 6603,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -34,7 +34,7 @@
   "/notes/llm-stream-cut-off-no-error": 4287,
   "/notes/mcp-tool-timeout": 4144,
   "/notes/hindi-text-breaks-python-search-libraries": 3740,
-  "/notes/json-dumps-unicode-tool-result-tokens": 3697,
+  "/notes/json-dumps-unicode-tool-result-tokens": 3743,
   "/notes/voice-agent-call-drops-after-exact-seconds": 4062,
   "/notes/next-friday-date-parser-test": 3008,
   "/notes/phone-audio-sounds-wrong-voice-agent": 3903,
@@ -109,5 +109,9 @@
   "/notes/ai-agent-was-down-are-missed-messages-lost-by-channel": 5967,
   "/notes/does-ai-agent-reply-count-as-first-response-time": 5766,
   "/notes/ai-email-agent-fake-sender-pretending-to-be-customer": 4599,
-  "/notes/ai-invoice-extraction-1-250-becomes-1-25-decimal-comma": 4058
+  "/notes/ai-invoice-extraction-1-250-becomes-1-25-decimal-comma": 4058,
+  "/notes/no-low-surrogate-in-string-surrogates-not-allowed-llm-api": 3771,
+  "/notes/ai-agent-stopped-credits-ran-out-zero-balance": 4804,
+  "/notes/ai-agent-overwrote-colleague-change-crm-last-write-wins": 4260,
+  "/notes/duplicate-tool-names-mcp-servers-which-one-runs": 4447
 }

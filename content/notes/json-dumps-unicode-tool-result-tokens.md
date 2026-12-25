@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 19
 group: Engineering
 services: llm-application-development, ai-automation
-related: hindi-text-breaks-python-search-libraries, llm-stream-cut-off-no-error, llm-failover-lost-tool-calls, mcp-tool-result-too-large-1048576-byte-limit, input-tokens-include-cached-tokens-by-sdk, agent-tool-return-value-python-repr-instead-of-json
+related: hindi-text-breaks-python-search-libraries, llm-stream-cut-off-no-error, llm-failover-lost-tool-calls, mcp-tool-result-too-large-1048576-byte-limit, input-tokens-include-cached-tokens-by-sdk, agent-tool-return-value-python-repr-instead-of-json, no-low-surrogate-in-string-surrogates-not-allowed-llm-api
 ---
 
 If your tool returns `json.dumps(result)`, every non-ASCII character (Hindi, Cyrillic, é, emoji) reaches the model as an escape code like `\u0915`. In OpenAI's `o200k_base` tokenizer, the same search result cost 5.8x more tokens in Hindi, 6.9x in Russian, 4.8x in Arabic and 2.8x in Chinese. English barely moved. The fix is `json.dumps(result, ensure_ascii=False)`. Some agent frameworks also escape for you, so check those paths too.
@@ -135,7 +135,7 @@ For your own tools it's one argument:
 return json.dumps(result, ensure_ascii=False)
 ```
 
-There's one trap. Half an emoji, usually left over from cutting a string in the wrong place, is legal as an escape and illegal as UTF-8. With the default, the OpenAI Python client (3.76.1) sent it fine. With `ensure_ascii=False`, it raised `UnicodeEncodeError: surrogates not allowed` before anything left. So one broken character in one customer's message can kill the turn.
+There's one trap. Half an emoji, usually left over from cutting a string in the wrong place, is legal as an escape and illegal as UTF-8. With the default, the OpenAI Python client (3.76.1) sent it fine. With `ensure_ascii=False`, it raised `UnicodeEncodeError: surrogates not allowed` before anything left. So one broken character in one customer's message can kill the turn. [What each LLM client does with half an emoji](/notes/no-low-surrogate-in-string-surrogates-not-allowed-llm-api) has the full table and a repair script for saved chats.
 
 This version survives that, and also cleans up a JSON string that arrives already escaped. It only unpacks the outer layer, so JSON inside JSON keeps its escapes:
 

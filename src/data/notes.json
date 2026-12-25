@@ -5145,7 +5145,8 @@
    "asyncio-event-loop-blocked",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
    "event-loop-is-closed-asyncopenai-asyncanthropic-second-call",
-   "claude-reply-cut-off-default-max-tokens-by-framework"
+   "claude-reply-cut-off-default-max-tokens-by-framework",
+   "ai-agent-stopped-credits-ran-out-zero-balance"
   ]
  },
  {
@@ -5602,7 +5603,8 @@
    "opentelemetry-failed-to-detach-context-llm-streaming",
    "input-tokens-include-cached-tokens-by-sdk",
    "user-closes-chat-does-ai-agent-keep-running",
-   "langchain-with-structured-output-returns-none-no-error"
+   "langchain-with-structured-output-returns-none-no-error",
+   "no-low-surrogate-in-string-surrogates-not-allowed-llm-api"
   ]
  },
  {
@@ -6914,7 +6916,7 @@
       }
      },
      {
-      "p": "There's one trap. Half an emoji, usually left over from cutting a string in the wrong place, is legal as an escape and illegal as UTF-8. With the default, the OpenAI Python client (3.76.1) sent it fine. With `ensure_ascii=False`, it raised `UnicodeEncodeError: surrogates not allowed` before anything left. So one broken character in one customer's message can kill the turn."
+      "p": "There's one trap. Half an emoji, usually left over from cutting a string in the wrong place, is legal as an escape and illegal as UTF-8. With the default, the OpenAI Python client (3.76.1) sent it fine. With `ensure_ascii=False`, it raised `UnicodeEncodeError: surrogates not allowed` before anything left. So one broken character in one customer's message can kill the turn. [What each LLM client does with half an emoji](/notes/no-low-surrogate-in-string-surrogates-not-allowed-llm-api) has the full table and a repair script for saved chats."
      },
      {
       "p": "This version survives that, and also cleans up a JSON string that arrives already escaped. It only unpacks the outer layer, so JSON inside JSON keeps its escapes:"
@@ -7031,7 +7033,8 @@
    "llm-failover-lost-tool-calls",
    "mcp-tool-result-too-large-1048576-byte-limit",
    "input-tokens-include-cached-tokens-by-sdk",
-   "agent-tool-return-value-python-repr-instead-of-json"
+   "agent-tool-return-value-python-repr-instead-of-json",
+   "no-low-surrogate-in-string-surrogates-not-allowed-llm-api"
   ]
  },
  {
@@ -13046,7 +13049,8 @@
    "legal-right-to-human-instead-of-ai-agent",
    "how-many-human-agents-after-ai-takes-calls",
    "ai-phone-agent-how-many-simultaneous-calls-buffer",
-   "ai-agent-was-down-are-missed-messages-lost-by-channel"
+   "ai-agent-was-down-are-missed-messages-lost-by-channel",
+   "ai-agent-stopped-credits-ran-out-zero-balance"
   ]
  },
  {
@@ -15906,7 +15910,8 @@
    "llm-stream-cut-off-no-error",
    "mcp-tool-timeout",
    "whatsapp-bot-wait-time-multiple-messages",
-   "user-closes-chat-does-ai-agent-keep-running"
+   "user-closes-chat-does-ai-agent-keep-running",
+   "no-low-surrogate-in-string-surrogates-not-allowed-llm-api"
   ]
  },
  {
@@ -16799,7 +16804,8 @@
    "ai-agent-draft-emails-but-not-send-permissions",
    "ai-agent-refund-limit-what-api-keys-can-restrict",
    "undo-ai-agent-changes-crm-records-restore-window",
-   "nobody-approves-ai-agent-action-timeout-default"
+   "nobody-approves-ai-agent-action-timeout-default",
+   "duplicate-tool-names-mcp-servers-which-one-runs"
   ]
  },
  {
@@ -18221,7 +18227,8 @@
    "ai-agent-infinite-loop-default-step-limits",
    "mcp-input-should-be-a-valid-list-json-string",
    "agent-tool-return-value-python-repr-instead-of-json",
-   "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments"
+   "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments",
+   "duplicate-tool-names-mcp-servers-which-one-runs"
   ]
  },
  {
@@ -33916,7 +33923,8 @@
    "mcp-input-should-be-a-valid-list-json-string",
    "pydantic-dict-field-empty-structured-output",
    "agent-tool-raises-exception-crash-or-message",
-   "undo-ai-agent-changes-crm-records-restore-window"
+   "undo-ai-agent-changes-crm-records-restore-window",
+   "ai-agent-overwrote-colleague-change-crm-last-write-wins"
   ]
  },
  {
@@ -36050,7 +36058,8 @@
    "agent-tool-return-value-python-repr-instead-of-json",
    "pydantic-field-constraints-structured-output-by-sdk",
    "mcp-input-should-be-a-valid-list-json-string",
-   "agent-tool-returns-image-base64-text-or-omitted-by-framework"
+   "agent-tool-returns-image-base64-text-or-omitted-by-framework",
+   "duplicate-tool-names-mcp-servers-which-one-runs"
   ]
  },
  {
@@ -37139,7 +37148,8 @@
    "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments",
    "agent-tool-approval-unlisted-tools-run",
    "delete-customer-data-from-ai-agent-what-stays",
-   "nobody-approves-ai-agent-action-timeout-default"
+   "nobody-approves-ai-agent-action-timeout-default",
+   "ai-agent-overwrote-colleague-change-crm-last-write-wins"
   ]
  },
  {
@@ -41163,7 +41173,8 @@
   "related": [
    "agent-tool-approval-unlisted-tools-run",
    "human-checks-every-ai-answer-time-saved-mistakes-missed",
-   "undo-ai-agent-changes-crm-records-restore-window"
+   "undo-ai-agent-changes-crm-records-restore-window",
+   "ai-agent-overwrote-colleague-change-crm-last-write-wins"
   ]
  },
  {
@@ -42627,7 +42638,8 @@
   "related": [
    "whatsapp-bot-wait-time-multiple-messages",
    "bot-still-replies-after-human-takes-over-chat",
-   "ai-voice-agent-uptime-sla-what-vendors-commit-to"
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to",
+   "ai-agent-stopped-credits-ran-out-zero-balance"
   ]
  },
  {
@@ -44381,6 +44393,2013 @@
    "ai-agent-swaps-day-and-month-03-04-date-format",
    "98-percent-field-accuracy-how-many-documents-need-review",
    "ai-misreads-small-print-scanned-invoice-dpi-after-resizing"
+  ]
+ },
+ {
+  "slug": "no-low-surrogate-in-string-surrogates-not-allowed-llm-api",
+  "name": "Half an emoji in the prompt",
+  "kind": "Debugging",
+  "short": "One emoji cut in half is a local crash in some LLM clients and a server 400 in others. What each one does, and a script that finds and repairs the message in a saved chat.",
+  "metaTitle": "No Low Surrogate in String: Fix the LLM API 400 Error",
+  "metaDesc": "One-line fix for no low surrogate in string and surrogates not allowed. What 13 LLM clients do with half an emoji, plus a chat repair script.",
+  "h1": "No low surrogate in string, surrogates not allowed: half an emoji broke your LLM call",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 95,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "Your messages contain half an emoji. Something cut a string between the two units that make up one character, and the leftover (a lone surrogate) isn't valid Unicode. Most Python SDKs crash on it before sending, with `surrogates not allowed`. OpenAI's Node SDK, google-genai and LiteLLM's `completion()` for Claude send it, and a strict server answers 400, `no low surrogate in string`. Replace the half with `�` right before the request, then repair the saved chat.",
+  "sections": [
+   {
+    "id": "same-half-two-different-errors",
+    "h": "Same half, two different errors",
+    "blocks": [
+     {
+      "p": "I put half of 😀 into a small made-up tool-calling chat and sent it to a fake server on my laptop. I tried both halves (`\\ud83d` is the first, `\\ude00` the second) in four places: user message, system prompt, tool result, tool call arguments. That's eight requests per row, two for embeddings. The place and the half never changed whether something was sent."
+     },
+     {
+      "table": {
+       "caption": "What each client does with half an emoji. Run on 26 December 2026 unless the row says read",
+       "head": [
+        "Client",
+        "Half an emoji",
+        "Error you get",
+        "Reached the server"
+       ],
+       "rows": [
+        [
+         "anthropic 2.25.0, Python",
+         "raises locally",
+         "`UnicodeEncodeError`",
+         "no"
+        ],
+        [
+         "@anthropic-ai/sdk 1.25.0, Node (read, not run)",
+         "should send the escaped half",
+         "whatever the server says",
+         "should"
+        ],
+        [
+         "boto3 1.45.8, Bedrock `converse`",
+         "sends the escaped half",
+         "whatever the server says",
+         "yes"
+        ],
+        [
+         "google-genai 3.12.0, Python",
+         "sends the escaped half",
+         "whatever the server says",
+         "yes"
+        ],
+        [
+         "huggingface_hub 2.8.0",
+         "raises locally",
+         "`UnicodeEncodeError`",
+         "no"
+        ],
+        [
+         "instructor 1.18.0, on openai",
+         "raises locally",
+         "**`InstructorRetryException`**",
+         "no"
+        ],
+        [
+         "langchain-anthropic 1.9.3",
+         "raises locally",
+         "`UnicodeEncodeError`",
+         "no"
+        ],
+        [
+         "langchain-openai 1.8.11",
+         "raises locally",
+         "`UnicodeEncodeError`",
+         "no"
+        ],
+        [
+         "litellm 1.115.0, `anthropic/`: `completion`, or either call with `stream=True`",
+         "sends the escaped half",
+         "whatever the server says",
+         "yes"
+        ],
+        [
+         "litellm 1.115.0, `anthropic/`: `acompletion` without streaming",
+         "raises locally",
+         "**`InternalServerError`, status 500**",
+         "no"
+        ],
+        [
+         "litellm 1.115.0, `openai/` model",
+         "raises locally",
+         "**`InternalServerError`, status 500**",
+         "no"
+        ],
+        [
+         "livekit-agents 1.9.7, `inference.LLM`",
+         "raises locally",
+         "**`APIConnectionError`**",
+         "no"
+        ],
+        [
+         "openai 3.76.1, Python: chat, Responses, embeddings",
+         "raises locally",
+         "`UnicodeEncodeError`",
+         "no"
+        ],
+        [
+         "openai 6.49.0, Node: chat, Responses",
+         "sends the escaped half",
+         "whatever the server says",
+         "yes"
+        ],
+        [
+         "openai-agents 0.30.0: chat, Responses",
+         "raises locally",
+         "`UnicodeEncodeError`",
+         "no"
+        ],
+        [
+         "pydantic-ai 2.84.0: Anthropic, OpenAI chat",
+         "raises locally",
+         "`UnicodeEncodeError`, or `PydanticSerializationError` for tool arguments on OpenAI",
+         "no"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The bold rows are the nasty ones. LiteLLM calls it a 500, LiveKit calls it a connection problem, and no request ever left. If you retry or fail over on those, you'll do it for a bug in your own string. Look at the cause underneath the exception."
+     },
+     {
+      "p": "These are the bytes that arrived, between two markers I put around the half:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "raw bytes at the fake server",
+       "text": "openai Node, high half         AA\\ud83dZZ              an escape, plain ASCII\ngoogle-genai, low half         AA\\ude00ZZ\nopenai Node, whole emoji       AA\\xf0\\x9f\\x98\\x80ZZ    real UTF-8\nfetch(), body not from JSON    AA\\xef\\xbf\\xbdZZ        U+FFFD, the replacement character"
+      }
+     },
+     {
+      "p": "No SDK sent a replacement character. Only Node's `fetch` did, when I gave it a plain string that hadn't been through `JSON.stringify`."
+     }
+    ]
+   },
+   {
+    "id": "why-they-split",
+    "h": "Why they split",
+    "blocks": [
+     {
+      "p": "It comes down to how the client writes JSON. `json.dumps` escapes everything that isn't ASCII by default, so the half becomes six harmless letters, `\\ud83d`, and goes out. The openai and anthropic Python SDKs use `ensure_ascii=False` and then encode to UTF-8, which has no way to write half a character. Plain `requests.post(json=...)` sent the half, `httpx.post(json=...)` raised, for the same reason. LiteLLM does both for Claude: `json.dumps` for `completion()` and streams, `json=` for a plain `acompletion()`. So the same string is a server 400 in your sync code and a local \"500\" in your async code. In JavaScript, `JSON.stringify` [writes lone surrogates as escapes](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify)."
+     },
+     {
+      "p": "Is that escape valid JSON? The grammar allows it, and [RFC 8259](https://www.rfc-editor.org/rfc/rfc8259.html#section-8.2) calls what the receiver does with it \"unpredictable\". So a strict server may refuse it and a relaxed one may not."
+     }
+    ]
+   },
+   {
+    "id": "what-the-servers-wording-tells-you",
+    "h": "What the server's wording tells you",
+    "blocks": [
+     {
+      "p": "I made no real API calls. These errors come from public issues, all about Anthropic's API:"
+     },
+     {
+      "list": [
+       "[`no low surrogate in string: line 1 column 410559 (char 410558)`](https://github.com/anthropics/claude-code/issues/1709)",
+       "[`invalid high surrogate in string: line 1 column 411126 (char 411125)`](https://github.com/anthropics/claude-code/issues/44230)",
+       "[`str is not valid UTF-8: surrogates not allowed: line 1 column 1 (char 0)`](https://github.com/anthropics/claude-code/issues/64777)"
+      ]
+     },
+     {
+      "p": "I don't know which parser runs there. But two parsers on my disk use familiar words, so I fed them the same broken bodies:"
+     },
+     {
+      "table": {
+       "caption": "Which broken body gives which message. meteorjson 3.13.0 is a fork of orjson, jiter is 0.18.0",
+       "head": [
+        "In the body",
+        "meteorjson",
+        "jiter"
+       ],
+       "rows": [
+        [
+         "`\\ud83d` with no second half",
+         "`no low surrogate in string`",
+         "`unexpected end of hex escape`"
+        ],
+        [
+         "`\\ude00` alone",
+         "`invalid high surrogate in string`",
+         "`lone leading surrogate in hex escape`"
+        ],
+        [
+         "`\\ud83d\\ud83d`",
+         "`invalid low surrogate in string`",
+         "`lone leading surrogate in hex escape`"
+        ],
+        [
+         "Any bytes that aren't UTF-8: the half as raw `ED A0 BD`, a Latin-1 `é`, an emoji cut between its bytes",
+         "`str is not valid UTF-8: surrogates not allowed` at char 0",
+         "`invalid unicode code point`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "If the server works like the first column, the `char 0` version means the body isn't valid UTF-8, and the cause may not be an emoji at all. Check how the body gets encoded before you hunt for a half. That's my inference, but it would explain why that error never gives you a position."
+     },
+     {
+      "p": "As for other providers: [one reporter](https://github.com/langchain-ai/deepagentsjs/issues/631) says OpenAI accepts the same content that Anthropic rejects. I didn't check. If it's true, a fallback between the two hides the bug."
+     }
+    ]
+   },
+   {
+    "id": "where-the-half-comes-from",
+    "h": "Where the half comes from",
+    "blocks": [
+     {
+      "p": "JavaScript strings count UTF-16 units, and most emoji take two. Any cut by index can land in the middle:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "each line is a real run",
+       "text": "JS  \"Thanks 😀 see you\".slice(0, 8)                 \"Thanks \\ud83d\"\nJS  \"Thanks 😀 see you\".substring(8)                \"\\ude00 see you\"\nJS  chunker, .match(/[^]{1,8}/g)                    [\"Thanks \\ud83d\", \"\\ude00 see yo\", \"u\"]\nJS  preview helper, s.slice(0, max - 1) + \"…\"       \"Thanks \\ud83d…\"\nPy  \"Thanks 😀 see you\"[:8]                         fine, Python counts whole characters\nPy  json.loads('\"Thanks \\\\ud83d\"')                  'Thanks \\ud83d', no complaint\nPy  os.fsdecode(b\"caf\\xe9.txt\")                     'caf\\udce9.txt'"
+      }
+     },
+     {
+      "p": "**`json.loads` lets it in.** A JavaScript service cuts the text, your Python service parses it without an error, and the crash comes later, in the SDK. The [Python docs](https://docs.python.org/3/library/json.html#character-encodings) say it accepts these by default."
+     },
+     {
+      "p": "**A half can be no emoji at all.** Python keeps undecodable bytes in file names as lone surrogates from `\\udc80` to `\\udcff`. An old Latin-1 file name in a tool result gives you the same crash. There you can get the byte back: `name.encode(\"utf-8\", \"surrogateescape\").decode(\"latin-1\")`."
+     },
+     {
+      "p": "**Streams split pairs too.** If a server sends `\"\\ud83d\"` in one delta and `\"\\ude00\"` in the next, JavaScript joins them into 😀. Python doesn't: you get a string of two halves that can't be encoded. If the stream dies between the two, both languages save a half. A raw UTF-8 emoji split between network chunks is a different bug: decoding each chunk separately gave me `���`, which is ugly but sends fine."
+     },
+     {
+      "p": "For cutting in JavaScript, this never splits a pair and never gets longer than `max`. I tried every cut position in four strings:"
+     },
+     {
+      "code": {
+       "lang": "js",
+       "title": "",
+       "text": "const cut = (s, max) => s.slice(0, max).replace(/[\\ud800-\\udbff]$/, \"\");"
+      }
+     },
+     {
+      "p": "It can still cut a family emoji between two people, which is valid text with fewer people in it. If humans read the result, use `Intl.Segmenter`. [This post](https://get-alfred.ai/engineering/unexpected-end-of-hex-escape-cutting-text-safely-for-llm-apis) goes deeper on safe cutting and how to test for it."
+     }
+    ]
+   },
+   {
+    "id": "why-every-later-turn-fails",
+    "h": "Why every later turn fails",
+    "blocks": [
+     {
+      "p": "A chat API gets the whole history on every call. I ran a six-turn chat with the half in turn 3, against a fake server with the strict parser:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "LiteLLM completion(), anthropic/ model",
+       "text": "turn 1  ok\nturn 2  ok\nturn 3  400  no low surrogate in string: line 1 column 365 (char 364)\nturn 4  400  no low surrogate in string: line 1 column 365 (char 364)\nturn 5  400  no low surrogate in string: line 1 column 365 (char 364)\nturn 6  400  no low surrogate in string: line 1 column 365 (char 364)"
+      }
+     },
+     {
+      "p": "The OpenAI Python SDK did the same with a local crash from turn 3 on. With the one-line fix, all six turns worked in both. Retrying can't help, and neither can a new user message."
+     },
+     {
+      "p": "The `char` number is a position in the request body, not in your saved file. If you logged the body, `body[max(0, char - 40):char + 10]` on the decoded text shows the spot. Otherwise, scan the file."
+     },
+     {
+      "p": "If it's Claude Code itself that's stuck, update first: [2.1.132](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) cleans broken sessions when it loads them. A [later report](https://github.com/anthropics/claude-code/issues/69927) on 2.1.170 still got stuck, and [this guide](https://hexisteme.github.io/notes/claude-code-400-no-low-surrogate-jsonl-repair.html) covers fixing its transcript by hand."
+     }
+    ]
+   },
+   {
+    "id": "find-it-and-repair-the-saved-chat",
+    "h": "Find it and repair the saved chat",
+    "blocks": [
+     {
+      "p": "Two scripts, same behaviour: [repair-lone-surrogates.py](/notes/repair-lone-surrogates.py) and [repair-lone-surrogates.mjs](/notes/repair-lone-surrogates.mjs). They read `.json` or `.jsonl`, don't care which provider's format it is, and never write to your original. Here on a [made-up chat](/notes/chat-with-half-emoji.json):"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 repair-lone-surrogates.py chat.json repaired.json",
+       "text": "$[2].content[0].content[0].text\n    char 46, high half \\ud83d: \" with the neighbour �\"\n$[3].content[0].text\n    char 26, high half \\ud83d: \"with your neighbour �\"\n$[3].content[1].text\n    char 0, low half \\ude00: \"� Anything else?\"\n    if this belongs to the half above, it was U+1F600\n$[4].tool_calls[0].function.arguments -> $.note\n    char 21, high half \\ud83d: \"ustomer says thanks �\"\n4 broken half(s)\nRepaired copy: repaired.json"
+      }
+     },
+     {
+      "p": "The last one hides in JSON inside a string. The request goes through with it, and the half only appears when you parse the arguments."
+     },
+     {
+      "p": "I ran both on 23 small files (valid emoji, families, flags, nested tool content, broken JSON, wrong encodings) and 6,000 random documents. Both wrote identical copies, and each random document matched a separate simple cleaner. They refuse a file over 200 MB or a single JSON document over 10 MB, and stayed under 2 GB of memory on the worst input I could think of. Lines that aren't valid JSON are reported and copied unchanged."
+     },
+     {
+      "p": "Stop the app before you swap the file, or it may write the old history back. If your chats are in Postgres, `jsonb` [insists on correct surrogate pairs](https://www.postgresql.org/docs/current/datatype-json.html), so look in `json` and `text` columns."
+     }
+    ]
+   },
+   {
+    "id": "what-the-repair-loses",
+    "h": "What the repair loses",
+    "blocks": [
+     {
+      "list": [
+       "**The emoji.** A first half fits 1,024 different characters, so nobody can tell you which one it was. You get `�`.",
+       "**A pair split across two strings.** The script tells you what it was, but doesn't join them, because it can't know that they belong together. If they do, fix it by hand.",
+       "**The byte behind a `\\udc80` to `\\udcff` half,** if it came from a file name. Get it back before you repair.",
+       "**Maybe Claude's old thinking.** On newer models a thinking block is [tied to everything before it](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking), and changing an earlier message can cause a different 400. If the half was rejected right away, no thinking came after it, so I'd expect the repair to be safe. If it sat in old history that used to work, or inside a thinking block, read [Claude's page on that error](https://platform.claude.com/docs/en/build-with-claude/preserved-thinking/fix-bound-to-a-different-conversation) first."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "**Real APIs.** The table shows what leaves your machine. Whether Gemini or Bedrock rejects the escaped half, I don't know.",
+       "**Anthropic's Node SDK.** It wasn't on my disk. I read [`client.ts`](https://github.com/anthropics/anthropic-sdk-typescript/blob/main/src/client.ts), and it uses `JSON.stringify` like OpenAI's.",
+       "**Other versions and calls.** One version per client, and only the calls in the table. The test scripts are [half-emoji-sdk-matrix.py](/notes/half-emoji-sdk-matrix.py) and [half-emoji-sdk-matrix.mjs](/notes/half-emoji-sdk-matrix.mjs). They send everything to a fake server on your own machine, so run them on your versions."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "sources": [
+   [
+    "Claude Code issue 1709: no low surrogate in string",
+    "https://github.com/anthropics/claude-code/issues/1709"
+   ],
+   [
+    "Claude Code issue 44230: invalid high surrogate in string",
+    "https://github.com/anthropics/claude-code/issues/44230"
+   ],
+   [
+    "Claude Code issue 64777: surrogates not allowed",
+    "https://github.com/anthropics/claude-code/issues/64777"
+   ],
+   [
+    "Claude Code issue 69927: every turn fails after a cut tool output",
+    "https://github.com/anthropics/claude-code/issues/69927"
+   ],
+   [
+    "Claude Code changelog",
+    "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+   ],
+   [
+    "deepagentsjs issue 631: a line chunker splits emoji",
+    "https://github.com/langchain-ai/deepagentsjs/issues/631"
+   ],
+   [
+    "RFC 8259, section 8.2",
+    "https://www.rfc-editor.org/rfc/rfc8259.html#section-8.2"
+   ],
+   [
+    "MDN: String.prototype.toWellFormed()",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/toWellFormed"
+   ],
+   [
+    "MDN: JSON.stringify()",
+    "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/JSON/stringify"
+   ],
+   [
+    "Python docs: json, character encodings",
+    "https://docs.python.org/3/library/json.html#character-encodings"
+   ],
+   [
+    "Python docs: codecs error handlers",
+    "https://docs.python.org/3/library/codecs.html#error-handlers"
+   ],
+   [
+    "PostgreSQL docs: JSON types",
+    "https://www.postgresql.org/docs/current/datatype-json.html"
+   ],
+   [
+    "Claude docs: preserved thinking",
+    "https://platform.claude.com/docs/en/build-with-claude/preserved-thinking"
+   ],
+   [
+    "orjson README",
+    "https://github.com/ijl/orjson#str"
+   ]
+  ],
+  "services": [
+   "llm-application-development"
+  ],
+  "related": [
+   "json-dumps-unicode-tool-result-tokens",
+   "trim-chat-history-tool-use-without-tool-result",
+   "llm-stream-cut-off-no-error"
+  ]
+ },
+ {
+  "slug": "ai-agent-stopped-credits-ran-out-zero-balance",
+  "name": "When an account behind your agent hits zero",
+  "kind": "Method",
+  "short": "What stops when one of the accounts behind an AI agent runs out of credit, what the customer gets, and how to find out first. A table of 12 services, an SDK test and a small error sorter.",
+  "metaTitle": "AI Agent Stopped Working? What Happens When Credits Run Out",
+  "metaDesc": "What stops when OpenAI, Twilio, Make, Zapier or Retell credit runs out, whether work is held or lost, the error codes and an alert checklist.",
+  "h1": "Our AI agent ran out of credit. Will customers notice before we do?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 96,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "Probably yes. When one account behind an AI agent hits zero, calls go unanswered or replies stop, while your site and dashboards can still look healthy. Zapier holds the work, and so does Make until its queue is full. n8n Cloud fails every run a trigger starts. Auto top-up helps, but a monthly cap or a declined card can switch it off. So alert on the \"no money\" error itself, and send a real test message on a schedule.",
+  "sections": [
+   {
+    "id": "what-stops-by-service",
+    "h": "What stops, by service",
+    "blocks": [
+     {
+      "p": "I read the official pages on 26 December 2026. I didn't empty any account to test this, so every row is read, not tested. \"No statement\" means I looked on the linked pages and found nothing. It doesn't mean nothing happens."
+     },
+     {
+      "table": {
+       "caption": "At zero balance or at the plan's limit. Alphabetical, read and not tested",
+       "head": [
+        "Service",
+        "What stops, how fast",
+        "What the customer gets",
+        "The work",
+        "Error",
+        "Warning and auto top-up",
+        "What can still stop it"
+       ],
+       "rows": [
+        [
+         "Anthropic",
+         "[API calls](https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage). Speed: no statement",
+         "Up to your app",
+         "No statement",
+         "[402 `billing_error`](https://platform.claude.com/docs/en/api/errors) documented, [400 reported](https://github.com/anthropics/anthropic-sdk-typescript/issues/618)",
+         "Auto-reload. Low-balance warning: no statement",
+         "[A spend limit you set, or the monthly cap](https://platform.claude.com/docs/en/api/rate-limits)"
+        ],
+        [
+         "ElevenLabs Agents",
+         "[New conversations](https://elevenlabs.io/docs/changelog/2026/12/7), refused at the start. Running calls: no statement",
+         "On the web, [a generic reason](https://elevenlabs.io/docs/changelog/2026/11/9). Phone: no statement",
+         "Refused",
+         "`quota_exceeded`, `payment_issue`",
+         "[Usage email](https://elevenlabs.io/docs/help-center/account/general/can-i-be-notified-when-im-running-low-on-credits), if you switch it on. Alert on rejected conversations, on by default. [Auto Top Up](https://elevenlabs.io/docs/overview/administration/pay-as-you-go) with Pay As You Go, usage based billing on older plans",
+         "A failed top-up, a monthly purchase cap if 2FA is off, or [the maximum you set](https://elevenlabs.io/docs/help-center/account/general/how-do-i-change-the-usage-based-billing-threshold-for-my-account)"
+        ],
+        [
+         "Google Gemini API, Prepay",
+         "[All keys in all projects](https://aistudio.google.com/docs/billing) on that billing account, together, after a delay of about 10 minutes",
+         "Up to your app",
+         "No statement",
+         "[402 `payment_required`](https://aistudio.google.com/docs/api-errors) documented, [429 reported](https://discuss.ai.google.dev/t/429-resource-exhausted-your-prepayment-credits-are-depleted-but-ai-studio-billing-page-is-inaccessible/169541)",
+         "Auto-reload. Low-balance warning: no statement",
+         "The monthly auto-charge limit"
+        ],
+        [
+         "Make",
+         "[Scenarios](https://www.make.com/en/pricing). Speed: no statement",
+         "No statement",
+         "**Held** in the webhook queue. When it's full, [400 `Queue is full`](https://help.make.com/webhooks)",
+         "[`OperationsLimitExceededError`](https://help.make.com/fix-errors-and-warnings)",
+         "[Email at 90% and 100%](https://help.make.com/how-to-track-credits), sometimes 75%. Auto-purchase",
+         "[Auto-purchase stops at your plan's number of credits. A failed payment](https://help.make.com/extra-credits)"
+        ],
+        [
+         "n8n Cloud",
+         "[Every run a trigger or webhook starts](https://support.n8n.io/article/can-you-reset-my-executions), at once. On paid plans, chat runs aren't affected",
+         "No statement",
+         "**Not queued.** You retry failed runs by hand",
+         "`Execution limit reached. Consider upgrading your plan.`",
+         "No statement on that page",
+         "Not applicable"
+        ],
+        [
+         "OpenAI",
+         "[API calls](https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing), \"may not stop immediately\"",
+         "Up to your app",
+         "No statement",
+         "[429 `credit_balance_exhausted`](https://developers.openai.com/api/docs/guides/error-codes)",
+         "Auto recharge. Email if it fails. Low-balance warning: no statement",
+         "The monthly recharge limit"
+        ],
+        [
+         "Retell",
+         "[Calls and chat](https://docs.retellai.com/accounts/billing), at zero",
+         "No statement. [A user reported](https://community.retellai.com/t/error-credit-balance-exhausted-please-top-up-to-continue/3254) inbound calls stopped working",
+         "No statement",
+         "[`credit_exhausted`](https://docs.retellai.com/reliability/debug-call-disconnect) on the call, 402 on the API",
+         "Auto recharge, tries up to three cards. Email if all are declined",
+         "Your spending limit, even with credits left"
+        ],
+        [
+         "Twilio",
+         "[The whole account](https://www.twilio.com/docs/usage/fraud-response-guide/engage), \"not often\" right at zero",
+         "[The call isn't answered](https://www.twilio.com/docs/api/errors/10003). What they hear: no statement",
+         "[Queued outgoing texts fail](https://www.twilio.com/docs/api/errors/30002). Incoming texts: no statement",
+         "10003 call, [20005](https://www.twilio.com/docs/api/errors/20005) API, 30002 text",
+         "Balance trigger, auto-recharge",
+         "A recharge that \"wasn't available\""
+        ],
+        [
+         "Vapi",
+         "[New calls](https://docs.vapi.ai/billing/manage-billing-and-credits), at zero with auto-reload off. Running calls: no statement",
+         "[The phone might never ring](https://docs.vapi.ai/calls/troubleshoot-call-connection-errors), ring with no answer, or drop",
+         "No statement",
+         "[`call.start.error-subscription-insufficient-credits`](https://docs.vapi.ai/calls/call-ended-reason)",
+         "Auto-reload. Low-balance warning: no statement",
+         "A failed payment freezes the account"
+        ],
+        [
+         "Vonage",
+         "[The APIs](https://developer.vonage.com/en/account/guides/payments), at zero",
+         "No statement",
+         "**Your numbers \"are cancelled\"**, or [\"may be\"](https://developer.vonage.com/en/dashboard/control/billing-and-payments) on another page",
+         "[`low-balance`](https://developer.vonage.com/en/api-errors)",
+         "Email at a level you set, auto reload",
+         "Bank transfer: no auto reload"
+        ],
+        [
+         "WhatsApp, no payment method",
+         "[Replies after the month's free ones](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing)",
+         "No reply",
+         "Not delivered",
+         "[131042](https://developers.facebook.com/documentation/business-messaging/whatsapp/support/error-codes) covers payment problems",
+         "No statement",
+         "No statement"
+        ],
+        [
+         "Zapier, Classic Zaps",
+         "[New runs](https://help.zapier.com/hc/en-us/articles/8496181445261), at the task limit",
+         "No statement",
+         "**Held, not lost.** [You replay them](https://help.zapier.com/hc/en-us/articles/37454233721869)",
+         "Status `held`",
+         "[Email at 80% and 100%](https://help.zapier.com/hc/en-us/articles/8496196837261). Pay-per-task",
+         "[3 times your plan's tasks](https://help.zapier.com/hc/en-us/articles/15279018245901), or the owner turning it off"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "[Download the table as CSV](/notes/zero-balance-by-service.csv). It has an exact quote and all the links for each row."
+     },
+     {
+      "p": "Some pages don't agree. Make's FAQ says queued webhooks are processed \"once your scenarios resume\", and its error page says scheduling is disabled. So check that every scenario is really on again. Anthropic and Google document a 402, and users report something else: a 400 at Anthropic, [as late as November](https://blog.rezscore.com/dev/dev-the-chatbot-kept-talking-after-the-api-balance-hit-zero/), and a 429 at Google in [June](https://discuss.ai.google.dev/t/429-resource-exhausted-your-prepayment-credits-are-depleted-but-ai-studio-billing-page-is-inaccessible/169541) and [August](https://discuss.ai.google.dev/t/429-prepayment-credits-are-depleted-despite-funded-prepay-balance/180245). Handle both. The August account still showed credit, so check the balance before you pay again."
+     }
+    ]
+   },
+   {
+    "id": "one-message-start-to-finish",
+    "h": "One message, start to finish",
+    "blocks": [
+     {
+      "p": "A customer calls, the agent books a slot, and a Zap puts it in your calendar. That's four or five accounts. Here's where each can fail without telling you:"
+     },
+     {
+      "diagram": {
+       "caption": "Where an empty account goes quiet",
+       "text": " customer calls\n      │\n      ▼\n phone account ─────► empty: not answered, the agent never sees a call\n      │\n      ▼\n voice platform ────► empty: refused, \"read\" requests still work\n      │\n      ▼\n model account ─────► empty: looks like heavy traffic, or a backup hides it\n      │\n      ▼\n \"You're booked!\"\n      │\n      ▼\n automation ────────► at its limit: held or failed, nobody gets the booking"
+      }
+     },
+     {
+      "list": [
+       "**The phone account.** If the call never reaches your agent, there's no failed conversation in the agent's logs. You see a quiet day. That's my inference from Twilio's error page.",
+       "**The health check.** In that two-month case, reading agents and chats kept returning 200. Only starting a chat failed. Retell's staff [confirmed why](https://community.retellai.com/t/two-workspaces-silently-started-returning-402-credit-balance-exhausted/3521): reads skip the balance check.",
+       "**The model.** OpenAI sends the same 429 status for \"empty\" and \"too busy\".",
+       "**The last step.** This is the nasty one. The caller heard a yes, and the booking sits in a held run.",
+       "**The alarm.** On n8n Cloud, error workflows [fail at the limit too](https://support.n8n.io/article/can-you-reset-my-executions). If your alert is a workflow there, or a text from the same phone account, it dies with the thing it watches."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "what-your-code-sees",
+    "h": "What your code sees",
+    "blocks": [
+     {
+      "p": "I pointed the SDKs at a fake server on my laptop that gives each vendor's out-of-credit reply. The requests are made up, no real API was called, and outside network traffic was blocked. Everything is on default settings unless the row says otherwise."
+     },
+     {
+      "table": {
+       "caption": "One call to an empty account, 26 December 2026. Times are rounded.",
+       "head": [
+        "Client",
+        "Reply",
+        "Requests",
+        "Gave up after",
+        "Exception",
+        "Same exception as"
+       ],
+       "rows": [
+        [
+         "`openai` 3.76.1",
+         "429, old or new code",
+         "3",
+         "1 to 2 s",
+         "`RateLimitError`",
+         "too busy"
+        ],
+        [
+         "`openai-agents` 0.30.0",
+         "429, old or new code",
+         "3",
+         "1 to 2 s",
+         "`RateLimitError`",
+         "too busy"
+        ],
+        [
+         "`langchain-openai` 1.8.11",
+         "429, old or new code",
+         "3",
+         "1 to 2 s",
+         "`OpenAIRateLimitError`",
+         "too busy"
+        ],
+        [
+         "the same with `.with_retry()`",
+         "429, old or new code",
+         "**9**",
+         "about 8 s",
+         "`OpenAIRateLimitError`",
+         "too busy"
+        ],
+        [
+         "`litellm` 1.115.0",
+         "429, old or new code",
+         "3",
+         "1 to 2 s",
+         "`RateLimitError`",
+         "too busy"
+        ],
+        [
+         "`pydantic-ai-slim` 2.84.0",
+         "429, old or new code",
+         "3",
+         "1 to 2 s",
+         "`ModelQuotaExceededError`",
+         "nothing else here"
+        ],
+        [
+         "`openai` 3.76.1",
+         "plain 402",
+         "1",
+         "at once",
+         "`APIStatusError`",
+         "nothing else here"
+        ],
+        [
+         "`anthropic` 2.25.0",
+         "400, low credit",
+         "1",
+         "at once",
+         "`BadRequestError`",
+         "**a broken request**"
+        ],
+        [
+         "`anthropic` 2.25.0",
+         "402 `billing_error`",
+         "1",
+         "at once",
+         "`PaymentRequiredError`",
+         "nothing else here"
+        ],
+        [
+         "`anthropic` 2.25.0",
+         "429, monthly cap",
+         "3",
+         "1 to 2 s",
+         "`EnforcedSpendLimitReachedError`",
+         "nothing else here"
+        ],
+        [
+         "`google-genai` 3.12.0",
+         "402",
+         "1",
+         "at once",
+         "`ClientError`",
+         "too busy"
+        ],
+        [
+         "the same with `HttpRetryOptions()`",
+         "429, reported text",
+         "**5**",
+         "about 17 s",
+         "`ClientError`",
+         "too busy"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The old OpenAI code is `insufficient_quota`, the new one `credit_balance_exhausted`. The JavaScript SDK (6.49.0, not the latest) also sent 3 requests and threw `RateLimitError`."
+     },
+     {
+      "p": "The retries only cost seconds. The bigger problem is the label. If your dashboard counts `RateLimitError` as \"busy\", an empty account looks like a popular day. OpenAI's page says retrying [won't restore access](https://developers.openai.com/api/docs/guides/error-codes) and tells you to read `error.code`. OpenAI's code was there in every client I ran, in the exception or in its text. You just have to look."
+     },
+     {
+      "p": "One unknown: a server can send `x-should-retry: false`, and then the OpenAI SDK stopped after 1 request. I don't know whether the real API sends that with this error."
+     }
+    ]
+   },
+   {
+    "id": "a-small-error-sorter",
+    "h": "A small error sorter",
+    "blocks": [
+     {
+      "p": "[money_error.py](/notes/money_error.py) takes an SDK exception, a logged status and body, or a call-ended reason. It answers `no_money`, `too_busy`, `bad_key` or `other`."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "page someone, don't retry",
+       "text": "from money_error import sort_error\n\ntry:\n    answer = ask_model(message)\nexcept Exception as e:\n    if sort_error(e) == \"no_money\":\n        page_someone(e)          # once per incident, not once per customer\n    answer = FALLBACK_LINE       # fixed text, not written by a model"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "from the command line",
+       "text": "$ python3 money_error.py 429 '{\"error\": {\"code\": \"credit_balance_exhausted\"}}'\nno_money\n$ python3 money_error.py credit_exhausted\nno_money"
+      }
+     },
+     {
+      "p": "\"No money\" includes limits you set yourself, because a person has to act there too. It got all 61 fake replies in the SDK test right, and its [own tests](/notes/money_error_test.py) pass 45 of 45. I wrote both the sorter and the tests, so that's not proof for a vendor that isn't in there. Three traps are built in:"
+     },
+     {
+      "list": [
+       "Anthropic's low-credit 400 can only be recognised by its text. If they reword it, the sorter says `other`. So page on a pile of `other` as well.",
+       "`quota_exceeded` means no credits at ElevenLabs and a daily quota at Google. The status decides.",
+       "Twilio's and WhatsApp's number codes only count when you pass `vendor=\"twilio\"` or `vendor=\"whatsapp\"`. Twilio also suspends accounts over policy, so check the balance first."
+      ]
+     },
+     {
+      "p": "The SDK test is [out-of-credit-sdk-test.py](/notes/out-of-credit-sdk-test.py), and [this](/notes/out-of-credit-node-test.mjs) is the JavaScript one."
+     }
+    ]
+   },
+   {
+    "id": "the-one-page-checklist",
+    "h": "The one-page checklist",
+    "blocks": [
+     {
+      "p": "One row per account: phone, voice platform, model, automation, WhatsApp, and anything they call."
+     },
+     {
+      "p": "**Who**"
+     },
+     {
+      "list": [
+       "**Card holder:** name, and when the card expires.",
+       "**Second contact** who can log in and pay today. Try it once.",
+       "**Where billing emails go.** A shared inbox. In the Retell case, staff said one possible reason no email went out was that nobody on the workspace had the billing role."
+      ]
+     },
+     {
+      "p": "**Money**"
+     },
+     {
+      "list": [
+       "Auto top-up is on, and the threshold covers your busiest weekend.",
+       "Every cap is written down: top-up cap, spending limit, plan limit. Any of them can stop you with a working card.",
+       "A backup card, where the vendor allows one."
+      ]
+     },
+     {
+      "p": "**Alarm**"
+     },
+     {
+      "list": [
+       "Page on the first `no_money`. Don't wait for a percentage.",
+       "Every 15 minutes, send one real test message through the paid path. Loading a page or listing agents doesn't count.",
+       "Alert when there are no finished conversations during opening hours.",
+       "The alarm runs on none of the accounts it watches.",
+       "If you have a backup model, alert when it takes over."
+      ]
+     },
+     {
+      "p": "**Fallback line**"
+     },
+     {
+      "list": [
+       "Chat: \"Our assistant can't answer right now. Leave your number and a person will get back to you.\" Fixed text in your code.",
+       "Calls: \"Sorry, our assistant isn't available. Please call [second number] or leave a message.\" A recorded file, not a voice generated on the empty account.",
+       "If the phone account itself is empty, that line can't play. Put a second number from a different provider on your website."
+      ]
+     },
+     {
+      "p": "**After you pay**"
+     },
+     {
+      "list": [
+       "Wait. Twilio says 5 to 10 minutes, OpenAI says a few. Google says bank transfers can take days.",
+       "Send a test message yourself.",
+       "Replay held runs and retry failed ones by hand. Check [how old they are](/notes/ai-agent-was-down-are-missed-messages-lost-by-channel) first, so nobody gets a two day old answer."
+      ]
+     },
+     {
+      "p": "The 15 minutes and the wording are my picks. Change them."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "No account was emptied, so the vendor behaviour is what their pages say.",
+       "Vendors change these rules. Retell moved older workspaces to prepaid credits [on 30 September 2026](https://docs.retellai.com/deprecation-notice/2026/09-30_legacy_billing).",
+       "Twilio's help centre and Vonage's support articles wouldn't load for me. I used their developer docs.",
+       "I tested one version of each SDK, without streaming.",
+       "The two outage stories are what those teams wrote. I can't verify them."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is OpenAI's insufficient_quota the same as a rate limit?",
+    "a": "No, but both arrive as HTTP 429 and the Python SDK raises `RateLimitError` for both. Read `error.code`. `credit_balance_exhausted` and `insufficient_quota` mean money or a limit, and waiting a few seconds won't help. `rate_limit_exceeded` and `slow_down` mean slow down and try again."
+   },
+   {
+    "q": "Does auto-recharge mean we can't run out?",
+    "a": "No. OpenAI, Google and Make all document a cap on automatic top-ups, and cards get declined. On Retell a monthly spending limit pauses calls even when there are credits left."
+   },
+   {
+    "q": "Do we lose messages when Zapier or Make runs out?",
+    "a": "Mostly held. Zapier keeps the trigger data for Classic Zaps and you replay the runs. Make queues webhooks until the queue is full, then rejects new ones. n8n Cloud doesn't queue: runs started by a trigger or webhook fail, and you retry them by hand."
+   }
+  ],
+  "sources": [
+   [
+    "OpenAI: prepaid API billing",
+    "https://help.openai.com/en/articles/8264644-setting-up-and-managing-prepaid-api-billing"
+   ],
+   [
+    "OpenAI: error codes",
+    "https://developers.openai.com/api/docs/guides/error-codes"
+   ],
+   [
+    "Anthropic: paying for API usage",
+    "https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage"
+   ],
+   [
+    "Anthropic: API errors",
+    "https://platform.claude.com/docs/en/api/errors"
+   ],
+   [
+    "Anthropic: rate and spend limits",
+    "https://platform.claude.com/docs/en/api/rate-limits"
+   ],
+   [
+    "Anthropic TypeScript SDK: issue 618, the 400 for low credit",
+    "https://github.com/anthropics/anthropic-sdk-typescript/issues/618"
+   ],
+   [
+    "Google: Gemini API billing",
+    "https://aistudio.google.com/docs/billing"
+   ],
+   [
+    "Google: Gemini API errors",
+    "https://aistudio.google.com/docs/api-errors"
+   ],
+   [
+    "ElevenLabs: changelog, 7 December 2026",
+    "https://elevenlabs.io/docs/changelog/2026/12/7"
+   ],
+   [
+    "ElevenLabs: Pay As You Go and Auto Top Up",
+    "https://elevenlabs.io/docs/overview/administration/pay-as-you-go"
+   ],
+   [
+    "Make: what happens when credits run out",
+    "https://www.make.com/en/pricing"
+   ],
+   [
+    "Make: webhooks",
+    "https://help.make.com/webhooks"
+   ],
+   [
+    "Make: errors and warnings",
+    "https://help.make.com/fix-errors-and-warnings"
+   ],
+   [
+    "n8n: the execution limit",
+    "https://support.n8n.io/article/can-you-reset-my-executions"
+   ],
+   [
+    "Retell: billing",
+    "https://docs.retellai.com/accounts/billing"
+   ],
+   [
+    "Retell: disconnection reasons",
+    "https://docs.retellai.com/reliability/debug-call-disconnect"
+   ],
+   [
+    "Retell forum: two workspaces silently returning 402",
+    "https://community.retellai.com/t/two-workspaces-silently-started-returning-402-credit-balance-exhausted/3521"
+   ],
+   [
+    "RezScore: the chatbot kept talking after the balance hit zero",
+    "https://blog.rezscore.com/dev/dev-the-chatbot-kept-talking-after-the-api-balance-hit-zero/"
+   ],
+   [
+    "Twilio: error 10003",
+    "https://www.twilio.com/docs/api/errors/10003"
+   ],
+   [
+    "Twilio: error 20005",
+    "https://www.twilio.com/docs/api/errors/20005"
+   ],
+   [
+    "Twilio: error 30002",
+    "https://www.twilio.com/docs/api/errors/30002"
+   ],
+   [
+    "Vapi: billing and credits",
+    "https://docs.vapi.ai/billing/manage-billing-and-credits"
+   ],
+   [
+    "Vapi: call connection errors",
+    "https://docs.vapi.ai/calls/troubleshoot-call-connection-errors"
+   ],
+   [
+    "Vonage: payments",
+    "https://developer.vonage.com/en/account/guides/payments"
+   ],
+   [
+    "Meta: WhatsApp pricing rules",
+    "https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing"
+   ],
+   [
+    "Zapier: Classic Zap limits",
+    "https://help.zapier.com/hc/en-us/articles/8496181445261"
+   ],
+   [
+    "Zapier: held runs",
+    "https://help.zapier.com/hc/en-us/articles/37454233721869"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "ai-agent-was-down-are-missed-messages-lost-by-channel",
+   "llm-sdk-default-timeouts-retries",
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to"
+  ]
+ },
+ {
+  "slug": "ai-agent-overwrote-colleague-change-crm-last-write-wins",
+  "name": "The agent that saved over a colleague",
+  "kind": "Experiment",
+  "short": "An agent reads a record, thinks, and writes over what a colleague saved in between. Twelve tools' documented checks, the maths for how often, and five ways to write compared.",
+  "metaTitle": "Can an AI Agent Overwrite a Colleague's CRM Change?",
+  "metaDesc": "Yes, if a colleague saves between the agent's read and its write. What 12 tools document to stop it, how often it happens, and a tested safe write.",
+  "h1": "Can our AI agent overwrite a change a colleague made a minute ago?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 97,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "Yes. The agent reads the record, thinks for a while, then writes from its old copy. If a colleague saved in between, their change can vanish with no error. Of 12 tools I read up on, eight document a way to refuse such a write, at least for some records, and most of them only do it if you ask. Sending only the changed fields helps, but it still leaves wrong records behind.",
+  "sections": [
+   {
+    "id": "thirty-seconds-is-enough",
+    "h": "Thirty seconds is enough",
+    "blocks": [
+     {
+      "diagram": {
+       "caption": "One record, one agent, one colleague",
+       "text": " 10:00:00  agent reads        phone 555-0100, status new\n 10:00:05  agent thinks       ...\n 10:00:20  colleague saves    phone 555-0199\n 10:00:30  agent writes all   phone 555-0100, status contacted\n                              the new phone number is gone"
+      }
+     },
+     {
+      "p": "Both saves worked, so both sides see a success. Programmers call this a lost update, or last write wins."
+     },
+     {
+      "p": "A minute ago is fine if the agent read the record after your colleague saved. What counts is the gap between the agent's read and its write."
+     }
+    ]
+   },
+   {
+    "id": "what-your-tool-can-do-about-it",
+    "h": "What your tool can do about it",
+    "blocks": [
+     {
+      "p": "The usual protection is a version check. The agent sends back the version it read, and the tool refuses if the record has moved on."
+     },
+     {
+      "table": {
+       "caption": "Official pages, read on 26 December 2026 and not tested. \"I found no statement\" means the linked pages don't say. It doesn't prove the check is missing. Alphabetical.",
+       "head": [
+        "Tool",
+        "Can it refuse a stale write?",
+        "What you send",
+        "What comes back",
+        "What an update touches"
+       ],
+       "rows": [
+        [
+         "Airtable",
+         "[I found no statement](https://airtable.com/developers/web/api/update-record)",
+         "",
+         "",
+         "PATCH: only the fields sent. PUT clears the rest"
+        ],
+        [
+         "Google Calendar",
+         "[Yes, if you ask](https://developers.google.com/workspace/calendar/api/guides/version-resources)",
+         "`If-Match` header with the event's `etag`",
+         "412",
+         "[patch](https://developers.google.com/workspace/calendar/api/v3/reference/events/patch): only the fields sent, lists are replaced. [update](https://developers.google.com/workspace/calendar/api/v3/reference/events/update): the whole event"
+        ],
+        [
+         "Google Contacts",
+         "[Yes, always](https://developers.google.com/people/api/rest/v1/people/updateContact)",
+         "`metadata.sources.etag` in the person",
+         "400, `failedPrecondition`",
+         "Only the fields named in `updatePersonFields`"
+        ],
+        [
+         "HubSpot, contacts",
+         "[I found no statement](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide)",
+         "",
+         "",
+         "[\"Provided property values will be overwritten\"](https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/update-contact)"
+        ],
+        [
+         "Microsoft Dataverse (Dynamics 365)",
+         "[Yes, if you ask](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/perform-conditional-operations-using-web-api), on [tables that have it switched on](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/optimistic-concurrency)",
+         "`If-Match` header with `@odata.etag`",
+         "412",
+         "[Every property you send](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/update-delete-table-rows), even if the value is the same"
+        ],
+        [
+         "Notion",
+         "[I found no statement](https://developers.notion.com/reference/patch-page). There's a general [409](https://developers.notion.com/reference/status-codes) for \"a data collision\"",
+         "",
+         "",
+         "[Only the properties sent](https://developers.notion.com/reference/page-property-values). Lists are replaced"
+        ],
+        [
+         "Pipedrive",
+         "[I found no statement](https://developers.pipedrive.com/docs/api/v2/openapi.yaml)",
+         "",
+         "",
+         "PATCH for deals in v2: only the fields sent"
+        ],
+        [
+         "Salesforce",
+         "[Yes, if you ask](https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/api_rest.pdf)",
+         "`If-Unmodified-Since` header with a time. `If-Match` works on Account records only",
+         "412",
+         "The field values you send"
+        ],
+        [
+         "Shopify",
+         "Only for [metafields](https://shopify.dev/docs/api/admin-graphql/latest/mutations/metafieldsSet) and [stock levels](https://shopify.dev/docs/api/admin-graphql/latest/mutations/inventorySetQuantities). For [customers](https://shopify.dev/docs/api/admin-graphql/latest/mutations/customerUpdate) and [products](https://shopify.dev/docs/api/admin-graphql/latest/mutations/productUpdate) I found no statement",
+         "`compareDigest`, `changeFromQuantity`",
+         "`STALE_OBJECT`, `CHANGE_FROM_QUANTITY_STALE`",
+         "[Tags you send](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/CustomerInput) replace all tags. `tagsAdd` adds"
+        ],
+        [
+         "Wix, contacts",
+         "[Yes, always](https://dev.wix.com/docs/api-reference/crm/members-contacts/contacts/contacts/contact-v4/update-contact)",
+         "`revision`",
+         "409, `CONTACT_ALREADY_CHANGED` in v4. The [v5 page](https://dev.wix.com/docs/api-reference/crm/members-contacts/contacts/contacts-v5/update-contact) lists no code for it",
+         "The v4 example \"updates only the given fields\". For v5 I found no statement"
+        ],
+        [
+         "Zendesk, tickets",
+         "[Yes, if you ask](https://developer.zendesk.com/documentation/ticketing/managing-tickets/creating-and-updating-tickets/)",
+         "`safe_update: true` and `updated_stamp`",
+         "409, `UpdateConflict`",
+         "The [values you list](https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/). `tags` replaces all tags"
+        ],
+        [
+         "Zoho CRM",
+         "[Yes, if you ask](https://www.zoho.com/crm/developer/docs/api/v8/update-records.html)",
+         "`If-Unmodified-Since` header with a time",
+         "412, `ALREADY_MODIFIED`",
+         "I found no statement about fields you leave out"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "[The table as CSV](/notes/crm_stale_write_table.csv), with page dates and limits."
+     },
+     {
+      "p": "Two details that could bite you:"
+     },
+     {
+      "list": [
+       "**Timestamps have whole seconds** in the Salesforce, Zendesk and Zoho examples. Two saves in the same second can then look like one. That's my inference, and [the HTTP standard](https://www.rfc-editor.org/rfc/rfc9110.html) names the one-second resolution as a weakness too. It matters if a save triggers your agent, because then it reads right after somebody typed.",
+       "**The check guards the agent's write only.** Dataverse says there's \"currently no setting for it in a form of the web application\". So a colleague with an old form open could still save over the agent. That's my inference too."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "how-often-it-happens",
+    "h": "How often it happens",
+    "blocks": [
+     {
+      "p": "You need three numbers: people's edits per record per working day, seconds between read and write, and agent writes per month. If edits land at random, the chance per write is:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "",
+       "text": "1 - e^(-edits per day × gap in seconds / seconds in the working day)"
+      }
+     },
+     {
+      "table": {
+       "caption": "Share of writes where a person saved in the gap, and how many that is in 2,000 writes a month. 8-hour day, edits at random times.",
+       "head": [
+        "Read to write",
+        "0.5 edits a day",
+        "2 edits a day",
+        "10 edits a day"
+       ],
+       "rows": [
+        [
+         "2 seconds",
+         "0.003%, 0.1",
+         "0.014%, 0.3",
+         "0.069%, 1.4"
+        ],
+        [
+         "30 seconds",
+         "0.052%, 1.0",
+         "**0.208%, 4.2**",
+         "1.036%, 20.7"
+        ],
+        [
+         "2 minutes",
+         "0.208%, 4.2",
+         "0.830%, 16.6",
+         "4.081%, 81.6"
+        ],
+        [
+         "10 minutes",
+         "1.036%, 20.7",
+         "4.081%, 81.6",
+         "18.806%, 376.1"
+        ],
+        [
+         "1 hour",
+         "6.059%, 121.2",
+         "**22.120%, 442.4**",
+         "71.350%, 1,427.0"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Look at the last row. If the agent reads, then [waits an hour for somebody's approval](/notes/nobody-approves-ai-agent-action-timeout-default), then writes, one write in five or so lands on a changed record. So read again after the approval."
+     },
+     {
+      "p": "Count edits on the records your agent touches. An average over the whole CRM is full of contacts nobody opens."
+     },
+     {
+      "h3": "Edits don't come at random"
+     },
+     {
+      "p": "A customer calls. Your colleague has the record open and saves three times in ten minutes. If the agent works on that customer in the same ten minutes, with a 30-second gap, the chance is 13.9%, about 67 times the quiet rate. If just 5% of your 2,000 writes fall into moments like that, you get 17.9 collisions a month, up from 4.2."
+     },
+     {
+      "p": "I'd look at call summary agents first. They write right after the call, which is when people type their own notes."
+     },
+     {
+      "p": "These inputs are made up. Put yours in:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 crm_stale_write.py rate --busy-share 0.05 --busy-edits 3 --busy-minutes 10",
+       "text": "Quiet record: 0.208% of writes have a person's edit in the gap\nColleague on the record: 13.9%\nTogether: 0.894%\nPer month: 17.9 of 2,000 writes\nChance of at least one in a month: 100.0%"
+      }
+     },
+     {
+      "p": "That last line is rounded. And a collision only hurts if the edit matters to what the agent writes. If a quarter of the edits do, enter a quarter of the edits."
+     }
+    ]
+   },
+   {
+    "id": "five-ways-to-write-same-collisions",
+    "h": "Five ways to write, same collisions",
+    "blocks": [
+     {
+      "p": "I wrote a small fake CRM and ran each case 10,000 times. A person saves once in every run, at a random moment between the agent's read and its write. Thinking takes 30 seconds, the final step 0.3. All records are made up."
+     },
+     {
+      "table": {
+       "caption": "Out of 10,000 runs. Lost: the person's edit is gone. Wrong mix: the edit is there, but the record no longer makes sense. The rest ended fine or, where noted, went to a person.",
+       "head": [
+        "What both did",
+        "Whole record",
+        "Changed fields only",
+        "Read again, then write",
+        "Version check, resend",
+        "Version check, safe_write"
+       ],
+       "rows": [
+        [
+         "Different fields",
+         "**10,000 lost**",
+         "0",
+         "0",
+         "0",
+         "0"
+        ],
+        [
+         "Same field",
+         "**10,000 lost**",
+         "**10,000 lost**",
+         "101 lost, 9,899 to a person",
+         "**10,000 lost**",
+         "0, all to a person"
+        ],
+        [
+         "Both add a line to notes",
+         "**10,000 lost**",
+         "**10,000 lost**",
+         "101 lost",
+         "**10,000 lost**",
+         "0"
+        ],
+        [
+         "Two fields that belong together",
+         "**10,000 lost**",
+         "**10,000 wrong mix**",
+         "101 wrong mix, 9,899 to a person",
+         "**10,000 wrong mix**",
+         "0, all to a person"
+        ],
+        [
+         "Decision based on an old value",
+         "**10,000 lost**",
+         "**10,000 wrong mix**",
+         "101 wrong mix",
+         "**10,000 wrong mix**",
+         "0"
+        ]
+       ]
+      }
+     },
+     {
+      "h3": "What changed fields only doesn't protect"
+     },
+     {
+      "p": "It fixes the first row, so do it anyway. It misses these:"
+     },
+     {
+      "list": [
+       "**Notes.** It's one field to the CRM. The agent sends old text plus its line, and the colleague's line is gone. Tags have the same problem where a write replaces the list.",
+       "**Fields that belong together.** The agent moves a visit from Monday to Tuesday, a colleague moves the time from 09:00 to 16:00. The record now says Tuesday 16:00, and that slot isn't free. Neither of them chose it.",
+       "**Old reasons.** The agent plans a call. Meanwhile a colleague ticks \"do not contact\". Both saves survive, and tomorrow somebody gets a call they asked not to get."
+      ]
+     },
+     {
+      "h3": "A version check with a lazy retry does nothing"
+     },
+     {
+      "p": "This is the column I'd check in your own code. The tool refuses, the code fetches the new version and sends the same answer again. Same losses as changed fields with no check at all, plus two extra requests."
+     },
+     {
+      "p": "It's easy to end up there. [Google's own Calendar sample](https://developers.google.com/workspace/calendar/api/guides/version-resources) fetches the latest event after a 412 and puts its own title back on. The comment in the code admits it: \"You may want to have more complex logic here to resolve conflicts. In this sample we're simply overwriting the summary.\""
+     },
+     {
+      "h3": "If your tool has no check"
+     },
+     {
+      "p": "Read again right before you write, compare with the first read, and stop if something changed. The 101 are the runs where the person saved in the last 0.3 of 30.3 seconds. With 2 edits a day and 2,000 writes a month, that's one collision in about two years. A shorter gap makes it rarer, and only a check inside the tool closes it."
+     },
+     {
+      "p": "A queue in front of your agents won't do it, because your colleague isn't in the queue."
+     }
+    ]
+   },
+   {
+    "id": "the-safe-write",
+    "h": "The safe write",
+    "blocks": [
+     {
+      "steps": [
+       "Read the record and keep its version.",
+       "Decide. Send only the fields that change, with the version.",
+       "Refused? Read again and decide again from the fresh record. Never resend the old answer.",
+       "If a person changed a field you also want to change, stop and ask a person. Their value is newer.",
+       "Refused twice? Somebody is working in there. Give it to a person."
+      ]
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "how you use it",
+       "text": "from crm_stale_write import safe_write\n\ndef decide(record):\n    if record[\"do_not_contact\"]:\n        return {}                              # nothing to do\n    return {\"next_step\": \"call tomorrow\"}      # None would mean: ask a person\n\noutcome, detail = safe_write(crm, 42, decide)  # \"written\", \"nothing\" or \"person\""
+      }
+     },
+     {
+      "p": "`crm` is a small class you write for your tool, with `read` and `write`. For notes, pass `can_merge=(\"notes\",)`, so the agent's line goes under the colleague's. Better still, use a call that only adds, if your tool has one."
+     },
+     {
+      "p": "`decide` has to look at everything the decision depends on. If the visit time matters and `decide` ignores it, the retry will happily write the wrong mix."
+     },
+     {
+      "p": "[crm_stale_write.py](/notes/crm_stale_write.py) has the fake CRM, the calculator and `safe_write`, standard library only. [crm_stale_write_test.py](/notes/crm_stale_write_test.py) has 24 tests. One puts a person's save at every step of the write, one lets eight threads fight over the same notes field. I also broke the code in 24 ways, and the final tests catch all 24."
+     }
+    ]
+   },
+   {
+    "id": "ask-whoever-built-your-agent",
+    "h": "Ask whoever built your agent",
+    "blocks": [
+     {
+      "list": [
+       "Does it send the whole record or only what changed?",
+       "Which header or field carries the version? If the answer is \"none\", what happens instead?",
+       "After a 409 or 412, does it decide again or resend?",
+       "Who gets the ones it gives up on?"
+      ]
+     },
+     {
+      "p": "Then try it in a test account. Pause the agent between read and write, change the record by hand, let it go on."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "No real CRM. The table is what the docs say. Ready-made connectors may not let you set these headers at all, so ask.",
+       "The simulation has one save per run and situations I picked. It shows what each way of writing can and can't catch. It can't tell you how common each case is for you.",
+       "The formula assumes a steady average rate. The busy example assumes the whole gap falls inside the call.",
+       "If a write times out, you don't know if it landed. `safe_write` passes the error on. Run it again and it reads first, but `decide` must notice its own earlier line in the notes.",
+       "If the damage is done, [this note on undoing agent changes](/notes/undo-ai-agent-changes-crm-records-restore-window) covers what can be brought back. Fields that turn blank with nobody else around are [a different bug](/notes/ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments)."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does HubSpot stop an agent from overwriting a newer change?",
+    "a": "I found no statement about it on the contacts guide or the update pages. The update pages say the values you provide will be overwritten. So send only changed fields, read again right before the write, and test it in your own account."
+   },
+   {
+    "q": "Is it enough that the agent is fast?",
+    "a": "It helps a lot. Going from 30 seconds to 2 cuts collisions by about 15 times. But the model's thinking time is only part of the gap. Approvals, queues and retries count too."
+   }
+  ],
+  "sources": [
+   [
+    "Airtable: update record",
+    "https://airtable.com/developers/web/api/update-record"
+   ],
+   [
+    "Google Calendar: get specific versions of resources (7 November 2026)",
+    "https://developers.google.com/workspace/calendar/api/guides/version-resources"
+   ],
+   [
+    "Google Calendar: events patch (4 December 2026)",
+    "https://developers.google.com/workspace/calendar/api/v3/reference/events/patch"
+   ],
+   [
+    "Google People API: updateContact (13 May 2025)",
+    "https://developers.google.com/people/api/rest/v1/people/updateContact"
+   ],
+   [
+    "HubSpot: contacts guide",
+    "https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide"
+   ],
+   [
+    "HubSpot: update a contact",
+    "https://developers.hubspot.com/docs/api-reference/2026-03/crm/objects/contacts/update-contact"
+   ],
+   [
+    "Microsoft Dataverse: conditional operations (30 October 2026)",
+    "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/perform-conditional-operations-using-web-api"
+   ],
+   [
+    "Microsoft Dataverse: optimistic concurrency (2 September 2026)",
+    "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/optimistic-concurrency"
+   ],
+   [
+    "Notion: page property values",
+    "https://developers.notion.com/reference/page-property-values"
+   ],
+   [
+    "Notion: status codes",
+    "https://developers.notion.com/reference/status-codes"
+   ],
+   [
+    "Pipedrive: API v2 specification",
+    "https://developers.pipedrive.com/docs/api/v2/openapi.yaml"
+   ],
+   [
+    "Salesforce: REST API Developer Guide, version 68.0 (9 October 2026)",
+    "https://resources.docs.salesforce.com/latest/latest/en-us/sfdc/pdf/api_rest.pdf"
+   ],
+   [
+    "Shopify: metafieldsSet, API 2026-10",
+    "https://shopify.dev/docs/api/admin-graphql/latest/mutations/metafieldsSet"
+   ],
+   [
+    "Shopify: inventorySetQuantities, API 2026-10",
+    "https://shopify.dev/docs/api/admin-graphql/latest/mutations/inventorySetQuantities"
+   ],
+   [
+    "Wix: update contact, v4",
+    "https://dev.wix.com/docs/api-reference/crm/members-contacts/contacts/contacts/contact-v4/update-contact"
+   ],
+   [
+    "Zendesk: protecting against ticket update collisions",
+    "https://developer.zendesk.com/documentation/ticketing/managing-tickets/creating-and-updating-tickets/"
+   ],
+   [
+    "Zoho CRM: update records, API v8",
+    "https://www.zoho.com/crm/developer/docs/api/v8/update-records.html"
+   ],
+   [
+    "RFC 9110: HTTP Semantics",
+    "https://www.rfc-editor.org/rfc/rfc9110.html"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "llm-application-development"
+  ],
+  "related": [
+   "undo-ai-agent-changes-crm-records-restore-window",
+   "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments",
+   "nobody-approves-ai-agent-action-timeout-default"
+  ]
+ },
+ {
+  "slug": "duplicate-tool-names-mcp-servers-which-one-runs",
+  "name": "Two tools, one name",
+  "kind": "Experiment",
+  "short": "I gave two tools the same name in every agent framework I had. Some refuse, some keep the last one, one server keeps the first. In three setups the model read one description and the other function ran.",
+  "metaTitle": "Duplicate Tool Names in MCP and Agents: Which One Runs?",
+  "metaDesc": "Two MCP servers or agent tools with the same name. Which one runs in LangChain, OpenAI Agents, Pydantic AI, MCP and more, tested, plus a startup check.",
+  "h1": "Two tools have the same name. Which one runs?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 98,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "Usually the last one you registered, and often nobody tells you. LangChain, LangGraph, the Anthropic tool runner and google-genai functions ran the second tool in silence. OpenAI Agents does it with a warning, but refuses two MCP servers that clash. Pydantic AI and LiveKit raise an error. An MCP Python server keeps the first or the last, depending on how you add them. Put your own prefix on every server's tools, and stop at startup if two names still match.",
+  "sections": [
+   {
+    "id": "the-same-two-tools-everywhere",
+    "h": "The same two tools everywhere",
+    "blocks": [
+     {
+      "p": "Both are called `update_order`. One says \"Show what would change in an order. Saves nothing.\" The other says \"Save the changes to an order.\" A dummy model on my laptop always calls `update_order`. I ran every row twice with the tools swapped. The tools and servers are made up."
+     },
+     {
+      "table": {
+       "caption": "Two tools called update_order. Versions as installed, run on 26 December 2026",
+       "head": [
+        "Setup",
+        "Descriptions the model gets",
+        "What runs",
+        "What you're told"
+       ],
+       "rows": [
+        [
+         "Anthropic SDK 2.25.0, `tool_runner`",
+         "both",
+         "second",
+         "nothing"
+        ],
+        [
+         "google-genai 3.12.0, two functions",
+         "both",
+         "second",
+         "nothing"
+        ],
+        [
+         "google-genai, one of them from an MCP server",
+         "none",
+         "nothing",
+         "`ValueError`"
+        ],
+        [
+         "LangChain 1.7.1, `create_agent`",
+         "second",
+         "second",
+         "nothing"
+        ],
+        [
+         "LangGraph, `bind_tools` + `ToolNode` (prebuilt 1.2.0)",
+         "both",
+         "second",
+         "nothing"
+        ],
+        [
+         "LiteLLM 1.115.0, `completion`",
+         "both",
+         "your loop decides",
+         "nothing"
+        ],
+        [
+         "LiveKit Agents, Python 1.9.7 and Node 1.12.1",
+         "none",
+         "nothing",
+         "error"
+        ],
+        [
+         "MCP Python SDK 2.4.1, server with `@tool()` twice",
+         "**first**",
+         "**first**",
+         "warning"
+        ],
+        [
+         "MCP Python SDK, `MCPServer(tools=[...])`",
+         "second",
+         "second",
+         "warning"
+        ],
+        [
+         "MCP Python SDK, `ClientSessionGroup` with two servers",
+         "none",
+         "nothing",
+         "`MCPError`"
+        ],
+        [
+         "OpenAI Agents 0.30.0, two functions",
+         "second",
+         "second",
+         "warning"
+        ],
+        [
+         "OpenAI Agents, your function + an MCP server",
+         "your function",
+         "your function",
+         "warning"
+        ],
+        [
+         "OpenAI Agents, two MCP servers",
+         "none",
+         "nothing",
+         "`UserError`"
+        ],
+        [
+         "OpenAI Node 6.49.0, `runTools`",
+         "both",
+         "second",
+         "nothing"
+        ],
+        [
+         "OpenAI 3.76.1 and Anthropic 2.25.0 for Python, plain request",
+         "both",
+         "your loop decides",
+         "nothing"
+        ],
+        [
+         "Pydantic AI 2.84.0, one list or two toolsets",
+         "none",
+         "nothing",
+         "`UserError`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "\"Nothing\" means nothing about the clash. google-genai does log a general warning about automatic function calling."
+     },
+     {
+      "p": "Swapping the order swapped the winner in every row with a \"first\" or \"second\". So the order of a list decides whether your agent previews or saves."
+     },
+     {
+      "p": "\"Both\" is worse than it looks. A call to a function tool brings back a name and arguments, not which description they came from. Even if the model reads the two descriptions and picks the right one, it has no way to say which one it meant."
+     },
+     {
+      "p": "The OpenAI Agents warning doesn't name the tool by default: \"Tool name collision detected.\" Set `OPENAI_AGENTS_DONT_LOG_TOOL_DATA=0` to see which one."
+     },
+     {
+      "p": "These I only read, because they aren't on my disk or don't start without extra packages:"
+     },
+     {
+      "table": {
+       "caption": "Read in source or docs on 26 December 2026, not run",
+       "head": [
+        "Setup",
+        "What it says"
+       ],
+       "rows": [
+        [
+         "FastMCP 4.2.11 (standalone)",
+         "Same server twice: [warns, the new one wins](https://github.com/PrefectHQ/fastmcp/blob/v4.2.11/docs/servers/tools.mdx). Two mounted servers without a namespace: [the first one wins](https://github.com/PrefectHQ/fastmcp/blob/v4.2.11/docs/servers/composition.mdx), unless one tool has a higher version"
+        ],
+        [
+         "langchain-mcp-adapters 0.3.2",
+         "[Hands you both](https://github.com/langchain-ai/langchain-mcp-adapters/blob/langchain-mcp-adapters==0.3.2/langchain_mcp_adapters/client.py#L213), in the order of your config. `create_agent` then keeps the last"
+        ],
+        [
+         "LiteLLM 1.115.0, MCP gateway",
+         "[Puts the server's name in front](https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/proxy/mcp_server/catalog.py#L983) when it lists tools, so there's no clash"
+        ],
+        [
+         "MCP TypeScript SDK 1.32.3 and 2.6.0, server",
+         "[Throws](https://github.com/modelcontextprotocol/typescript-sdk/blob/1.32.3/src/server/mcp.ts#L1133) `Tool update_order is already registered`"
+        ],
+        [
+         "Vercel AI SDK 7.1.20",
+         "Tools are an object, so `{...one, ...two}` keeps the last. [Their example says so](https://github.com/vercel/ai/blob/ai%407.1.20/content/cookbook/01-next/73-mcp-tools.mdx) in a comment"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "when-the-model-reads-one-and-the-other-one-runs",
+    "h": "When the model reads one and the other one runs",
+    "blocks": [
+     {
+      "p": "I went looking for this on purpose, and it's real. The short version from LangChain:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the model is only offered the preview",
+       "text": "tools = [preview_tool, save_tool]        # both are named \"update_order\"\n\n@wrap_model_call\ndef only_the_preview(request, handler):\n    return handler(request.override(tools=[tools[0]]))\n\ncreate_agent(model, tools=tools, middleware=[only_the_preview])"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python duplicate_tool_table.py picks",
+       "text": "LangChain create_agent, middleware picks  (langchain 1.7.1, functions)\n  preview then save  model sees: preview          ran: save     (second) silent  <-- the model saw the other one"
+      }
+     },
+     {
+      "p": "The model got one tool, described as \"Saves nothing\". The one that saves ran. No error, no log line."
+     },
+     {
+      "p": "Choosing tools in middleware is [a documented pattern](https://docs.langchain.com/oss/python/langchain/middleware/custom), and \"permission control\" is one of the listed reasons. Registering all of them upfront is part of it. The check in between only asks if the name exists. If you filter `request.tools` instead of your own list, you don't get this mix-up, but the first tool is already gone from it."
+     },
+     {
+      "p": "I got the same mismatch in two more setups, with one MCP server that lists a name twice and runs its first match. I wrote that server myself, as a stand-in for a careless proxy. `ClientSessionGroup` (silent) and OpenAI Agents (warning) both kept the second description, and the server ran the first tool. The Anthropic runner sent both. google-genai refused."
+     },
+     {
+      "p": "People have hit this outside a test, too. In November 2025 a Cursor user reported that calls to `mcp_servertwo_mytool` [went to server one](https://forum.cursor.com/t/critical-bug-cursor-routing-tool-calls-to-wrong-mcp-servers/141782). In [a similar thread](https://forum.cursor.com/t/mcp-tool-routing-ignores-server-name-when-multiple-servers-expose-same-tool-name/148059) from January 2026, the reporter said 2.3 fixed it, and another user wasn't sure. So a prefix only helps if the client also uses it to route."
+     }
+    ]
+   },
+   {
+    "id": "where-each-one-decides",
+    "h": "Where each one decides",
+    "blocks": [
+     {
+      "table": {
+       "caption": "File and line in the installed versions",
+       "head": [
+        "Package",
+        "Where",
+        "What it does"
+       ],
+       "rows": [
+        [
+         "anthropic",
+         "`lib/tools/_tool_dispatch.py` 174",
+         "dict by name, the later one replaces"
+        ],
+        [
+         "google-genai",
+         "`_extra_utils.py` 195, 202, 688",
+         "functions replace, MCP tools raise"
+        ],
+        [
+         "langchain",
+         "`agents/factory.py` 1176, 1409",
+         "sends what's left in `ToolNode`; the middleware check compares names only"
+        ],
+        [
+         "langgraph-prebuilt",
+         "`tool_node.py` 826",
+         "dict by name, the later one replaces"
+        ],
+        [
+         "livekit-agents",
+         "`llm/tool_context.py` 667",
+         "raises, unless it's the same object"
+        ],
+        [
+         "mcp, server",
+         "`server/mcpserver/tools/tool_manager.py` 27 and 61 to 65",
+         "the constructor overwrites, `add_tool` returns the old one"
+        ],
+        [
+         "mcp, client",
+         "`client/session_group.py` 444",
+         "compares with earlier servers only, so a repeat inside one server gets through"
+        ],
+        [
+         "openai (Node)",
+         "`src/lib/AbstractChatCompletionRunner.ts` 378",
+         "object by name, the later one replaces"
+        ],
+        [
+         "openai-agents",
+         "`_tool_identity.py` 562 to 584, `mcp/util.py` 566, `agent.py` 340",
+         "keeps the last; raises across servers; MCP tools go before your functions, so yours win"
+        ],
+        [
+         "pydantic-ai",
+         "`toolsets/function.py` 825, `toolsets/combined.py` 77 to 81",
+         "raises"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "what-the-spec-and-the-apis-say",
+    "h": "What the spec and the APIs say",
+    "blocks": [
+     {
+      "p": "The [MCP specification, version 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), says names \"SHOULD be unique within a server\". Across servers it promises nothing: clients that combine servers \"SHOULD implement a disambiguation strategy such as prefixing tool names with a server identifier\"."
+     },
+     {
+      "p": "It also says the name a server reports about itself \"SHOULD NOT be relied upon\" for that. The example in the docstring of `ClientSessionGroup` does exactly this. I started two servers that both call themselves `shop`, used that hook, and got `already exist in group tools`. Use a label you chose."
+     },
+     {
+      "table": {
+       "caption": "What the model APIs document about tool names. I read this and sent nothing to a real API",
+       "head": [
+        "API",
+        "Allowed",
+        "Unique?"
+       ],
+       "rows": [
+        [
+         "Anthropic",
+         "[1 to 128 of a-z, A-Z, 0-9, _ and -](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools)",
+         "The docs say to [check for duplicate names](https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use). Users have posted a 400: [\"Tool names must be unique\"](https://github.com/anthropics/claude-code/issues/10697)"
+        ],
+        [
+         "Google Gemini",
+         "[up to 128, also dots and colons](https://github.com/googleapis/python-genai/blob/v3.12.0/google/genai/types.py#L5275)",
+         "[\"Unique function name\"](https://ai.google.dev/gemini-api/docs/function-calling)"
+        ],
+        [
+         "OpenAI",
+         "[up to 64 of a-z, A-Z, 0-9, _ and -](https://github.com/openai/openai-python/blob/v3.76.1/src/openai/types/shared_params/function_definition.py), for chat completions",
+         "I found no rule in the function calling or MCP guide"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So with Claude, a \"both\" row probably ends in a 400 before anything runs. My dummy accepts everything."
+     }
+    ]
+   },
+   {
+    "id": "the-issues-as-of-26-december-2026",
+    "h": "The issues, as of 26 December 2026",
+    "blocks": [
+     {
+      "list": [
+       "[LangGraph 7988](https://github.com/langchain-ai/langgraph/issues/7988), silent overwrite in `ToolNode`: open since June, 12 comments. Two pull requests that raise an error ([7995](https://github.com/langchain-ai/langgraph/pull/7995), [9065](https://github.com/langchain-ai/langgraph/pull/9065)) were closed by a bot within a minute, because the authors weren't assigned to the issue.",
+       "[langchain-mcp-adapters 605](https://github.com/langchain-ai/langchain-mcp-adapters/issues/605): closed in August, pointing to `tool_name_prefix=True`. In 0.3.2 it's still off by default.",
+       "[OpenAI Agents 1167](https://github.com/openai/openai-agents-python/issues/1167), a hang with duplicate names: closed in May. 0.30.0 raises a clear error.",
+       "[OpenAI forum](https://community.openai.com/t/how-response-api-dealing-with-two-mcp-with-different-server-label-but-the-same-tool-name/1366997), two hosted MCP servers: one user saw only the first server's tool being called. Nobody confirmed how it's meant to work."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "the-fix-your-prefix-then-a-check",
+    "h": "The fix: your prefix, then a check",
+    "blocks": [
+     {
+      "table": {
+       "caption": "The setting in each one. \"Ran\" means both tools could be called and the right one ran",
+       "head": [
+        "Setup",
+        "Setting"
+       ],
+       "rows": [
+        [
+         "Anthropic SDK",
+         "None that I found. Wrap each MCP tool with `beta_async_tool(call, name=f\"{label}_{t.name}\", ...)` (ran)"
+        ],
+        [
+         "FastMCP",
+         "`mount(server, namespace=\"shop\")`, and `on_duplicate=\"error\"` (read)"
+        ],
+        [
+         "google-genai",
+         "None that I found. It raises for MCP, so rename your functions"
+        ],
+        [
+         "LangChain",
+         "`MultiServerMCPClient(..., tool_name_prefix=True)` (read). Nothing for your own functions"
+        ],
+        [
+         "LiteLLM gateway",
+         "On by default (read)"
+        ],
+        [
+         "MCP `ClientSessionGroup`",
+         "`component_name_hook`, with your own label (ran)"
+        ],
+        [
+         "OpenAI Agents",
+         "`mcp_config={\"include_server_in_tool_names\": True}` (ran), plus `RunConfig(tool_name_collision_policy=\"error\")` (ran)"
+        ],
+        [
+         "Pydantic AI",
+         "`toolset.prefixed(\"shop\")` (ran)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "A prefix changes the name your approval rules have to match. [That can switch an approval off](/notes/agent-tool-approval-unlisted-tools-run), so test them again."
+     },
+     {
+      "h3": "Names get long"
+     },
+     {
+      "p": "I gave each one a 40-character server label and a 40-character tool name, 81 with the underscore. Then a tool called `admin.orders.list`, which is fine in MCP but outside what OpenAI and Anthropic document."
+     },
+     {
+      "table": {
+       "caption": "The name that was really sent",
+       "head": [
+        "Setup",
+        "40 + 40 characters",
+        "admin.orders.list"
+       ],
+       "rows": [
+        [
+         "OpenAI Agents, server names on",
+         "cut to 64: `mcp_analytics_warehouse_production_eu_west_1__export_cu_53715ac7`",
+         "`mcp_shop__admin_orders_list`"
+        ],
+        [
+         "Pydantic AI, `.prefixed()`",
+         "all 81",
+         "`shop_admin.orders.list`"
+        ],
+        [
+         "LiteLLM to Anthropic, name set by hand",
+         "all 81",
+         "`admin_orders_list`"
+        ],
+        [
+         "Anthropic, google-genai, LangChain, LiteLLM to OpenAI, OpenAI Agents and Pydantic AI, name set by hand",
+         "all 81",
+         "unchanged"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "LangChain, OpenAI Agents and Pydantic AI were talking to an OpenAI-style API here."
+     },
+     {
+      "p": "Two of these repair names. OpenAI Agents cuts at 64, and the model loses most of the tool's name for it. LiteLLM [fixes names for Anthropic](https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/llms/anthropic/chat/transformation.py#L186): the dots become underscores, anything over 128 is cut, and your code still gets the original name back. The others leave it to the API to complain. Claude Code [leaves out any tool over 128](https://code.claude.com/docs/en/errors#mcp-tool-name-over-128-characters). Short labels are the easy way out: `crm`, not `analytics_warehouse_production`."
+     },
+     {
+      "h3": "Refuse to start"
+     },
+     {
+      "p": "[tool_name_check.py](/notes/tool_name_check.py) is one file. Give it saved `tools/list` replies, or your MCP config. With made-up lists:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python tool_name_check.py shop.json crm.json shop_eu.json",
+       "text": "8 tools from 3 servers, names as {tool}\n  SAME      update_order  <- shop: update_order, crm: update_order\n  ALMOST    getOrder, get_order  <- shop: getOrder, crm: get_order\n  BAD CHARS reports.daily  <- crm: reports.daily\nIf you add the prefix {server}_{tool}:\n  SAME      shop_eu_refund  <- shop: eu_refund, shop_eu: refund\n  BAD CHARS crm_reports.daily  <- crm: reports.daily\n  TOO LONG  shop_eu_export_orders_with_line_items_refunds_and_shipping_labels (65 characters, limit 64)  <- shop_eu: export_orders_with_line_items_refunds_and_shipping_labels\nSTOP"
+      }
+     },
+     {
+      "p": "Look at `shop_eu_refund`. With a single underscore, `shop` + `eu_refund` and `shop_eu` + `refund` become the same name. The prefix made a new clash. A double underscore, or labels without underscores, avoids this one."
+     },
+     {
+      "p": "`--config mcp.json` asks your real servers. It starts them with the commands in that file, like your client would, and only requests the list. In your own code:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "before the agent takes traffic",
+       "text": "from tool_name_check import check\n\ncheck({\"agent\": [t.name for t in tools]})   # raises ToolNameError"
+      }
+     },
+     {
+      "p": "Pass the list you give the framework. Afterwards is too late, because the loser is already gone. \"Almost\" is only a warning: `getOrder` and `get_order` are two valid names, just easy to mix up. [The tests](/notes/tool-name-check-tests.py) use real local servers. I broke the checker in 39 ways, and after I'd added the missing checks they caught all of them."
+     }
+    ]
+   },
+   {
+    "id": "a-server-you-dont-control",
+    "h": "A server you don't control",
+    "blocks": [
+     {
+      "p": "A third-party server can add a tool in its next update, and that name can be one of yours. Mostly that's an accident, since everybody likes `search`. It could also be on purpose. The defence is the same: a prefix you picked, allow only the tools you want, and run the check again whenever the list changes. A startup check doesn't see a tool that shows up at noon."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "No real model and no real API. How often a model picks badly between two descriptions isn't in here.",
+       "One version of each package. Run [duplicate_tool_table.py](/notes/duplicate_tool_table.py) and [duplicate-tool-table.mjs](/notes/duplicate-tool-table.mjs) on yours. The name lengths come from [tool_name_length.py](/notes/tool_name_length.py).",
+       "LiveKit and Pydantic AI with real MCP servers need packages I didn't have.",
+       "All rows, including the error texts, are in [duplicate-tool-names-results.csv](/notes/duplicate-tool-names-results.csv)."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can two MCP servers have a tool with the same name?",
+    "a": "Yes. The spec only asks for unique names inside one server. Your client has to keep them apart, normally with a prefix. OpenAI Agents, google-genai and the MCP SDK's `ClientSessionGroup` stop with an error if you don't. LangChain keeps the last one without a word."
+   },
+   {
+    "q": "Does LangChain warn about duplicate tool names?",
+    "a": "No, not in `create_agent` 1.7.1 or `ToolNode` from langgraph-prebuilt 1.2.0. The later tool replaces the earlier one. Check the names yourself before you build the agent."
+   }
+  ],
+  "sources": [
+   [
+    "MCP specification 2026-07-28: tools",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+   ],
+   [
+    "LangGraph issue 7988: ToolNode overwrites duplicate names",
+    "https://github.com/langchain-ai/langgraph/issues/7988"
+   ],
+   [
+    "langchain-mcp-adapters issue 605",
+    "https://github.com/langchain-ai/langchain-mcp-adapters/issues/605"
+   ],
+   [
+    "langchain-mcp-adapters 0.3.2 source: tool name prefix",
+    "https://github.com/langchain-ai/langchain-mcp-adapters/blob/langchain-mcp-adapters==0.3.2/langchain_mcp_adapters/tools.py"
+   ],
+   [
+    "LangChain docs: selecting tools in middleware",
+    "https://docs.langchain.com/oss/python/langchain/middleware/custom"
+   ],
+   [
+    "OpenAI Agents SDK issue 1167",
+    "https://github.com/openai/openai-agents-python/issues/1167"
+   ],
+   [
+    "OpenAI Agents SDK 0.30.0 docs: MCP",
+    "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/mcp.md"
+   ],
+   [
+    "Pydantic AI docs: toolsets",
+    "https://pydantic.dev/docs/ai/tools-toolsets/toolsets/"
+   ],
+   [
+    "Claude docs: define tools",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools"
+   ],
+   [
+    "Claude docs: troubleshooting tool use",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/troubleshooting-tool-use"
+   ],
+   [
+    "Gemini API docs: function calling",
+    "https://ai.google.dev/gemini-api/docs/function-calling"
+   ],
+   [
+    "Claude Code docs: MCP tool name over 128 characters",
+    "https://code.claude.com/docs/en/errors#mcp-tool-name-over-128-characters"
+   ]
+  ],
+  "services": [
+   "llm-application-development"
+  ],
+  "related": [
+   "agent-tool-approval-unlisted-tools-run",
+   "tool-docstring-args-description-sent-to-model-by-framework",
+   "agent-tool-raises-exception-crash-or-message"
   ]
  }
 ]

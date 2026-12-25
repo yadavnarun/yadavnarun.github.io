@@ -10,7 +10,7 @@ updated: 2026-12-26
 order: 88
 group: Engineering
 services: ai-automation, architecture-review
-related: agent-tool-approval-unlisted-tools-run, human-checks-every-ai-answer-time-saved-mistakes-missed, undo-ai-agent-changes-crm-records-restore-window
+related: agent-tool-approval-unlisted-tools-run, human-checks-every-ai-answer-time-saved-mistakes-missed, undo-ai-agent-changes-crm-records-restore-window, ai-agent-overwrote-colleague-change-crm-last-write-wins
 ---
 
 It depends on the tool, and some go ahead. By default, HiveMQ's supervised agents act after 5 minutes of silence, HubSpot's blocking workflow action moves on after a week, Power Automate fails after 28 or 30 days, and n8n waits until the year 3000. A saved pause in LangGraph, the OpenAI Agents SDK or Pydantic AI has no time limit by default. In my test, a yes given 90 days later still ran the refund.

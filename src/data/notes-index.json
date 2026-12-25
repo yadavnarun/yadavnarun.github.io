@@ -1419,5 +1419,63 @@
    "llm-application-development",
    "ai-automation"
   ]
+ },
+ {
+  "slug": "no-low-surrogate-in-string-surrogates-not-allowed-llm-api",
+  "name": "Half an emoji in the prompt",
+  "kind": "Debugging",
+  "short": "One emoji cut in half is a local crash in some LLM clients and a server 400 in others. What each one does, and a script that finds and repairs the message in a saved chat.",
+  "h1": "No low surrogate in string, surrogates not allowed: half an emoji broke your LLM call",
+  "updated": "2026-12-26",
+  "minutes": 9,
+  "order": 95,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
+ },
+ {
+  "slug": "ai-agent-stopped-credits-ran-out-zero-balance",
+  "name": "When an account behind your agent hits zero",
+  "kind": "Method",
+  "short": "What stops when one of the accounts behind an AI agent runs out of credit, what the customer gets, and how to find out first. A table of 12 services, an SDK test and a small error sorter.",
+  "h1": "Our AI agent ran out of credit. Will customers notice before we do?",
+  "updated": "2026-12-26",
+  "minutes": 11,
+  "order": 96,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "ai-agent-overwrote-colleague-change-crm-last-write-wins",
+  "name": "The agent that saved over a colleague",
+  "kind": "Experiment",
+  "short": "An agent reads a record, thinks, and writes over what a colleague saved in between. Twelve tools' documented checks, the maths for how often, and five ways to write compared.",
+  "h1": "Can our AI agent overwrite a change a colleague made a minute ago?",
+  "updated": "2026-12-26",
+  "minutes": 10,
+  "order": 97,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "llm-application-development"
+  ]
+ },
+ {
+  "slug": "duplicate-tool-names-mcp-servers-which-one-runs",
+  "name": "Two tools, one name",
+  "kind": "Experiment",
+  "short": "I gave two tools the same name in every agent framework I had. Some refuse, some keep the last one, one server keeps the first. In three setups the model read one description and the other function ran.",
+  "h1": "Two tools have the same name. Which one runs?",
+  "updated": "2026-12-26",
+  "minutes": 10,
+  "order": 98,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
  }
 ]
