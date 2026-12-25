@@ -1,0 +1,60 @@
+{"call": "made-up-01", "at": "2027-01-04T09:00:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-01", "at": "2027-01-04T09:00:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-01", "at": "2027-01-04T09:00:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-02", "at": "2027-01-04T09:15:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-02", "at": "2027-01-04T09:15:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-02", "at": "2027-01-04T09:15:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-03", "at": "2027-01-04T09:30:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-03", "at": "2027-01-04T09:30:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-03", "at": "2027-01-04T09:30:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-04", "at": "2027-01-04T09:45:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-04", "at": "2027-01-04T09:45:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-04", "at": "2027-01-04T09:45:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-05", "at": "2027-01-04T10:00:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-05", "at": "2027-01-04T10:00:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-05", "at": "2027-01-04T10:00:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-06", "at": "2027-01-04T10:15:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-06", "at": "2027-01-04T10:15:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-06", "at": "2027-01-04T10:15:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-07", "at": "2027-01-04T10:30:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-07", "at": "2027-01-04T10:30:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-07", "at": "2027-01-04T10:36:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-08", "at": "2027-01-04T10:45:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-08", "at": "2027-01-04T10:45:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-08", "at": "2027-01-04T10:45:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-09", "at": "2027-01-04T11:00:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-09", "at": "2027-01-04T11:00:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-09", "at": "2027-01-04T11:00:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-10", "at": "2027-01-04T11:15:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-10", "at": "2027-01-04T11:15:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-10", "at": "2027-01-04T11:15:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-11", "at": "2027-01-04T11:30:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-11", "at": "2027-01-04T11:30:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-11", "at": "2027-01-04T11:30:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-12", "at": "2027-01-04T11:45:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-12", "at": "2027-01-04T11:45:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-12", "at": "2027-01-04T11:45:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-13", "at": "2027-01-04T12:00:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-13", "at": "2027-01-04T12:00:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-13", "at": "2027-01-04T12:00:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-14", "at": "2027-01-04T12:15:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-14", "at": "2027-01-04T12:15:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-14", "at": "2027-01-04T12:21:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-15", "at": "2027-01-04T12:30:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-15", "at": "2027-01-04T12:30:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-15", "at": "2027-01-04T12:30:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-16", "at": "2027-01-04T12:45:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-16", "at": "2027-01-04T12:45:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-16", "at": "2027-01-04T12:45:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-17", "at": "2027-01-04T13:00:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-17", "at": "2027-01-04T13:00:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-17", "at": "2027-01-04T13:00:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-18", "at": "2027-01-04T13:15:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-18", "at": "2027-01-04T13:15:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-18", "at": "2027-01-04T13:15:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-19", "at": "2027-01-04T13:30:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-19", "at": "2027-01-04T13:30:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-19", "at": "2027-01-04T13:30:40-08:00", "who": "person", "text": "Hello, how can I help?"}
+{"call": "made-up-20", "at": "2027-01-04T13:45:00-08:00", "who": "customer", "channel": "phone", "text": "I want a person.", "asks_person": true}
+{"call": "made-up-20", "at": "2027-01-04T13:45:02-08:00", "who": "bot", "text": "One moment."}
+{"call": "made-up-20", "at": "2027-01-04T13:45:40-08:00", "who": "person", "text": "Hello, how can I help?"}

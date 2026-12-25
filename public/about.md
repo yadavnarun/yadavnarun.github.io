@@ -50,6 +50,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [How many past tickets to read](https://narun.in/notes/how-many-past-tickets-to-scope-ai-agent): 300 random tickets covered about 92% of the volume on two public datasets. One busy week of city requests did much worse, and looked finished anyway.
 - [How long a chat bot should wait](https://narun.in/notes/whatsapp-bot-wait-time-multiple-messages): People send one thought in three messages. I measured what each second of waiting buys on three public chat logs, and the popular 3 seconds buys very little.
 - [Your traces are a second copy of the chat](https://narun.in/notes/ai-agent-traces-customer-data-default-settings): Which agent libraries send customer messages and tool data out in their traces by default, where they send them, and the exact setting that stops it.
+- [Do customers have a legal right to a human?](https://narun.in/notes/legal-right-to-human-instead-of-ai-agent): Which laws say a customer must be able to reach a person instead of your AI agent, who is too small to be covered, and a script that checks your bot's transcripts.
+- [How many agent conversations to review](https://narun.in/notes/how-many-ai-agent-conversations-to-review-each-week): About 75 random conversations a week, plus the flagged ones. Why a percentage is the wrong unit, and what happens when your reviewer misses things.
+- [What zero data retention leaves out](https://narun.in/notes/zero-data-retention-features-that-still-store-data): Which AI agent features keep customer data even with zero data retention, by provider, with the sentence in the docs that decides it and the setting to change.
+- [Does input_tokens include the cache?](https://narun.in/notes/input-tokens-include-cached-tokens-by-sdk): I sent the same made-up Claude answer through the raw SDK and the big frameworks. The SDK says 1,000 input tokens, most of the others say 9,500, and both are right.
 
 ## Profiles
 

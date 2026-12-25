@@ -699,5 +699,68 @@
    "architecture-review",
    "ai-automation"
   ]
+ },
+ {
+  "slug": "legal-right-to-human-instead-of-ai-agent",
+  "name": "Do customers have a legal right to a human?",
+  "kind": "Rules",
+  "short": "Which laws say a customer must be able to reach a person instead of your AI agent, who is too small to be covered, and a script that checks your bot's transcripts.",
+  "h1": "Do you legally have to let customers reach a human instead of your AI agent?",
+  "updated": "2026-12-25",
+  "minutes": 14,
+  "order": 47,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "how-many-ai-agent-conversations-to-review-each-week",
+  "name": "How many agent conversations to review",
+  "kind": "Method",
+  "short": "About 75 random conversations a week, plus the flagged ones. Why a percentage is the wrong unit, and what happens when your reviewer misses things.",
+  "h1": "How many AI agent conversations should a person review each week?",
+  "updated": "2026-12-25",
+  "minutes": 14,
+  "order": 48,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "voice-ai-agents",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "zero-data-retention-features-that-still-store-data",
+  "name": "What zero data retention leaves out",
+  "kind": "Tool",
+  "short": "Which AI agent features keep customer data even with zero data retention, by provider, with the sentence in the docs that decides it and the setting to change.",
+  "h1": "Zero data retention: which AI agent features still store customer data?",
+  "updated": "2026-12-25",
+  "minutes": 16,
+  "order": 49,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "architecture-review",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "input-tokens-include-cached-tokens-by-sdk",
+  "name": "Does input_tokens include the cache?",
+  "kind": "Experiment",
+  "short": "I sent the same made-up Claude answer through the raw SDK and the big frameworks. The SDK says 1,000 input tokens, most of the others say 9,500, and both are right.",
+  "h1": "Does input_tokens include cached tokens? Depends on who hands it to you",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 50,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
  }
 ]

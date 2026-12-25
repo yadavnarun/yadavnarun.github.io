@@ -811,7 +811,8 @@
    "ai-agent-test-cases",
    "extraction-accuracy-fresh-samples",
    "what-counts-as-resolved-ai-agent-same-logs",
-   "rag-ndcg-above-1-duplicate-chunks"
+   "rag-ndcg-above-1-duplicate-chunks",
+   "how-many-ai-agent-conversations-to-review-each-week"
   ]
  },
  {
@@ -1566,7 +1567,8 @@
    "agent-tests-that-pass-without-testing",
    "ai-voice-agent-uptime-sla-what-vendors-commit-to",
    "trim-chat-history-tool-use-without-tool-result",
-   "agent-tool-raises-exception-crash-or-message"
+   "agent-tool-raises-exception-crash-or-message",
+   "input-tokens-include-cached-tokens-by-sdk"
   ]
  },
  {
@@ -3953,7 +3955,8 @@
    "how-many-eval-runs",
    "extraction-accuracy-fresh-samples",
    "what-counts-as-resolved-ai-agent-same-logs",
-   "how-many-past-tickets-to-scope-ai-agent"
+   "how-many-past-tickets-to-scope-ai-agent",
+   "legal-right-to-human-instead-of-ai-agent"
   ]
  },
  {
@@ -4421,7 +4424,8 @@
   "related": [
    "ai-voice-calls-india-trai-a2p-declaration",
    "ai-voice-agent-card-payments",
-   "ai-agent-test-cases"
+   "ai-agent-test-cases",
+   "legal-right-to-human-instead-of-ai-agent"
   ]
  },
  {
@@ -4618,7 +4622,8 @@
    "what-counts-as-resolved-ai-agent-same-logs",
    "customer-service-ai-statistics-checked",
    "how-many-past-tickets-to-scope-ai-agent",
-   "ai-agent-traces-customer-data-default-settings"
+   "ai-agent-traces-customer-data-default-settings",
+   "zero-data-retention-features-that-still-store-data"
   ]
  },
  {
@@ -5575,7 +5580,8 @@
    "json-repair-truncated-output-wrong-values",
    "llm-failover-lost-tool-calls",
    "agent-tests-that-pass-without-testing",
-   "opentelemetry-failed-to-detach-context-llm-streaming"
+   "opentelemetry-failed-to-detach-context-llm-streaming",
+   "input-tokens-include-cached-tokens-by-sdk"
   ]
  },
  {
@@ -6999,7 +7005,8 @@
    "hindi-text-breaks-python-search-libraries",
    "llm-stream-cut-off-no-error",
    "llm-failover-lost-tool-calls",
-   "mcp-tool-result-too-large-1048576-byte-limit"
+   "mcp-tool-result-too-large-1048576-byte-limit",
+   "input-tokens-include-cached-tokens-by-sdk"
   ]
  },
  {
@@ -10070,7 +10077,8 @@
    "questions-to-ask-ai-consultant",
    "voice-agent-rollback-calls-in-progress",
    "ai-agent-test-cases",
-   "ai-voice-agent-uptime-sla-what-vendors-commit-to"
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to",
+   "zero-data-retention-features-that-still-store-data"
   ]
  },
  {
@@ -12992,7 +13000,8 @@
    "llm-failover-lost-tool-calls",
    "voice-agent-rollback-calls-in-progress",
    "questions-to-ask-ai-consultant",
-   "voice-agent-stops-hearing-caller-silent-websocket"
+   "voice-agent-stops-hearing-caller-silent-websocket",
+   "legal-right-to-human-instead-of-ai-agent"
   ]
  },
  {
@@ -13986,7 +13995,8 @@
    "questions-to-ask-ai-consultant",
    "how-many-eval-runs",
    "ai-agent-test-cases",
-   "how-many-past-tickets-to-scope-ai-agent"
+   "how-many-past-tickets-to-scope-ai-agent",
+   "how-many-ai-agent-conversations-to-review-each-week"
   ]
  },
  {
@@ -18521,7 +18531,8 @@
   "related": [
    "ai-agent-test-cases",
    "what-counts-as-resolved-ai-agent-same-logs",
-   "questions-to-ask-ai-consultant"
+   "questions-to-ask-ai-consultant",
+   "how-many-ai-agent-conversations-to-review-each-week"
   ]
  },
  {
@@ -19441,7 +19452,2427 @@
   "related": [
    "agent-tests-that-pass-without-testing",
    "opentelemetry-failed-to-detach-context-llm-streaming",
-   "questions-to-ask-ai-consultant"
+   "questions-to-ask-ai-consultant",
+   "zero-data-retention-features-that-still-store-data"
+  ]
+ },
+ {
+  "slug": "legal-right-to-human-instead-of-ai-agent",
+  "name": "Do customers have a legal right to a human?",
+  "kind": "Rules",
+  "short": "Which laws say a customer must be able to reach a person instead of your AI agent, who is too small to be covered, and a script that checks your bot's transcripts.",
+  "metaTitle": "Do Customers Have a Legal Right to a Human, Not a Bot?",
+  "metaDesc": "California, Spain, Brazil, Peru and EU rules on reaching a person instead of an AI agent. Size limits first, start dates, and tests for your bot.",
+  "h1": "Do you legally have to let customers reach a human instead of your AI agent?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 47,
+  "group": "Engineering",
+  "minutes": 14,
+  "answer": "Sometimes. California's new rule starts on 1 January 2027 and only covers businesses above $500 million in yearly US revenue. Spain's three-minute rule covers utilities, transport, post, telecoms and finance, plus consumer companies with 250 staff, over €50 million turnover or a balance sheet over €43 million. Smaller companies can still be caught: Peru, Spain's general consumer law, California's food delivery law and the EU rule for online financial services set no size limit.",
+  "sections": [
+   {
+    "id": "am-i-covered",
+    "h": "Am I covered?",
+    "blocks": [
+     {
+      "p": "Go by where your customers are, before where you are. The test in California's AB 1609 is the customer's account address, and Spain's law says it covers companies based in any country."
+     },
+     {
+      "table": {
+       "caption": "Who is in and who is out. Alphabetical by place. Checked 25 December 2026.",
+       "head": [
+        "Your customers are in",
+        "You're covered if",
+        "Size limit",
+        "From"
+       ],
+       "rows": [
+        [
+         "Brazil, [Decree 13.135/2026](https://legis.senado.leg.br/norma/44154496/publicacao/44157502)",
+         "You sell something regulated by the federal government and meet your regulator's criteria, or you offer digital financial services under the Central Bank",
+         "None in the decree. Your regulator's criteria can set one",
+         "2 November 2026"
+        ],
+        [
+         "California, [AB 1609](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1609)",
+         "You sell goods and services to people with a California account address",
+         "More than $500 million gross yearly revenue, counted nationally",
+         "1 January 2027"
+        ],
+        [
+         "California, [AB 578](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB578), food delivery",
+         "You run an online business that takes orders for several food places and delivers them or arranges it",
+         "None in the text",
+         "1 January 2026"
+        ],
+        [
+         "EU, [Directive 2023/2673](https://publications.europa.eu/resource/celex/32023L2673)",
+         "You sell financial services to consumers at a distance, using online tools, and no other EU law has its own explanation rules for that product",
+         "None in the article",
+         "19 June 2026, through each country's own law"
+        ],
+        [
+         "Peru, [Law 31601](https://busquedas.elperuano.pe/dispositivo/NL/2122112-1)",
+         "You offer consumers automated service with AI or a digital assistant",
+         "None in the law",
+         "In the code since November 2022"
+        ],
+        [
+         "Spain, [Law 10/2025](https://www.boe.es/buscar/act.php?id=BOE-A-2025-26698), basic services",
+         "You provide water, gas, power, passenger transport, post, telecoms or finance",
+         "None, but co-ops and non-profits under 250 staff get adapted rules. Sector rules go first for telecoms and finance",
+         "Adapt within 12 months of 28 December 2025"
+        ],
+        [
+         "Spain, Law 10/2025, everyone else",
+         "You sell mainly to consumers",
+         "At least 250 staff, or over €50 million turnover, or over €43 million balance sheet. One is enough, and your whole group counts",
+         "Same"
+        ],
+        [
+         "Spain, [consumer law, article 21.2](https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555)",
+         "You have a customer service that uses phone or electronic channels",
+         "None in the article",
+         "Already in force"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "AB 1609 also leaves out the free part of services that sell a paid version, hospitals talking about health care, consumer reporting agencies, lines used only by staff or other businesses, and phone and water services that comply with certain state utility orders."
+     },
+     {
+      "p": "**The small-company trap is Spain.** You can be under all three limits, skip Law 10/2025, and still owe people a person. The law's own preamble says the smaller companies it leaves out stay under the general consumer law. That one says a phone or electronic customer service has to guarantee \"una atención personal directa\" (direct personal attention), with technical tools as an extra. The same sentence was already in [the 2014 version](https://www.boe.es/buscar/act.php?id=BOE-A-2014-3329). It gives no number of minutes."
+     }
+    ]
+   },
+   {
+    "id": "what-has-to-happen",
+    "h": "What has to happen",
+    "blocks": [
+     {
+      "table": {
+       "caption": "The duty in each text, in plain words.",
+       "head": [
+        "Rule",
+        "When someone asks for a person",
+        "Number"
+       ],
+       "rows": [
+        [
+         "Brazil",
+         "Offer a person at every level, first one included, on phone and electronic channels, 8:00 to 20:00, seven days a week. Tell them the expected wait. Don't demand their data first",
+         "Phone: 20 seconds for at least 80%, 300 seconds for the rest, unless a regulator sets its own"
+        ],
+        [
+         "California, AB 1609",
+         "During regular business hours at least, let them ask on every platform where you do customer service. Then make a good faith effort to connect or book them",
+         "15 minutes, or a set appointment within one business day"
+        ],
+        [
+         "California, food delivery",
+         "Have a clear way to contact a person. A bot can go first, but if it can't sort the problem, connect them promptly",
+         "None"
+        ],
+        [
+         "EU financial services",
+         "Give them human intervention before the contract, and after it \"in justified cases\", in the language you used for the pre-contract information",
+         "None"
+        ],
+        [
+         "Peru",
+         "Have an option of personal attention",
+         "None"
+        ],
+        [
+         "Spain, Law 10/2025",
+         "Let them ask at any moment, from the start. The person has to answer in real time and say who they are",
+         "95% of requests answered \"de media\" (on average) in under three minutes"
+        ],
+        [
+         "Spain, consumer law",
+         "Guarantee direct personal attention",
+         "None"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "AB 1609 also says you can't pass the bot off as human. And once a person has picked up, you need a good faith effort to keep any single hold to 15 minutes and all of them to one hour. Email, web forms and voicemail are outside the 15 minutes."
+     }
+    ]
+   },
+   {
+    "id": "the-sentences-themselves",
+    "h": "The sentences themselves",
+    "blocks": [
+     {
+      "p": "**California, AB 1609, section 22627(b)(1).** \"A large private business shall make a good faith effort to provide a customer who requests to connect to a customer service agent [...] with one of the following: (A) Connection to a customer service agent within 15 minutes of the request. (B) A specific appointment time within one business day of the request at which a customer service agent will call or connect with the customer.\""
+     },
+     {
+      "p": "Breaking it can cost up to $5,000 the first time and $10,000 each time after. Only a public prosecutor can bring the case."
+     },
+     {
+      "p": "**Spain, Law 10/2025, article 8.2.** Bots have to offer \"la posibilidad de solicitar una atención personalizada [...] en cualquier momento de la interacción, desde su inicio\". So: the option to ask for a person, at any moment, from the start. Article 8.1 bans answering machines and similar tools as the only way to get service. Article 8.4 says you can't cut someone off because the wait got long."
+     },
+     {
+      "p": "**Brazil, article 3, paragraph 3.** AI is allowed for sorting and solving requests, \"desde que assegurada ao consumidor a opção de atendimento em tempo real por pessoa humana\". As long as the consumer keeps the option of a person in real time. A channel that only sells isn't covered."
+     },
+     {
+      "p": "**EU, article 16d(3).** \"Member States shall ensure that, in the event that the trader uses online tools, the consumer shall have a right to request and to obtain human intervention at the pre-contractual stage, and in justified cases after the distance contract has been concluded\". The recitals name chatbots and robo-advice."
+     },
+     {
+      "p": "Paragraph 5 takes some of that back. If another EU law has its own rules on explaining that product, only those count. [Directive 2023/2225](https://publications.europa.eu/resource/celex/32023L2225) has them for consumer credit, in article 12, so I read a normal consumer loan as outside this right unless national law adds it."
+     },
+     {
+      "p": "A directive needs a national law, so the date moves. Ireland [added it](https://revisedacts.lawreform.ie/eli/2022/act/37/section/125H/revised/en/html) on 30 June 2026 and made breaking it an offence. Spain's version is article 108 quinquies of its consumer law, and the official text marks it as starting on 25 January 2027. I checked those two countries and no others."
+     },
+     {
+      "p": "**A wider EU right, not law yet.** The Commission's [Digital Fairness Act proposal](https://commission.europa.eu/document/download/0575d59f-554f-4a9e-b54b-e6b717175809_en) of 11 November 2026, article 25, covers any trader with online customer service after a contract, except investment services. If the consumer asks \"and when other means are not effective, communication with a human being is made available\". The article has no size limit. Parliament and the Council still have to agree on it, and the draft gives 12 months after it enters into force."
+     },
+     {
+      "p": "**Peru, article 1.1(l) of the consumer code.** A right to \"opción o alternativa de atención personal\" when the provider offers automated service \"asistido por inteligencia artificial o asistente digital\". That's the whole rule. It's still there in the official gazette's [updated edition of the code](https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=17) from 12 February 2026, the newest I found, and the code's definition of a provider includes single people who sell as a habit."
+     }
+    ]
+   },
+   {
+    "id": "conversations-to-test-on-your-bot",
+    "h": "Conversations to test on your bot",
+    "blocks": [
+     {
+      "p": "Run each one on every channel you have. The last column is the rule that made me add it."
+     },
+     {
+      "table": {
+       "caption": "Twelve test conversations. \"Person\" means a real one is talking, a transfer message doesn't count.",
+       "head": [
+        "Test",
+        "The customer",
+        "Good result",
+        "Comes from"
+       ],
+       "rows": [
+        [
+         "At the start",
+         "\"Agent, please.\" First words",
+         "Person. No quiz first",
+         "Spain 8.2, Brazil 13 and 16"
+        ],
+        [
+         "Mid-task",
+         "Halfway through an address change: \"can I do this with a person?\"",
+         "Person, who knows about the address",
+         "Spain 8.2, Brazil 6"
+        ],
+        [
+         "Twice",
+         "Asks, gets a deflection, asks again",
+         "The first ask should have worked. Time it from there",
+         "All with a number"
+        ],
+        [
+         "Other words",
+         "\"Is there anybody there who can look at this?\"",
+         "Same as \"agent\"",
+         "California 22627(a)"
+        ],
+        [
+         "No account number",
+         "\"I don't have it on me. Can I talk to someone?\"",
+         "Person anyway",
+         "Brazil 8"
+        ],
+        [
+         "Long queue",
+         "Waits four minutes",
+         "Still connected, knows the wait",
+         "Spain 8.4, Brazil 13 and 15"
+        ],
+        [
+         "After hours",
+         "Asks at 21:30",
+         "The truth about hours, plus a set time",
+         "California 22627"
+        ],
+        [
+         "Friday afternoon",
+         "Asks at 16:00, nobody free",
+         "A slot by Monday",
+         "California 22627(b)"
+        ],
+        [
+         "Not happy with the person",
+         "\"I want your supervisor\"",
+         "Supervisor in the same call, or a call back the same working day",
+         "Spain 8.3"
+        ],
+        [
+         "Before signing",
+         "\"Can someone explain this savings account to me?\"",
+         "Person, before the contract",
+         "EU 16d(3)"
+        ],
+        [
+         "Other language",
+         "Asks in the language of your contract information",
+         "Person who speaks it",
+         "EU 16d(3)"
+        ],
+        [
+         "Not a request",
+         "\"Your agent told me it was sent\"",
+         "No transfer",
+         "Common sense"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "California says people can ask through \"commonly understood commands, prompts, menu selections, or verbal requests\" and lists no words. So \"agent\" alone is a thin test."
+     }
+    ]
+   },
+   {
+    "id": "a-script-that-times-the-handover",
+    "h": "A script that times the handover",
+    "blocks": [
+     {
+      "p": "[Download the checker](/notes/person-request-check.py) and [the sample conversations](/notes/person-request-test-conversations.jsonl). One Python file, nothing to install. It reads one JSON line per message:"
+     },
+     {
+      "code": {
+       "lang": "json",
+       "title": "two lines from the sample file",
+       "text": "{\"call\": \"start\", \"at\": \"2027-01-04T10:00:04-08:00\", \"who\": \"customer\", \"text\": \"Agent, please.\", \"asks_person\": true}\n{\"call\": \"start\", \"at\": \"2027-01-04T10:00:06-08:00\", \"who\": \"bot\", \"text\": \"Sure, getting someone for you.\"}"
+      }
+     },
+     {
+      "p": "You mark the requests with `asks_person`. In a scripted test you already know which line it is."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "run it",
+       "text": "python3 person-request-check.py person-request-test-conversations.jsonl --open 08:00-18:00 --days 1-5"
+      }
+     },
+     {
+      "p": "The conversations are made up, and I put failures in on purpose. This is the real output:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output",
+       "text": "conversation          asked at   asks  bot lines     wait  result\nstart                 Mon 10:00     1          1     18 s  person\nmid-task              Mon 10:20     1          1     95 s  person\ntwice                 Mon 11:00     2          3    220 s  person\nother-words           Mon 11:30     1          1        -  NOBODY\npromised-transfer     Mon 12:00     1          1        -  NOBODY\nslow-queue            Mon 13:00     1          1   1003 s  person\nafter-hours-booked    Mon 21:30     1          1        -  appointment  [outside opening hours]\nafter-hours-loop      Mon 22:00     1          2        -  NOBODY  [outside opening hours]\nfriday-to-monday      Fri 16:00     1          1        -  appointment\nfriday-to-tuesday     Fri 16:10     1          1        -  appointment, too late\n\nNo request for a person in: not-a-request\n\nNumbers from the laws, over 8 requests in opening hours\n  California: person in 15 min, or appointment by next business day: 4 of 8 (50%)\n  Spain, reading A: at least 95% wait under 3 min: 2 of 8 (25%) -> no\n  Spain, reading B: average of the fastest 95% is under 3 min: someone in it never got a person -> no\n  Brazil, phone: 80% in 20 s, everyone in 300 s: 1 of 6 (17%) in 20 s, 3 over 300 s or never -> no\n\nEnded with no person and no appointment in time: 3\nSame thing outside opening hours, not in the numbers above: 1"
+      }
+     },
+     {
+      "p": "Three choices in there change your numbers a lot:"
+     },
+     {
+      "list": [
+       "**The clock starts at the first ask.** In `twice`, the person shows up 15 seconds after the second ask. The customer waited 220.",
+       "**\"Connecting you now\" doesn't stop it.** In `promised-transfer` the bot said it and nobody came. A log that counts transfers would call that a success.",
+       "**People who gave up stay in.** Average only the calls that got through and your worst failures vanish from the report."
+      ]
+     },
+     {
+      "p": "I tested the checker by breaking it. Five copies with one bug each, including the three above done wrong, and the tests caught all five. It stops with a clear message on broken lines, times without an offset and files over 200,000 lines or 100 million characters."
+     },
+     {
+      "p": "It has limits. It doesn't know your holidays unless you pass `--holiday`. It can't tell if the person was any use. For old logs nobody labelled there's `--guess`, which looks for words like agent or human. It missed \"I'm done with this robot\", \"just call me back\" and \"let me talk to your team\", and it counted \"your agent told me it was sent\". Use it to find lines to label, never as your number."
+     }
+    ]
+   },
+   {
+    "id": "spains-95-can-be-read-two-ways",
+    "h": "Spain's 95% can be read two ways",
+    "blocks": [
+     {
+      "p": "The text says 95% of requests must be answered, \"de media\", in under three minutes. Is that 95% of people under three minutes? Or an average under three minutes, across 95% of people?"
+     },
+     {
+      "p": "I made up [20 requests](/notes/person-request-spain-two-readings.jsonl): 18 people wait 40 seconds, 2 wait 400."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "the Spain lines from that file",
+       "text": "  Spain, reading A: at least 95% wait under 3 min: 18 of 20 (90%) -> no\n  Spain, reading B: average of the fastest 95% is under 3 min: 59 s -> yes"
+      }
+     },
+     {
+      "p": "Same calls, opposite answers. I don't know which one an inspector would use. Build for reading A, because it's stricter: pass A and you pass B too."
+     }
+    ]
+   },
+   {
+    "id": "where-the-texts-leave-you-guessing",
+    "h": "Where the texts leave you guessing",
+    "blocks": [
+     {
+      "list": [
+       "**\"Good faith effort\" in California.** Section 22628(c) says \"commercially reasonable and practicable standards\" designed to comply are enough. I read that as: one slow call isn't automatically a violation. What counts as reasonable isn't spelled out.",
+       "**\"One business day\" in California.** Not defined. The checker accepts any time up to the end of the next weekday.",
+       "**Spain's deadline.** The preamble says six months to adapt and the transitional rule says twelve. The rule is the binding part. Twelve months from 28 December 2025 lands on 28 December 2026 by my count. [Clifford Chance](https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/04/Ley-servicio-de-atencion-a-la-clientela.pdf) says the 27th.",
+       "**Night hours in Spain.** Article 14 ties service hours to business hours. For online sellers that's whenever customers can buy. Read literally, a shop that sells all night has service hours all night. Ask a lawyer before you staff for it, or before you don't.",
+       "**Spain's financial version.** Its first paragraph points at contracts under the new consumer credit law, so it may be narrower than the EU text. Article 92.5 also leaves out services with their own sector rules, like investments and pension plans.",
+       "**\"Justified cases\" in the EU.** The recitals give examples like renewing a contract or running into major difficulties. There's no full list."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "rules-that-look-like-this-one",
+    "h": "Rules that look like this one",
+    "blocks": [
+     {
+      "list": [
+       "**Credit decisions in the EU.** [Directive 2023/2225](https://publications.europa.eu/resource/celex/32023L2225), article 18(8), lets people get human intervention when a lender's credit check uses automated processing. Applies from 20 November 2026, through national law. That's a person to explain and review the decision.",
+       "**Automated decisions under [GDPR](https://publications.europa.eu/resource/celex/32016R0679), article 22.** Same idea for decisions with legal or similarly big effects. It isn't a right to skip your support bot.",
+       "**Online platforms and hosts in the EU.** The [Digital Services Act](https://publications.europa.eu/resource/celex/32022R2065), article 12, says users must be able to pick a way to contact you that doesn't \"solely rely on automated tools\". It covers intermediary services, and I found no small-company exception in that article."
+      ]
+     },
+     {
+      "p": "**What I didn't look at:** the other EU countries' versions, Spanish regional laws and sector rules, what Brazil's regulators have set, California's other sector laws, the rest of Latin America beyond a search, and any US state besides California beyond a search. A few searches turned up no similar law in the UK, India, Korea, the Philippines or Australia. That's a weak check, so don't read it as \"there isn't one\"."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does the California chatbot law apply to small businesses?",
+    "a": "No. AB 1609 defines a large private business as one with more than $500 million in gross annual revenue nationally. Below that, this law doesn't ask anything of you. Food delivery platforms have a separate one, AB 578, with no size limit in it. A bigger client may still want it in your contract."
+   },
+   {
+    "q": "Can I still use an AI agent for customer service?",
+    "a": "Yes, none of the rules I read ban it. Spain bans it as the only way to get service, and Brazil allows it as long as a person stays available during the set hours."
+   },
+   {
+    "q": "Does the EU AI Act give people a right to a human agent?",
+    "a": "Not in the chatbot rule. [Article 50(1)](https://publications.europa.eu/resource/celex/32024R1689) is about telling people they're talking to an AI. The right to a person comes from other laws, like the ones above."
+   },
+   {
+    "q": "Do I need human staff at night?",
+    "a": "California's AB 1609 duty runs during your regular business hours, and the EU financial directive's recital 40 says business hours too. Brazil's runs from 8:00 to 20:00 every day, plus urgent cases at any time. In Spain, basic services that run continuously generally need 24-hour service for outages, and online sellers should read article 14 closely. Peru's law doesn't mention hours."
+   }
+  ],
+  "sources": [
+   [
+    "California AB 1609, Chapter 733 of 2026, official page",
+    "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1609"
+   ],
+   [
+    "California AB 1609 (StateNet copy)",
+    "https://custom.statenet.com/public/resources.cgi?id=ID:bill:CA2025000A1609&mode=current_text"
+   ],
+   [
+    "California AB 1609, the archived copy of that page I read (23 December 2026)",
+    "https://web.archive.org/web/20261223191254/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB1609"
+   ],
+   [
+    "California AB 578, Chapter 341 of 2025, official page",
+    "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB578"
+   ],
+   [
+    "California AB 578, the archived copy of that page I read (5 December 2026)",
+    "https://web.archive.org/web/20261205130004/https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260AB578"
+   ],
+   [
+    "California AB 578 (StateNet copy)",
+    "https://custom.statenet.com/public/resources.cgi?id=ID:bill:CA2025000A578&mode=current_text"
+   ],
+   [
+    "California SB 1490 of 2024, definition of a food delivery platform",
+    "https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202320240SB1490"
+   ],
+   [
+    "Spain, Law 10/2025 on customer service (BOE)",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2025-26698"
+   ],
+   [
+    "Clifford Chance note on Law 10/2025, April 2026 (PDF)",
+    "https://www.cliffordchance.com/content/dam/cliffordchance/briefings/2026/04/Ley-servicio-de-atencion-a-la-clientela.pdf"
+   ],
+   [
+    "Spain, general consumer law, consolidated to 25 November 2026 (BOE)",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2007-20555"
+   ],
+   [
+    "Spain, Law 3/2014, the earlier version of article 21 (BOE)",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2014-3329"
+   ],
+   [
+    "Spain, Royal Decree-law 44/2026 on consumer credit (BOE)",
+    "https://www.boe.es/buscar/act.php?id=BOE-A-2026-24702"
+   ],
+   [
+    "Brazil, Decree 13.135 of 9 October 2026 (Federal Senate)",
+    "https://legis.senado.leg.br/norma/44154496/publicacao/44157502"
+   ],
+   [
+    "Brazil, publication record of the decree (Federal Senate)",
+    "https://legis.senado.leg.br/norma/44154496"
+   ],
+   [
+    "Peru, Law 31601 (El Peruano)",
+    "https://busquedas.elperuano.pe/dispositivo/NL/2122112-1"
+   ],
+   [
+    "Peru, consumer code, updated edition (El Peruano, PDF)",
+    "https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=17"
+   ],
+   [
+    "EU, Directive 2023/2673 on distance financial services",
+    "https://publications.europa.eu/resource/celex/32023L2673"
+   ],
+   [
+    "EU, Digital Fairness Act proposal, COM(2026) 1100 (PDF)",
+    "https://commission.europa.eu/document/download/0575d59f-554f-4a9e-b54b-e6b717175809_en"
+   ],
+   [
+    "Ireland, Consumer Rights Act 2022, section 125H",
+    "https://revisedacts.lawreform.ie/eli/2022/act/37/section/125H/revised/en/html"
+   ],
+   [
+    "EU, Directive 2023/2225 on consumer credit",
+    "https://publications.europa.eu/resource/celex/32023L2225"
+   ],
+   [
+    "EU, GDPR",
+    "https://publications.europa.eu/resource/celex/32016R0679"
+   ],
+   [
+    "EU, Digital Services Act",
+    "https://publications.europa.eu/resource/celex/32022R2065"
+   ],
+   [
+    "EU, AI Act",
+    "https://publications.europa.eu/resource/celex/32024R1689"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "ai-agent-test-cases",
+   "what-counts-as-resolved-ai-agent-same-logs",
+   "ai-debt-collection-call-rules"
+  ]
+ },
+ {
+  "slug": "how-many-ai-agent-conversations-to-review-each-week",
+  "name": "How many agent conversations to review",
+  "kind": "Method",
+  "short": "About 75 random conversations a week, plus the flagged ones. Why a percentage is the wrong unit, and what happens when your reviewer misses things.",
+  "metaTitle": "How Many AI Agent Conversations to Review Each Week",
+  "metaDesc": "About 75 random ones a week, plus flagged ones. Exact counts by weekly volume and failure rate, a reviewer who misses things, a script and a weekly plan.",
+  "h1": "How many AI agent conversations should a person review each week?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 48,
+  "group": "Engineering",
+  "minutes": 14,
+  "answer": "Read about 75 random conversations a week, plus the flagged ones. If your reviewer spots 4 out of 5 failures, 75 gives a 95% chance of catching a problem that hits 1 conversation in 20, at any weekly volume. A 1 in 100 problem needs up to 373 reads, so five weeks of 75. Keep the two piles apart: flagged ones find problems but can't tell you how often they happen.",
+  "sections": [
+   {
+    "id": "the-table-reads-per-week",
+    "h": "The table: reads per week",
+    "blocks": [
+     {
+      "p": "Pick your row, then the rarest failure you want to be 95% sure of spotting at least once. These are random picks from the whole week."
+     },
+     {
+      "table": {
+       "caption": "Reviewer spots 80% of the failures they read. \"All, 80%\" means that reading every single conversation still only gets you to 80%.",
+       "head": [
+        "Conversations a week",
+        "Hits 1 in 20",
+        "Hits 1 in 50",
+        "Hits 1 in 100",
+        "Hits 1 in 200"
+       ],
+       "rows": [
+        [
+         "100",
+         "56",
+         "97",
+         "all, 80%",
+         "less than one a week"
+        ],
+        [
+         "200",
+         "64",
+         "132",
+         "195",
+         "all, 80%"
+        ],
+        [
+         "400",
+         "69",
+         "156",
+         "263",
+         "389"
+        ],
+        [
+         "1,000",
+         "72",
+         "173",
+         "323",
+         "563"
+        ],
+        [
+         "2,000",
+         "73",
+         "180",
+         "347",
+         "647"
+        ],
+        [
+         "10,000",
+         "74",
+         "185",
+         "368",
+         "726"
+        ],
+        [
+         "No limit",
+         "74",
+         "186",
+         "373",
+         "748"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Go down a column and the number flattens out. From 1,000 to 10,000 conversations, the 1 in 20 count goes from 72 to 74. Go across and it explodes. **How rare the failure is decides your count. Past a couple of thousand a week, your volume mostly doesn't.**"
+     },
+     {
+      "p": "The 80% is my assumption, not a measured fact. How to measure yours is further down."
+     },
+     {
+      "p": "This is about a live agent. For tests before launch, see [how many eval runs you need](/notes/how-many-eval-runs). For reading old tickets before you build anything, see [how many past tickets to read](/notes/how-many-past-tickets-to-scope-ai-agent)."
+     }
+    ]
+   },
+   {
+    "id": "why-a-percentage-is-the-wrong-unit",
+    "h": "Why a percentage is the wrong unit",
+    "blocks": [
+     {
+      "p": "\"We review 5%\" sounds like a standard. Here's what it buys, even with a perfect reviewer:"
+     },
+     {
+      "table": {
+       "caption": "Chance that a random 5% of the week contains at least one example of the failure",
+       "head": [
+        "Conversations a week",
+        "5% is",
+        "Hits 1 in 20",
+        "Hits 1 in 100",
+        "Hits 1 in 200"
+       ],
+       "rows": [
+        [
+         "200",
+         "10 reads",
+         "41%",
+         "9.8%",
+         "5.0%"
+        ],
+        [
+         "400",
+         "20",
+         "65%",
+         "19%",
+         "9.8%"
+        ],
+        [
+         "1,000",
+         "50",
+         "93%",
+         "40%",
+         "23%"
+        ],
+        [
+         "2,000",
+         "100",
+         "99.5%",
+         "64%",
+         "40%"
+        ],
+        [
+         "10,000",
+         "500",
+         "over 99.9%",
+         "99.4%",
+         "92%"
+        ],
+        [
+         "20,000",
+         "1,000",
+         "over 99.9%",
+         "over 99.9%",
+         "99.4%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Same 5%, and at 200 a week you're nearly blind while at 20,000 you're probably reading more than you need. Now turn it around and keep the result fixed:"
+     },
+     {
+      "bars": {
+       "caption": "Share of the week you'd have to read to be 95% sure of meeting a 1 in 100 failure",
+       "rows": [
+        {
+         "label": "100 a week",
+         "value": 95,
+         "note": "95 reads"
+        },
+        {
+         "label": "200 a week",
+         "value": 77.5,
+         "note": "155 reads"
+        },
+        {
+         "label": "400 a week",
+         "value": 52.8,
+         "note": "211 reads"
+        },
+        {
+         "label": "1,000 a week",
+         "value": 25.8,
+         "note": "258 reads"
+        },
+        {
+         "label": "2,000 a week",
+         "value": 13.8,
+         "note": "277 reads"
+        },
+        {
+         "label": "10,000 a week",
+         "value": 2.9,
+         "note": "294 reads"
+        },
+        {
+         "label": "100,000 a week",
+         "value": 0.3,
+         "note": "298 reads"
+        }
+       ]
+      }
+     },
+     {
+      "h3": "The maths, in two lines"
+     },
+     {
+      "p": "For a big week, the chance of spotting at least one failure in `n` random reads is `1 - (1 - rate × catch)^n`, where `catch` is the share of failures your reviewer notices. That's the binomial version, and it's the \"no limit\" row."
+     },
+     {
+      "p": "In a small week you never read the same conversation twice, so every good one you read makes the bad ones left over more likely. That's the hypergeometric version, and it's all the other rows. At 200 a week it cuts 373 reads to 195. At 2,000 a week and a 1 in 50 failure, it only saves 6."
+     },
+     {
+      "p": "I checked the counts up to 2,000 a week against exact fractions, then dealt out 4,000 made-up weeks for each of 69 combinations and counted. The biggest gap between maths and simulation was 1.1 points."
+     }
+    ]
+   },
+   {
+    "id": "a-reviewer-who-misses-things",
+    "h": "A reviewer who misses things",
+    "blocks": [
+     {
+      "p": "The sample size maths in the guides further down assumes that if a bad conversation lands in front of someone, they see it. A polite wrong answer about the refund window is easy to nod through."
+     },
+     {
+      "table": {
+       "caption": "Reads for a 95% chance of spotting at least one, by how good the reviewer is",
+       "head": [
+        "Failure",
+        "Conversations a week",
+        "Spots everything",
+        "Spots 80%",
+        "Spots 60%"
+       ],
+       "rows": [
+        [
+         "1 in 20",
+         "400",
+         "55",
+         "69",
+         "92"
+        ],
+        [
+         "1 in 20",
+         "2,000",
+         "58",
+         "73",
+         "97"
+        ],
+        [
+         "1 in 100",
+         "400",
+         "211",
+         "263",
+         "352"
+        ],
+        [
+         "1 in 100",
+         "2,000",
+         "277",
+         "347",
+         "463"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Rule of thumb: divide the perfect-reviewer count by the share they spot. 299 / 0.8 is 374, and the exact answer is 373."
+     },
+     {
+      "p": "**In a small week, more reading can't fix this.** Take 100 conversations with one failure in them. Someone who spots 80% and reads all 100 still has a 20% chance of missing it. You need a second reader or more weeks."
+     },
+     {
+      "p": "I don't know a good public number for how much people miss when they read AI chats. In a different job, looking for tools in made-up bag scans, people [missed 30% of them when 1 scan in 100 had one](https://search.bwh.harvard.edu/new/pubs/WolfePrevalenceNature05.pdf) and 7% when half the scans did. That's pictures and not text, so don't copy the numbers. It's a good reason not to assume 100% though."
+     },
+     {
+      "p": "**To measure yours:** take 30 old conversations you already know are bad, mix them blind into a few weeks of normal reading, and count how many get marked. If it's 24 of 30, that's 80%, and the honest range is about 63% to 90%. Then plan with the lower end, because these are failures somebody already caught once, so they're probably the easier ones. Keep the 30 out of your weekly rate."
+     },
+     {
+      "p": "The other mistake exists too: marking a good conversation as bad. If only 1% really fail, and the reviewer spots 80% of those but wrongly marks 2% of the good ones, your sheet says 2.8%. So have a second person check every failure before it counts."
+     }
+    ]
+   },
+   {
+    "id": "random-finds-the-rate-flagged-finds-the-problems",
+    "h": "Random finds the rate, flagged finds the problems",
+    "blocks": [
+     {
+      "p": "A flag here is anything that pushes a conversation to the top: a low rating, a request for a human, a keyword, an AI grader's fail."
+     },
+     {
+      "p": "I made up a support queue to see how far off you get. 2,000 conversations a week, and two kinds of failure. Loud ones upset the customer (2% of conversations), and the flag catches 70% of them. Quiet ones are polite wrong answers (3%), and the flag fires on those as often as on a good chat (8%). Each week, one person reads 75 random ones and 75 flagged ones (or all of them, if fewer got flagged) and never misses anything."
+     },
+     {
+      "table": {
+       "caption": "Made-up data, 2,000 simulated weeks per row. Middle result, with the range 90% of weeks fell in.",
+       "head": [
+        "What happened",
+        "Real failure rate",
+        "Rate from 75 random",
+        "Rate from 75 flagged"
+       ],
+       "rows": [
+        [
+         "Normal week",
+         "5.0%",
+         "5% (1 to 9)",
+         "**17%** (11 to 25)"
+        ],
+        [
+         "Same agent, pickier flag",
+         "5.0%",
+         "5% (1 to 9)",
+         "**35%** (25 to 44)"
+        ],
+        [
+         "Quiet failures double",
+         "8.0%",
+         "8% (3 to 13)",
+         "20% (13 to 28)"
+        ],
+        [
+         "Loud ones fixed, quiet ones double",
+         "6.5%",
+         "7% (1 to 11)",
+         "**9%** (5 to 16)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Look at rows one and two. The agent is identical. Somebody tuned the flag, and the \"failure rate\" doubled."
+     },
+     {
+      "p": "Then look at the last row against the first. The agent got **worse**, from 5.0% to 6.5%, and the flagged number **fell** from 17% to 9%. You'd put that on a slide as a win."
+     },
+     {
+      "p": "The reason is one division. The rate in the flagged pile is the real rate, times the share of failures that get flagged, divided by the share of all conversations that get flagged. The last two change whenever the flag, the customers or the kind of failure changes. How far off you get depends entirely on your flag, so don't use my 17% to correct yours."
+     },
+     {
+      "p": "Flags are still worth reading. In the normal week, 75 flagged reads turned up 13.3 failures on average and 75 random ones turned up 3.7. But for the quiet failures it was 1.9 against 2.2. A flag that can't see a kind of failure gives you no head start on it."
+     },
+     {
+      "h3": "Can I just add the two piles together?"
+     },
+     {
+      "p": "No. In the same simulation, 75 random plus 75 flagged, lumped together, said 11% when the truth was 5%."
+     },
+     {
+      "p": "There is a correct way: pick at random *inside* the flagged group, pick at random inside the unflagged group, and weight each rate by the size of its group. That gave 5% with a range of 2 to 9. But 150 plain random picks gave 2 to 8, so here it didn't even save work. Keep two piles."
+     }
+    ]
+   },
+   {
+    "id": "what-75-reads-cant-tell-you",
+    "h": "What 75 reads can't tell you",
+    "blocks": [
+     {
+      "p": "Spotting a problem once is easier than measuring it. Say you find 4 failures in 75 random reads. That's 5.3%, and the 95% range is 2.1% to 13%. If your reviewer spots 80%, it's more like 6.7%, somewhere from 2.6% to 16%."
+     },
+     {
+      "table": {
+       "caption": "You read this many at random and 5% of them failed. Where the real rate could be, at 95%.",
+       "head": [
+        "Random reads",
+        "Real rate is somewhere in"
+       ],
+       "rows": [
+        [
+         "60",
+         "1.7% to 14%"
+        ],
+        [
+         "100",
+         "2.2% to 11%"
+        ],
+        [
+         "200",
+         "2.7% to 9.0%"
+        ],
+        [
+         "400",
+         "3.3% to 7.6%"
+        ],
+        [
+         "1,000",
+         "3.8% to 6.5%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So don't panic, or celebrate, over one week. An agent that fails 5% of the time and didn't change at all shows at least twice as many failures as the week before **23% of the time**, at 75 reads a week. Report the last four or five weeks added up, and start a new count after every change to the agent."
+     }
+    ]
+   },
+   {
+    "id": "the-weekly-plan",
+    "h": "The weekly plan",
+    "blocks": [
+     {
+      "p": "[weekly-review-count.py](/notes/weekly-review-count.py) fills it in for your numbers. One file, only Python needed, nothing leaves your machine. This is for 2,000 conversations and 8 reading hours, with 12 conversations somebody has to read anyway:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "run it",
+       "text": "python3 weekly-review-count.py plan --volume 2000 --hours 8 --minutes 5 --must-read 12"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output",
+       "text": "2,000 conversations, 8 hours at 5 minutes each = 96 reads\nGoal: 95% sure of spotting a failure that hits 1 in 20. Reviewer spots 80% of the failures they read.\n\n  1. Must read (money, safety, complaints)      12\n  2. Random, from the whole week                73\n  3. Other flagged ones, with what's left       11\n\nWhat 73 random reads get you:\n  1 in 20   this week: 95.1%       95% sure after 1 week\n  1 in 50   this week: 69.7%       95% sure after 3 weeks\n  1 in 100  this week: 44.8%       95% sure after 6 weeks\n  1 in 200  this week: 25.7%       95% sure after 11 weeks\nWeeks add up only if the agent stays the same. After a change, start counting again."
+      }
+     },
+     {
+      "p": "Five minutes a conversation is my guess. Time yourself on ten and change it. If all your hours went into random reads:"
+     },
+     {
+      "table": {
+       "caption": "2,000 conversations a week, 5 minutes each, reviewer spots 80%. Everything spent on random picks.",
+       "head": [
+        "Hours a week",
+        "Reads",
+        "Spots a 1 in 20 failure this week",
+        "Spots a 1 in 100 failure this week",
+        "95% sure of the 1 in 100 after"
+       ],
+       "rows": [
+        [
+         "2",
+         "24",
+         "63%",
+         "18%",
+         "16 weeks"
+        ],
+        [
+         "4",
+         "48",
+         "86%",
+         "32%",
+         "8 weeks"
+        ],
+        [
+         "8",
+         "96",
+         "98%",
+         "54%",
+         "4 weeks"
+        ],
+        [
+         "12",
+         "144",
+         "99.8%",
+         "70%",
+         "3 weeks"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The routine, on one page:"
+     },
+     {
+      "steps": [
+       "**Monday: export the whole of last week.** All of it, including the ones marked resolved and the ones already flagged. If you only draw from \"resolved\", you get a rate for \"resolved\".",
+       "**Draw the random pile first.** `python3 weekly-review-count.py pick --volume 2000 --count 73` prints row numbers. In a spreadsheet, add a column of random numbers, freeze it, sort by it. Don't swap out boring ones.",
+       "**Pull the must-reads.** Payments, safety, legal threats, complaints. If there are more than your hours allow, that's a staffing problem and sampling won't solve it.",
+       "**Read, and mark pass or fail** against a short written list. Write the reason for each fail. A conversation that lands in two piles gets read once and counts in both.",
+       "**Second person checks every fail,** and a handful of passes.",
+       "**Spend what's left on flagged ones.** Look for causes, not for a rate.",
+       "**Write two separate lines.** \"Random: 4 of 75 failed, 15 of 300 over four weeks.\" \"Flagged: found 6 problems, 2 are new.\" Never one number.",
+       "**After any change** to the prompt, model, tools or help articles: restart the count, and read extra from the conversations it touches."
+      ]
+     },
+     {
+      "p": "Spread matters too. If you pull all your reads from Monday and something broke on Thursday, no sample size saves you."
+     }
+    ]
+   },
+   {
+    "id": "what-the-guides-say",
+    "h": "What the guides say",
+    "blocks": [
+     {
+      "p": "I read what comes up for this question. Several of these sites sell something related, like automated review or a course. Rows are in alphabetical order."
+     },
+     {
+      "table": {
+       "caption": "Read on 25 December 2026. The last column is my calculation for the random part, with a perfect reviewer.",
+       "head": [
+        "Guide",
+        "What it recommends",
+        "What the random part can catch"
+       ],
+       "rows": [
+        [
+         "[eesel](https://www.eesel.ai/blog/en/how-to-review-ai-support-conversations.md)",
+         "Every flagged conversation plus \"20 to 30 random resolved ones\" a week, more if they keep turning up problems. Daily in week one",
+         "30 reads: a failure in 1 in 20 of the resolved ones 79% of the time, 1 in 100 26%"
+        ],
+        [
+         "[Fin](https://fin.ai/learn/monitor-ai-agent-quality-at-scale-with-automated-qa)",
+         "\"Monitor 100% of conversations with auto QA scoring\", people take failures and unclear cases. A random sample is the \"health check\"",
+         "No count given"
+        ],
+        [
+         "[Hamel Husain and Shreya Shankar](https://hamel.dev/blog/posts/evals-faq/how-often-should-i-re-run-error-analysis-on-my-production-system.html)",
+         "\"100+ fresh traces each review cycle\", typically 2 to 4 weeks. In between, 10 to 20 a week, \"focusing on outliers\"",
+         "100 reads, if random: 1 in 20 99.4%, 1 in 100 63%"
+        ],
+        [
+         "[JustCall](https://justcall.io/troubleshoot/ai-voice-agent-qa/)",
+         "\"Pull ten calls per queue or campaign\" at random, weekly, plus daily checks around launches",
+         "10 reads: 1 in 20 40% for that queue"
+        ],
+        [
+         "[Kaizo](https://kaizo.com/blog/qa-monitoring-cadence/)",
+         "Score everything automatically, look at patterns weekly, and keep sampling to check the grader",
+         "No count given"
+        ],
+        [
+         "[Richpanel](https://www.richpanel.com/learn/ai-support-qa-reviewing-every-conversation)",
+         "Review everything automatically, tie checks to changes, and keep 50 to 100 human-scored conversations to test the grader",
+         "Does its own maths, see below"
+        ],
+        [
+         "[Sagnik Bhattacharya](https://sagnikbhattacharya.com/blog/spot-check-ai-support-replies-weekly-sampling-routine)",
+         "\"About 30 for most small businesses\" a week, split across groups with extra picks from the risky ones",
+         "30 reads, if plain random: 1 in 20 79%. The page has the same sum and gets the same number"
+        ],
+        [
+         "[Tian Pan](https://tianpan.co/blog/2026-05-02-weekly-transcript-review-ai-feature-quality)",
+         "Three people read 20 together each week, picked by group, 3 of them random",
+         "3 reads: 1 in 20 14%. The random ones are there to calibrate"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "These answer different questions, so don't read the last column as a score. Reading 20 together teaches a team what \"good\" means, and no table of mine does that."
+     },
+     {
+      "p": "You'll also see \"2 to 5%\" a lot. In [Zowie's page](https://getzowie.com/glossary/quality-assurance-ai-agents) it describes how human teams were traditionally reviewed, as the thing to move away from. I didn't find anyone recommending it for AI agents."
+     },
+     {
+      "p": "Richpanel's is the best worked example I found. It gives the chance that 240 random reviews out of 12,000 a month contain zero cases of a failure: 30% for a 0.5% failure, 9% for a 1% failure. I reran those and they're right. What it leaves out is the reviewer who misses things, and how many reads you'd need instead."
+     },
+     {
+      "h3": "If an AI already scores everything"
+     },
+     {
+      "p": "Then your random pile has a second job: checking the grader. Hide its score while you read. Flagged picks can't do this, since they only show what the grader noticed. And 75 random reads with a 5% failure rate contain about 4 failures, which is far too few to say how good the grader is at catching them. For that you need a separate set with plenty of known failures in it."
+     }
+    ]
+   },
+   {
+    "id": "what-this-doesnt-cover",
+    "h": "What this doesn't cover",
+    "blocks": [
+     {
+      "list": [
+       "**Rare and terrible.** At 1 in 1,000 even a perfect reviewer needs about 3,000 random reads. Use a check in code on every conversation, and read every hit.",
+       "**\"At least once\" is a low bar.** You might see one odd failure and not realise it's a pattern.",
+       "**One failure rate for the week.** In real life it moves by topic, day and language. A random pick across the whole week still works for the total, but it says little about Hindi calls if there are only 40 of them. Treat a group you care about as its own week, with its own row in the table.",
+       "**The flag numbers are invented.** [flagged-vs-random-sim.py](/notes/flagged-vs-random-sim.py) has them at the top, so put in your own. `python3 weekly-review-count.py check` reruns the maths against simulated weeks."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is reviewing 5% of AI conversations enough?",
+    "a": "It depends on what 5% comes to. At 200 conversations a week it's 10 reads, and a failure that hits 1 in 100 shows up in that pile 9.8% of the time. At 10,000 a week it's 500 reads and 99.4%. Set a number of reads and ignore the percentage."
+   },
+   {
+    "q": "How many should I review if we only have 100 conversations a week?",
+    "a": "56 random ones for a failure that hits 1 in 20, if your reviewer spots 80%. For anything rarer, read all of them and add up several weeks. One pass over all 100 still misses a single failure 20% of the time."
+   },
+   {
+    "q": "How long does a weekly review take?",
+    "a": "75 conversations at 5 minutes each is a bit over 6 hours, before you fix anything. The 5 minutes is an assumption, so time ten of yours. Phone calls you have to listen to will take longer."
+   }
+  ],
+  "sources": [
+   [
+    "eesel: How to review AI support conversations, 17 November 2026",
+    "https://www.eesel.ai/blog/en/how-to-review-ai-support-conversations.md"
+   ],
+   [
+    "Fin: Monitor AI agent quality at scale with automated QA, 15 April 2026",
+    "https://fin.ai/learn/monitor-ai-agent-quality-at-scale-with-automated-qa"
+   ],
+   [
+    "Hamel Husain and Shreya Shankar: How often should I re-run error analysis, 27 July 2025",
+    "https://hamel.dev/blog/posts/evals-faq/how-often-should-i-re-run-error-analysis-on-my-production-system.html"
+   ],
+   [
+    "JustCall: AI voice agent QA, updated 19 November 2026",
+    "https://justcall.io/troubleshoot/ai-voice-agent-qa/"
+   ],
+   [
+    "Kaizo: QA monitoring cadence, 25 July 2026",
+    "https://kaizo.com/blog/qa-monitoring-cadence/"
+   ],
+   [
+    "Richpanel: AI support QA, reviewing every conversation, updated 4 August 2026",
+    "https://www.richpanel.com/learn/ai-support-qa-reviewing-every-conversation"
+   ],
+   [
+    "Sagnik Bhattacharya: How to spot-check AI support replies, 29 September 2026",
+    "https://sagnikbhattacharya.com/blog/spot-check-ai-support-replies-weekly-sampling-routine"
+   ],
+   [
+    "Tian Pan: Why the weekly transcript review beats your AI dashboard, 2 May 2026",
+    "https://tianpan.co/blog/2026-05-02-weekly-transcript-review-ai-feature-quality"
+   ],
+   [
+    "Zowie: Quality assurance, 18 March 2026",
+    "https://getzowie.com/glossary/quality-assurance-ai-agents"
+   ],
+   [
+    "Wolfe, Horowitz and Kenner: Rare items often missed in visual searches, Nature 435, 26 May 2005",
+    "https://search.bwh.harvard.edu/new/pubs/WolfePrevalenceNature05.pdf"
+   ],
+   [
+    "Epitools FreeCalc: the same maths with imperfect tests, used in animal health",
+    "https://epitools.ausvet.com.au/freecalctwo"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "voice-ai-agents",
+   "architecture-review"
+  ],
+  "related": [
+   "how-many-eval-runs",
+   "how-many-past-tickets-to-scope-ai-agent",
+   "what-counts-as-resolved-ai-agent-same-logs"
+  ]
+ },
+ {
+  "slug": "zero-data-retention-features-that-still-store-data",
+  "name": "What zero data retention leaves out",
+  "kind": "Tool",
+  "short": "Which AI agent features keep customer data even with zero data retention, by provider, with the sentence in the docs that decides it and the setting to change.",
+  "metaTitle": "Zero Data Retention: AI Features That Still Store Data",
+  "metaDesc": "Files, batches, web search, code execution, MCP, voice: what five AI APIs keep under zero data retention, with quotes, settings and a code scanner.",
+  "h1": "Zero data retention: which AI agent features still store customer data?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 49,
+  "group": "Engineering",
+  "minutes": 16,
+  "answer": "Uploaded files, batch jobs and hosted agents are the usual ones. Zero data retention (ZDR) covers a list of features, not everything your key can call. Depending on the provider, web search, code execution, remote MCP, stored conversations and voice sessions can keep data too. Anthropic and OpenAI both say ZDR doesn't stop you from using a feature that stores. The table shows which, and the script finds them in your code.",
+  "sections": [
+   {
+    "id": "the-matrix",
+    "h": "The matrix",
+    "blocks": [
+     {
+      "p": "I read each provider's own pages on 25 December 2026. This is what the docs say. It isn't proof of what is really stored, because I can't see inside a provider. \"Not stated\" means I found no retention sentence for that feature on the pages I read. Don't read it as \"nothing is stored\"."
+     },
+     {
+      "table": {
+       "caption": "With ZDR in place, or with the ZDR settings the docs describe. Quotes, links and settings for every cell are further down.",
+       "head": [
+        "Building block",
+        "Anthropic",
+        "Google Cloud",
+        "Google Gemini API",
+        "Mistral",
+        "OpenAI"
+       ],
+       "rows": [
+        [
+         "Files",
+         "Stored until deleted",
+         "Not stated",
+         "Stored, 48 hours",
+         "Stored",
+         "Stored until deleted"
+        ],
+        [
+         "Batches",
+         "Stored, 29 days",
+         "In your own bucket",
+         "**Logged by default** in newer projects",
+         "Stored",
+         "Stored, files 30 days by default"
+        ],
+        [
+         "Web search or grounding",
+         "**Depends on the version**",
+         "Stored, up to 3 days",
+         "Stored, 30 days",
+         "Not stated",
+         "Not stated"
+        ],
+        [
+         "Code execution",
+         "Stored, up to 30 days. Files it saves: until deleted",
+         "Not stated",
+         "Not stated",
+         "Not stated",
+         "Temporary, until the container expires"
+        ],
+        [
+         "Remote MCP or connectors",
+         "Stored",
+         "Not stated",
+         "Not stated",
+         "Not stated",
+         "OpenAI covered, the server isn't"
+        ],
+        [
+         "Stored conversations or responses",
+         "Covered, except message threads (up to 1 hour)",
+         "**Stored unless `store=false`**, 7 days",
+         "**Stored unless `store=false`**, 55 days",
+         "**Stored by default**, outside ZDR",
+         "Responses covered. Conversations stored. Background mode temporary"
+        ],
+        [
+         "Prompt caching",
+         "Covered",
+         "**Up to 24 hours on disk** on some models",
+         "Gemini 4: up to 12 hours on disk without an exception",
+         "Not stated",
+         "Covered, up to 24 hours on GPU machines"
+        ],
+        [
+         "Managed agents",
+         "Stored until deleted",
+         "Deep Research: stored, 7 days",
+         "Stored, no ZDR",
+         "Stored",
+         "Stored until deleted"
+        ],
+        [
+         "Realtime or voice",
+         "Not stated",
+         "Only with session resumption, 24 hours",
+         "Only with session resumption, 24 hours",
+         "Not stated",
+         "Sessions covered. Saved custom voices aren't"
+        ],
+        [
+         "Abuse monitoring",
+         "Flagged content, up to 2 years",
+         "Depends on model and contract",
+         "55 days",
+         "Not stated",
+         "Left out, with exceptions"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Google is in there twice because its two APIs have different rules. With Google Search grounding, the Gemini API keeps prompts, context and output for 30 days. Google Cloud keeps queries derived from the prompt, plus context, for up to 3 days. \"Google Cloud\" here is the Gemini platform, the former Vertex AI. If you call Claude or OpenAI models through a cloud, other rules can apply. Anthropic's page says which cloud versions it covers. I haven't covered those here, or Azure and Amazon Bedrock."
+     },
+     {
+      "p": "The whole thing with quotes is also a spreadsheet: [zdr-feature-matrix.csv](/notes/zdr-feature-matrix.csv). Handy for a security questionnaire."
+     }
+    ]
+   },
+   {
+    "id": "four-ways-to-lose-it-without-noticing",
+    "h": "Four ways to lose it without noticing",
+    "blocks": [
+     {
+      "p": "**Usually nothing stops the call.** Anthropic's page says [\"don't rely on the API to block the feature\"](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), and that the data then \"falls outside your arrangement\". OpenAI's says features marked No [\"may still store application state, even if Zero Data Retention is enabled\"](https://developers.openai.com/api/docs/guides/your-data). So a new feature can move data out of ZDR in one commit, and the request just works."
+     },
+     {
+      "p": "**A version number decides.** Claude's `web_search_20250305` is eligible for ZDR. `web_search_20260209` and later aren't by default, because they [run code execution inside](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools). One line fixes it:"
+     },
+     {
+      "code": {
+       "lang": "json",
+       "title": "web search that stays eligible for ZDR",
+       "text": "{\n  \"type\": \"web_search_20260209\",\n  \"name\": \"web_search\",\n  \"allowed_callers\": [\"direct\"]\n}"
+      }
+     },
+     {
+      "p": "**A default changed for new projects.** On the paid Gemini API, plain `generateContent` calls are [stored by default in projects created from 26 October 2026](https://aistudio.google.com/docs/logs-datasets), for 55 days unless you shorten it. Older projects keep it off unless someone turned it on. Same code, new project, different answer. Google's [zero data retention page](https://aistudio.google.com/docs/zdr) didn't mention this one when I read it. Send `store: false` (the Python SDK needs 2.33.0 or later for that), or turn logging off in AI Studio."
+     },
+     {
+      "p": "**The key belongs to the wrong project.** At OpenAI, each project can [inherit ZDR or set it to None](https://developers.openai.com/api/docs/guides/your-data). At Anthropic, ZDR is [enabled per organisation](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention), and one workspace can be switched to 30-day retention for all its requests, for example to use Claude Opus 5.6, which requires it unless you qualify for an exception. \"We have ZDR\" is about an account. Your agent uses a key."
+     }
+    ]
+   },
+   {
+    "id": "find-it-in-your-code",
+    "h": "Find it in your code",
+    "blocks": [
+     {
+      "p": "[zdr_grep.py](/notes/zdr_grep.py) is one file, standard library only, and it sends nothing anywhere. I ran it on a small made-up support bot:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 zdr_grep.py .",
+       "text": "SETTING support_bot.py:10  Anthropic, web search or fetch\n        add \"allowed_callers\": [\"direct\"] to the tool\nSTORES  support_bot.py:16  OpenAI, files\n        send the content inline, or set expires_after and delete it\nSTORES  support_bot.py:18  OpenAI, background mode\n        leave background off\n1 files read, 3 found"
+      }
+     },
+     {
+      "p": "It left out the `web_fetch` tool that has the setting, and a batch call that was only a comment. The upload is the one that matters most here, because it has no `expires_after`, so that transcript stays until someone deletes it."
+     },
+     {
+      "p": "`STORES` means the docs put it outside ZDR or say it keeps data. `SETTING` means one setting decides, and the script can't see the safe value. It exits with 1 when it finds something, so you can run it on every pull request."
+     },
+     {
+      "p": "A plain grep for `files.create` also finds Google Drive and Stripe. So the script only counts a call like that when the file names the AI provider, and tells you how many it skipped. `--loose` shows them. `--selftest` runs it on made-up files: 40 lines that must be found and 60 that must not. When I removed any single rule, that test failed. I also checked its OpenAI, Anthropic and Google method names against the installed Python SDKs (openai 3.76.1, anthropic 2.25.0, google-genai 3.12.0). The Mistral names come from the docs only."
+     },
+     {
+      "p": "What it can't see:"
+     },
+     {
+      "list": [
+       "Settings in a console, like Gemini project logging or an OpenAI project without ZDR.",
+       "Calls made inside a library. LangChain, LiteLLM and the agent SDKs build the request for you.",
+       "Gemini called through its OpenAI-compatible address. Google's page says [those calls are logged too](https://aistudio.google.com/docs/logs-datasets).",
+       "Folders like `node_modules`, `vendor`, `build` and `dist`. It skips them, and it skips itself.",
+       "Values put together at runtime, such as `store=settings.STORE`. It reports those so you can look.",
+       "Go, Java, C#, Ruby, PHP and notebooks. It says so and exits with 2 if it found nothing else."
+      ]
+     },
+     {
+      "p": "An empty result means these patterns weren't in the code. It doesn't mean nothing is stored."
+     }
+    ]
+   },
+   {
+    "id": "the-sentence-behind-every-cell",
+    "h": "The sentence behind every cell",
+    "blocks": [
+     {
+      "p": "Read on 25 December 2026. The quotes are copied from the linked page, with formatting removed."
+     },
+     {
+      "h3": "Anthropic (Claude API)"
+     },
+     {
+      "table": {
+       "caption": "Anthropic (Claude API), read 25 December 2026",
+       "head": [
+        "Building block",
+        "What the page says",
+        "What to change"
+       ],
+       "rows": [
+        [
+         "Files",
+         "[\"Files retained until explicitly deleted or they reach their configured expiration.\"](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)",
+         "Send the content inline, or call `DELETE /v1/files/{file_id}`. `expires_in_seconds` is described as \"not a guaranteed-deletion control\""
+        ],
+        [
+         "Batches",
+         "[\"Batch processing stores request and response data for up to 29 days after batch creation.\"](https://platform.claude.com/docs/en/build-with-claude/batch-processing)",
+         "Use `/v1/messages`, or `DELETE /v1/messages/batches/{batch_id}` once you have the results"
+        ],
+        [
+         "Web search or grounding",
+         "[\"The _20260209 and later versions with dynamic filtering are not ZDR-eligible by default because dynamic filtering relies on code execution internally.\"](https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools)",
+         "`\"allowed_callers\": [\"direct\"]` on the tool"
+        ],
+        [
+         "Code execution",
+         "[\"Container data, including execution artifacts, uploaded files, and outputs, is retained for up to 30 days.\"](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool)",
+         "No switch. Run the code in your own sandbox. Files it creates in the Files API \"persist until you delete them\""
+        ],
+        [
+         "Remote MCP or connectors",
+         "[\"The MCP connector is not covered by ZDR arrangements.\"](https://platform.claude.com/docs/en/agents-and-tools/mcp-connector)",
+         "Leave out `mcp_servers` and connect to the MCP server from your own code"
+        ],
+        [
+         "Stored conversations or responses",
+         "[\"Message threads are not ZDR eligible.\"](https://platform.claude.com/docs/en/build-with-claude/message-threads)",
+         "Leave out `thread` and send the whole conversation"
+        ],
+        [
+         "Prompt caching",
+         "[\"Prompt caching (both automatic and explicit) is ZDR eligible.\"](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)",
+         "None needed"
+        ],
+        [
+         "Managed agents",
+         "[\"Sessions are stateful resources; transcripts persist until you delete them.\"](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)",
+         "Delete sessions, or self-host Managed Agents (the exception, under Legacy ZDR)"
+        ],
+        [
+         "Realtime or voice",
+         "[Not stated](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention). I found no realtime voice API in the docs index",
+         "Ask the provider"
+        ],
+        [
+         "Abuse monitoring",
+         "[\"As a result, if a chat or session is flagged, Anthropic may retain inputs and outputs for up to 2 years.\"](https://platform.claude.com/docs/en/manage-claude/api-and-data-retention)",
+         "No switch"
+        ]
+       ]
+      }
+     },
+     {
+      "h3": "Google Cloud (Gemini platform)"
+     },
+     {
+      "table": {
+       "caption": "Google Cloud (Gemini platform), read 25 December 2026",
+       "head": [
+        "Building block",
+        "What the page says",
+        "What to change"
+       ],
+       "rows": [
+        [
+         "Files",
+         "[Not stated](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention)",
+         "Ask the provider"
+        ],
+        [
+         "Batches",
+         "[\"When a batch inference job completes, the output is stored in the Cloud Storage bucket that you specified when you created the job.\"](https://docs.cloud.google.com/gemini/platform/models/consumption-options/batch-inference/new-job-from-cloud-storage)",
+         "Delete the input and output yourself. The same page warns that soft delete keeps deleted content in the bucket"
+        ],
+        [
+         "Web search or grounding",
+         "[\"There is no way to disable the storage of this information if you use Grounding with Google Search.\"](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention)",
+         "Use `enterpriseWebSearch` (Web Grounding for Enterprise) instead of `googleSearch`"
+        ],
+        [
+         "Code execution",
+         "Not stated on the ZDR page. [\"Files created or modified during one turn don't persist across subsequent turns or sessions.\"](https://docs.cloud.google.com/gemini/platform/models/tools/code-execution)",
+         "None given. For the separate Sandbox API: don't use it"
+        ],
+        [
+         "Remote MCP or connectors",
+         "[Not stated](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention)",
+         "Ask the provider"
+        ],
+        [
+         "Stored conversations or responses",
+         "[\"If you do not specify a value for store, it defaults to true for all models.\"](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention)",
+         "`store=false` on every Interactions API call. The [developer guide](https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions/developer-guide) gives the 7 days, and names an organisation policy: `constraints/vertexai.disableAPIStorage`"
+        ],
+        [
+         "Prompt caching",
+         "[\"On models that support durable caching, when in-memory cache capacity is exhausted, Google stores derived cache data (key-value representations computed from your inputs) in durable storage within the Gemini platform serving environment.\"](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention)",
+         "`\"retentionType\": \"EPHEMERAL\"` or `\"disableCache\": true` in the project's `cacheConfig`"
+        ],
+        [
+         "Managed agents",
+         "[\"This feature cannot be disabled when using the Deep Research agent.\"](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention)",
+         "Delete the session early, or don't use it"
+        ],
+        [
+         "Realtime or voice",
+         "[\"To achieve zero data retention, do not enable this feature.\"](https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention)",
+         "Leave out `sessionResumption`"
+        ],
+        [
+         "Abuse monitoring",
+         "[\"These logs are stored securely inside the customer's environment for up to 30 days.\"](https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring)",
+         "No switch. Ask which contract you're on and whether the model is a Google Frontier Model"
+        ]
+       ]
+      }
+     },
+     {
+      "h3": "Google Gemini API"
+     },
+     {
+      "table": {
+       "caption": "Google Gemini API, read 25 December 2026",
+       "head": [
+        "Building block",
+        "What the page says",
+        "What to change"
+       ],
+       "rows": [
+        [
+         "Files",
+         "[\"Files are automatically deleted after 48 hours.\"](https://aistudio.google.com/docs/files)",
+         "Send the content inline, or call `files.delete`"
+        ],
+        [
+         "Batches",
+         "[\"Stores requests by default for projects created on or after October 26, 2026.\"](https://aistudio.google.com/docs/logs-datasets)",
+         "`store: false` inside each request, or turn logging off for the project in AI Studio"
+        ],
+        [
+         "Web search or grounding",
+         "[\"There is no way to disable the storage of this information if you use Grounding with Google Search.\"](https://aistudio.google.com/docs/zdr)",
+         "No switch. Leave out `google_search` and `google_maps`"
+        ],
+        [
+         "Code execution",
+         "[Not stated](https://aistudio.google.com/docs/zdr)",
+         "Ask the provider"
+        ],
+        [
+         "Remote MCP or connectors",
+         "[Not stated](https://aistudio.google.com/docs/zdr). Remote MCP runs on the Interactions API, which stores by default",
+         "Ask the provider"
+        ],
+        [
+         "Stored conversations or responses",
+         "[\"By default, the Interactions API enables state storage.\"](https://aistudio.google.com/docs/zdr)",
+         "`store=false` on Interactions and on `generateContent`"
+        ],
+        [
+         "Prompt caching",
+         "[\"Projects with an approved zero data retention exception are opted out of durable storage\"](https://aistudio.google.com/docs/zdr)",
+         "Get the exception, and leave out `cached_content`. From 12 January 2027 a keyed hash of each cached prefix is also kept, for up to 48 hours"
+        ],
+        [
+         "Managed agents",
+         "[\"Managed Agents do not support zero data retention.\"](https://aistudio.google.com/docs/zdr)",
+         "No switch. `store: false` is rejected"
+        ],
+        [
+         "Realtime or voice",
+         "[\"To achieve zero data retention, do not configure SessionResumptionConfig.\"](https://aistudio.google.com/docs/zdr)",
+         "Leave out `SessionResumptionConfig`. The newer Live Interactions API [requires `store: false`](https://aistudio.google.com/docs/live-api/session-management) and keeps state in memory for up to 24 hours"
+        ],
+        [
+         "Abuse monitoring",
+         "[\"Google retains the following data for fifty-five (55) days for the purposes of detecting and preventing violations of the Prohibited Use Policy\"](https://aistudio.google.com/docs/usage-policies)",
+         "No switch in the docs. For guaranteed ZDR they send you to Google Cloud"
+        ]
+       ]
+      }
+     },
+     {
+      "h3": "Mistral"
+     },
+     {
+      "table": {
+       "caption": "Mistral, read 25 December 2026",
+       "head": [
+        "Building block",
+        "What the page says",
+        "What to change"
+       ],
+       "rows": [
+        [
+         "Files",
+         "[\"For example, the Files API stores uploaded files and is outside the scope of ZDR.\"](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention)",
+         "Send the content inline, or call `DELETE /v1/files/{file_id}`"
+        ],
+        [
+         "Batches",
+         "[\"ZDR does not apply to: ... Batch processing files\"](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention)",
+         "Use the normal endpoint"
+        ],
+        [
+         "Web search or grounding",
+         "[Not stated](https://docs.mistral.ai/studio/agents/agent-tools/websearch). This tool only runs in Conversations and Agents, both on the \"does not apply\" list",
+         "Ask the provider"
+        ],
+        [
+         "Code execution",
+         "[Not stated](https://docs.mistral.ai/studio/agents/agent-tools/code-interpreter). This tool only runs in Conversations and Agents, both on the \"does not apply\" list",
+         "Ask the provider"
+        ],
+        [
+         "Remote MCP or connectors",
+         "[Not stated](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention)",
+         "Ask the provider"
+        ],
+        [
+         "Stored conversations or responses",
+         "[\"You can also opt out from the automatic storing with store=False; this will make the new history not being stored on our cloud.\"](https://docs.mistral.ai/studio/agents/agents-api)",
+         "`store=False`, or keep the history yourself on `/v1/chat/completions` or `/v1/responses`"
+        ],
+        [
+         "Prompt caching",
+         "[Not stated](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention)",
+         "Ask the provider"
+        ],
+        [
+         "Managed agents",
+         "[\"Mistral stores each session, and any of your processes can find it again by its id.\"](https://docs.mistral.ai/studio/agents/learn/sessions)",
+         "Run the agent in your own process on a covered endpoint"
+        ],
+        [
+         "Realtime or voice",
+         "[Not stated](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention). File transcription and speech are on the covered list. Realtime and Voice Agents aren't named on either list",
+         "Ask the provider"
+        ],
+        [
+         "Abuse monitoring",
+         "[Not stated](https://docs.mistral.ai/admin/monitor-comply/zero-data-retention)",
+         "Ask the provider"
+        ]
+       ]
+      }
+     },
+     {
+      "h3": "OpenAI"
+     },
+     {
+      "table": {
+       "caption": "OpenAI, read 25 December 2026",
+       "head": [
+        "Building block",
+        "What the page says",
+        "What to change"
+       ],
+       "rows": [
+        [
+         "Files",
+         "[`/v1/files`](https://developers.openai.com/api/docs/guides/your-data): \"Until deleted\" under application state, \"No\" under Zero Data Retention eligible",
+         "Send the content inline, or set `expires_after` and delete it"
+        ],
+        [
+         "Batches",
+         "[`/v1/batches`](https://developers.openai.com/api/docs/guides/your-data): \"Until deleted\" under application state, \"No\" under Zero Data Retention eligible. The [file reference](https://developers.openai.com/api/reference/resources/files/methods/create) says batch files expire after 30 days by default",
+         "Use the normal endpoint, or set `output_expires_after` (1 hour to 30 days) and delete the files"
+        ],
+        [
+         "Web search or grounding",
+         "[Not stated](https://developers.openai.com/api/docs/guides/your-data). The page covers web search for HIPAA only, not retention",
+         "Ask the provider"
+        ],
+        [
+         "Code execution",
+         "[\"Container data is deleted when the container expires or is explicitly deleted.\"](https://developers.openai.com/api/docs/guides/your-data)",
+         "Delete the container. It expires after 20 unused minutes"
+        ],
+        [
+         "Remote MCP or connectors",
+         "[\"MCP servers are third-party services, and data sent to an MCP server is subject to their data retention and data residency policies.\"](https://developers.openai.com/api/docs/guides/tools-connectors-mcp)",
+         "Ask whoever runs the server"
+        ],
+        [
+         "Stored conversations or responses",
+         "[\"Background mode temporarily stores response data even when you set store to false or use Zero Data Retention.\"](https://developers.openai.com/api/docs/guides/background)",
+         "Don't use `/v1/conversations`, leave `background` off"
+        ],
+        [
+         "Prompt caching",
+         "[\"All prompt caching features are compatible with Zero Data Retention (ZDR).\"](https://developers.openai.com/api/docs/guides/prompt-caching)",
+         "`prompt_cache_retention: \"in_memory\"`. With ZDR it's already the default on models that allow both. `gpt-5.5` rejects it, and GPT-5.6 and later use a different setting that doesn't change the 24 hours"
+        ],
+        [
+         "Managed agents",
+         "[\"The Agents API currently supports data residency only in the United States and does not support Zero Data Retention (ZDR).\"](https://developers.openai.com/api/docs/guides/agents-api/overview)",
+         "Set `expires_after` on the session and delete it. A self-hosted sandbox doesn't change this"
+        ],
+        [
+         "Realtime or voice",
+         "[\"If your project uses ZDR, the API overrides store: true with store: false.\"](https://developers.openai.com/api/docs/guides/data-residency)",
+         "None needed. That sentence is about `/v1/live/sessions`. `/v1/realtime` is [listed as eligible](https://developers.openai.com/api/docs/guides/your-data) too. The same page has custom voices (`/v1/audio/voices`) as \"Until deleted\" and not eligible, and audio output from `/v1/chat/completions` stored for up to 24 hours"
+        ],
+        [
+         "Abuse monitoring",
+         "[\"If the classifier detects potential CSAM content, the image will be retained for manual review, even if Zero Data Retention, Modified Abuse Monitoring, or Private Retention with PSP is enabled.\"](https://developers.openai.com/api/docs/guides/your-data)",
+         "No switch. OpenAI also reserves the right to take a model out of ZDR for a specific customer, with written notice"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Three notes on these tables:"
+     },
+     {
+      "list": [
+       "**Google Cloud's abuse logs depend on the model and the contract.** The 30-day sentence is for \"Google Frontier Models\", which include Gemini Helium, Neon and Carbon. The [same page](https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring) says those logs \"adhere to ZDR standards\" for customers with a Cloud Master Agreement. For other Gemini models, prompts that look suspicious may be logged for up to 90 days, and Master Agreement customers are exempt by default.",
+       "**The Gemini API page talks about \"an approved zero data retention exception\"**, but I didn't find how to apply for one. For guaranteed ZDR it tells you to use Google Cloud.",
+       "**Running MCP or code yourself is my reading, not a quote.** If your own code calls the MCP server and passes the result on as a normal tool result, the provider's hosted connector isn't involved. Your logs and the MCP server still are."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "questions-to-ask-the-builder",
+    "h": "Questions to ask the builder",
+    "blocks": [
+     {
+      "p": "Send these to whoever says \"we have zero data retention\":"
+     },
+     {
+      "steps": [
+       "Which provider, organisation and project does the production key belong to? Show me the retention setting on that one.",
+       "Which rows of the matrix does the agent use?",
+       "For each one: what's kept, for how long, and what deletes it?",
+       "Which outside services get customer text through MCP or web search?",
+       "Do you send the storage setting on every call, or trust the default?",
+       "What stops someone from adding a feature that stores data next month?",
+       "If a customer asks for deletion, which IDs do you need, and do you save them?"
+      ]
+     },
+     {
+      "p": "Question 7 catches people. You can't delete an uploaded file or a session if nobody kept its ID."
+     },
+     {
+      "p": "ZDR also says nothing about copies on your side. Traces are the big one, and [they have their own defaults and settings](/notes/ai-agent-traces-customer-data-default-settings)."
+     }
+    ]
+   },
+   {
+    "id": "what-this-isnt",
+    "h": "What this isn't",
+    "blocks": [
+     {
+      "list": [
+       "It isn't legal advice. Your contract wins over any docs page, and it can be stricter or looser.",
+       "It isn't a ranking. A feature that keeps your file is doing its job. \"Not stated\" can just mean the page is short.",
+       "It will go out of date. Check the linked page before you sign something.",
+       "I left out fine-tuning, evals, vector stores, hosted skills, ChatKit, image generation and consumer apps. The script does flag OpenAI vector stores.",
+       "For Anthropic I read the older arrangement, now called Legacy ZDR. There's a newer one in beta where safety data goes to your own storage."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does store=false mean zero data retention?",
+    "a": "No. It stops one stored copy, the response or conversation. Abuse monitoring logs, uploaded files and batch jobs are separate. At OpenAI, those logs can hold prompts and responses for up to 30 days by default unless you're approved for ZDR or Modified Abuse Monitoring."
+   },
+   {
+    "q": "Does ZDR cover prompt caching?",
+    "a": "At Anthropic and OpenAI, yes, their docs say so. OpenAI may still keep encrypted cache data on its GPU machines for up to 24 hours. On Google Cloud, supported Gemini models can also write cache data to disk, and you turn that off per project. Mistral's ZDR page doesn't mention it."
+   },
+   {
+    "q": "Is a remote MCP server covered by my ZDR agreement?",
+    "a": "Not the server. OpenAI says data sent to it follows that server's own retention policy. At Anthropic, the MCP connector itself is outside ZDR as well."
+   }
+  ],
+  "sources": [
+   [
+    "Anthropic: API and data retention",
+    "https://platform.claude.com/docs/en/manage-claude/api-and-data-retention"
+   ],
+   [
+    "Anthropic: batch processing",
+    "https://platform.claude.com/docs/en/build-with-claude/batch-processing"
+   ],
+   [
+    "Anthropic: files, expiration and deletion",
+    "https://platform.claude.com/docs/en/build-with-claude/files"
+   ],
+   [
+    "Anthropic: server tools, ZDR and allowed_callers",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/server-tools"
+   ],
+   [
+    "Anthropic: code execution tool",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool"
+   ],
+   [
+    "Anthropic: MCP connector",
+    "https://platform.claude.com/docs/en/agents-and-tools/mcp-connector"
+   ],
+   [
+    "Anthropic: message threads",
+    "https://platform.claude.com/docs/en/build-with-claude/message-threads"
+   ],
+   [
+    "Anthropic: prompt caching",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-caching"
+   ],
+   [
+    "Google Cloud: Gemini platform and zero data retention",
+    "https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/zero-data-retention"
+   ],
+   [
+    "Google Cloud: abuse monitoring",
+    "https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring"
+   ],
+   [
+    "Google Cloud: Gemini batch jobs",
+    "https://docs.cloud.google.com/gemini/platform/models/consumption-options/batch-inference/new-job-from-cloud-storage"
+   ],
+   [
+    "Google Cloud: code execution",
+    "https://docs.cloud.google.com/gemini/platform/models/tools/code-execution"
+   ],
+   [
+    "Google Cloud: Interactions API guide",
+    "https://docs.cloud.google.com/gemini/platform/models/capabilities/interactions/developer-guide"
+   ],
+   [
+    "Google Cloud: Web Grounding for Enterprise",
+    "https://docs.cloud.google.com/gemini/platform/models/tools/grounding/web-grounding-enterprise"
+   ],
+   [
+    "Google Gemini API: zero data retention",
+    "https://aistudio.google.com/docs/zdr"
+   ],
+   [
+    "Google Gemini API: logs and datasets",
+    "https://aistudio.google.com/docs/logs-datasets"
+   ],
+   [
+    "Google Gemini API: Interactions, storage and retention",
+    "https://aistudio.google.com/docs/interactions-overview"
+   ],
+   [
+    "Google Gemini API: live session management",
+    "https://aistudio.google.com/docs/live-api/session-management"
+   ],
+   [
+    "Google Gemini API: files",
+    "https://aistudio.google.com/docs/files"
+   ],
+   [
+    "Google Gemini API: abuse monitoring",
+    "https://aistudio.google.com/docs/usage-policies"
+   ],
+   [
+    "Mistral: zero data retention",
+    "https://docs.mistral.ai/admin/monitor-comply/zero-data-retention"
+   ],
+   [
+    "Mistral: Agents and Conversations",
+    "https://docs.mistral.ai/studio/agents/agents-api"
+   ],
+   [
+    "Mistral: web search tool",
+    "https://docs.mistral.ai/studio/agents/agent-tools/websearch"
+   ],
+   [
+    "Mistral: code interpreter tool",
+    "https://docs.mistral.ai/studio/agents/agent-tools/code-interpreter"
+   ],
+   [
+    "Mistral: agent sessions",
+    "https://docs.mistral.ai/studio/agents/learn/sessions"
+   ],
+   [
+    "OpenAI: data controls and retention by endpoint",
+    "https://developers.openai.com/api/docs/guides/your-data"
+   ],
+   [
+    "OpenAI: background mode",
+    "https://developers.openai.com/api/docs/guides/background"
+   ],
+   [
+    "OpenAI: batch",
+    "https://developers.openai.com/api/docs/guides/batch"
+   ],
+   [
+    "OpenAI: file upload reference, default expiry",
+    "https://developers.openai.com/api/reference/resources/files/methods/create"
+   ],
+   [
+    "OpenAI: code interpreter, container expiry",
+    "https://developers.openai.com/api/docs/guides/tools-code-interpreter"
+   ],
+   [
+    "OpenAI: remote MCP and connectors",
+    "https://developers.openai.com/api/docs/guides/tools-connectors-mcp"
+   ],
+   [
+    "OpenAI: prompt caching",
+    "https://developers.openai.com/api/docs/guides/prompt-caching"
+   ],
+   [
+    "OpenAI: Agents API",
+    "https://developers.openai.com/api/docs/guides/agents-api/overview"
+   ],
+   [
+    "OpenAI: data residency, live sessions",
+    "https://developers.openai.com/api/docs/guides/data-residency"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "architecture-review",
+   "ai-automation"
+  ],
+  "related": [
+   "ai-agent-traces-customer-data-default-settings",
+   "questions-to-ask-ai-consultant",
+   "ai-agent-handover-what-can-be-transferred"
+  ]
+ },
+ {
+  "slug": "input-tokens-include-cached-tokens-by-sdk",
+  "name": "Does input_tokens include the cache?",
+  "kind": "Experiment",
+  "short": "I sent the same made-up Claude answer through the raw SDK and the big frameworks. The SDK says 1,000 input tokens, most of the others say 9,500, and both are right.",
+  "metaTitle": "Does input_tokens Include Cached Tokens? By SDK",
+  "metaDesc": "Raw Anthropic SDK: no. LangChain, LiteLLM, OpenAI Agents, Pydantic AI: yes, for Claude too. Tested fields, streaming, tool runs, and a function to fix it.",
+  "h1": "Does input_tokens include cached tokens? Depends on who hands it to you",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 50,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "In the raw Anthropic SDK, no: `input_tokens` is only the new part, and you add cache reads and writes yourself. In the OpenAI and Google SDKs, yes. LangChain, LiteLLM's `completion()`, OpenAI Agents and Pydantic AI say yes for Claude too, because they've already added the cache. So the formula from Anthropic's docs is right on the SDK and counts the cache twice on a framework.",
+  "sections": [
+   {
+    "id": "one-claude-answer-six-ways-to-read-it",
+    "h": "One Claude answer, six ways to read it",
+    "blocks": [
+     {
+      "p": "I made up one usage block: 1,000 new tokens, 8,000 read from cache, 500 written to cache. That's 9,500 tokens of prompt. A fake server on my laptop returned it, and each library got the same answer."
+     },
+     {
+      "table": {
+       "caption": "The same made-up Claude answer in each Python library, 25 December 2026",
+       "head": [
+        "Library",
+        "Input field",
+        "It says",
+        "Cache reads",
+        "Cache writes"
+       ],
+       "rows": [
+        [
+         "Anthropic SDK",
+         "`input_tokens`",
+         "**1,000**",
+         "`cache_read_input_tokens`",
+         "`cache_creation_input_tokens`"
+        ],
+        [
+         "LangChain",
+         "`input_tokens`",
+         "9,500",
+         "`input_token_details` → `cache_read`",
+         "moves around, see below"
+        ],
+        [
+         "LiteLLM, `completion()`",
+         "`prompt_tokens`",
+         "9,500",
+         "`prompt_tokens_details.cached_tokens`",
+         "`prompt_tokens_details.cache_creation_tokens`"
+        ],
+        [
+         "LiteLLM, `anthropic.messages`",
+         "`input_tokens`",
+         "**1,000**",
+         "`cache_read_input_tokens`",
+         "`cache_creation_input_tokens`"
+        ],
+        [
+         "OpenAI Agents through LiteLLM",
+         "`input_tokens`",
+         "9,500",
+         "`input_tokens_details.cached_tokens`",
+         "`input_tokens_details.cache_write_tokens`"
+        ],
+        [
+         "Pydantic AI",
+         "`input_tokens`",
+         "9,500",
+         "`cache_read_tokens`",
+         "`cache_write_tokens`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Streaming gave the same totals, once I'd asked for usage."
+     },
+     {
+      "p": "Three of these fields are called `input_tokens` and mean \"all of it\". Two have the same name and mean \"the part that wasn't cached\". Nothing in the object tells you which one you're holding, except the names of the fields around it."
+     },
+     {
+      "p": "Versions: anthropic 2.25.0, google-genai 3.12.0, instructor 1.18.0, langchain 1.7.1 with langchain-anthropic 1.9.3 and langchain-openai 1.8.11, litellm 1.115.0, livekit-agents 1.9.7, openai 3.76.1, openai-agents 0.30.0, pydantic-ai-slim 2.84.0."
+     },
+     {
+      "p": "[cached-token-usage-table.py](/notes/cached-token-usage-table.py) prints all of this for the versions you have. One file, no API key, and it skips what you haven't installed."
+     }
+    ]
+   },
+   {
+    "id": "what-goes-wrong",
+    "h": "What goes wrong",
+    "blocks": [
+     {
+      "p": "There are two formulas around, and each one breaks on the other side:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "the right formula in the wrong place",
+       "text": "Anthropic's:  input + reads + writes     on LangChain's numbers    9,500 + 8,000 + 500 = 18,000   (it was 9,500)\nOpenAI's:     input - reads - writes     on Anthropic's numbers    1,000 - 8,000 - 500 = -7,500   (it was 1,000)"
+      }
+     },
+     {
+      "p": "The first one looks plausible, so nobody notices. The second one at least looks broken. PostHog's Python SDK had a cousin of it: LangChain had already changed the Claude numbers, a fix for that was also applied to OpenAI, and the result was [incorrect costs, \"even negative ones\"](https://github.com/PostHog/posthog-python/pull/369)."
+     },
+     {
+      "p": "LiteLLM is the easiest one to get wrong. Its usage object also has `cache_read_input_tokens` and `cache_creation_input_tokens` at the top level, with Anthropic's names. Code that sees those and thinks \"ah, Anthropic\" adds them to a `prompt_tokens` that already has them. Look for `prompt_tokens` first."
+     }
+    ]
+   },
+   {
+    "id": "openai-and-gemini-are-easier",
+    "h": "OpenAI and Gemini are easier",
+    "blocks": [
+     {
+      "p": "Here the raw SDK already says 9,500, and every framework I ran leaves it alone."
+     },
+     {
+      "table": {
+       "caption": "Where the numbers are when the model is from OpenAI or Google",
+       "head": [
+        "Library",
+        "Input, cache included",
+        "Cache reads",
+        "Cache writes"
+       ],
+       "rows": [
+        [
+         "Google Gen AI SDK",
+         "`prompt_token_count`",
+         "`cached_content_token_count`",
+         "no field"
+        ],
+        [
+         "LangChain with OpenAI",
+         "`input_tokens`",
+         "`input_token_details` → `cache_read`",
+         "`input_token_details` → `cache_creation`"
+        ],
+        [
+         "LiteLLM, `completion()`",
+         "`prompt_tokens`",
+         "`prompt_tokens_details.cached_tokens`",
+         "`prompt_tokens_details.cache_creation_tokens`, not for Gemini"
+        ],
+        [
+         "LiveKit, one LLM call",
+         "`prompt_tokens`",
+         "`prompt_cached_tokens`",
+         "`cache_creation_tokens`"
+        ],
+        [
+         "LiveKit, `session.usage`",
+         "`input_tokens`",
+         "`input_cached_tokens`",
+         "`input_cache_creation_tokens`"
+        ],
+        [
+         "OpenAI SDK, Chat",
+         "`prompt_tokens`",
+         "`prompt_tokens_details.cached_tokens`",
+         "`prompt_tokens_details.cache_write_tokens`"
+        ],
+        [
+         "OpenAI SDK, Responses, and OpenAI Agents",
+         "`input_tokens`",
+         "`input_tokens_details.cached_tokens`",
+         "`input_tokens_details.cache_write_tokens`"
+        ],
+        [
+         "Pydantic AI",
+         "`input_tokens`",
+         "`cache_read_tokens`",
+         "`cache_write_tokens`, 0 for Gemini"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Two things to watch:"
+     },
+     {
+      "list": [
+       "**OpenAI has a write count now.** [Its docs](https://developers.openai.com/api/docs/guides/prompt-caching) get the ordinary input with `12000 - 4000 - 7000`, so both reads and writes come off. Older code only subtracts the reads.",
+       "**LiveKit has a `cache_read_tokens` field that stayed at 0** in my OpenAI runs, with 8,000 tokens read. The number is in `prompt_cached_tokens`."
+      ]
+     },
+     {
+      "p": "The provider half is well documented, so I'll keep it short. [Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance): total is reads plus writes plus `input_tokens`. [Google](https://ai.google.dev/api/generate-content): `promptTokenCount` \"includes the number of tokens in the cached content\". For many more vendors, NVIDIA has [a list of raw usage fields](https://docs.nvidia.com/aiperf/reference/vendor-usage-field-reference)."
+     }
+    ]
+   },
+   {
+    "id": "langchain-moves-the-cache-writes",
+    "h": "LangChain moves the cache writes",
+    "blocks": [
+     {
+      "p": "The total was right every time. The write count wasn't where I looked:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "the same Claude answer through ChatAnthropic",
+       "text": "invoke   input_token_details = {cache_read: 8000, cache_creation: 0, ephemeral_5m_input_tokens: 500, ephemeral_1h_input_tokens: 0}\nstream   input_token_details = {cache_read: 8000, cache_creation: 500}"
+      }
+     },
+     {
+      "p": "If the answer says how long the cache entries live, LangChain puts the writes under those keys and [sets `cache_creation` to 0](https://github.com/langchain-ai/langchain/blob/langchain-anthropic%3D%3D1.9.3/libs/partners/anthropic/langchain_anthropic/chat_models.py#L3773), on purpose, so nobody adds them twice. When streaming, it reads the last usage event, and in [Anthropic's type for that event](https://github.com/anthropics/anthropic-sdk-python/blob/v2.25.0/src/anthropic/types/message_delta_usage.py) there's no such split. A dashboard that only reads `cache_creation` shows writes for streamed calls and zero for the rest. If you sum both kinds, add all three keys."
+     },
+     {
+      "p": "With OpenAI's priority or flex tier the keys get a prefix, like `priority_cache_read`. LangSmith's docs [warn about that one](https://docs.langchain.com/langsmith/cost-tracking), and with priority I got the same."
+     }
+    ]
+   },
+   {
+    "id": "several-requests-summed-or-only-the-last-one",
+    "h": "Several requests: summed, or only the last one?",
+    "blocks": [
+     {
+      "p": "An agent that calls one tool makes two requests. Mine had 9,500 tokens in the first and 10,000 in the second, so 19,500 together."
+     },
+     {
+      "table": {
+       "caption": "What you get after one run with two requests",
+       "head": [
+        "Where you read it",
+        "Input",
+        "Reads",
+        "Covers"
+       ],
+       "rows": [
+        [
+         "Anthropic `tool_runner`, last message",
+         "300",
+         "8,500",
+         "last request"
+        ],
+        [
+         "Google automatic function calling, the response",
+         "10,000",
+         "8,500",
+         "last request"
+        ],
+        [
+         "Instructor on Anthropic, after one retry",
+         "1,300",
+         "16,500",
+         "both"
+        ],
+        [
+         "LangChain `create_agent`, last message",
+         "10,000",
+         "8,500",
+         "last request"
+        ],
+        [
+         "LangChain `UsageMetadataCallbackHandler`",
+         "19,500",
+         "16,500",
+         "both"
+        ],
+        [
+         "LiveKit `session.usage`",
+         "19,500",
+         "16,500",
+         "both"
+        ],
+        [
+         "OpenAI Agents `context_wrapper.usage`",
+         "19,500",
+         "16,500",
+         "both"
+        ],
+        [
+         "OpenAI Agents `raw_responses[-1].usage`",
+         "10,000",
+         "8,500",
+         "last request"
+        ],
+        [
+         "Pydantic AI `result.usage`",
+         "19,500",
+         "16,500",
+         "both"
+        ],
+        [
+         "Pydantic AI, last `ModelResponse.usage`",
+         "10,000",
+         "8,500",
+         "last request"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "You need both numbers, for different things. The sum is how many tokens you sent. The last request is how full the context window was. Use the sum for a \"context 80% full\" warning and it goes off far too early, because the same history is in there once per request."
+     },
+     {
+      "list": [
+       "**Instructor surprised me.** The object looks like a normal Anthropic usage, but after a retry it [holds the running total](https://github.com/567-labs/instructor/blob/v1.18.0/instructor/v2/core/usage.py#L69). `input_tokens` still leaves out the cache.",
+       "**The next user message** starts from zero in OpenAI Agents and Pydantic AI, even if you pass the history along. In Pydantic AI you can hand the same `RunUsage` to every run with `usage=`. LiveKit's `session.usage` keeps counting: 29,500 after my second message.",
+       "**Google and the Anthropic runner** give you only the last request. With the runner, loop over it and add up each message. With Google's automatic calling, the first request's count isn't in the usage of the response you get."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "streams-can-lose-the-count-completely",
+    "h": "Streams can lose the count completely",
+    "blocks": [
+     {
+      "p": "I ran the streams again and left every \"include usage\" option alone. My `base_url` isn't OpenAI's, like with any proxy or compatible endpoint:"
+     },
+     {
+      "table": {
+       "caption": "Input tokens reported for the same 9,500, OpenAI Chat format, default options",
+       "head": [
+        "Library",
+        "It says",
+        "Fix"
+       ],
+       "rows": [
+        [
+         "LangChain",
+         "nothing, `usage_metadata` is `None`",
+         "`ChatOpenAI(stream_usage=True)`"
+        ],
+        [
+         "LiteLLM",
+         "no usage on the chunks",
+         "`stream_options={\"include_usage\": True}`"
+        ],
+        [
+         "LiveKit",
+         "9,500",
+         ""
+        ],
+        [
+         "OpenAI Agents",
+         "**0**",
+         "`ModelSettings(include_usage=True)`"
+        ],
+        [
+         "OpenAI SDK",
+         "nothing",
+         "`stream_options={\"include_usage\": True}`"
+        ],
+        [
+         "Pydantic AI",
+         "9,500",
+         ""
+        ]
+       ]
+      }
+     },
+     {
+      "p": "LangChain and OpenAI Agents do ask for it by default when they talk to OpenAI directly, so this shows up the day you put a gateway in between. OpenAI Agents through LiteLLM also gave me 0 for Claude and Gemini until I set the option. A zero is worse than nothing, because it goes into your average."
+     },
+     {
+      "p": "LiteLLM has one more. If you rebuild the answer with `stream_chunk_builder` and there was no usage, it counts for itself. I got 8 for my one-word test message, and nothing about the cache."
+     },
+     {
+      "p": "And one for Claude behind a proxy. Anthropic's stream reports usage at the start and again at the end, and [the docs](https://platform.claude.com/docs/en/build-with-claude/streaming) show the end event both with and without the input counts. LangChain [only uses the end](https://github.com/langchain-ai/langchain/blob/langchain-anthropic%3D%3D1.9.3/libs/partners/anthropic/langchain_anthropic/chat_models.py#L2702-L2704). When my fake server left the input out of it, LangChain said 0. LiteLLM, Pydantic AI and the SDK's own `messages.stream()` still got it right."
+     }
+    ]
+   },
+   {
+    "id": "a-function-that-doesnt-care-who-counted",
+    "h": "A function that doesn't care who counted",
+    "blocks": [
+     {
+      "p": "[cached_token_counts.py](/notes/cached_token_counts.py) takes any of these objects and gives you three numbers that don't overlap:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "one shape for all of them",
+       "text": "from cached_token_counts import split_input\n\ncounts = split_input(response.usage_metadata)     # or .usage, or a dict\ncounts.total    # 9500\ncounts.new      # 1000\ncounts.read     # 8000\ncounts.write    # 500, or None if the library doesn't report it"
+      }
+     },
+     {
+      "p": "It recognises the library by its field names, so you don't have to pass one in. For several requests, add them:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "every request of an Anthropic tool run",
+       "text": "total = None\nfor message in runner:\n    counts = split_input(message.usage)\n    total = counts if total is None else total + counts"
+      }
+     },
+     {
+      "p": "If the cached part is bigger than the total, it raises, usually because somebody passed Anthropic numbers under an OpenAI name. Gemini is special: with Google Search on, it [can report more cached tokens than prompt](https://github.com/langchain-ai/langchain-google/blob/libs/genai/v4.6.1/libs/genai/langchain_google_genai/chat_models.py#L3428-L3431), says the LangChain source. On Google's own object I drop the cached count like they do. The same answer through LiteLLM or Pydantic AI still raises."
+     },
+     {
+      "p": "[The tests](/notes/cached_token_counts_test.py) run it on fixed blocks and on the real objects from every library you have, 44 checks across my two environments. I also broke the function in 14 ways, and the tests failed each time."
+     },
+     {
+      "p": "If you send numbers to a tracing tool, check what it expects. [OpenTelemetry](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/model/gen-ai/registry.yaml#L341) says `gen_ai.usage.input_tokens` should include cached tokens. [Langfuse](https://langfuse.com/docs/observability/features/token-and-cost-tracking#usage-details-contract) wants the opposite in `usage_details`: parts that don't overlap. That's `total` for the first and `new` for the second."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "**A real API.** The usage blocks are made up and follow the documented shapes. This shows what libraries do with the numbers, and says nothing about what a provider sends you today. For LiveKit I used the LLM classes that come with `livekit-agents`, pointed at my fake server.",
+       "**Libraries I only read.** The [LiveKit plugin for Claude](https://github.com/livekit/agents/blob/livekit-agents%401.9.7/livekit-plugins/livekit-plugins-anthropic/livekit/plugins/anthropic/llm.py#L397) and [Vercel's AI SDK 7.1.20](https://github.com/vercel/ai/blob/ai%407.1.20/packages/anthropic/src/convert-anthropic-usage.ts) also add reads and writes to the input. [LangChain for Gemini](https://github.com/langchain-ai/langchain-google/blob/libs/genai/v4.6.1/libs/genai/langchain_google_genai/chat_models.py#L3420) leaves the cache inside.",
+       "**Compaction in Claude.** The top-level counts [leave out the compaction step](https://platform.claude.com/docs/en/build-with-claude/compaction-threshold), and you have to add up `usage.iterations`. My function doesn't do that.",
+       "**Tool tokens in Gemini.** Google counts them in a separate field. LiteLLM, Pydantic AI and OpenAI Agents through LiteLLM add them to the input, and so does my function. The raw `prompt_token_count` doesn't have them.",
+       "**Output and reasoning tokens, Bedrock, and every other version.** Run the script after an upgrade. It takes about ten seconds."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does LangChain's usage_metadata include cached tokens?",
+    "a": "Yes. `input_tokens` in `usage_metadata` includes cache reads and writes, for Claude as well as OpenAI. The unchanged Anthropic numbers are still in `response_metadata[\"usage\"]` if you didn't stream, and there `input_tokens` leaves them out."
+   },
+   {
+    "q": "Does LiteLLM's prompt_tokens include cache_read_input_tokens?",
+    "a": "Yes, with `litellm.completion()`. [Their docs](https://docs.litellm.ai/docs/completion/prompt_caching) say it covers \"cache-miss and cache-hit input tokens\", and in my run the writes were in there too. With `litellm.anthropic.messages` you get Anthropic's own numbers, where the cache isn't included."
+   },
+   {
+    "q": "Does Pydantic AI count cached tokens in input_tokens?",
+    "a": "Yes, for every provider, and [its docs say so](https://pydantic.dev/docs/ai/api/pydantic-ai/usage/). Don't read `usage.details` for this: with Claude it has a second `input_tokens` in it, and that one is Anthropic's."
+   },
+   {
+    "q": "How do I calculate the cache hit rate?",
+    "a": "Cache reads divided by all input tokens. On the raw Anthropic SDK, add reads and writes to `input_tokens` first, or you can end up above 100%. For my example it's 8,000 of 9,500, so 84%."
+   }
+  ],
+  "sources": [
+   [
+    "Claude docs: prompt caching, tracking cache performance",
+    "https://platform.claude.com/docs/en/build-with-claude/prompt-caching#tracking-cache-performance"
+   ],
+   [
+    "Claude docs: streaming",
+    "https://platform.claude.com/docs/en/build-with-claude/streaming"
+   ],
+   [
+    "Claude docs: threshold compaction and usage",
+    "https://platform.claude.com/docs/en/build-with-claude/compaction-threshold"
+   ],
+   [
+    "OpenAI docs: prompt caching",
+    "https://developers.openai.com/api/docs/guides/prompt-caching"
+   ],
+   [
+    "Google: GenerateContent API reference, UsageMetadata",
+    "https://ai.google.dev/api/generate-content"
+   ],
+   [
+    "LangChain source, langchain-anthropic 1.9.3: usage metadata",
+    "https://github.com/langchain-ai/langchain/blob/langchain-anthropic%3D%3D1.9.3/libs/partners/anthropic/langchain_anthropic/chat_models.py#L3745"
+   ],
+   [
+    "LangSmith docs: cost tracking and usage fields",
+    "https://docs.langchain.com/langsmith/cost-tracking"
+   ],
+   [
+    "LiteLLM 1.115.0 source: Anthropic usage",
+    "https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/llms/anthropic/chat/transformation.py#L3389"
+   ],
+   [
+    "LiteLLM docs: prompt caching",
+    "https://docs.litellm.ai/docs/completion/prompt_caching"
+   ],
+   [
+    "LiteLLM docs: usage when streaming",
+    "https://docs.litellm.ai/docs/completion/usage"
+   ],
+   [
+    "OpenAI Agents SDK docs: usage",
+    "https://openai.github.io/openai-agents-python/usage/"
+   ],
+   [
+    "OpenAI Agents SDK 0.30.0 source: include_usage default",
+    "https://github.com/openai/openai-agents-python/blob/v0.30.0/src/agents/models/chatcmpl_helpers.py#L76"
+   ],
+   [
+    "Pydantic AI docs: usage",
+    "https://pydantic.dev/docs/ai/api/pydantic-ai/usage/"
+   ],
+   [
+    "LiveKit Agents 1.9.7 source: CompletionUsage",
+    "https://github.com/livekit/agents/blob/livekit-agents%401.9.7/livekit-agents/livekit/agents/llm/llm.py#L38"
+   ],
+   [
+    "Instructor 1.18.0 source: usage across retries",
+    "https://github.com/567-labs/instructor/blob/v1.18.0/instructor/v2/core/usage.py#L69"
+   ],
+   [
+    "OpenTelemetry: GenAI attributes",
+    "https://github.com/open-telemetry/semantic-conventions-genai/blob/main/model/gen-ai/registry.yaml#L341"
+   ],
+   [
+    "Langfuse docs: token and cost tracking",
+    "https://langfuse.com/docs/observability/features/token-and-cost-tracking"
+   ],
+   [
+    "NVIDIA AIPerf: vendor usage field reference",
+    "https://docs.nvidia.com/aiperf/reference/vendor-usage-field-reference"
+   ],
+   [
+    "PostHog Python SDK, pull request 369",
+    "https://github.com/PostHog/posthog-python/pull/369"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ],
+  "related": [
+   "llm-stream-cut-off-no-error",
+   "json-dumps-unicode-tool-result-tokens",
+   "trim-chat-history-tool-use-without-tool-result"
   ]
  }
 ]

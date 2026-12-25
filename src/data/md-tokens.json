@@ -1,10 +1,10 @@
 {
-  "/": 4152,
+  "/": 4458,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 6286,
-  "/about": 2961,
+  "/notes": 6847,
+  "/about": 3235,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -61,5 +61,9 @@
   "/notes/agent-tool-raises-exception-crash-or-message": 4505,
   "/notes/how-many-past-tickets-to-scope-ai-agent": 3359,
   "/notes/whatsapp-bot-wait-time-multiple-messages": 3707,
-  "/notes/ai-agent-traces-customer-data-default-settings": 4502
+  "/notes/ai-agent-traces-customer-data-default-settings": 4502,
+  "/notes/legal-right-to-human-instead-of-ai-agent": 5478,
+  "/notes/how-many-ai-agent-conversations-to-review-each-week": 4662,
+  "/notes/zero-data-retention-features-that-still-store-data": 7048,
+  "/notes/input-tokens-include-cached-tokens-by-sdk": 4402
 }

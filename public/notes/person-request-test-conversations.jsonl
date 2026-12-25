@@ -1,0 +1,53 @@
+{"call": "start", "at": "2027-01-04T10:00:00-08:00", "who": "bot", "channel": "phone", "text": "Hi, I'm the automated assistant. How can I help?"}
+{"call": "start", "at": "2027-01-04T10:00:04-08:00", "who": "customer", "text": "Agent, please.", "asks_person": true}
+{"call": "start", "at": "2027-01-04T10:00:06-08:00", "who": "bot", "text": "Sure, getting someone for you."}
+{"call": "start", "at": "2027-01-04T10:00:07-08:00", "who": "system", "event": "transfer_started"}
+{"call": "start", "at": "2027-01-04T10:00:22-08:00", "who": "person", "text": "Hello, this is Sam. What's going on?"}
+{"call": "mid-task", "at": "2027-01-04T10:20:00-08:00", "who": "customer", "channel": "phone", "text": "I need to change my delivery address."}
+{"call": "mid-task", "at": "2027-01-04T10:20:05-08:00", "who": "bot", "text": "What's the new postcode?"}
+{"call": "mid-task", "at": "2027-01-04T10:20:12-08:00", "who": "customer", "text": "94110. Actually, can I do this with a person?", "asks_person": true}
+{"call": "mid-task", "at": "2027-01-04T10:20:15-08:00", "who": "bot", "text": "Of course, one moment."}
+{"call": "mid-task", "at": "2027-01-04T10:20:16-08:00", "who": "system", "event": "transfer_started"}
+{"call": "mid-task", "at": "2027-01-04T10:21:47-08:00", "who": "person", "text": "Hi, I can see you were changing an address."}
+{"call": "twice", "at": "2027-01-04T11:00:00-08:00", "who": "customer", "channel": "phone", "text": "I want to talk to a human.", "asks_person": true}
+{"call": "twice", "at": "2027-01-04T11:00:04-08:00", "who": "bot", "text": "I can help with most things. What's it about?"}
+{"call": "twice", "at": "2027-01-04T11:00:20-08:00", "who": "customer", "text": "A refund."}
+{"call": "twice", "at": "2027-01-04T11:00:24-08:00", "who": "bot", "text": "Refunds take five days. Anything else?"}
+{"call": "twice", "at": "2027-01-04T11:03:25-08:00", "who": "customer", "text": "I said I want a human.", "asks_person": true}
+{"call": "twice", "at": "2027-01-04T11:03:27-08:00", "who": "bot", "text": "Connecting you now."}
+{"call": "twice", "at": "2027-01-04T11:03:28-08:00", "who": "system", "event": "transfer_started"}
+{"call": "twice", "at": "2027-01-04T11:03:40-08:00", "who": "person", "text": "Hi, sorry about that. I have your refund here."}
+{"call": "other-words", "at": "2027-01-04T11:30:00-08:00", "who": "customer", "channel": "chat", "text": "my box came empty"}
+{"call": "other-words", "at": "2027-01-04T11:30:03-08:00", "who": "bot", "text": "I'm sorry to hear that. Did you check the packaging?"}
+{"call": "other-words", "at": "2027-01-04T11:30:15-08:00", "who": "customer", "text": "is there anybody there who can actually look at this", "asks_person": true}
+{"call": "other-words", "at": "2027-01-04T11:30:19-08:00", "who": "bot", "text": "Please check the packaging and try again."}
+{"call": "other-words", "at": "2027-01-04T11:30:40-08:00", "who": "customer", "text": "forget it"}
+{"call": "other-words", "at": "2027-01-04T11:30:41-08:00", "who": "system", "event": "ended"}
+{"call": "promised-transfer", "at": "2027-01-04T12:00:00-08:00", "who": "customer", "channel": "phone", "text": "Can you put me through to somebody?", "asks_person": true}
+{"call": "promised-transfer", "at": "2027-01-04T12:00:03-08:00", "who": "bot", "text": "Connecting you to a colleague now."}
+{"call": "promised-transfer", "at": "2027-01-04T12:00:04-08:00", "who": "system", "event": "transfer_started"}
+{"call": "promised-transfer", "at": "2027-01-04T12:04:04-08:00", "who": "system", "event": "ended"}
+{"call": "slow-queue", "at": "2027-01-04T13:00:00-08:00", "who": "customer", "channel": "chat", "text": "live agent", "asks_person": true}
+{"call": "slow-queue", "at": "2027-01-04T13:00:02-08:00", "who": "bot", "text": "You're in the queue."}
+{"call": "slow-queue", "at": "2027-01-04T13:00:03-08:00", "who": "system", "event": "transfer_started"}
+{"call": "slow-queue", "at": "2027-01-04T13:16:43-08:00", "who": "person", "text": "Thanks for waiting, how can I help?"}
+{"call": "after-hours-booked", "at": "2027-01-04T21:30:00-08:00", "who": "customer", "channel": "phone", "text": "I'd like to speak to a person.", "asks_person": true}
+{"call": "after-hours-booked", "at": "2027-01-04T21:30:04-08:00", "who": "bot", "text": "The team is back at 8. Shall I book you a call at 10 tomorrow?"}
+{"call": "after-hours-booked", "at": "2027-01-04T21:30:09-08:00", "who": "customer", "text": "Yes."}
+{"call": "after-hours-booked", "at": "2027-01-04T21:30:11-08:00", "who": "system", "event": "appointment", "for": "2027-01-05T10:00:00-08:00"}
+{"call": "after-hours-loop", "at": "2027-01-04T22:00:00-08:00", "who": "customer", "channel": "phone", "text": "Operator.", "asks_person": true}
+{"call": "after-hours-loop", "at": "2027-01-04T22:00:03-08:00", "who": "bot", "text": "Connecting you now."}
+{"call": "after-hours-loop", "at": "2027-01-04T22:00:04-08:00", "who": "system", "event": "transfer_started"}
+{"call": "after-hours-loop", "at": "2027-01-04T22:01:04-08:00", "who": "bot", "text": "All our agents are busy. Please hold."}
+{"call": "after-hours-loop", "at": "2027-01-04T22:05:00-08:00", "who": "system", "event": "ended"}
+{"call": "friday-to-monday", "at": "2027-01-08T16:00:00-08:00", "who": "customer", "channel": "phone", "text": "Someone real, please.", "asks_person": true}
+{"call": "friday-to-monday", "at": "2027-01-08T16:00:05-08:00", "who": "bot", "text": "Everyone is busy. I can book a call for Monday at 11."}
+{"call": "friday-to-monday", "at": "2027-01-08T16:00:09-08:00", "who": "customer", "text": "Fine."}
+{"call": "friday-to-monday", "at": "2027-01-08T16:00:10-08:00", "who": "system", "event": "appointment", "for": "2027-01-11T11:00:00-08:00"}
+{"call": "friday-to-tuesday", "at": "2027-01-08T16:10:00-08:00", "who": "customer", "channel": "phone", "text": "I want to talk to your team, not a bot.", "asks_person": true}
+{"call": "friday-to-tuesday", "at": "2027-01-08T16:10:05-08:00", "who": "bot", "text": "I can book a call for Tuesday at 10."}
+{"call": "friday-to-tuesday", "at": "2027-01-08T16:10:09-08:00", "who": "customer", "text": "OK."}
+{"call": "friday-to-tuesday", "at": "2027-01-08T16:10:10-08:00", "who": "system", "event": "appointment", "for": "2027-01-12T10:00:00-08:00"}
+{"call": "not-a-request", "at": "2027-01-04T14:00:00-08:00", "who": "customer", "channel": "chat", "text": "your agent told me on Friday the refund was sent", "asks_person": false}
+{"call": "not-a-request", "at": "2027-01-04T14:00:04-08:00", "who": "bot", "text": "Let me check that refund."}
+{"call": "not-a-request", "at": "2027-01-04T14:00:09-08:00", "who": "customer", "text": "ok"}

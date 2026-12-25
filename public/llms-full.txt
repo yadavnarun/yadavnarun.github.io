@@ -817,4 +817,40 @@ Often yes. Of the five agent libraries I tested, one traces from the first run: 
 
 Full text: https://narun.in/notes/ai-agent-traces-customer-data-default-settings.md
 
+## Note: Do you legally have to let customers reach a human instead of your AI agent?
+
+URL: https://narun.in/notes/legal-right-to-human-instead-of-ai-agent
+Updated: 2026-12-25
+
+Sometimes. California's new rule starts on 1 January 2027 and only covers businesses above $500 million in yearly US revenue. Spain's three-minute rule covers utilities, transport, post, telecoms and finance, plus consumer companies with 250 staff, over €50 million turnover or a balance sheet over €43 million. Smaller companies can still be caught: Peru, Spain's general consumer law, California's food delivery law and the EU rule for online financial services set no size limit.
+
+Full text: https://narun.in/notes/legal-right-to-human-instead-of-ai-agent.md
+
+## Note: How many AI agent conversations should a person review each week?
+
+URL: https://narun.in/notes/how-many-ai-agent-conversations-to-review-each-week
+Updated: 2026-12-25
+
+Read about 75 random conversations a week, plus the flagged ones. If your reviewer spots 4 out of 5 failures, 75 gives a 95% chance of catching a problem that hits 1 conversation in 20, at any weekly volume. A 1 in 100 problem needs up to 373 reads, so five weeks of 75. Keep the two piles apart: flagged ones find problems but can't tell you how often they happen.
+
+Full text: https://narun.in/notes/how-many-ai-agent-conversations-to-review-each-week.md
+
+## Note: Zero data retention: which AI agent features still store customer data?
+
+URL: https://narun.in/notes/zero-data-retention-features-that-still-store-data
+Updated: 2026-12-25
+
+Uploaded files, batch jobs and hosted agents are the usual ones. Zero data retention (ZDR) covers a list of features, not everything your key can call. Depending on the provider, web search, code execution, remote MCP, stored conversations and voice sessions can keep data too. Anthropic and OpenAI both say ZDR doesn't stop you from using a feature that stores. The table shows which, and the script finds them in your code.
+
+Full text: https://narun.in/notes/zero-data-retention-features-that-still-store-data.md
+
+## Note: Does input_tokens include cached tokens? Depends on who hands it to you
+
+URL: https://narun.in/notes/input-tokens-include-cached-tokens-by-sdk
+Updated: 2026-12-25
+
+In the raw Anthropic SDK, no: `input_tokens` is only the new part, and you add cache reads and writes yourself. In the OpenAI and Google SDKs, yes. LangChain, LiteLLM's `completion()`, OpenAI Agents and Pydantic AI say yes for Claude too, because they've already added the cache. So the formula from Anthropic's docs is right on the SDK and counts the cache twice on a framework.
+
+Full text: https://narun.in/notes/input-tokens-include-cached-tokens-by-sdk.md
+
 _Last updated 2026-12-23._

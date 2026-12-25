@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 46
 group: Engineering
 services: llm-application-development, architecture-review, ai-automation
-related: agent-tests-that-pass-without-testing, opentelemetry-failed-to-detach-context-llm-streaming, questions-to-ask-ai-consultant
+related: agent-tests-that-pass-without-testing, opentelemetry-failed-to-detach-context-llm-streaming, questions-to-ask-ai-consultant, zero-data-retention-features-that-still-store-data
 ---
 
 Often yes. Of the five agent libraries I tested, one traces from the first run: the OpenAI Agents SDK, which sends tool arguments and results to OpenAI. The other four send nothing until tracing is switched on, and then they include the whole conversation unless you say no. Each has a setting that removes the content. In two of them, customer text still got out through error messages.
