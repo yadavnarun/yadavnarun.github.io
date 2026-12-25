@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 56
 group: Engineering
 services: llm-application-development, ai-automation, architecture-review
-related: ai-agent-traces-customer-data-default-settings, zero-data-retention-features-that-still-store-data, parse-spoken-phone-number-double-triple-hindi
+related: ai-agent-traces-customer-data-default-settings, zero-data-retention-features-that-still-store-data, parse-spoken-phone-number-double-triple-hindi, ai-phone-agent-last-four-digits-identify-caller
 ---
 
 Partly. Maskers catch a normally typed email or 16-digit card. In LangChain, the default settings only check user messages, so an email that comes back from a tool reaches the model untouched. With every switch on, tool-call arguments, the system prompt, older replies and older tool data still got through. So did names, addresses and spoken emails. Mask the whole request right before it's sent, and test it with planted values.

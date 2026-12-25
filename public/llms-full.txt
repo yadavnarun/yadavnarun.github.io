@@ -925,4 +925,40 @@ A step limit stops it, and the defaults are far apart. With a fake model that ne
 
 Full text: https://narun.in/notes/ai-agent-infinite-loop-default-step-limits.md
 
+## Note: Are the last four digits enough for an AI phone agent to find the right customer?
+
+URL: https://narun.in/notes/ai-phone-agent-last-four-digits-identify-caller
+Updated: 2026-12-25
+
+No, unless your customer list is tiny. If phone endings are evenly spread, about 18% of 2,000 customers share their last four digits with someone else on the list. With 10,000 it's 63%. Birth date alone isn't enough either. Birth date plus last four almost always finds one record, even at 50,000 customers. But that only finds the record. It doesn't prove the caller is that person, so check that separately before sharing anything private.
+
+Full text: https://narun.in/notes/ai-phone-agent-last-four-digits-identify-caller.md
+
+## Note: How many calls at once should your AI phone agent handle? Average plus 20% isn't enough for a small line
+
+URL: https://narun.in/notes/ai-phone-agent-how-many-simultaneous-calls-buffer
+Updated: 2026-12-25
+
+Multiply the calls in your busiest hour by their length in minutes and divide by 60. That's your average number of calls at once, and you need a lot more lines than that. An average of 5 needs 11 lines to turn away under 1% of callers. The popular "add 20%" gives you 6, and turns away 19%. The 20% rule only gets reliably under 1% from an average of about 78.
+
+Full text: https://narun.in/notes/ai-phone-agent-how-many-simultaneous-calls-buffer.md
+
+## Note: "Input should be a valid list", but the model did send a list
+
+URL: https://narun.in/notes/mcp-input-should-be-a-valid-list-json-string
+Updated: 2026-12-25
+
+The list arrived as text: `"[\"red\", \"blue\"]"` instead of `["red", "blue"]`. Look for `input_type=str` in the error (the MCP Python SDK hides it since 2.4.0). A common trigger is a parameter whose schema has no type, or lost it on the way to the model. So give every parameter a type and update the client: Claude Code repairs most of these since 2.1.246. If you can't, parse the text before validation, but only where the schema doesn't allow a string.
+
+Full text: https://narun.in/notes/mcp-input-should-be-a-valid-list-json-string.md
+
+## Note: MCP "Attempted to exit cancel scope in a different task": what causes it and what fixes it
+
+URL: https://narun.in/notes/mcp-attempted-to-exit-cancel-scope-different-task
+Updated: 2026-12-25
+
+You get this error when one asyncio task opens an MCP client and another task closes it. The fix is to open and close each client in the same task: `async with` around the code that uses it, the lifespan function in a web app, or one small task per client that opens it, waits, and closes it. Don't catch the error and move on. And over stdio, the same mistake can hang your program with no error at all.
+
+Full text: https://narun.in/notes/mcp-attempted-to-exit-cancel-scope-different-task.md
+
 _Last updated 2026-12-23._

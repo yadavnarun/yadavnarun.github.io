@@ -1,10 +1,10 @@
 {
-  "/": 5049,
+  "/": 5384,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 7871,
-  "/about": 3781,
+  "/notes": 8449,
+  "/about": 4068,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -73,5 +73,9 @@
   "/notes/ai-agent-rollout-how-long-at-5-percent": 4039,
   "/notes/mask-customer-data-before-llm-what-gets-through": 4040,
   "/notes/pydantic-serializer-warnings-unexpected-value-data-lost": 3939,
-  "/notes/ai-agent-infinite-loop-default-step-limits": 4096
+  "/notes/ai-agent-infinite-loop-default-step-limits": 4096,
+  "/notes/ai-phone-agent-last-four-digits-identify-caller": 4311,
+  "/notes/ai-phone-agent-how-many-simultaneous-calls-buffer": 4109,
+  "/notes/mcp-input-should-be-a-valid-list-json-string": 4028,
+  "/notes/mcp-attempted-to-exit-cancel-scope-different-task": 4180
 }

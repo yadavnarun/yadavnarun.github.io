@@ -886,5 +886,65 @@
    "ai-automation",
    "architecture-review"
   ]
+ },
+ {
+  "slug": "ai-phone-agent-last-four-digits-identify-caller",
+  "name": "Last four digits as a customer lookup",
+  "kind": "Tool",
+  "short": "How often two customers share the same last four digits or birth date, by customer count. Plus a script that counts the clashes in your own customer list without showing any of it.",
+  "h1": "Are the last four digits enough for an AI phone agent to find the right customer?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 59,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "ai-phone-agent-how-many-simultaneous-calls-buffer",
+  "name": "Calls at once for a phone agent",
+  "kind": "Method",
+  "short": "Common advice is your average plus 20%. At 5 calls at once that turns away 19% of callers. The table, the real number, and a script for your own call log.",
+  "h1": "How many calls at once should your AI phone agent handle? Average plus 20% isn't enough for a small line",
+  "updated": "2026-12-25",
+  "minutes": 11,
+  "order": 60,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "architecture-review",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "mcp-input-should-be-a-valid-list-json-string",
+  "name": "When a tool argument arrives as a JSON string",
+  "kind": "Debugging",
+  "short": "The model sent a list, your tool got the text of a list. I sent the same bad arguments to nine Python and three Node setups. One repairs them, and that repair has traps of its own.",
+  "h1": "\"Input should be a valid list\", but the model did send a list",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 61,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "mcp-attempted-to-exit-cancel-scope-different-task",
+  "name": "The MCP client that won't close",
+  "kind": "Debugging",
+  "short": "Why closing an MCP client raises \"Attempted to exit cancel scope in a different task\", why the same mistake sometimes hangs with no error, and a small class that fixes both.",
+  "h1": "MCP \"Attempted to exit cancel scope in a different task\": what causes it and what fixes it",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 62,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
  }
 ]

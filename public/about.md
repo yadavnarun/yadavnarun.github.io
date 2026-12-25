@@ -62,6 +62,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [What your PII masker lets through](https://narun.in/notes/mask-customer-data-before-llm-what-gets-through): I put made-up customers through LangChain's and LiteLLM's maskers and read what the model received. Which places and formats got through, what masking breaks, and a leak checker for your own agent.
 - [The Pydantic warning that isn't the data loss](https://narun.in/notes/pydantic-serializer-warnings-unexpected-value-data-lost): What the Pydantic serializer warning means, whether your data is gone, and the dumps that lose data without any warning.
 - [The agent that never stops asking](https://narun.in/notes/ai-agent-infinite-loop-default-step-limits): I gave ten agent loops a fake model that asks for the same tool for ever. Some stopped after 5 model calls, one had no limit at all, and two voice agents handing over to each other never stopped.
+- [Last four digits as a customer lookup](https://narun.in/notes/ai-phone-agent-last-four-digits-identify-caller): How often two customers share the same last four digits or birth date, by customer count. Plus a script that counts the clashes in your own customer list without showing any of it.
+- [Calls at once for a phone agent](https://narun.in/notes/ai-phone-agent-how-many-simultaneous-calls-buffer): Common advice is your average plus 20%. At 5 calls at once that turns away 19% of callers. The table, the real number, and a script for your own call log.
+- [When a tool argument arrives as a JSON string](https://narun.in/notes/mcp-input-should-be-a-valid-list-json-string): The model sent a list, your tool got the text of a list. I sent the same bad arguments to nine Python and three Node setups. One repairs them, and that repair has traps of its own.
+- [The MCP client that won't close](https://narun.in/notes/mcp-attempted-to-exit-cancel-scope-different-task): Why closing an MCP client raises "Attempted to exit cancel scope in a different task", why the same mistake sometimes hangs with no error, and a small class that fixes both.
 
 ## Profiles
 

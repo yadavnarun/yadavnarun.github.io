@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 12
 group: Reference
 services: pci-dss-soc2-compliance, voice-ai-agents, debt-collection-ai
-related: ai-debt-collection-call-rules, voice-agent-rollback-calls-in-progress, ai-agent-test-cases, ai-agent-traces-customer-data-default-settings, mask-customer-data-before-llm-what-gets-through
+related: ai-debt-collection-call-rules, voice-agent-rollback-calls-in-progress, ai-agent-test-cases, ai-agent-traces-customer-data-default-settings, mask-customer-data-before-llm-what-gets-through, ai-phone-agent-last-four-digits-identify-caller
 ---
 
 Give the card step to something that isn't the LLM. The agent agrees the amount, a fixed payment step takes over, the caller types the card on the keypad, and the agent only hears back "paid" and the last four digits. With the key tones masked, the number never reaches the model, the transcript, the logs or the recording.

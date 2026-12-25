@@ -74,5 +74,9 @@
   <url><loc>https://narun.in/notes/mask-customer-data-before-llm-what-gets-through</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/pydantic-serializer-warnings-unexpected-value-data-lost</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/ai-agent-infinite-loop-default-step-limits</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/ai-phone-agent-last-four-digits-identify-caller</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/ai-phone-agent-how-many-simultaneous-calls-buffer</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/mcp-input-should-be-a-valid-list-json-string</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/mcp-attempted-to-exit-cancel-scope-different-task</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/about</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
 </urlset>

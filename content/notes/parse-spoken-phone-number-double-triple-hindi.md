@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 28
 group: Engineering
 services: voice-ai-agents, ai-automation
-related: hindi-text-breaks-python-search-libraries, next-friday-date-parser-test, ai-voice-agent-card-payments, voice-agent-tts-text-filter-removes-words, mask-customer-data-before-llm-what-gets-through
+related: hindi-text-breaks-python-search-libraries, next-friday-date-parser-test, ai-voice-agent-card-payments, voice-agent-tts-text-filter-removes-words, mask-customer-data-before-llm-what-gets-through, ai-phone-agent-last-four-digits-identify-caller
 ---
 
 Work out every number the words could mean, keep the ones that match a real phone number pattern, and accept only if exactly one is left. Otherwise ask again. [spoken_phone_number.py](/notes/spoken_phone_number.py) does that for English and Hindi, in Devanagari or Latin script, with only the standard library. On 48 phrases I held back while building it, it read 35 of 37 numbers and asked again on the other two. Even then, read the number back.

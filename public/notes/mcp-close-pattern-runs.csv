@@ -1,0 +1,591 @@
+clients,pattern,transport,what_happened,message,seconds,cpu_last_second,servers_running_at_limit,servers_left_after_kill,exit_code
+stack,same_task,stdio,clean,,0.8,0,0,0,0
+stack,same_task,stdio,clean,,0.8,0,0,0,0
+stack,same_task,stdio,clean,,0.8,0,0,0,0
+stack,same_task,stdio,clean,,0.8,0,0,0,0
+stack,same_task,stdio,clean,,0.8,0,0,0,0
+stack,same_task,http,clean,,0.4,0,0,0,0
+stack,same_task,http,clean,,0.4,0,0,0,0
+stack,same_task,http,clean,,0.4,0,0,0,0
+stack,same_task,http,clean,,0.4,0,0,0,0
+stack,same_task,http,clean,,0.4,0,0,0,0
+stack,newest_first,stdio,clean,,1.0,0,0,0,0
+stack,newest_first,stdio,clean,,1.0,0,0,0,0
+stack,newest_first,stdio,clean,,1.1,0,0,0,0
+stack,newest_first,stdio,clean,,1.4,0,0,0,0
+stack,newest_first,stdio,clean,,1.9,0,0,0,0
+stack,newest_first,http,clean,,0.5,0,0,0,0
+stack,newest_first,http,clean,,0.4,0,0,0,0
+stack,newest_first,http,clean,,0.4,0,0,0,0
+stack,newest_first,http,clean,,0.4,0,0,0,0
+stack,newest_first,http,clean,,0.4,0,0,0,0
+stack,fifo,stdio,error,wrong order,1.1,0,0,0,0
+stack,fifo,stdio,error,wrong order,1.0,0,0,0,0
+stack,fifo,stdio,error,wrong order,1.0,0,0,0,0
+stack,fifo,stdio,error,wrong order,1.1,0,0,0,0
+stack,fifo,stdio,error,wrong order,1.0,0,0,0,0
+stack,fifo,http,error,wrong order,0.4,0,0,0,1
+stack,fifo,http,error,wrong order,0.4,0,0,0,1
+stack,fifo,http,error,wrong order,0.4,0,0,0,1
+stack,fifo,http,error,wrong order,0.4,0,0,0,1
+stack,fifo,http,error,wrong order,0.4,0,0,0,1
+stack,one_stack,stdio,clean,,1.0,0,0,0,0
+stack,one_stack,stdio,clean,,1.0,0,0,0,0
+stack,one_stack,stdio,clean,,1.1,0,0,0,0
+stack,one_stack,stdio,clean,,1.1,0,0,0,0
+stack,one_stack,stdio,clean,,1.0,0,0,0,0
+stack,one_stack,http,clean,,0.4,0,0,0,0
+stack,one_stack,http,clean,,0.5,0,0,0,0
+stack,one_stack,http,clean,,0.4,0,0,0,0
+stack,one_stack,http,clean,,0.4,0,0,0,0
+stack,one_stack,http,clean,,0.4,0,0,0,0
+stack,opener_done,stdio,error,different task,0.7,0,0,0,0
+stack,opener_done,stdio,error,different task,0.7,0,0,0,0
+stack,opener_done,stdio,error,different task,0.7,0,0,0,0
+stack,opener_done,stdio,error,different task,0.7,0,0,0,0
+stack,opener_done,stdio,error,different task,0.7,0,0,0,0
+stack,opener_done,http,error,different task,0.4,0,0,0,0
+stack,opener_done,http,error,different task,0.4,0,0,0,0
+stack,opener_done,http,error,different task,0.4,0,0,0,0
+stack,opener_done,http,error,different task,0.4,0,0,0,0
+stack,opener_done,http,error,different task,0.4,0,0,0,0
+stack,opener_busy,stdio,error,different task,0.8,0,0,0,0
+stack,opener_busy,stdio,error,different task,0.7,0,0,0,0
+stack,opener_busy,stdio,error,different task,0.7,0,0,0,0
+stack,opener_busy,stdio,error,different task,0.7,0,0,0,0
+stack,opener_busy,stdio,error,different task,0.7,0,0,0,0
+stack,opener_busy,http,error,different task,0.4,0,0,0,0
+stack,opener_busy,http,error,different task,0.4,0,0,0,0
+stack,opener_busy,http,error,different task,0.4,0,0,0,0
+stack,opener_busy,http,error,different task,0.4,0,0,0,0
+stack,opener_busy,http,error,different task,0.4,0,0,0,0
+stack,opener_waits,stdio,hang,,8.0,0.24,1,0,-9
+stack,opener_waits,stdio,hang,,8.0,0.24,1,0,-9
+stack,opener_waits,stdio,hang,,8.0,0.24,1,0,-9
+stack,opener_waits,stdio,hang,,8.0,0.23,1,0,-9
+stack,opener_waits,stdio,hang,,8.0,0.23,1,0,-9
+stack,opener_waits,http,error,different task,0.4,0,0,0,0
+stack,opener_waits,http,error,different task,0.4,0,0,0,0
+stack,opener_waits,http,error,different task,0.4,0,0,0,0
+stack,opener_waits,http,error,different task,0.4,0,0,0,0
+stack,opener_waits,http,error,different task,0.4,0,0,0,0
+stack,gather_open,stdio,error,different task,0.8,0,0,0,0
+stack,gather_open,stdio,error,different task,0.8,0,0,0,0
+stack,gather_open,stdio,error,different task,0.8,0,0,0,0
+stack,gather_open,stdio,error,different task,0.8,0,0,0,0
+stack,gather_open,stdio,error,different task,0.8,0,0,0,0
+stack,gather_open,http,error,different task,0.4,0,0,0,0
+stack,gather_open,http,error,different task,0.4,0,0,0,0
+stack,gather_open,http,error,different task,0.4,0,0,0,0
+stack,gather_open,http,error,different task,0.4,0,0,0,0
+stack,gather_open,http,error,different task,0.4,0,0,0,0
+stack,gather_both,stdio,error,different task,0.7,0,0,0,0
+stack,gather_both,stdio,error,different task,0.8,0,0,0,0
+stack,gather_both,stdio,error,different task,0.8,0,0,0,0
+stack,gather_both,stdio,error,different task,0.8,0,0,0,0
+stack,gather_both,stdio,error,different task,0.8,0,0,0,0
+stack,gather_both,http,error,different task,0.4,0,0,0,0
+stack,gather_both,http,error,different task,0.4,0,0,0,0
+stack,gather_both,http,error,different task,0.4,0,0,0,0
+stack,gather_both,http,error,different task,0.4,0,0,0,0
+stack,gather_both,http,error,different task,0.4,0,0,0,0
+stack,gather_whole_life,stdio,clean,,0.8,0,0,0,0
+stack,gather_whole_life,stdio,clean,,0.8,0,0,0,0
+stack,gather_whole_life,stdio,clean,,0.8,0,0,0,0
+stack,gather_whole_life,stdio,clean,,0.8,0,0,0,0
+stack,gather_whole_life,stdio,clean,,0.8,0,0,0,0
+stack,gather_whole_life,http,clean,,0.4,0,0,0,0
+stack,gather_whole_life,http,clean,,0.4,0,0,0,0
+stack,gather_whole_life,http,clean,,0.4,0,0,0,0
+stack,gather_whole_life,http,clean,,0.4,0,0,0,0
+stack,gather_whole_life,http,clean,,0.4,0,0,0,0
+stack,break_generator,stdio,error,different task,0.7,0,0,0,1
+stack,break_generator,stdio,error,different task,0.7,0,0,0,1
+stack,break_generator,stdio,error,different task,0.7,0,0,0,1
+stack,break_generator,stdio,error,different task,0.7,0,0,0,1
+stack,break_generator,stdio,error,different task,0.7,0,0,0,1
+stack,break_generator,http,error,different task,0.4,0,0,0,1
+stack,break_generator,http,error,different task,0.4,0,0,0,1
+stack,break_generator,http,error,different task,0.4,0,0,0,1
+stack,break_generator,http,error,different task,0.4,0,0,0,1
+stack,break_generator,http,error,different task,0.4,0,0,0,1
+stack,pytest_fixture,stdio,error,different task,0.7,0,0,0,0
+stack,pytest_fixture,stdio,error,different task,0.7,0,0,0,0
+stack,pytest_fixture,stdio,error,different task,0.7,0,0,0,0
+stack,pytest_fixture,stdio,error,different task,0.7,0,0,0,0
+stack,pytest_fixture,stdio,error,different task,0.7,0,0,0,0
+stack,pytest_fixture,http,error,different task,0.4,0,0,0,0
+stack,pytest_fixture,http,error,different task,0.4,0,0,0,0
+stack,pytest_fixture,http,error,different task,0.4,0,0,0,0
+stack,pytest_fixture,http,error,different task,0.4,0,0,0,0
+stack,pytest_fixture,http,error,different task,0.4,0,0,0,0
+stack,timeout_call,stdio,clean,,1.0,0,0,0,0
+stack,timeout_call,stdio,clean,,1.0,0,0,0,0
+stack,timeout_call,stdio,clean,,1.0,0,0,0,0
+stack,timeout_call,stdio,clean,,1.0,0,0,0,0
+stack,timeout_call,stdio,clean,,1.1,0,0,0,0
+stack,timeout_call,http,clean,,0.7,0,0,0,0
+stack,timeout_call,http,clean,,0.7,0,0,0,0
+stack,timeout_call,http,clean,,0.7,0,0,0,0
+stack,timeout_call,http,clean,,0.7,0,0,0,0
+stack,timeout_call,http,clean,,0.7,0,0,0,0
+stack,anyio_timeout_open,stdio,hang,,8.0,0.0,1,0,-9
+stack,anyio_timeout_open,stdio,hang,,8.0,0.0,1,0,-9
+stack,anyio_timeout_open,stdio,hang,,8.0,0.0,1,0,-9
+stack,anyio_timeout_open,stdio,hang,,8.0,0.0,1,0,-9
+stack,anyio_timeout_open,stdio,hang,,8.0,0.0,1,0,-9
+stack,anyio_timeout_open,http,error,different task,0.4,0,0,0,1
+stack,anyio_timeout_open,http,error,different task,0.4,0,0,0,1
+stack,anyio_timeout_open,http,error,different task,0.4,0,0,0,1
+stack,anyio_timeout_open,http,error,different task,0.4,0,0,0,1
+stack,anyio_timeout_open,http,error,different task,0.4,0,0,0,1
+stack,wait_for_open,stdio,clean,,0.7,0,0,0,0
+stack,wait_for_open,stdio,clean,,0.7,0,0,0,0
+stack,wait_for_open,stdio,clean,,0.7,0,0,0,0
+stack,wait_for_open,stdio,clean,,0.7,0,0,0,0
+stack,wait_for_open,stdio,clean,,0.7,0,0,0,0
+stack,wait_for_open,http,clean,,0.4,0,0,0,0
+stack,wait_for_open,http,clean,,0.4,0,0,0,0
+stack,wait_for_open,http,clean,,0.4,0,0,0,0
+stack,wait_for_open,http,clean,,0.4,0,0,0,0
+stack,wait_for_open,http,clean,,0.4,0,0,0,0
+stack,web_lifespan,stdio,clean,,1.0,0,0,0,0
+stack,web_lifespan,stdio,clean,,1.0,0,0,0,0
+stack,web_lifespan,stdio,clean,,0.9,0,0,0,0
+stack,web_lifespan,stdio,clean,,0.9,0,0,0,0
+stack,web_lifespan,stdio,clean,,0.9,0,0,0,0
+stack,web_lifespan,http,clean,,0.6,0,0,0,0
+stack,web_lifespan,http,clean,,0.6,0,0,0,0
+stack,web_lifespan,http,clean,,0.6,0,0,0,0
+stack,web_lifespan,http,clean,,0.6,0,0,0,0
+stack,web_lifespan,http,clean,,0.6,0,0,0,0
+stack,web_lazy,stdio,error,different task,0.8,0,0,0,0
+stack,web_lazy,stdio,error,different task,0.8,0,0,0,0
+stack,web_lazy,stdio,error,different task,0.9,0,0,0,0
+stack,web_lazy,stdio,error,different task,0.8,0,0,0,0
+stack,web_lazy,stdio,error,different task,0.8,0,0,0,0
+stack,web_lazy,http,error,different task,0.6,0,0,0,0
+stack,web_lazy,http,error,different task,0.6,0,0,0,0
+stack,web_lazy,http,error,different task,0.6,0,0,0,0
+stack,web_lazy,http,error,different task,0.6,0,0,0,0
+stack,web_lazy,http,error,different task,0.6,0,0,0,0
+stack,web_two_requests,stdio,error,different task,0.9,0,0,0,0
+stack,web_two_requests,stdio,error,different task,0.9,0,0,0,0
+stack,web_two_requests,stdio,error,different task,0.9,0,0,0,0
+stack,web_two_requests,stdio,error,different task,0.8,0,0,0,0
+stack,web_two_requests,stdio,error,different task,0.9,0,0,0,0
+stack,web_two_requests,http,error,different task,0.6,0,0,0,0
+stack,web_two_requests,http,error,different task,0.6,0,0,0,0
+stack,web_two_requests,http,error,different task,0.6,0,0,0,0
+stack,web_two_requests,http,error,different task,0.6,0,0,0,0
+stack,web_two_requests,http,error,different task,0.6,0,0,0,0
+stack,crash,stdio,hang,,8.0,0.0,1,0,-9
+stack,crash,stdio,hang,,8.0,0.0,1,0,-9
+stack,crash,stdio,hang,,8.0,0.0,1,0,-9
+stack,crash,stdio,hang,,8.0,0.0,1,0,-9
+stack,crash,stdio,hang,,8.0,0.0,1,0,-9
+stack,crash,http,error,different task,0.4,0,0,0,1
+stack,crash,http,error,different task,0.4,0,0,0,1
+stack,crash,http,error,different task,0.4,0,0,0,1
+stack,crash,http,error,different task,0.4,0,0,0,1
+stack,crash,http,error,different task,0.4,0,0,0,1
+stack,crash_in_with,stdio,clean,,0.7,0,0,0,1
+stack,crash_in_with,stdio,clean,,0.7,0,0,0,1
+stack,crash_in_with,stdio,clean,,0.7,0,0,0,1
+stack,crash_in_with,stdio,clean,,0.7,0,0,0,1
+stack,crash_in_with,stdio,clean,,0.7,0,0,0,1
+stack,crash_in_with,http,clean,,0.4,0,0,0,1
+stack,crash_in_with,http,clean,,0.4,0,0,0,1
+stack,crash_in_with,http,clean,,0.4,0,0,0,1
+stack,crash_in_with,http,clean,,0.4,0,0,0,1
+stack,crash_in_with,http,clean,,0.4,0,0,0,1
+stack,group,stdio,clean,,1.1,0,0,0,0
+stack,group,stdio,clean,,1.1,0,0,0,0
+stack,group,stdio,clean,,1.0,0,0,0,0
+stack,group,stdio,clean,,1.0,0,0,0,0
+stack,group,stdio,clean,,1.1,0,0,0,0
+stack,group,http,clean,,0.4,0,0,0,0
+stack,group,http,clean,,0.4,0,0,0,0
+stack,group,http,clean,,0.4,0,0,0,0
+stack,group,http,clean,,0.4,0,0,0,0
+stack,group,http,clean,,0.4,0,0,0,0
+stack,group_own_stack,stdio,error,different task,0.7,0,0,0,0
+stack,group_own_stack,stdio,error,different task,0.7,0,0,0,0
+stack,group_own_stack,stdio,error,different task,0.7,0,0,0,0
+stack,group_own_stack,stdio,error,different task,0.7,0,0,0,0
+stack,group_own_stack,stdio,error,different task,0.7,0,0,0,0
+stack,group_own_stack,http,error,different task,0.4,0,0,0,0
+stack,group_own_stack,http,error,different task,0.4,0,0,0,0
+stack,group_own_stack,http,error,different task,0.4,0,0,0,0
+stack,group_own_stack,http,error,different task,0.4,0,0,0,0
+stack,group_own_stack,http,error,different task,0.4,0,0,0,0
+stack,group_drop_oldest,stdio,error,wrong order,1.0,0,0,0,1
+stack,group_drop_oldest,stdio,error,wrong order,1.1,0,0,0,1
+stack,group_drop_oldest,stdio,error,wrong order,1.0,0,0,0,1
+stack,group_drop_oldest,stdio,error,wrong order,1.1,0,0,0,1
+stack,group_drop_oldest,stdio,error,wrong order,1.1,0,0,0,1
+stack,group_drop_oldest,http,error,wrong order,0.4,0,0,0,1
+stack,group_drop_oldest,http,error,wrong order,0.4,0,0,0,1
+stack,group_drop_oldest,http,error,wrong order,0.4,0,0,0,1
+stack,group_drop_oldest,http,error,wrong order,0.4,0,0,0,1
+stack,group_drop_oldest,http,error,wrong order,0.4,0,0,0,1
+stack,openai_manager,stdio,clean,,1.2,0,0,0,0
+stack,openai_manager,stdio,clean,,1.2,0,0,0,0
+stack,openai_manager,stdio,clean,,1.2,0,0,0,0
+stack,openai_manager,stdio,clean,,1.2,0,0,0,0
+stack,openai_manager,stdio,clean,,1.2,0,0,0,0
+stack,openai_manager,http,clean,,0.8,0,0,0,0
+stack,openai_manager,http,clean,,0.8,0,0,0,0
+stack,openai_manager,http,clean,,0.8,0,0,0,0
+stack,openai_manager,http,clean,,0.8,0,0,0,0
+stack,openai_manager,http,clean,,0.8,0,0,0,0
+client,same_task,stdio,clean,,0.7,0,0,0,0
+client,same_task,stdio,clean,,0.7,0,0,0,0
+client,same_task,http,clean,,0.4,0,0,0,0
+client,same_task,http,clean,,0.4,0,0,0,0
+client,newest_first,stdio,clean,,1.1,0,0,0,0
+client,newest_first,stdio,clean,,1.0,0,0,0,0
+client,newest_first,http,clean,,0.4,0,0,0,0
+client,newest_first,http,clean,,0.4,0,0,0,0
+client,fifo,stdio,error,wrong order,1.0,0,0,0,0
+client,fifo,stdio,error,wrong order,1.0,0,0,0,0
+client,fifo,http,error,wrong order,0.4,0,0,0,0
+client,fifo,http,error,wrong order,0.4,0,0,0,0
+client,one_stack,stdio,clean,,1.1,0,0,0,0
+client,one_stack,stdio,clean,,1.1,0,0,0,0
+client,one_stack,http,clean,,0.4,0,0,0,0
+client,one_stack,http,clean,,0.4,0,0,0,0
+client,opener_done,stdio,error,different task,0.7,0,0,0,0
+client,opener_done,stdio,error,different task,0.7,0,0,0,0
+client,opener_done,http,error,different task,0.4,0,0,0,0
+client,opener_done,http,error,different task,0.4,0,0,0,0
+client,opener_busy,stdio,error,different task,0.7,0,0,0,0
+client,opener_busy,stdio,error,different task,0.7,0,0,0,0
+client,opener_busy,http,error,different task,0.4,0,0,0,0
+client,opener_busy,http,error,different task,0.4,0,0,0,0
+client,opener_waits,stdio,hang,,8.0,0.23,1,0,-9
+client,opener_waits,stdio,hang,,8.0,0.24,1,0,-9
+client,opener_waits,http,error,different task,0.4,0,0,0,1
+client,opener_waits,http,error,different task,0.4,0,0,0,1
+client,gather_open,stdio,error,different task,0.8,0,0,0,0
+client,gather_open,stdio,error,different task,0.8,0,0,0,0
+client,gather_open,http,error,different task,0.4,0,0,0,0
+client,gather_open,http,error,different task,0.4,0,0,0,0
+client,gather_both,stdio,error,different task,0.8,0,0,0,0
+client,gather_both,stdio,error,different task,0.8,0,0,0,0
+client,gather_both,http,error,different task,0.4,0,0,0,0
+client,gather_both,http,error,different task,0.4,0,0,0,0
+client,gather_whole_life,stdio,clean,,0.8,0,0,0,0
+client,gather_whole_life,stdio,clean,,0.7,0,0,0,0
+client,gather_whole_life,http,clean,,0.4,0,0,0,0
+client,gather_whole_life,http,clean,,0.4,0,0,0,0
+client,break_generator,stdio,error,different task,0.8,0,0,0,1
+client,break_generator,stdio,error,different task,0.7,0,0,0,1
+client,break_generator,http,error,different task,0.4,0,0,0,1
+client,break_generator,http,error,different task,0.4,0,0,0,1
+client,pytest_fixture,stdio,error,different task,0.7,0,0,0,0
+client,pytest_fixture,stdio,error,different task,0.7,0,0,0,0
+client,pytest_fixture,http,error,different task,0.4,0,0,0,0
+client,pytest_fixture,http,error,different task,0.4,0,0,0,0
+client,timeout_call,stdio,clean,,1.0,0,0,0,0
+client,timeout_call,stdio,clean,,1.0,0,0,0,0
+client,timeout_call,http,clean,,0.7,0,0,0,0
+client,timeout_call,http,clean,,0.7,0,0,0,0
+client,anyio_timeout_open,stdio,hang,,8.0,0.0,1,0,-9
+client,anyio_timeout_open,stdio,hang,,8.0,0.0,1,0,-9
+client,anyio_timeout_open,http,error,different task,0.4,0,0,0,1
+client,anyio_timeout_open,http,error,different task,0.4,0,0,0,1
+client,wait_for_open,stdio,clean,,0.7,0,0,0,0
+client,wait_for_open,stdio,clean,,0.7,0,0,0,0
+client,wait_for_open,http,clean,,0.4,0,0,0,0
+client,wait_for_open,http,clean,,0.4,0,0,0,0
+client,web_lifespan,stdio,clean,,1.0,0,0,0,0
+client,web_lifespan,stdio,clean,,1.0,0,0,0,0
+client,web_lifespan,http,clean,,0.6,0,0,0,0
+client,web_lifespan,http,clean,,0.6,0,0,0,0
+client,web_lazy,stdio,error,different task,0.8,0,0,0,0
+client,web_lazy,stdio,error,different task,0.8,0,0,0,0
+client,web_lazy,http,error,different task,0.6,0,0,0,0
+client,web_lazy,http,error,different task,0.6,0,0,0,0
+client,web_two_requests,stdio,error,different task,0.9,0,0,0,0
+client,web_two_requests,stdio,error,different task,0.9,0,0,0,0
+client,web_two_requests,http,error,different task,0.5,0,0,0,0
+client,web_two_requests,http,error,different task,0.6,0,0,0,0
+client,crash,stdio,hang,,8.0,0.0,1,0,-9
+client,crash,stdio,hang,,8.0,0.0,1,0,-9
+client,crash,http,error,different task,0.4,0,0,0,1
+client,crash,http,error,different task,0.4,0,0,0,1
+owned,same_task,stdio,clean,,0.7,0,0,0,0
+owned,same_task,stdio,clean,,0.7,0,0,0,0
+owned,same_task,stdio,clean,,0.7,0,0,0,0
+owned,same_task,stdio,clean,,0.7,0,0,0,0
+owned,same_task,stdio,clean,,0.7,0,0,0,0
+owned,same_task,http,clean,,0.4,0,0,0,0
+owned,same_task,http,clean,,0.4,0,0,0,0
+owned,same_task,http,clean,,0.4,0,0,0,0
+owned,same_task,http,clean,,0.4,0,0,0,0
+owned,same_task,http,clean,,0.4,0,0,0,0
+owned,newest_first,stdio,clean,,1.1,0,0,0,0
+owned,newest_first,stdio,clean,,1.1,0,0,0,0
+owned,newest_first,stdio,clean,,1.1,0,0,0,0
+owned,newest_first,stdio,clean,,1.1,0,0,0,0
+owned,newest_first,stdio,clean,,1.1,0,0,0,0
+owned,newest_first,http,clean,,0.4,0,0,0,0
+owned,newest_first,http,clean,,0.4,0,0,0,0
+owned,newest_first,http,clean,,0.4,0,0,0,0
+owned,newest_first,http,clean,,0.4,0,0,0,0
+owned,newest_first,http,clean,,0.4,0,0,0,0
+owned,fifo,stdio,clean,,1.0,0,0,0,0
+owned,fifo,stdio,clean,,1.1,0,0,0,0
+owned,fifo,stdio,clean,,1.0,0,0,0,0
+owned,fifo,stdio,clean,,1.1,0,0,0,0
+owned,fifo,stdio,clean,,1.1,0,0,0,0
+owned,fifo,http,clean,,0.4,0,0,0,0
+owned,fifo,http,clean,,0.4,0,0,0,0
+owned,fifo,http,clean,,0.4,0,0,0,0
+owned,fifo,http,clean,,0.4,0,0,0,0
+owned,fifo,http,clean,,0.4,0,0,0,0
+owned,one_stack,stdio,clean,,1.1,0,0,0,0
+owned,one_stack,stdio,clean,,1.1,0,0,0,0
+owned,one_stack,stdio,clean,,1.1,0,0,0,0
+owned,one_stack,stdio,clean,,1.0,0,0,0,0
+owned,one_stack,stdio,clean,,1.0,0,0,0,0
+owned,one_stack,http,clean,,0.4,0,0,0,0
+owned,one_stack,http,clean,,0.4,0,0,0,0
+owned,one_stack,http,clean,,0.4,0,0,0,0
+owned,one_stack,http,clean,,0.4,0,0,0,0
+owned,one_stack,http,clean,,0.4,0,0,0,0
+owned,opener_done,stdio,clean,,0.7,0,0,0,0
+owned,opener_done,stdio,clean,,0.7,0,0,0,0
+owned,opener_done,stdio,clean,,0.7,0,0,0,0
+owned,opener_done,stdio,clean,,0.7,0,0,0,0
+owned,opener_done,stdio,clean,,0.7,0,0,0,0
+owned,opener_done,http,clean,,0.4,0,0,0,0
+owned,opener_done,http,clean,,0.4,0,0,0,0
+owned,opener_done,http,clean,,0.4,0,0,0,0
+owned,opener_done,http,clean,,0.4,0,0,0,0
+owned,opener_done,http,clean,,0.4,0,0,0,0
+owned,opener_busy,stdio,clean,,0.7,0,0,0,0
+owned,opener_busy,stdio,clean,,0.7,0,0,0,0
+owned,opener_busy,stdio,clean,,0.7,0,0,0,0
+owned,opener_busy,stdio,clean,,0.7,0,0,0,0
+owned,opener_busy,stdio,clean,,0.7,0,0,0,0
+owned,opener_busy,http,clean,,0.4,0,0,0,0
+owned,opener_busy,http,clean,,0.4,0,0,0,0
+owned,opener_busy,http,clean,,0.4,0,0,0,0
+owned,opener_busy,http,clean,,0.4,0,0,0,0
+owned,opener_busy,http,clean,,0.4,0,0,0,0
+owned,opener_waits,stdio,clean,,0.7,0,0,0,0
+owned,opener_waits,stdio,clean,,0.7,0,0,0,0
+owned,opener_waits,stdio,clean,,0.7,0,0,0,0
+owned,opener_waits,stdio,clean,,0.7,0,0,0,0
+owned,opener_waits,stdio,clean,,0.7,0,0,0,0
+owned,opener_waits,http,clean,,0.4,0,0,0,0
+owned,opener_waits,http,clean,,0.4,0,0,0,0
+owned,opener_waits,http,clean,,0.4,0,0,0,0
+owned,opener_waits,http,clean,,0.4,0,0,0,0
+owned,opener_waits,http,clean,,0.4,0,0,0,0
+owned,gather_open,stdio,clean,,0.8,0,0,0,0
+owned,gather_open,stdio,clean,,0.8,0,0,0,0
+owned,gather_open,stdio,clean,,0.8,0,0,0,0
+owned,gather_open,stdio,clean,,0.8,0,0,0,0
+owned,gather_open,stdio,clean,,0.8,0,0,0,0
+owned,gather_open,http,clean,,0.4,0,0,0,0
+owned,gather_open,http,clean,,0.4,0,0,0,0
+owned,gather_open,http,clean,,0.4,0,0,0,0
+owned,gather_open,http,clean,,0.4,0,0,0,0
+owned,gather_open,http,clean,,0.4,0,0,0,0
+owned,gather_both,stdio,clean,,0.7,0,0,0,0
+owned,gather_both,stdio,clean,,0.7,0,0,0,0
+owned,gather_both,stdio,clean,,0.8,0,0,0,0
+owned,gather_both,stdio,clean,,0.8,0,0,0,0
+owned,gather_both,stdio,clean,,0.8,0,0,0,0
+owned,gather_both,http,clean,,0.4,0,0,0,0
+owned,gather_both,http,clean,,0.4,0,0,0,0
+owned,gather_both,http,clean,,0.4,0,0,0,0
+owned,gather_both,http,clean,,0.4,0,0,0,0
+owned,gather_both,http,clean,,0.4,0,0,0,0
+owned,gather_whole_life,stdio,clean,,0.8,0,0,0,0
+owned,gather_whole_life,stdio,clean,,0.7,0,0,0,0
+owned,gather_whole_life,stdio,clean,,0.8,0,0,0,0
+owned,gather_whole_life,stdio,clean,,0.7,0,0,0,0
+owned,gather_whole_life,stdio,clean,,0.8,0,0,0,0
+owned,gather_whole_life,http,clean,,0.4,0,0,0,0
+owned,gather_whole_life,http,clean,,0.4,0,0,0,0
+owned,gather_whole_life,http,clean,,0.4,0,0,0,0
+owned,gather_whole_life,http,clean,,0.4,0,0,0,0
+owned,gather_whole_life,http,clean,,0.4,0,0,0,0
+owned,break_generator,stdio,clean,,1.2,0,0,0,0
+owned,break_generator,stdio,clean,,1.2,0,0,0,0
+owned,break_generator,stdio,clean,,1.2,0,0,0,0
+owned,break_generator,stdio,clean,,1.2,0,0,0,0
+owned,break_generator,stdio,clean,,1.2,0,0,0,0
+owned,break_generator,http,clean,,1.0,0,0,0,0
+owned,break_generator,http,clean,,0.9,0,0,0,0
+owned,break_generator,http,clean,,1.0,0,0,0,0
+owned,break_generator,http,clean,,0.9,0,0,0,0
+owned,break_generator,http,clean,,0.9,0,0,0,0
+owned,pytest_fixture,stdio,clean,,0.7,0,0,0,0
+owned,pytest_fixture,stdio,clean,,0.7,0,0,0,0
+owned,pytest_fixture,stdio,clean,,0.7,0,0,0,0
+owned,pytest_fixture,stdio,clean,,0.7,0,0,0,0
+owned,pytest_fixture,stdio,clean,,0.7,0,0,0,0
+owned,pytest_fixture,http,clean,,0.4,0,0,0,0
+owned,pytest_fixture,http,clean,,0.4,0,0,0,0
+owned,pytest_fixture,http,clean,,0.4,0,0,0,0
+owned,pytest_fixture,http,clean,,0.4,0,0,0,0
+owned,pytest_fixture,http,clean,,0.4,0,0,0,0
+owned,timeout_call,stdio,clean,,1.0,0,0,0,0
+owned,timeout_call,stdio,clean,,1.1,0,0,0,0
+owned,timeout_call,stdio,clean,,1.0,0,0,0,0
+owned,timeout_call,stdio,clean,,1.0,0,0,0,0
+owned,timeout_call,stdio,clean,,1.0,0,0,0,0
+owned,timeout_call,http,clean,,0.7,0,0,0,0
+owned,timeout_call,http,clean,,0.7,0,0,0,0
+owned,timeout_call,http,clean,,0.7,0,0,0,0
+owned,timeout_call,http,clean,,0.7,0,0,0,0
+owned,timeout_call,http,clean,,0.7,0,0,0,0
+owned,anyio_timeout_open,stdio,clean,,0.7,0,0,0,0
+owned,anyio_timeout_open,stdio,clean,,0.7,0,0,0,0
+owned,anyio_timeout_open,stdio,clean,,0.7,0,0,0,0
+owned,anyio_timeout_open,stdio,clean,,0.7,0,0,0,0
+owned,anyio_timeout_open,stdio,clean,,0.7,0,0,0,0
+owned,anyio_timeout_open,http,clean,,0.4,0,0,0,0
+owned,anyio_timeout_open,http,clean,,0.4,0,0,0,0
+owned,anyio_timeout_open,http,clean,,0.4,0,0,0,0
+owned,anyio_timeout_open,http,clean,,0.4,0,0,0,0
+owned,anyio_timeout_open,http,clean,,0.4,0,0,0,0
+owned,wait_for_open,stdio,clean,,0.7,0,0,0,0
+owned,wait_for_open,stdio,clean,,0.7,0,0,0,0
+owned,wait_for_open,stdio,clean,,0.7,0,0,0,0
+owned,wait_for_open,stdio,clean,,0.7,0,0,0,0
+owned,wait_for_open,stdio,clean,,0.7,0,0,0,0
+owned,wait_for_open,http,clean,,0.4,0,0,0,0
+owned,wait_for_open,http,clean,,0.4,0,0,0,0
+owned,wait_for_open,http,clean,,0.4,0,0,0,0
+owned,wait_for_open,http,clean,,0.4,0,0,0,0
+owned,wait_for_open,http,clean,,0.4,0,0,0,0
+owned,web_lifespan,stdio,clean,,0.9,0,0,0,0
+owned,web_lifespan,stdio,clean,,0.9,0,0,0,0
+owned,web_lifespan,stdio,clean,,0.9,0,0,0,0
+owned,web_lifespan,stdio,clean,,0.9,0,0,0,0
+owned,web_lifespan,stdio,clean,,0.9,0,0,0,0
+owned,web_lifespan,http,clean,,0.6,0,0,0,0
+owned,web_lifespan,http,clean,,0.6,0,0,0,0
+owned,web_lifespan,http,clean,,0.6,0,0,0,0
+owned,web_lifespan,http,clean,,0.6,0,0,0,0
+owned,web_lifespan,http,clean,,0.6,0,0,0,0
+owned,web_lazy,stdio,clean,,0.8,0,0,0,0
+owned,web_lazy,stdio,clean,,0.8,0,0,0,0
+owned,web_lazy,stdio,clean,,0.8,0,0,0,0
+owned,web_lazy,stdio,clean,,0.8,0,0,0,0
+owned,web_lazy,stdio,clean,,0.8,0,0,0,0
+owned,web_lazy,http,clean,,0.6,0,0,0,0
+owned,web_lazy,http,clean,,0.6,0,0,0,0
+owned,web_lazy,http,clean,,0.5,0,0,0,0
+owned,web_lazy,http,clean,,0.6,0,0,0,0
+owned,web_lazy,http,clean,,0.6,0,0,0,0
+owned,web_two_requests,stdio,clean,,0.8,0,0,0,0
+owned,web_two_requests,stdio,clean,,0.9,0,0,0,0
+owned,web_two_requests,stdio,clean,,0.9,0,0,0,0
+owned,web_two_requests,stdio,clean,,0.9,0,0,0,0
+owned,web_two_requests,stdio,clean,,0.9,0,0,0,0
+owned,web_two_requests,http,clean,,0.6,0,0,0,0
+owned,web_two_requests,http,clean,,0.5,0,0,0,0
+owned,web_two_requests,http,clean,,0.6,0,0,0,0
+owned,web_two_requests,stdio,clean,,0.9,0,0,0,0
+owned,web_two_requests,stdio,clean,,0.9,0,0,0,0
+owned,web_two_requests,stdio,clean,,0.9,0,0,0,0
+owned,web_two_requests,stdio,clean,,0.9,0,0,0,0
+owned,web_two_requests,stdio,clean,,0.9,0,0,0,0
+owned,web_two_requests,http,clean,,0.6,0,0,0,0
+owned,web_two_requests,http,clean,,0.5,0,0,0,0
+owned,web_two_requests,http,clean,,0.6,0,0,0,0
+owned,web_two_requests,http,clean,,0.6,0,0,0,0
+owned,web_two_requests,http,clean,,0.6,0,0,0,0
+owned,crash,stdio,clean,,0.7,0,0,0,1
+owned,crash,stdio,clean,,0.7,0,0,0,1
+owned,crash,stdio,clean,,0.7,0,0,0,1
+owned,crash,stdio,clean,,0.7,0,0,0,1
+owned,crash,stdio,clean,,0.7,0,0,0,1
+owned,crash,http,clean,,0.4,0,0,0,1
+owned,crash,http,clean,,0.4,0,0,0,1
+owned,crash,http,clean,,0.4,0,0,0,1
+owned,crash,http,clean,,0.4,0,0,0,1
+owned,crash,http,clean,,0.4,0,0,0,1
+openai,same_task,stdio,clean,,1.1,0,0,0,0
+openai,same_task,stdio,clean,,1.1,0,0,0,0
+openai,same_task,http,clean,,0.8,0,0,0,0
+openai,same_task,http,clean,,0.8,0,0,0,0
+openai,newest_first,stdio,clean,,1.4,0,0,0,0
+openai,newest_first,stdio,clean,,1.5,0,0,0,0
+openai,newest_first,http,clean,,0.8,0,0,0,0
+openai,newest_first,http,clean,,0.8,0,0,0,0
+openai,fifo,stdio,clean,,1.5,0,0,0,0
+openai,fifo,stdio,clean,,1.4,0,0,0,0
+openai,fifo,http,clean,,0.8,0,0,0,0
+openai,fifo,http,clean,,0.8,0,0,0,0
+openai,one_stack,stdio,clean,,1.4,0,0,0,0
+openai,one_stack,stdio,clean,,1.4,0,0,0,0
+openai,one_stack,http,clean,,0.8,0,0,0,0
+openai,one_stack,http,clean,,0.8,0,0,0,0
+openai,opener_done,stdio,clean,,1.1,0,0,0,0
+openai,opener_done,stdio,clean,,1.1,0,0,0,0
+openai,opener_done,http,clean,,0.8,0,0,0,0
+openai,opener_done,http,clean,,0.8,0,0,0,0
+openai,opener_busy,stdio,clean,,1.1,0,0,0,0
+openai,opener_busy,stdio,clean,,1.1,0,0,0,0
+openai,opener_busy,http,clean,,0.8,0,0,0,0
+openai,opener_busy,http,clean,,0.8,0,0,0,0
+openai,opener_waits,stdio,clean,,1.1,0,0,0,0
+openai,opener_waits,stdio,clean,,1.1,0,0,0,0
+openai,opener_waits,http,clean,,0.8,0,0,0,0
+openai,opener_waits,http,clean,,0.8,0,0,0,0
+openai,gather_open,stdio,clean,,1.2,0,0,0,0
+openai,gather_open,stdio,clean,,1.2,0,0,0,0
+openai,gather_open,http,clean,,0.8,0,0,0,0
+openai,gather_open,http,clean,,0.8,0,0,0,0
+openai,gather_both,stdio,clean,,1.2,0,0,0,0
+openai,gather_both,stdio,clean,,1.2,0,0,0,0
+openai,gather_both,http,clean,,0.8,0,0,0,0
+openai,gather_both,http,clean,,0.8,0,0,0,0
+openai,gather_whole_life,stdio,clean,,1.1,0,0,0,0
+openai,gather_whole_life,stdio,clean,,1.1,0,0,0,0
+openai,gather_whole_life,http,clean,,0.8,0,0,0,0
+openai,gather_whole_life,http,clean,,0.8,0,0,0,0
+openai,break_generator,stdio,clean,,1.6,0,0,0,0
+openai,break_generator,stdio,clean,,1.6,0,0,0,0
+openai,break_generator,http,clean,,1.3,0,0,0,0
+openai,break_generator,http,clean,,1.3,0,0,0,0
+openai,pytest_fixture,stdio,clean,,1.1,0,0,0,0
+openai,pytest_fixture,stdio,clean,,1.1,0,0,0,0
+openai,pytest_fixture,http,clean,,0.8,0,0,0,0
+openai,pytest_fixture,http,clean,,0.8,0,0,0,0
+openai,timeout_call,stdio,clean,,1.4,0,0,0,0
+openai,timeout_call,stdio,clean,,1.4,0,0,0,0
+openai,timeout_call,http,clean,,1.1,0,0,0,0
+openai,timeout_call,http,clean,,1.1,0,0,0,0
+openai,anyio_timeout_open,stdio,clean,,1.1,0,0,0,0
+openai,anyio_timeout_open,stdio,clean,,1.1,0,0,0,0
+openai,anyio_timeout_open,http,clean,,0.8,0,0,0,0
+openai,anyio_timeout_open,http,clean,,0.8,0,0,0,0
+openai,wait_for_open,stdio,clean,,1.1,0,0,0,0
+openai,wait_for_open,stdio,clean,,1.2,0,0,0,0
+openai,wait_for_open,http,clean,,0.8,0,0,0,0
+openai,wait_for_open,http,clean,,0.8,0,0,0,0
+openai,web_lifespan,stdio,clean,,1.3,0,0,0,0
+openai,web_lifespan,stdio,clean,,1.3,0,0,0,0
+openai,web_lifespan,http,clean,,1.0,0,0,0,0
+openai,web_lifespan,http,clean,,1.0,0,0,0,0
+openai,web_lazy,stdio,clean,,1.2,0,0,0,0
+openai,web_lazy,stdio,clean,,1.2,0,0,0,0
+openai,web_lazy,http,clean,,1.0,0,0,0,0
+openai,web_lazy,http,clean,,1.0,0,0,0,0
+openai,web_two_requests,stdio,clean,,1.3,0,0,0,0
+openai,web_two_requests,stdio,clean,,1.3,0,0,0,0
+openai,web_two_requests,http,clean,,1.0,0,0,0,0
+openai,web_two_requests,http,clean,,1.0,0,0,0,0
+openai,crash,stdio,clean,,1.1,0,0,0,1
+openai,crash,stdio,clean,,1.1,0,0,0,1
+openai,crash,http,clean,,0.8,0,0,0,1
+openai,crash,http,clean,,0.8,0,0,0,1

@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 54
 group: Engineering
 services: llm-application-development, ai-automation
-related: json-repair-truncated-output-wrong-values, pydantic-field-constraints-structured-output-by-sdk, mcp-tool-result-too-large-1048576-byte-limit
+related: json-repair-truncated-output-wrong-values, pydantic-field-constraints-structured-output-by-sdk, mcp-tool-result-too-large-1048576-byte-limit, ai-phone-agent-last-four-digits-identify-caller, mcp-input-should-be-a-valid-list-json-string
 ---
 
 If the last digits of a long ID turn into zeros, a parser probably did it. JavaScript and protobuf's `Struct` store JSON numbers as doubles, which are only exact up to 9,007,199,254,740,991 (2^53 - 1). Above that, `1915883588174806058` quietly becomes `1915883588174806000`. Every Python SDK I tested kept it exact. The fix is to make IDs strings, in the tool's schema and in its results.

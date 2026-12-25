@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 51
 group: Engineering
 services: voice-ai-agents, ai-automation, architecture-review
-related: what-counts-as-resolved-ai-agent-same-logs, ai-voice-agent-uptime-sla-what-vendors-commit-to, how-many-past-tickets-to-scope-ai-agent
+related: what-counts-as-resolved-ai-agent-same-logs, ai-voice-agent-uptime-sla-what-vendors-commit-to, how-many-past-tickets-to-scope-ai-agent, ai-phone-agent-how-many-simultaneous-calls-buffer
 ---
 
 More than the percentage suggests. At 30 calls an hour of 5 minutes each, an AI that finishes 60% of them takes you from 5 people on the phones to 3, or to 4 if the remaining calls run 50% longer. At 120 calls an hour it's 14 down to 7, or 9. The saving is gone when the remaining calls take a bit over twice as long.

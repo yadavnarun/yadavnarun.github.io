@@ -2312,7 +2312,8 @@
    "mcp-tool-timeout",
    "llm-failover-lost-tool-calls",
    "coding-agents-one-laptop",
-   "opentelemetry-failed-to-detach-context-llm-streaming"
+   "opentelemetry-failed-to-detach-context-llm-streaming",
+   "mcp-attempted-to-exit-cancel-scope-different-task"
   ]
  },
  {
@@ -4186,7 +4187,8 @@
    "voice-agent-rollback-calls-in-progress",
    "ai-agent-test-cases",
    "ai-agent-traces-customer-data-default-settings",
-   "mask-customer-data-before-llm-what-gets-through"
+   "mask-customer-data-before-llm-what-gets-through",
+   "ai-phone-agent-last-four-digits-identify-caller"
   ]
  },
  {
@@ -6016,7 +6018,9 @@
    "asyncio-event-loop-blocked",
    "mcp-tool-result-too-large-1048576-byte-limit",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
-   "agent-tool-approval-unlisted-tools-run"
+   "agent-tool-approval-unlisted-tools-run",
+   "mcp-input-should-be-a-valid-list-json-string",
+   "mcp-attempted-to-exit-cancel-scope-different-task"
   ]
  },
  {
@@ -9641,7 +9645,8 @@
    "ai-agent-handover-what-can-be-transferred",
    "ai-voice-agent-card-payments",
    "ai-voice-agent-uptime-sla-what-vendors-commit-to",
-   "ai-agent-rollout-how-long-at-5-percent"
+   "ai-agent-rollout-how-long-at-5-percent",
+   "ai-phone-agent-how-many-simultaneous-calls-buffer"
   ]
  },
  {
@@ -10472,7 +10477,8 @@
    "llm-failover-lost-tool-calls",
    "trim-chat-history-tool-use-without-tool-result",
    "pydantic-field-constraints-structured-output-by-sdk",
-   "ai-agent-tool-call-long-id-last-digits-wrong"
+   "ai-agent-tool-call-long-id-last-digits-wrong",
+   "mcp-input-should-be-a-valid-list-json-string"
   ]
  },
  {
@@ -10900,7 +10906,8 @@
    "next-friday-date-parser-test",
    "ai-voice-agent-card-payments",
    "voice-agent-tts-text-filter-removes-words",
-   "mask-customer-data-before-llm-what-gets-through"
+   "mask-customer-data-before-llm-what-gets-through",
+   "ai-phone-agent-last-four-digits-identify-caller"
   ]
  },
  {
@@ -13014,7 +13021,8 @@
    "questions-to-ask-ai-consultant",
    "voice-agent-stops-hearing-caller-silent-websocket",
    "legal-right-to-human-instead-of-ai-agent",
-   "how-many-human-agents-after-ai-takes-calls"
+   "how-many-human-agents-after-ai-takes-calls",
+   "ai-phone-agent-how-many-simultaneous-calls-buffer"
   ]
  },
  {
@@ -14997,7 +15005,9 @@
    "json-dumps-unicode-tool-result-tokens",
    "llm-stream-cut-off-no-error",
    "agent-tool-raises-exception-crash-or-message",
-   "ai-agent-tool-call-long-id-last-digits-wrong"
+   "ai-agent-tool-call-long-id-last-digits-wrong",
+   "mcp-input-should-be-a-valid-list-json-string",
+   "mcp-attempted-to-exit-cancel-scope-different-task"
   ]
  },
  {
@@ -15482,7 +15492,8 @@
    "asyncio-event-loop-blocked",
    "llm-stream-cut-off-no-error",
    "voice-agent-latency-wrong-span",
-   "ai-agent-traces-customer-data-default-settings"
+   "ai-agent-traces-customer-data-default-settings",
+   "mcp-attempted-to-exit-cancel-scope-different-task"
   ]
  },
  {
@@ -18168,7 +18179,8 @@
    "langgraph-retry-policy-default-errors-tool-runs-twice",
    "agent-tool-approval-unlisted-tools-run",
    "mcp-tool-timeout",
-   "ai-agent-infinite-loop-default-step-limits"
+   "ai-agent-infinite-loop-default-step-limits",
+   "mcp-input-should-be-a-valid-list-json-string"
   ]
  },
  {
@@ -22578,7 +22590,8 @@
   "related": [
    "what-counts-as-resolved-ai-agent-same-logs",
    "ai-voice-agent-uptime-sla-what-vendors-commit-to",
-   "how-many-past-tickets-to-scope-ai-agent"
+   "how-many-past-tickets-to-scope-ai-agent",
+   "ai-phone-agent-how-many-simultaneous-calls-buffer"
   ]
  },
  {
@@ -23974,7 +23987,9 @@
   "related": [
    "json-repair-truncated-output-wrong-values",
    "pydantic-field-constraints-structured-output-by-sdk",
-   "mcp-tool-result-too-large-1048576-byte-limit"
+   "mcp-tool-result-too-large-1048576-byte-limit",
+   "ai-phone-agent-last-four-digits-identify-caller",
+   "mcp-input-should-be-a-valid-list-json-string"
   ]
  },
  {
@@ -24723,7 +24738,8 @@
   "related": [
    "how-many-ai-agent-conversations-to-review-each-week",
    "how-many-eval-runs",
-   "voice-agent-rollback-calls-in-progress"
+   "voice-agent-rollback-calls-in-progress",
+   "ai-phone-agent-how-many-simultaneous-calls-buffer"
   ]
  },
  {
@@ -25226,7 +25242,8 @@
   "related": [
    "ai-agent-traces-customer-data-default-settings",
    "zero-data-retention-features-that-still-store-data",
-   "parse-spoken-phone-number-double-triple-hindi"
+   "parse-spoken-phone-number-double-triple-hindi",
+   "ai-phone-agent-last-four-digits-identify-caller"
   ]
  },
  {
@@ -26207,6 +26224,2067 @@
    "agent-tool-raises-exception-crash-or-message",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
    "agent-tool-approval-unlisted-tools-run"
+  ]
+ },
+ {
+  "slug": "ai-phone-agent-last-four-digits-identify-caller",
+  "name": "Last four digits as a customer lookup",
+  "kind": "Tool",
+  "short": "How often two customers share the same last four digits or birth date, by customer count. Plus a script that counts the clashes in your own customer list without showing any of it.",
+  "metaTitle": "Last 4 Digits of a Phone Number: Enough to Find a Caller?",
+  "metaDesc": "With 10,000 customers, 63% share their last four digits with someone. Clash table, a script for your own list, and what to do on two matches.",
+  "h1": "Are the last four digits enough for an AI phone agent to find the right customer?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 59,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "No, unless your customer list is tiny. If phone endings are evenly spread, about 18% of 2,000 customers share their last four digits with someone else on the list. With 10,000 it's 63%. Birth date alone isn't enough either. Birth date plus last four almost always finds one record, even at 50,000 customers. But that only finds the record. It doesn't prove the caller is that person, so check that separately before sharing anything private.",
+  "sections": [
+   {
+    "id": "the-clash-table",
+    "h": "The clash table",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Share of customers who have at least one other customer with the same value. Exact formula, assuming unrelated customers and evenly spread values. Birth dates are spread over 60 years.",
+       "head": [
+        "What the agent asks for",
+        "500 customers",
+        "2,000",
+        "10,000",
+        "50,000"
+       ],
+       "rows": [
+        [
+         "Last four digits",
+         "4.9%",
+         "18%",
+         "63%",
+         "99%"
+        ],
+        [
+         "Birth date",
+         "2.3%",
+         "8.7%",
+         "37%",
+         "90%"
+        ],
+        [
+         "Last six digits",
+         "0.05%",
+         "0.2%",
+         "1.0%",
+         "4.9%"
+        ],
+        [
+         "Birth date + last four",
+         "under 0.01%",
+         "under 0.01%",
+         "under 0.01%",
+         "0.02%"
+        ],
+        [
+         "Birth date + last six",
+         "under 0.01%",
+         "under 0.01%",
+         "under 0.01%",
+         "under 0.01%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "This isn't the classic birthday problem, which asks whether any two people in the room match. For last four digits that's over 99% likely with only 500 customers. The table answers the question you care about: how many of your callers will hit it. For birth date plus last four at 10,000 customers, there's a 20% chance that even one matching pair exists in the whole list."
+     }
+    ]
+   },
+   {
+    "id": "one-match-can-still-be-the-wrong-person",
+    "h": "One match can still be the wrong person",
+    "blocks": [
+     {
+      "p": "Say the agent mishears a digit, or the caller isn't a customer at all. Those four digits can still belong to somebody."
+     },
+     {
+      "table": {
+       "caption": "Chance that four random digits land on your customers. Same assumptions as above.",
+       "head": [
+        "Four wrong digits hit",
+        "500 customers",
+        "2,000",
+        "10,000",
+        "50,000"
+       ],
+       "rows": [
+        [
+         "At least one customer",
+         "4.9%",
+         "18%",
+         "63%",
+         "99%"
+        ],
+        [
+         "Exactly one customer",
+         "4.8%",
+         "16%",
+         "37%",
+         "3.4%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The second row is the nasty one. At 10,000 customers, more than a third of wrong numbers give you one clean, confident match to a stranger. So \"exactly one result\" can't be your rule. Ask for a second field every time, even when the first one looks perfect."
+     },
+     {
+      "p": "With six digits, a wrong number hits someone about 1% of the time at 10,000 customers. Better, but more digits are more chances to mishear. [Parsing spoken numbers and reading them back](/notes/parse-spoken-phone-number-double-triple-hindi) is its own job."
+     }
+    ]
+   },
+   {
+    "id": "real-birth-dates-are-uneven-and-it-barely-matters",
+    "h": "Real birth dates are uneven, and it barely matters",
+    "blocks": [
+     {
+      "p": "You'd think real birthdays would wreck the neat maths. I took the actual number of US births on each day from 1994 to 2003 and the 2024 US population at each age from 18 to 99, then ran the same formula. The result hardly changed. What does move the number is who your customers are, and what your staff type when they don't know the date."
+     },
+     {
+      "table": {
+       "caption": "Share of customers with the same birth date as another customer. The first row is the even assumption, the rest use real US data. The default dates in the last two rows are made up.",
+       "head": [
+        "Birth dates in the list",
+        "500 customers",
+        "2,000",
+        "10,000",
+        "50,000"
+       ],
+       "rows": [
+        [
+         "Even over 60 years",
+         "2.3%",
+         "8.7%",
+         "37%",
+         "90%"
+        ],
+        [
+         "US adults, real ages and birth days",
+         "2.1%",
+         "8.1%",
+         "34%",
+         "85%"
+        ],
+        [
+         "Same, but everyone is 30 to 39",
+         "13%",
+         "43%",
+         "93%",
+         "over 99%"
+        ],
+        [
+         "US adults, 1% on one default date",
+         "3.1%",
+         "9.0%",
+         "35%",
+         "85%"
+        ],
+        [
+         "US adults, 5% on one default date",
+         "6.9%",
+         "12%",
+         "36%",
+         "85%"
+        ]
+       ]
+      }
+     },
+     {
+      "list": [
+       "**A narrow age range hurts most.** If your customers are all in their thirties, birth date at 10,000 customers is worse than last four digits. It's still fine next to the last four: about 0.03% clash.",
+       "**Default dates hurt a few people a lot.** With 5% of records on 01/01/1900, all of those customers clash with each other. Adding the last four helps, but at 10,000 customers the clash rate is more than 50 times what clean dates give.",
+       "**Some default dates are real.** A US immigration spokesperson told [MPR News in 2009](https://www.mprnews.org/story/2009/12/29/january-1-birthdays) that 1 January is the date they assign when someone's birth date isn't known."
+      ]
+     },
+     {
+      "p": "What I assumed: birth year is 2024 minus age, and the ten years of daily births stand in for every other year. US data only."
+     },
+     {
+      "p": "I didn't find a public count of real phone endings, so the last four row assumes they're even. If only half of the 10,000 endings were in use, 63% would become 86%."
+     }
+    ]
+   },
+   {
+    "id": "postcodes-and-names",
+    "h": "Postcodes and names",
+    "blocks": [
+     {
+      "p": "**Postcode** depends on how much of the street you serve, more than on your total. The UK's statistics office says a small-user postcode can hold up to 100 addresses, and that [15 is more typical](https://www.ons.gov.uk/methodology/geography/ukgeographies/postalgeography). Take 15, and one customer per home. If 1% of homes are customers, 13% of customers share a postcode with another one. At 5% of homes it's 51%, and at 10% it's 77%. I didn't work out US ZIP codes."
+     },
+     {
+      "p": "It's also a weak partner for the phone number: a family can share both."
+     },
+     {
+      "p": "**Names** clash more than you'd think. In [five healthcare organisations](https://pubmed.ncbi.nlm.nih.gov/23362505/), 16% to 41% of records had the same first and last name as another record. Adding birth date cut that to between 0.16% and 15%. The authors read the high numbers as a sign of duplicate records. In a [US death records file](https://pubmed.ncbi.nlm.nih.gov/27437044/) with over 85 million people, name plus birth date was unique for 98.81%."
+     },
+     {
+      "p": "Names are also hard to match over the phone. In a [study of confirmed duplicate patient records](https://pubmed.ncbi.nlm.nih.gov/27134610/), misspellings caused 53% of the first-name mismatches, and those were written records. I'd use a name to double-check, never as the main key. (I read the abstracts of these three studies, not the full papers.)"
+     }
+    ]
+   },
+   {
+    "id": "count-the-clashes-in-your-own-list",
+    "h": "Count the clashes in your own list",
+    "blocks": [
+     {
+      "p": "Your list has families, duplicates and junk that no formula knows about. [customer_id_clashes.py](/notes/customer_id_clashes.py) counts them. It runs on your computer, makes no network calls and prints counts only, never a name or number. Export your customers as a CSV and use your own column titles:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "on 10,000 made-up customers",
+       "text": "$ python3 customer_id_clashes.py customers.csv --phone Mobile --dob \"Date of birth\" --postcode Postcode --name \"First name\" \"Last name\"\n10,000 customer rows\nphone: 410 blank, 0 not readable\ndob: 0 blank, 0 not readable\npostcode: 0 blank, 0 not readable\nname: 0 blank, 0 not readable\n\n                           rows with it     clash          biggest group   if even\nfull phone number                 9,590     1,448   15.1%              5\nlast four                         9,590     6,225   64.9%              8     61.7%\nlast six                          9,590     1,497   15.6%              5      1.0%\nbirth date                       10,000     3,728   37.3%            338\npostcode                         10,000     9,087   90.9%             11\nname                             10,000     3,520   35.2%             32\nname + birth date                10,000       410    4.1%              3\nbirth date + last four            9,590       389    4.1%              3\nname + last four                  9,590       403    4.2%              3\npostcode + last four              9,590     1,450   15.1%              5\nbirth date + postcode            10,000       429    4.3%              3"
+      }
+     },
+     {
+      "p": "I put shared family phones, double entries and a default birth date into that list on purpose. Here's how to read yours:"
+     },
+     {
+      "list": [
+       "**Birth date + last four far above the first table?** It's probably the same people entered twice. Merge those first. No question the agent asks can separate two copies of one person.",
+       "**Last six close to the full phone number?** Those are whole numbers that appear twice: a shared phone, or one person entered twice. More digits won't help. Merge the doubles, and ask for the birth date to split a family.",
+       "**A huge biggest group?** That's a default value. The 338 here are all 01/01/1900. Treat it as blank in your lookup.",
+       "**Lots \"not readable\"?** Spreadsheets turn long numbers into things like 4.477E+11, and the last digits are gone."
+      ]
+     },
+     {
+      "p": "It treats two numbers as the same if the last ten digits match. In countries with nine-digit numbers, 06 12 34 56 78 and +33 6 12 34 56 78 count as different, so the full-number row comes out too low if your list mixes both styles. If your list mixes day-first and month-first dates, it can't tell. It stops at 2 million rows."
+     }
+    ]
+   },
+   {
+    "id": "finding-a-record-and-proving-whos-calling",
+    "h": "Finding a record and proving who's calling",
+    "blocks": [
+     {
+      "p": "These are two jobs, and the last four digits only help with the first."
+     },
+     {
+      "p": "NIST, which writes the US government's identity guidelines, [splits them the same way](https://pages.nist.gov/800-63-4/sp800-63a.html). *Resolution* narrows it down to one unique person. *Verification* confirms the person in front of you is really them. For verification it says knowledge questions \"SHALL NOT be used\". Those guidelines cover online identity checks for US federal services, so they probably don't bind you, but the logic holds. Plenty of people know your birth date."
+     },
+     {
+      "p": "US phone companies have it as an actual rule. Before [discussing call records](https://www.law.cornell.edu/cfr/text/47/64.2010) with someone who rings in, they need a password that wasn't prompted by asking for biographical or account details. Without it, and with narrow exceptions, they can only send the records to the address on file or call the number on file. The [definition](https://www.law.cornell.edu/cfr/text/47/64.2003) of those biographical details names date of birth and home address."
+     },
+     {
+      "table": {
+       "caption": "How I'd split it. My suggestion, not a legal standard. Your industry may have its own rules.",
+       "head": [
+        "The caller wants to",
+        "Record found is enough",
+        "Needs proof too"
+       ],
+       "rows": [
+        [
+         "Ask about opening hours",
+         "No record needed",
+         ""
+        ],
+        [
+         "Leave a message or book a new visit",
+         "Yes",
+         ""
+        ],
+        [
+         "Hear a balance, an address, an order or a result",
+         "",
+         "Yes"
+        ],
+        [
+         "Change a phone number, address or payment",
+         "",
+         "Yes"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "For proof, use something the caller has to hold or already set up: a code sent to the contact on file, a call back to the number on file, or a PIN. Never send it to a number they just gave you."
+     }
+    ]
+   },
+   {
+    "id": "what-caller-id-can-and-cant-tell-you",
+    "h": "What caller ID can and can't tell you",
+    "blocks": [
+     {
+      "p": "Use it as a free first answer. Look the number up quietly, then still ask for a second field."
+     },
+     {
+      "list": [
+       "**It can be faked.** Ofcom says spoofing \"[misleads the recipient of a call about who is calling them](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/calling-line-identification)\".",
+       "**It can be missing.** US callers can dial `*67` to [ask that their number isn't passed on](https://www.law.cornell.edu/cfr/text/47/64.1601). Don't treat that as suspicious.",
+       "**\"Verified\" is about the number.** US carriers attach a grade to calls. As the FCC [describes it](https://www.federalregister.gov/documents/2026/07/09/2026-13874/enhancing-know-your-upstream-provider-requirements-and-strengthening-stirshaken-call-authentication) in a July 2026 proposal, an A means the provider knows its customer and has linked them to that number. My reading: it says nothing about who picked up the phone.",
+       "**Even that grade goes wrong.** The same document quotes a banking industry analysis of 12,900 calls that faked the numbers of big banks, retailers and healthcare providers. More than half carried an A or a B."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "two-matches-what-the-agent-should-say",
+    "h": "Two matches: what the agent should say",
+    "blocks": [
+     {
+      "p": "Don't read the options out. \"Is that Priya or Daniel?\" has just told a stranger who lives there. Ask for the next field, in the same words you'd use for one match or none:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "the first two questions are the same for no match, one match and two",
+       "text": "agent:  What are the last four digits of the phone number on your account?\ncaller: zero one two three\nagent:  Thanks. And your date of birth?\ncaller: thirtieth of November, ninety-one\nagent:  Got it, thank you. What can I do for you?"
+      }
+     },
+     {
+      "p": "Easiest way to guarantee that: don't tell the model. The lookup hands back a next step, never the matches or how many there were."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the whole decision, from caller_lookup.py",
+       "text": "ORDER = [\"last4\", \"dob\", \"postcode\"]   # what to ask for, in this order\n\n\ndef next_step(records, answers, need=2):\n    \"\"\"answers: what the caller has said so far, already cleaned up, e.g. {\"last4\": \"0123\"}.\n    If they don't know one, pass \"\" for it. A blank never matches a blank in your records.\"\"\"\n    left = [r for r in records if all(v and r.get(k) == v for k, v in answers.items())]\n    if len(left) == 1 and len(answers) >= need:\n        return {\"do\": \"found\", \"record\": left[0][\"id\"], \"verified\": False}\n    todo = [field for field in ORDER if field not in answers]\n    return {\"do\": \"ask\", \"field\": todo[0]} if todo else {\"do\": \"person\"}"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 caller_lookup.py, three made-up customers",
+       "text": "two matches      {'do': 'ask', 'field': 'dob'}\none match        {'do': 'ask', 'field': 'dob'}\nno match         {'do': 'ask', 'field': 'dob'}\ntwo, then one    {'do': 'found', 'record': 'c2', 'verified': False}\nmisheard digits  {'do': 'ask', 'field': 'postcode'}\nnothing fits     {'do': 'person'}"
+      }
+     },
+     {
+      "list": [
+       "`need=2` is what stops the lucky wrong match. A blank answer never matches a blank record, so an empty birth date can't count as the second field.",
+       "`verified` is always `False` here. Only your proof step may change it, and the tools that read out private data should check it themselves.",
+       "After the last field it goes to a person. That includes \"we don't know you\", so the agent never says who isn't a customer. Someone who already has the right digits and birth date can still work it out, because the questions stop early.",
+       "Limit the tries per call and per number, or someone can sit there guessing."
+      ]
+     },
+     {
+      "p": "I ran this as plain Python, not on live calls. Before launch, [test it](/notes/ai-agent-test-cases) with twins, a shared family phone, a wrong digit and someone who isn't a customer."
+     }
+    ]
+   },
+   {
+    "id": "files",
+    "h": "Files",
+    "blocks": [
+     {
+      "list": [
+       "[customer_id_clashes.py](/notes/customer_id_clashes.py): counts clashes in your CSV.",
+       "[record-clash-maths.py](/notes/record-clash-maths.py): every number in the tables, for any customer count. The two public data links are in its header.",
+       "[caller_lookup.py](/notes/caller_lookup.py): the decision above, with the demo.",
+       "[customer_id_clashes_test.py](/notes/customer_id_clashes_test.py): 15 tests. They compare the maths with simulated lists and check that no value from the file reaches the screen."
+      ]
+     },
+     {
+      "p": "All Python 3.9 or newer, standard library only."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "How many customers can I have before last four digits stop working?",
+    "a": "About 500 customers gives a 5% clash rate, and about 1,000 gives 10%, if the digits are evenly spread. A wrong number also has about the same chance of matching somebody. So even on a small list, ask for a second field."
+   },
+   {
+    "q": "Is date of birth enough to verify a caller?",
+    "a": "No. It helps find the record, but other people know it. US rules for phone companies list it as readily available biographical information, which can't be used to unlock call records. Use a code sent to the contact on file, a call back, or a PIN."
+   },
+   {
+    "q": "What should a voice agent do when two customers match?",
+    "a": "Ask for one more detail without saying that two records matched or naming anyone. If birth date and postcode still don't leave exactly one record, pass the call to a person."
+   }
+  ],
+  "sources": [
+   [
+    "NIST SP 800-63A-4: identity proofing",
+    "https://pages.nist.gov/800-63-4/sp800-63a.html"
+   ],
+   [
+    "47 CFR 64.2010: safeguards on customer call records",
+    "https://www.law.cornell.edu/cfr/text/47/64.2010"
+   ],
+   [
+    "47 CFR 64.2003: definitions",
+    "https://www.law.cornell.edu/cfr/text/47/64.2003"
+   ],
+   [
+    "47 CFR 64.1601: caller number delivery and privacy",
+    "https://www.law.cornell.edu/cfr/text/47/64.1601"
+   ],
+   [
+    "FCC proposed rule on STIR/SHAKEN, Federal Register, 9 July 2026",
+    "https://www.federalregister.gov/documents/2026/07/09/2026-13874/enhancing-know-your-upstream-provider-requirements-and-strengthening-stirshaken-call-authentication"
+   ],
+   [
+    "Ofcom: calling line identification, updated 15 July 2026",
+    "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/calling-line-identification"
+   ],
+   [
+    "US births per day 1994 to 2003, CDC data published by FiveThirtyEight, CC BY 4.0",
+    "https://github.com/fivethirtyeight/data/tree/master/births"
+   ],
+   [
+    "US Census Bureau: 2024 population by single year of age",
+    "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/national/asrh/nc-est2024-agesex-res.csv"
+   ],
+   [
+    "ONS: postal geography",
+    "https://www.ons.gov.uk/methodology/geography/ukgeographies/postalgeography"
+   ],
+   [
+    "McCoy et al. 2013: matching identifiers in health records",
+    "https://pubmed.ncbi.nlm.nih.gov/23362505/"
+   ],
+   [
+    "Name and birth date matching in the US Death Master File, 2016",
+    "https://pubmed.ncbi.nlm.nih.gov/27437044/"
+   ],
+   [
+    "Why patient matching is a challenge, 2016",
+    "https://pubmed.ncbi.nlm.nih.gov/27134610/"
+   ],
+   [
+    "MPR News: 1 January birthdays, 2009",
+    "https://www.mprnews.org/story/2009/12/29/january-1-birthdays"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "ai-automation"
+  ],
+  "related": [
+   "parse-spoken-phone-number-double-triple-hindi",
+   "ai-agent-tool-call-long-id-last-digits-wrong",
+   "ai-agent-test-cases"
+  ]
+ },
+ {
+  "slug": "ai-phone-agent-how-many-simultaneous-calls-buffer",
+  "name": "Calls at once for a phone agent",
+  "kind": "Method",
+  "short": "Common advice is your average plus 20%. At 5 calls at once that turns away 19% of callers. The table, the real number, and a script for your own call log.",
+  "metaTitle": "AI Phone Agent: How Many Simultaneous Calls Do You Need?",
+  "metaDesc": "Average plus 20% turns away 19% of callers at 5 calls at once. You need 11 lines, not 6. Table by size, redials, bursts, outbound and a free script.",
+  "h1": "How many calls at once should your AI phone agent handle? Average plus 20% isn't enough for a small line",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 60,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "Multiply the calls in your busiest hour by their length in minutes and divide by 60. That's your average number of calls at once, and you need a lot more lines than that. An average of 5 needs 11 lines to turn away under 1% of callers. The popular \"add 20%\" gives you 6, and turns away 19%. The 20% rule only gets reliably under 1% from an average of about 78.",
+  "sections": [
+   {
+    "id": "the-20-rule-against-the-number-you-need",
+    "h": "The 20% rule against the number you need",
+    "blocks": [
+     {
+      "p": "A \"line\" here is one call your setup can hold at the same time. Platforms call it concurrency."
+     },
+     {
+      "table": {
+       "caption": "Share of callers who find every line taken, if nobody waits and nobody redials. Calculated with Erlang B.",
+       "head": [
+        "Average calls at once",
+        "Lines with +20%",
+        "Turned away",
+        "Lines for under 1%",
+        "That's really"
+       ],
+       "rows": [
+        [
+         "1",
+         "2",
+         "20%",
+         "5",
+         "+400%"
+        ],
+        [
+         "2",
+         "3",
+         "21%",
+         "7",
+         "+250%"
+        ],
+        [
+         "3",
+         "4",
+         "21%",
+         "8",
+         "+167%"
+        ],
+        [
+         "5",
+         "6",
+         "19%",
+         "11",
+         "+120%"
+        ],
+        [
+         "10",
+         "12",
+         "12%",
+         "18",
+         "+80%"
+        ],
+        [
+         "20",
+         "24",
+         "6.6%",
+         "30",
+         "+50%"
+        ],
+        [
+         "40",
+         "48",
+         "3.0%",
+         "53",
+         "+32%"
+        ],
+        [
+         "80",
+         "96",
+         "0.94%",
+         "96",
+         "+20%"
+        ],
+        [
+         "100",
+         "120",
+         "0.57%",
+         "117",
+         "+17%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So the rule fails small businesses and works for big call centres. Adding 30% gets you reliably under 1% from an average of about 42, and at 5 it still turns away 12%."
+     },
+     {
+      "p": "The advice is easy to find. ElevenLabs' [blog post](https://elevenlabs.io/blog/how-many-calls-can-an-ai-voice-agent-handle) from November 2026 says to add 20% to 30%, and its example is exactly this one: 5 calls on average, so 6 lines. [MyOperator](https://myoperator.com/blog/ai-voice-agent-concurrent-calls-capacity) says 20-30% too. [JustCall](https://justcall.io/blog/ai-voice-agent-concurrent-calls.html) uses the right formula, with two worked examples that match mine."
+     },
+     {
+      "p": "To be fair, some platforms put extra callers on hold or let you go over the limit for a while. Then 19% isn't lost, it's waiting. More on that below."
+     },
+     {
+      "h3": "Why a percentage doesn't work"
+     },
+     {
+      "p": "Calls don't line up neatly. Some minutes nobody rings, then four people ring together. Those bumps grow roughly with the square root of the average, so a small line needs a much bigger share of headroom."
+     },
+     {
+      "p": "A better shortcut you can do on a phone: **average + 2.33 × the square root of the average, rounded up**. For 5 that's 10.2, so 11. It's the 99% setting in ElevenLabs' own [estimator docs](https://elevenlabs.io/docs/overview/administration/workspaces/concurrency-estimator), without the extra cushion they add when your numbers are rough. The blog post links to it, but its example doesn't use it. For averages from 2 to 40 it landed between 1 line too few and 3 too many."
+     }
+    ]
+   },
+   {
+    "id": "get-your-average-right-first",
+    "h": "Get your average right first",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Worked examples. Calls are in the busiest hour, not a daily average.",
+       "head": [
+        "Calls in the busiest hour",
+        "Minutes each",
+        "Average at once",
+        "+20%",
+        "Under 1%"
+       ],
+       "rows": [
+        [
+         "10",
+         "3",
+         "0.5",
+         "1 line, 33% turned away",
+         "4"
+        ],
+        [
+         "20",
+         "3",
+         "1",
+         "2 lines, 20%",
+         "5"
+        ],
+        [
+         "30",
+         "4",
+         "2",
+         "3 lines, 21%",
+         "7"
+        ],
+        [
+         "75",
+         "4",
+         "5",
+         "6 lines, 19%",
+         "11"
+        ],
+        [
+         "60",
+         "10",
+         "10",
+         "12 lines, 12%",
+         "18"
+        ],
+        [
+         "200",
+         "3",
+         "10",
+         "12 lines, 12%",
+         "18"
+        ],
+        [
+         "300",
+         "8",
+         "40",
+         "48 lines, 3%",
+         "53"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "60 long calls and 200 short ones need the same lines. Only calls × minutes counts."
+     },
+     {
+      "p": "\"Minutes\" means from the moment the line is taken until it's free. Calls handed to a person can keep holding a line, and platforms count this differently. Plivo counts [every phone leg](https://www.plivo.com/docs/voice/concepts/account-limits), so a call forwarded to someone's mobile can take two. Amazon Connect [counts callers waiting in a queue](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html) but not external transfers. Ask yours."
+     },
+     {
+      "p": "For your own numbers, [phone-lines-needed.py](/notes/phone-lines-needed.py) is one file and only needs Python:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "run it",
+       "text": "python3 phone-lines-needed.py plan --calls 75 --minutes 4 --outbound 5"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output",
+       "text": "75 calls an hour x 4 minutes / 60 = 5.00 calls at once on average\n\n                        lines  turned away\naverage, no buffer          5          28%\naverage + 20%               6          19%\naverage + 30%               7          12%\n1% turned away             11        0.83%\n\nYour own outgoing calls keep 5 lines busy. Same limit, so:\n  limit stays at 11   19% of callers turned away\n  limit goes to 16    0.83%"
+      }
+     }
+    ]
+   },
+   {
+    "id": "find-the-real-peak-in-your-call-log",
+    "h": "Find the real peak in your call log",
+    "blocks": [
+     {
+      "p": "Better than any formula: export your calls and count the overlaps. The script reads a CSV with a start time plus a length or an end time. I ran it on a [made-up log](/notes/made-up-agent-calls.csv) of five working days:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "run it",
+       "text": "python3 phone-lines-needed.py log made-up-agent-calls.csv"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output",
+       "text": "2,347 calls, 4.0 minutes on average. Skipped: 0 unreadable, 0 with length 0.\nReal peak:    14 calls at once, first at 2026-12-04 10:34:19, 5 seconds in total\nBusiest hour: 2026-12-04 11:00, 5.63 calls at once on average\n\nSized from that hour:\n                        lines  turned away\naverage, no buffer          6          24%\naverage + 20%               7          16%\naverage + 30%               8          10%\n1% turned away             12        0.76%\n\nThe same log replayed with fewer lines (nobody redials):\n     7 lines:   145 turned away, 6.2% of all calls\n    12 lines:     4 turned away, 0.17% of all calls\n    14 lines:     0 turned away, 0% of all calls\n\nIf that peak is the same as your current limit, the file is cut off: callers who\nwere turned away aren't in it. Run again with --limit to see how long you were full."
+      }
+     },
+     {
+      "p": "The peak was 14 and lasted 5 seconds. You don't have to buy 14. You do have to know that 7 loses 145 calls that week."
+     },
+     {
+      "p": "That last warning matters. If you have 10 lines and the log peaks at exactly 10, you've found your limit and not your demand. Some platforms don't log the refused call at all. Plivo says an API call refused at the limit leaves [no entry in your call logs](https://www.plivo.com/docs/voice/concepts/account-limits)."
+     }
+    ]
+   },
+   {
+    "id": "people-ring-straight-back",
+    "h": "People ring straight back",
+    "blocks": [
+     {
+      "p": "Erlang B assumes a caller who's turned away disappears. Real people hit redial. I simulated callers where 80% try again after 5 to 30 seconds, up to 5 tries. Those numbers are my guess, so change them."
+     },
+     {
+      "table": {
+       "caption": "Made-up callers, 300,000 per row. 80% of those turned away ring back.",
+       "head": [
+        "Average",
+        "Lines",
+        "Formula",
+        "Fails on first try",
+        "Attempts refused",
+        "Never gets through"
+       ],
+       "rows": [
+        [
+         "5",
+         "6",
+         "19%",
+         "26%",
+         "42%",
+         "15%"
+        ],
+        [
+         "5",
+         "11",
+         "0.8%",
+         "1.1%",
+         "2.0%",
+         "0.4%"
+        ],
+        [
+         "10",
+         "12",
+         "12%",
+         "18%",
+         "29%",
+         "8.7%"
+        ],
+        [
+         "10",
+         "18",
+         "0.7%",
+         "1.0%",
+         "1.7%",
+         "0.4%"
+        ],
+        [
+         "40",
+         "48",
+         "3.0%",
+         "5.4%",
+         "7.8%",
+         "1.8%"
+        ],
+        [
+         "40",
+         "53",
+         "0.8%",
+         "1.3%",
+         "1.8%",
+         "0.4%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "On a line that's too small, redials make it worse for everybody: 1 in 4 callers now fails on the first try, and 42% of all attempts bounce. With enough lines they barely matter. Also, count people and not attempts when you read a \"failed calls\" chart, because one annoyed caller can be five rows."
+     }
+    ]
+   },
+   {
+    "id": "adverts-text-campaigns-and-outages",
+    "h": "Adverts, text campaigns and outages",
+    "blocks": [
+     {
+      "p": "Same business, 5 calls at once on a normal day, 4 minutes each. Then something makes extra people call. All three events are invented:"
+     },
+     {
+      "table": {
+       "caption": "The hour after it starts, average of 1,500 made-up days. Extra calls arrive 10, 20 and 5 minutes after the start on average.",
+       "head": [
+        "What happened",
+        "Extra calls",
+        "6 lines",
+        "11 lines",
+        "Lines for under 1%"
+       ],
+       "rows": [
+        [
+         "Nothing",
+         "0",
+         "19%",
+         "0.9%",
+         "11"
+        ],
+        [
+         "Advert",
+         "40",
+         "40%",
+         "13%",
+         "19"
+        ],
+        [
+         "Text campaign",
+         "100",
+         "55%",
+         "27%",
+         "25"
+        ],
+        [
+         "Outage",
+         "100",
+         "61%",
+         "42%",
+         "44"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "I wouldn't size for the outage row. Cheaper moves:"
+     },
+     {
+      "list": [
+       "**Spread your own texts.** If those 100 calls arrive evenly over two hours, the average goes from 5 to 8.3, and 16 lines are enough where 25 were needed before.",
+       "**Hold instead of refuse.** With 11 lines and up to 3 minutes on hold, the advert cuts off 4% of callers where it turned away 13%. In the outage it's still 36%, so hold alone won't save you there.",
+       "**Have something for the overflow:** a short message, a text back, or a number that rings a person."
+      ]
+     },
+     {
+      "p": "The script does this too, with `--burst 40 --spread 10`. It sizes for the worst moment, so it asks for a few more lines than this table."
+     }
+    ]
+   },
+   {
+    "id": "outgoing-calls-eat-the-same-lines",
+    "h": "Outgoing calls eat the same lines",
+    "blocks": [
+     {
+      "p": "On many platforms inbound and outbound share one limit. If your agent also makes calls, a campaign takes lines away from people ringing you. I simulated a dialler that starts the next call the second it's allowed to, with 5 inbound calls at once on average:"
+     },
+     {
+      "table": {
+       "caption": "Made-up calls. The dialler keeps its lines busy all the time, which is the worst case.",
+       "head": [
+        "Limit",
+        "Dialler may use",
+        "Callers turned away"
+       ],
+       "rows": [
+        [
+         "11",
+         "0",
+         "0.8%"
+        ],
+        [
+         "11",
+         "3",
+         "7.1%"
+        ],
+        [
+         "11",
+         "5",
+         "19%"
+        ],
+        [
+         "11",
+         "all 11",
+         "100%"
+        ],
+        [
+         "16",
+         "5",
+         "0.8%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So size inbound first, then **add** the outbound lines on top. And cap the dialler. Retell has [reserved inbound concurrency](https://docs.retellai.com/deploy/concurrency) for this. ElevenLabs keeps batch calls to [50% of the workspace limit or 70% of the agent's](https://elevenlabs.io/docs/eleven-agents/phone-numbers/batch-calls), whichever is lower. A half-and-half split on 11 lines still gives you the 19% row."
+     }
+    ]
+   },
+   {
+    "id": "what-the-caller-hears-at-the-limit",
+    "h": "What the caller hears at the limit",
+    "blocks": [
+     {
+      "p": "It depends on the platform, and several don't say. This is what the official docs said on 25 December 2026. Alphabetical, no ranking."
+     },
+     {
+      "table": {
+       "caption": "Documented behaviour when the limit is reached. \"Not stated\" means I didn't find it on the linked page.",
+       "head": [
+        "Platform",
+        "What happens to the call",
+        "What the caller hears"
+       ],
+       "rows": [
+        [
+         "[Amazon Connect](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html)",
+         "Over the active calls quota, there's no path for the call",
+         "A reorder tone, also called fast busy"
+        ],
+        [
+         "[ElevenLabs Agents](https://elevenlabs.io/docs/eleven-agents/guides/call-queueing)",
+         "Queue on (default for new agents; works on Twilio and SIP trunk numbers): held up to 180 seconds unless you change it, then hung up. Queue off: rejected immediately",
+         "Hold audio while queued. For a rejection, not stated"
+        ],
+        [
+         "[Exotel](https://developer.exotel.com/docs/faqs/voice-faqs)",
+         "\"Queued or rejected\"",
+         "A busy signal when rejected"
+        ],
+        [
+         "[LiveKit Cloud](https://docs.livekit.io/deploy/admin/quotas-and-limits)",
+         "New operations fail until there's room again",
+         "Not stated"
+        ],
+        [
+         "[Plivo](https://www.plivo.com/docs/voice/concepts/account-limits)",
+         "Rejected immediately, never queued. \"No ring, no connection, no grace period\"",
+         "Tone not stated"
+        ],
+        [
+         "[Retell](https://docs.retellai.com/deploy/concurrency)",
+         "Waits about 40 seconds for a free slot, then goes to your fallback number. No fallback: the call ends",
+         "Not stated for the wait"
+        ],
+        [
+         "[Telnyx SIP trunks](https://developers.telnyx.com/docs/voice/sip-trunking/configuration/concurrent-limits)",
+         "This page covers outbound: a SIP 403 error",
+         "Not stated"
+        ],
+        [
+         "[Twilio](https://www.twilio.com/docs/api/errors/10004)",
+         "Error 10004. Inbound and outbound count together",
+         "Not stated"
+        ],
+        [
+         "[Vapi](https://docs.vapi.ai/calls/call-concurrency)",
+         "You can't accept an inbound call until a slot is free. Its [queue guide](https://docs.vapi.ai/calls/call-queue-management) builds a waiting line in Twilio",
+         "Not stated"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "You often have two or three of these in a row: the phone provider, the agent platform, and the speech models behind it. The smallest limit wins. There's often a separate cap on new calls per second too, and a burst can hit that one first."
+     },
+     {
+      "p": "The only way to be sure: set the limit to 1 on a test number, call it from two phones, and listen."
+     },
+     {
+      "h3": "If callers get held"
+     },
+     {
+      "table": {
+       "caption": "Made-up callers who never hang up on their own. \"Cut off\" means no line got free in time.",
+       "head": [
+        "Average",
+        "Lines",
+        "Longest hold",
+        "Have to wait",
+        "Average wait if they get through",
+        "Cut off"
+       ],
+       "rows": [
+        [
+         "5",
+         "6",
+         "40 s",
+         "29%",
+         "19 s",
+         "14%"
+        ],
+        [
+         "5",
+         "6",
+         "180 s",
+         "46%",
+         "79 s",
+         "6.0%"
+        ],
+        [
+         "5",
+         "11",
+         "40 s",
+         "1.3%",
+         "17 s",
+         "0.3%"
+        ],
+        [
+         "5",
+         "11",
+         "180 s",
+         "1.5%",
+         "39 s",
+         "0.0%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "A hold queue turns \"19% lost\" into \"almost half wait, and 6% still get cut off\". Fewer lost calls, but you got an AI so people wouldn't be on hold."
+     }
+    ]
+   },
+   {
+    "id": "what-to-do-with-this",
+    "h": "What to do with this",
+    "blocks": [
+     {
+      "steps": [
+       "Take your busiest hour, not your average day. Calls × minutes ÷ 60.",
+       "Look up the lines for under 1%, or run the script. Pick 2% or 5% if a missed call is cheap for you.",
+       "Add the lines your outbound calls use.",
+       "Check every limit in the chain, and ask what counts as a call.",
+       "Decide what happens to caller number 12: hold, message, or a person.",
+       "Run the log after a month. The formula assumes your forecast is right. If you get 25% more calls than planned, 11 lines turn away 2.8% and not 0.8%."
+      ]
+     },
+     {
+      "p": "This is about lines. If calls get passed on to people, that's a different sum: [how many people you still need](/notes/how-many-human-agents-after-ai-takes-calls). And when the platform itself is down, more lines don't help, so [check what the vendor commits to](/notes/ai-voice-agent-uptime-sla-what-vendors-commit-to)."
+     }
+    ]
+   },
+   {
+    "id": "how-i-checked-it",
+    "h": "How I checked it",
+    "blocks": [
+     {
+      "list": [
+       "**Published table.** I compared the script with an [Erlang B table](https://www.montana.edu/aolson/ee447/erlang-table.pdf) hosted by Montana State University: 1,188 values for 1 to 99 lines. No differences beyond rounding in the last digit. Row 100 has a typo in the PDF, so I skipped it.",
+       "**Simulation.** [phone-lines-sim.py](/notes/phone-lines-sim.py) plays 300,000 made-up callers per case. For 5 calls on 6 lines it says 19.08% (give or take 0.22), and the formula says 19.18%. All seven cases agree within that margin. Making every call the same length, or mixing many short calls with a few very long ones, hardly changes it.",
+       "**Log reader.** On 300 random logs the peak matched a second-by-second count every time."
+      ]
+     },
+     {
+      "p": "Not covered: callers who hang up while on hold, and what any platform really does at its limit. I read their docs, I didn't test them."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "How many calls can an AI phone agent take at the same time?",
+    "a": "As many as the smallest limit in your setup allows: phone provider, agent platform or speech models. For what you need, take the calls in your busiest hour × minutes ÷ 60, then look up the lines for under 1% turned away. An average of 5 needs 11, and 10 needs 18."
+   },
+   {
+    "q": "Is a 20% buffer enough for an AI voice agent?",
+    "a": "Only for big phone lines. Average plus 20% turns away 19% of callers at 5 calls at once, 12% at 10 and 3% at 40. It gets reliably under 1% from an average of about 78."
+   }
+  ],
+  "sources": [
+   [
+    "ElevenLabs blog: how many calls can an AI voice agent handle, 19 November 2026, updated 22 December 2026",
+    "https://elevenlabs.io/blog/how-many-calls-can-an-ai-voice-agent-handle"
+   ],
+   [
+    "ElevenLabs docs: concurrency estimator",
+    "https://elevenlabs.io/docs/overview/administration/workspaces/concurrency-estimator"
+   ],
+   [
+    "ElevenLabs docs: call queueing",
+    "https://elevenlabs.io/docs/eleven-agents/guides/call-queueing"
+   ],
+   [
+    "ElevenLabs docs: batch calls",
+    "https://elevenlabs.io/docs/eleven-agents/phone-numbers/batch-calls"
+   ],
+   [
+    "JustCall: AI voice agent concurrent calls, updated 2 December 2026",
+    "https://justcall.io/blog/ai-voice-agent-concurrent-calls.html"
+   ],
+   [
+    "MyOperator: AI voice agent concurrent calls, updated 10 October 2026",
+    "https://myoperator.com/blog/ai-voice-agent-concurrent-calls-capacity"
+   ],
+   [
+    "Erlang B traffic table by Dan Dexter, hosted by Montana State University",
+    "https://www.montana.edu/aolson/ee447/erlang-table.pdf"
+   ],
+   [
+    "Amazon Connect: service quotas",
+    "https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html"
+   ],
+   [
+    "Exotel: Voice API FAQs",
+    "https://developer.exotel.com/docs/faqs/voice-faqs"
+   ],
+   [
+    "LiveKit: quotas and limits",
+    "https://docs.livekit.io/deploy/admin/quotas-and-limits"
+   ],
+   [
+    "Plivo: account and feature limits",
+    "https://www.plivo.com/docs/voice/concepts/account-limits"
+   ],
+   [
+    "Retell: concurrency and limits",
+    "https://docs.retellai.com/deploy/concurrency"
+   ],
+   [
+    "Telnyx: concurrent call limits",
+    "https://developers.telnyx.com/docs/voice/sip-trunking/configuration/concurrent-limits"
+   ],
+   [
+    "Twilio: error 10004, modified 9 June 2026",
+    "https://www.twilio.com/docs/api/errors/10004"
+   ],
+   [
+    "Vapi: call concurrency",
+    "https://docs.vapi.ai/calls/call-concurrency"
+   ],
+   [
+    "Vapi: call queue management",
+    "https://docs.vapi.ai/calls/call-queue-management"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "architecture-review",
+   "ai-automation"
+  ],
+  "related": [
+   "how-many-human-agents-after-ai-takes-calls",
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to",
+   "voice-agent-rollback-calls-in-progress"
+  ]
+ },
+ {
+  "slug": "mcp-input-should-be-a-valid-list-json-string",
+  "name": "When a tool argument arrives as a JSON string",
+  "kind": "Debugging",
+  "short": "The model sent a list, your tool got the text of a list. I sent the same bad arguments to nine Python and three Node setups. One repairs them, and that repair has traps of its own.",
+  "metaTitle": "MCP \"Input should be a valid list\": Why, and the Fix",
+  "metaDesc": "The model sent a list but your tool got a JSON string. What nine Python and three Node setups do with it, which client bugs are fixed, and a safe repair.",
+  "h1": "\"Input should be a valid list\", but the model did send a list",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 61,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "The list arrived as text: `\"[\\\"red\\\", \\\"blue\\\"]\"` instead of `[\"red\", \"blue\"]`. Look for `input_type=str` in the error (the MCP Python SDK hides it since 2.4.0). A common trigger is a parameter whose schema has no type, or lost it on the way to the model. So give every parameter a type and update the client: Claude Code repairs most of these since 2.1.246. If you can't, parse the text before validation, but only where the schema doesn't allow a string.",
+  "sections": [
+   {
+    "id": "what-each-library-does-with-it",
+    "h": "What each library does with it",
+    "blocks": [
+     {
+      "p": "A fake model on my laptop made the same call everywhere, with default settings. LiveKit and MCP got it straight from my script. The tool, the colours and the address are made up. In the two \"read\" rows I read the source and ran nothing."
+     },
+     {
+      "table": {
+       "caption": "The argument arrives as text. Versions as installed or read on 25 December 2026",
+       "head": [
+        "Library",
+        "List, dict or model",
+        "The same, one level down",
+        "\"3\" for int, \"false\" for bool",
+        "\"null\" for int or None",
+        "List text, parameter is str or list"
+       ],
+       "rows": [
+        [
+         "Anthropic SDK 2.25.0, tool runner",
+         "clear error",
+         "clear error",
+         "converted",
+         "clear error",
+         "stays text"
+        ],
+        [
+         "FastMCP 4.2.11 (read)",
+         "clear error",
+         "not checked",
+         "converted",
+         "not checked",
+         "not checked"
+        ],
+        [
+         "Google Gen AI SDK 3.12.0",
+         "**vague error**, for a model **error that hides the type**",
+         "mixed",
+         "**error that hides the type**",
+         "**error that hides the type**",
+         "stays text"
+        ],
+        [
+         "Instructor 1.18.0",
+         "clear error",
+         "clear error",
+         "clear error",
+         "clear error",
+         "stays text"
+        ],
+        [
+         "LangChain 1.7.1",
+         "clear error",
+         "clear error",
+         "converted",
+         "clear error",
+         "stays text"
+        ],
+        [
+         "LiteLLM 1.115.0, own loop",
+         "**wrong value**",
+         "**wrong value**",
+         "**wrong value**",
+         "**wrong value**",
+         "stays text"
+        ],
+        [
+         "LiveKit Agents 1.9.7, Python",
+         "clear error",
+         "clear error",
+         "converted",
+         "clear error",
+         "stays text"
+        ],
+        [
+         "LiveKit Agents 1.12.1, Node",
+         "clear error",
+         "clear error",
+         "clear error",
+         "clear error",
+         "stays text"
+        ],
+        [
+         "MCP Python SDK 2.4.1",
+         "**repaired**",
+         "clear error",
+         "converted",
+         "**repaired**",
+         "**becomes a list**"
+        ],
+        [
+         "MCP TypeScript SDK 1.32.3, 2.6.0 (read)",
+         "clear error",
+         "not checked",
+         "clear error",
+         "not checked",
+         "not checked"
+        ],
+        [
+         "OpenAI Agents SDK 0.30.0",
+         "**vague error**",
+         "**vague error**",
+         "converted",
+         "**vague error**",
+         "stays text"
+        ],
+        [
+         "OpenAI Node 6.49.0, `JSON.parse`",
+         "**wrong value**",
+         "**wrong value**",
+         "**wrong value**",
+         "**wrong value**",
+         "stays text"
+        ],
+        [
+         "OpenAI Node 6.49.0, `zodFunction`",
+         "clear error",
+         "clear error",
+         "clear error",
+         "clear error",
+         "stays text"
+        ],
+        [
+         "Pydantic AI 2.84.0",
+         "clear error",
+         "clear error",
+         "converted",
+         "clear error",
+         "stays text"
+        ]
+       ]
+      }
+     },
+     {
+      "list": [
+       "**Clear error** means the text names the argument and says what it should be.",
+       "**Wrong value** means nobody checked, and the tool ran with the text. A Python loop over it gives you `[`, `\"`, `r`, `e`, `d`.",
+       "**One level down** is a list inside a model, or a model inside a list. The MCP Python SDK only repairs the top level.",
+       "`zodFunction` refused my dict parameter before any call, so that row covers lists and objects."
+      ]
+     },
+     {
+      "p": "JSON encoded twice and Python quotes (`['red', 'blue']`) got repaired by nobody. Plain `red` for a list was never turned into a list either."
+     },
+     {
+      "p": "Run it on your versions: [stringified-args.py](/notes/stringified-args.py) and [stringified-args.mjs](/notes/stringified-args.mjs). No API key, and they skip what you don't have."
+     }
+    ]
+   },
+   {
+    "id": "the-text-the-model-gets",
+    "h": "The text the model gets",
+    "blocks": [
+     {
+      "code": {
+       "lang": "text",
+       "title": "a list arrived as text, the parameter is called value",
+       "text": "Anthropic       ValueError('Invalid arguments for function save: value: Input should be a valid list')\nGoogle          {\"error\": \"isinstance() argument 2 cannot be a parameterized generic\"}\nLangChain       Error invoking tool 'save' with kwargs {'name': 'x', 'value': '[\"red\", \"blue\"]'} with error:\n                 value: Input should be a valid list\n                 Please fix the error and try again.\nOpenAI Agents   An error occurred while running the tool.\nPydantic AI     {\"error\":[{\"type\":\"list_type\",\"loc\":[\"value\"],\"msg\":\"Input should be a valid array\",\"input\":\"[\\\"red\\\", \\\"blue\\\"]\"}]}\nLiveKit Node    Arguments parsing failed: [{\"expected\": \"array\", ..., \"message\": \"Invalid input: expected array, received string\"}]"
+      }
+     },
+     {
+      "p": "(I shortened the LiveKit one.) Google's is a Python error from inside the SDK. For a number it says `function call argument value 3 is not compatible with parameter annotation <class 'int'>`, without mentioning that the 3 was text."
+     },
+     {
+      "p": "I ran no real model, so I can't tell you how often one recovers from each. What else can go wrong in a tool call, and what the model reads then, is in [the note on tool errors](/notes/agent-tool-raises-exception-crash-or-message)."
+     }
+    ]
+   },
+   {
+    "id": "why-a-list-turns-into-text",
+    "h": "Why a list turns into text",
+    "blocks": [
+     {
+      "p": "**The model never saw a type.** On 18 October, a collaborator [closed the biggest Claude Code report](https://github.com/anthropics/claude-code/issues/25865) and named two bugs. In Cowork, parameters declared with `oneOf`, `anyOf` or `$ref` \"reached the model without their type\". In Claude Code, the model \"could emit a string for any parameter whose schema arrived without a type\". So your server can be fine and still get text."
+     },
+     {
+      "p": "Check your own schemas first:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "parameters without a type, for an MCP Python server",
+       "text": "for tool in await server.list_tools():\n    for name, p in tool.input_schema.get(\"properties\", {}).items():\n        if not p.keys() & {\"type\", \"anyOf\", \"oneOf\", \"allOf\", \"$ref\", \"enum\", \"const\"}:\n            print(f\"{tool.name}.{name} has no type\")"
+      }
+     },
+     {
+      "p": "In the MCP Python SDK 2.4.1, `Any` publishes an empty schema. Leaving out the type hint publishes `\"type\": \"string\"`, so you're asking for text. If JSON text comes, it still gets parsed, like for `Any`."
+     },
+     {
+      "p": "**The model does it anyway.** An [open LangChain issue](https://github.com/langchain-ai/langchain-google/issues/1819) says Gemini models send properly typed list arguments as JSON strings. No MCP involved. I haven't reproduced it."
+     },
+     {
+      "table": {
+       "caption": "Client reports, state on 25 December 2026",
+       "head": [
+        "Report",
+        "State"
+       ],
+       "rows": [
+        [
+         "[Claude Code 25865](https://github.com/anthropics/claude-code/issues/25865), objects as strings",
+         "Closed as fixed: Claude Desktop 1.1.4498, Claude Code 2.1.246. \"A few less common schema shapes\" still aren't repaired"
+        ],
+        [
+         "[Claude Code 26094](https://github.com/anthropics/claude-code/issues/26094), the same in Cowork",
+         "Closed as a duplicate of 25865"
+        ],
+        [
+         "[Claude Code 82652](https://github.com/anthropics/claude-code/issues/82652), empty schema",
+         "Closed, fixed in 2.1.246"
+        ],
+        [
+         "[Claude Code 18260](https://github.com/anthropics/claude-code/issues/18260), `$ref`",
+         "Closed, fixed in 2.1.131"
+        ],
+        [
+         "[Claude Code 86459](https://github.com/anthropics/claude-code/issues/86459), lists, on and off",
+         "Closed by the stale bot. The parameter was `{}`, so it looks like 82652 to me"
+        ],
+        [
+         "[Claude Code 95239](https://github.com/anthropics/claude-code/issues/95239), null as text",
+         "Open. A commenter still got the text `\"null\"` for an untyped field on 2.1.346"
+        ],
+        [
+         "[Cursor forum 145807](https://forum.cursor.com/t/145807) and [151602](https://forum.cursor.com/t/151602)",
+         "Closed automatically, no fix named in the thread. Suggested workaround: pick a model instead of auto"
+        ],
+        [
+         "[Dify 30973](https://github.com/langgenius/dify/issues/30973), Python quotes",
+         "Closed as not planned. A contributor couldn't reproduce it"
+        ],
+        [
+         "[n8n 33864](https://github.com/n8n-io/n8n/issues/33864)",
+         "Open. n8n measured full schemas in 200 calls and thinks the client loses the type"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "the-quiet-traps",
+    "h": "The quiet traps",
+    "blocks": [
+     {
+      "h3": "The MCP Python SDK also \"repairs\" text you meant"
+     },
+     {
+      "p": "[Its repair](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/mcpserver/utilities/func_metadata.py#L279) skips parameters that are plain text, like `str` or `str | None`. For `str | list`, `str | dict` or `Any` it parses first:"
+     },
+     {
+      "table": {
+       "caption": "MCP Python SDK 2.4.1, the text sent was what the caller meant",
+       "head": [
+        "Parameter",
+        "Text sent",
+        "Tool gets"
+       ],
+       "rows": [
+        [
+         "`str` or `dict`",
+         "`{\"a\": 1}`",
+         "a dict"
+        ],
+        [
+         "`str` or `dict`",
+         "`{\"a\": 1.0, \"a\": 2, \"big\": 1e999}`",
+         "`{'a': 2, 'big': inf}`"
+        ],
+        [
+         "`str` or `dict`",
+         "`[\"x\"]`",
+         "an error: `Input should be a valid string`"
+        ],
+        [
+         "`Any`",
+         "`null`",
+         "`None`"
+        ],
+        [
+         "`Any`",
+         "`8`",
+         "the text `8`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The third one is this article's error backwards: the model sent a string and gets told to send a string. If a tool writes files, declare the content as `str` and nothing else. In 1.30.0 the check was [only for exactly `str`](https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/src/mcp/server/fastmcp/utilities/func_metadata.py#L179), so by my reading `str | None` had the problem too."
+     },
+     {
+      "h3": "FastMCP isn't the MCP Python SDK"
+     },
+     {
+      "p": "The standalone FastMCP rejects a JSON string for a model, and says so in [its docs](https://github.com/PrefectHQ/fastmcp/blob/v4.2.11/docs/servers/tools.mdx) and [a test](https://github.com/PrefectHQ/fastmcp/blob/v4.2.11/tests/server/test_input_validation.py#L174). Switch from one to the other and calls that worked can start to fail."
+     },
+     {
+      "h3": "z.coerce.boolean() turns \"false\" into true"
+     },
+     {
+      "p": "Same for `\"0\"` and `\"null\"`. `z.coerce.number()` makes `\"\"` a 0. I ran both on zod 4.6.7. `z.stringbool()` reads `\"false\"` correctly."
+     }
+    ]
+   },
+   {
+    "id": "the-fix",
+    "h": "The fix",
+    "blocks": [
+     {
+      "steps": [
+       "**Give the parameter a real type.** `list[str]`, not `Any` and not a bare name.",
+       "**Turn on strict mode if you call the model yourself.** [Anthropic](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use) and [OpenAI](https://developers.openai.com/api/docs/guides/function-calling) both document that arguments then follow the schema. As an MCP server you don't control that.",
+       "**Repair what's left, before validation.**"
+      ]
+     },
+     {
+      "p": "Don't widen the type to `list[str] | str`, even if the error goes away. It tells the model that text is fine, and then nothing can tell a broken list from a real string."
+     },
+     {
+      "h3": "One parameter"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "Pydantic",
+       "text": "import json\nfrom typing import Annotated\nfrom pydantic import BeforeValidator\n\ndef from_text(v):\n    if isinstance(v, str) and v.lstrip()[:1] in (\"[\", \"{\"):\n        try:\n            return json.loads(v)\n        except ValueError:\n            pass\n    return v\n\nTags = Annotated[list[str], BeforeValidator(from_text)]"
+      }
+     },
+     {
+      "code": {
+       "lang": "js",
+       "title": "zod 4",
+       "text": "const fromText = schema => z.preprocess(v => {\n  if (typeof v !== 'string' || !/^\\s*[[{]/.test(v)) return v\n  try { return JSON.parse(v) } catch { return v }\n}, schema)"
+      }
+     },
+     {
+      "p": "The published schema stays an array in both. I ran the Python one in all nine Python setups. It works everywhere except in LiteLLM, where nothing validates, and **Google, where it breaks real lists too**."
+     },
+     {
+      "h3": "Every tool at once"
+     },
+     {
+      "p": "[unstringify.py](/notes/unstringify.py) works from the tool's JSON schema. Standard library only."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "one line for an MCP server",
+       "text": "from unstringify import mcp_middleware\n\nserver.middleware.append(mcp_middleware(server))"
+      }
+     },
+     {
+      "p": "Repairs get logged to stderr, because an MCP server on stdio needs stdout for the protocol. It also has hooks for LangChain, OpenAI Agents and Pydantic AI. In your own loop, call it directly:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "before you run the tool",
+       "text": "args, repaired = unstringify({\"tags\": '[\"red\", \"blue\"]', \"note\": '[\"keep me\"]'}, schema)\n# {'tags': ['red', 'blue'], 'note': '[\"keep me\"]'}\n# [('$.tags', 'array')]"
+      }
+     },
+     {
+      "p": "It replaces a text only if all three are true:"
+     },
+     {
+      "list": [
+       "The schema can't accept a string there. No type means hands off.",
+       "The whole text is valid JSON, encoded once or twice. No Python quotes, no cut-off lists, no duplicate keys, no `1e999`.",
+       "The result has a type the schema asks for."
+      ]
+     },
+     {
+      "p": "It follows `$ref` and unions and goes into nested objects. If two object shapes are possible, it doesn't go inside. [The tests](/notes/unstringify-tests.py) have 26 texts it must repair and 45 lookalikes it must leave alone, like `\"null\"` for a `str | None` and `0042` for an integer. They also run the four hooks in the real libraries. I broke the code in 29 ways and the tests went red each time."
+     },
+     {
+      "p": "The MCP SDK calls its middleware signature provisional, so pin your version. And that hook doesn't switch off the SDK's own repair, so the traps above stay."
+     }
+    ]
+   },
+   {
+    "id": "when-not-to-use-it",
+    "h": "When not to use it",
+    "blocks": [
+     {
+      "list": [
+       "**The parameter has no type.** Fix the schema. A repair would be guessing.",
+       "**The text isn't valid JSON.** Send the error back. A repair library can [return wrong values](/notes/json-repair-truncated-output-wrong-values) from a cut-off list.",
+       "**A person approves the call.** With MCP the approval happens in the client, before your server repairs anything, so they saw the text version.",
+       "**You see `repaired` in the log all the time.** Then the client or the schema is broken. Fix that and keep the log."
+      ]
+     },
+     {
+      "p": "A call that hangs instead of failing is a different bug, see [who times out first](/notes/mcp-tool-timeout). And numbers sent as text are fine for IDs. [Long IDs should be strings](/notes/ai-agent-tool-call-long-id-last-digits-wrong) anyway."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "No real model and no real client. The Claude, Cursor, Dify and n8n parts come from their threads.",
+       "FastMCP and the MCP TypeScript SDK aren't installed here. `unstringify` should fit FastMCP's `on_call_tool` middleware, but I haven't run that.",
+       "One version of each library, default settings."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What does input_type=str mean in \"Input should be a valid list\"?",
+    "a": "Your tool got a string. If `input_value` starts with `'[`, it's a list that was turned into text. If it's a plain word, the model really sent one value, and the error is right. The MCP Python SDK [hides both since 2.4.0](https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.0/src/mcp/server/mcpserver/utilities/func_metadata.py#L150), so there you have to log the arguments yourself."
+   },
+   {
+    "q": "How do I fix \"expected array, received string\" in an MCP server?",
+    "a": "That's zod's wording for the same thing. The TypeScript SDK [validates and doesn't repair](https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/packages/server/src/server/mcp.ts#L395). Give the parameter a type, update the client, and wrap the schema in `fromText` if it still happens."
+   },
+   {
+    "q": "Is it safe to json.loads every string argument?",
+    "a": "No. A note, a file or a search text can be valid JSON and still be meant as text. Only parse where the schema rules out a string."
+   }
+  ],
+  "sources": [
+   [
+    "Claude Code issue 25865: object parameters as strings, with the cause and the fixed versions",
+    "https://github.com/anthropics/claude-code/issues/25865"
+   ],
+   [
+    "Claude Code issue 82652: empty schema",
+    "https://github.com/anthropics/claude-code/issues/82652"
+   ],
+   [
+    "Claude Code changelog, 2.1.246",
+    "https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md"
+   ],
+   [
+    "langchain-google issue 1819: Gemini list and dict arguments as strings",
+    "https://github.com/langchain-ai/langchain-google/issues/1819"
+   ],
+   [
+    "MCP Python SDK 2.4.1 source: pre_parse_json",
+    "https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/server/mcpserver/utilities/func_metadata.py#L279"
+   ],
+   [
+    "MCP Python SDK 1.30.0 source: pre_parse_json",
+    "https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/src/mcp/server/fastmcp/utilities/func_metadata.py#L153"
+   ],
+   [
+    "FastMCP 4.2.11 source: argument validation",
+    "https://github.com/PrefectHQ/fastmcp/blob/v4.2.11/fastmcp_slim/fastmcp/tools/function_tool.py#L178"
+   ],
+   [
+    "FastMCP 4.2.11 docs: tools",
+    "https://github.com/PrefectHQ/fastmcp/blob/v4.2.11/docs/servers/tools.mdx"
+   ],
+   [
+    "MCP TypeScript SDK 1.32.3 source: validateToolInput",
+    "https://github.com/modelcontextprotocol/typescript-sdk/blob/1.32.3/src/server/mcp.ts#L316"
+   ],
+   [
+    "MCP TypeScript SDK 2.6.0 source: validateToolInput",
+    "https://github.com/modelcontextprotocol/typescript-sdk/blob/v2.6.0/packages/server/src/server/mcp.ts#L395"
+   ],
+   [
+    "Claude docs: strict tool use",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+   ],
+   [
+    "OpenAI docs: function calling, strict mode",
+    "https://developers.openai.com/api/docs/guides/function-calling"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ],
+  "related": [
+   "agent-tool-raises-exception-crash-or-message",
+   "mcp-tool-timeout",
+   "ai-agent-tool-call-long-id-last-digits-wrong"
+  ]
+ },
+ {
+  "slug": "mcp-attempted-to-exit-cancel-scope-different-task",
+  "name": "The MCP client that won't close",
+  "kind": "Debugging",
+  "short": "Why closing an MCP client raises \"Attempted to exit cancel scope in a different task\", why the same mistake sometimes hangs with no error, and a small class that fixes both.",
+  "metaTitle": "MCP \"exit cancel scope in a different task\": the fix",
+  "metaDesc": "19 ways to open and close an MCP client, run over stdio and HTTP. Which ones error, which hang silently, why, and an owner-task class that fixes them all.",
+  "h1": "MCP \"Attempted to exit cancel scope in a different task\": what causes it and what fixes it",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 62,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "You get this error when one asyncio task opens an MCP client and another task closes it. The fix is to open and close each client in the same task: `async with` around the code that uses it, the lifespan function in a web app, or one small task per client that opens it, waits, and closes it. Don't catch the error and move on. And over stdio, the same mistake can hang your program with no error at all.",
+  "sections": [
+   {
+    "id": "19-ways-to-open-and-close-a-client",
+    "h": "19 ways to open and close a client",
+    "blocks": [
+     {
+      "p": "I ran each pattern against real local servers, over stdio and over HTTP on localhost. Every run was its own process with an 8 second limit, five runs per cell. All five always agreed. The clients are the usual `connect()` and `close()` pair: `stdio_client` or `streamable_http_client` plus `ClientSession` on an `AsyncExitStack`. The servers have one made-up echo tool."
+     },
+     {
+      "table": {
+       "caption": "mcp 2.4.1, anyio 4.16.0, Python 3.12, macOS. Five runs per cell",
+       "head": [
+        "What you do",
+        "stdio",
+        "HTTP"
+       ],
+       "rows": [
+        [
+         "One task opens it and closes it",
+         "clean",
+         "clean"
+        ],
+        [
+         "One task, two clients, newest closed first",
+         "clean",
+         "clean"
+        ],
+        [
+         "Two clients on one shared `AsyncExitStack`",
+         "clean",
+         "clean"
+        ],
+        [
+         "`gather` runs jobs, each opens and closes its own",
+         "clean",
+         "clean"
+        ],
+        [
+         "Web app, opened and closed in the lifespan",
+         "clean",
+         "clean"
+        ],
+        [
+         "`anyio.fail_after` around one tool call",
+         "clean",
+         "clean"
+        ],
+        [
+         "`asyncio.wait_for` around connecting only",
+         "clean",
+         "clean"
+        ],
+        [
+         "One task, two clients, oldest closed first",
+         "error",
+         "error"
+        ],
+        [
+         "Opened in a task that has ended, closed in another",
+         "error",
+         "error"
+        ],
+        [
+         "Opener busy with other work, closed by another task",
+         "error",
+         "error"
+        ],
+        [
+         "`gather` opens two, main closes them",
+         "error",
+         "error"
+        ],
+        [
+         "`gather` opens two, a second `gather` closes them",
+         "error",
+         "error"
+        ],
+        [
+         "`break` out of an async generator that holds it",
+         "error",
+         "error"
+        ],
+        [
+         "Fixture run the way pytest-asyncio does it",
+         "error",
+         "error"
+        ],
+        [
+         "Web app, opened in the first request, closed at shutdown",
+         "error",
+         "error"
+        ],
+        [
+         "Web app, opened in one request, closed in another",
+         "error",
+         "error"
+        ],
+        [
+         "`anyio.fail_after` around connecting only",
+         "**hang**",
+         "error"
+        ],
+        [
+         "Opener waits for the task that closes it",
+         "**hang**",
+         "error"
+        ],
+        [
+         "Your code raises, nothing closes it",
+         "**hang**",
+         "error"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "`mcp.Client`, entered with `__aenter__()` and left with `__aexit__()`, gave the same result in every cell, two runs each."
+     },
+     {
+      "p": "In all three hangs the server process was still running when time was up. I gave two of them a full minute and they were still stuck. After I killed the client, every server noticed and exited."
+     }
+    ]
+   },
+   {
+    "id": "the-cause",
+    "h": "The cause",
+    "blocks": [
+     {
+      "p": "An anyio cancel scope remembers which task entered it. On the way out it checks:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "anyio 4.16.0, _backends/_asyncio.py, lines 471 to 483, shortened",
+       "text": "if current_task() is not self._host_task:\n    raise RuntimeError(\"Attempted to exit cancel scope in a different task than it was entered in\")\n...\nif host_task_state is None or host_task_state.cancel_scope is not self:\n    raise RuntimeError(\"Attempted to exit a cancel scope that isn't the current tasks's current cancel scope\")"
+      }
+     },
+     {
+      "p": "Every anyio task group contains such a scope. In the MCP SDK, `stdio_client`, `streamable_http_client` and `ClientSession` each keep a task group open for as long as you're connected. So you enter at least two scopes when you connect, and you must leave them in the same task, last one first. [anyio's docs](https://anyio.readthedocs.io/en/stable/cancellation.html) spell out that order and warn about exit stacks and generators."
+     },
+     {
+      "p": "That gives you two messages for two mistakes. \"In a different task\" means the wrong task. \"Isn't the current tasks's current cancel scope\" (the typo is theirs) means the right task in the wrong order."
+     },
+     {
+      "p": "Some of these don't look like two tasks:"
+     },
+     {
+      "list": [
+       "**`asyncio.gather`** wraps each coroutine in a task. The tasks that opened your clients are gone when it returns.",
+       "**Web frameworks** handle each request in its own task here. The lifespan function is one task from start to end.",
+       "**pytest-asyncio 1.5.0** [runs fixture setup and teardown](https://github.com/pytest-dev/pytest-asyncio/blob/v1.5.0/pytest_asyncio/plugin.py) as two `runner.run()` calls, so two tasks. I copied that sequence, pytest itself wasn't installed. anyio's own pytest plugin runs a fixture in one task since 3.6, says its docs.",
+       "**`asyncio.wait_for`** is clean on 3.12, where it stays in your task. [Python 3.11's version](https://github.com/python/cpython/blob/3.11/Lib/asyncio/tasks.py) puts the coroutine in a new task, so I'd expect the error there. I only ran 3.12."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "dont-swallow-the-error",
+    "h": "Don't swallow the error",
+    "blocks": [
+     {
+      "p": "Catching the RuntimeError is a common workaround. Even openai-agents 0.30.0 has code that logs it at debug level and carries on. But the check runs before the scope cleans up after itself. `ClientSession` has already cancelled its scope by then, so anyio keeps cancelling whatever task entered it."
+     },
+     {
+      "p": "I looked at what was left after the error:"
+     },
+     {
+      "list": [
+       "**The task that opened the client got killed.** When it was busy with something else, it died with a `CancelledError`, 10 runs out of 10.",
+       "**After closing the oldest of two clients first, the other one was dead too.** Its next call raised `Connection closed`. Then a plain `asyncio.sleep(0.1)` in that task raised `CancelledError`. That's one run per transport."
+      ]
+     },
+     {
+      "p": "So in a long-lived process the damage shows up later, somewhere that has nothing to do with MCP."
+     }
+    ]
+   },
+   {
+    "id": "why-stdio-hangs-instead",
+    "h": "Why stdio hangs instead",
+    "blocks": [
+     {
+      "h3": "Nobody closed it"
+     },
+     {
+      "p": "This is the nasty one. Your code raises while a client is open, and `asyncio.run()` never comes back. The traceback you need isn't printed either, because `asyncio.run()` only hands it over once it has finished shutting down."
+     },
+     {
+      "p": "It doesn't take a crash. When `main()` just returned with an `mcp.Client` still open, that hung too, 3 runs out of 3. The `connect()` pair hung the same way when a global still pointed at it. In a local variable, garbage collection got to it first and I saw the error instead."
+     },
+     {
+      "diagram": {
+       "caption": "asyncio.run() on the way out, with a stdio client still open",
+       "text": "asyncio.run()     cancels all tasks, waits for them    <--- stuck\n                          |\nstdout reader     cancelled, but first reads until the server closes stdout\n                          |\nserver            runs until its stdin is closed\n                          |\nstdin             closed by the generator's \"finally\"\n                          |\nasyncio.run()     closes generators in the NEXT step, never reached"
+      }
+     },
+     {
+      "p": "I dumped the stacks to check. The main thread sits in `_cancel_all_tasks`, and the only task left is the reader in `_drain_stdout`. That wait is shielded from anyio's cancellation and has no time limit of its own. It uses no CPU, so it looks like an idle program."
+     },
+     {
+      "p": "`anyio.fail_after` around connecting only ends the same way. It leaves its scope while the client's scopes are still open, that raises the wrong-order error, nobody closes the client, and the hang hides the error."
+     },
+     {
+      "p": "A web app can do it as well: open a stdio client in a request, never close it, stop the server. uvicorn stopped serving and the process stayed (one run, 8 seconds). HTTP clients have no child process to wait for, so there you get the error and your traceback."
+     },
+     {
+      "p": "The code is the same on the SDK's main branch today. In 1.30.0 the reader has no such drain, so I'd expect the plain error there. I read that version and didn't run it."
+     },
+     {
+      "h3": "The opener waits for the closer"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "looks harmless, hangs over stdio",
+       "text": "await client.connect()\nawait asyncio.create_task(client.close())"
+      }
+     },
+     {
+      "p": "Closing cancels the session's scope, and that scope belongs to the opener. The opener is waiting for the closing task, so asyncio passes the cancel on to it. anyio repeats that on every pass of the loop: three seconds after the start it had done so about 184,000 times. The SDK does shield its shutdown, but only from anyio's own cancellation, and a comment in `stdio.py` says a native `task.cancel()` can still defeat it. Here it did. The step that closes the server's stdin never ran, so the server and the reader waited for each other again."
+     },
+     {
+      "p": "This one does burn CPU, about a quarter of a core on my laptop. Over HTTP you get the error, but the `DELETE` that ends the session never reached the server, 5 out of 5. The SDK's server keeps such a session for 30 minutes by default."
+     }
+    ]
+   },
+   {
+    "id": "the-fix",
+    "h": "The fix",
+    "blocks": [
+     {
+      "p": "**One block of code uses the client:** `async with`. When my code raised inside it, the server stopped and the traceback was there, on both transports."
+     },
+     {
+      "p": "**A web app:** open it in the lifespan function, before `yield`."
+     },
+     {
+      "p": "**Clients that come and go:** give each one a task that does nothing else. Other tasks may call the client, they just can't close it. They ask the owner to."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the core of mcp_owner_task.py",
+       "text": "class OwnedClient:\n    def __init__(self, make):\n        self._make = make\n        self._stop = asyncio.Event()\n        self._task = None\n\n    async def _own(self, ready):\n        async with self._make() as client:      # enter and exit both happen in this task\n            ready.set_result(client)\n            await self._stop.wait()\n\n    async def open(self):\n        if self._task is not None:\n            raise RuntimeError(\"already opened, make a new OwnedClient\")\n        ready = asyncio.get_running_loop().create_future()\n        self._task = asyncio.create_task(self._own(ready), name=\"mcp-owner\")\n        try:\n            await asyncio.wait({self._task, ready}, return_when=asyncio.FIRST_COMPLETED)\n        except asyncio.CancelledError:          # your timeout fired while we were connecting\n            self._task.cancel()\n            await asyncio.wait({self._task})\n            raise\n        if self._task.done():\n            self._task.result()                 # raises the real connection error\n        return ready.result()\n\n    async def close(self):\n        if self._task is None:\n            return\n        self._stop.set()\n        await asyncio.wait({self._task})        # wait() doesn't cancel the owner if we get cancelled\n        if not self._task.cancelled():\n            self._task.result()"
+      }
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "using it, from any task, in any order",
+       "text": "search = OwnedClient(lambda: Client(\"http://127.0.0.1:8000/mcp\"))\nsession = await search.open()\nawait session.call_tool(\"echo\", {\"text\": \"hi\"})\nawait search.close()"
+      }
+     },
+     {
+      "p": "I put it under the same 19 patterns without changing them. **198 runs, 198 clean**, at least five per pattern on each transport. If you forget to close it, `asyncio.run()` cancels the owner, and the owner closes its client in the right task."
+     },
+     {
+      "p": "One hole is left: `close()` has to finish before your program ends. With a server that ignored its closed stdin, I gave `close()` half a second, let it time out and let the program exit. It hung, and the server was still running after I killed the client, 3 runs out of 3. After a timeout, call `close()` again and wait for it. The SDK kills a server like that after two seconds."
+     },
+     {
+      "p": "The [second script](/notes/mcp_owner_task_test.py) checks the edges: a missing command, nothing listening, a timeout while connecting, closing three times, a cancelled close, and a server that dies. One thing to know: if a call failed because the HTTP server went away, `close()` raises the reason. If no call ran in between, `close()` was clean."
+     },
+     {
+      "p": "The SDK docs have [their own version](https://py.sdk.modelcontextprotocol.io/troubleshooting/) since [11 December](https://github.com/modelcontextprotocol/python-sdk/pull/4049), built on an anyio task group. I ran a shortened copy oldest first and with a crash, and both were clean. Use it if you have a task group that lives as long as your clients. Mine is for when you don't, like opening a client in the first request that needs it."
+     }
+    ]
+   },
+   {
+    "id": "libraries-that-manage-clients-for-you",
+    "h": "Libraries that manage clients for you",
+    "blocks": [
+     {
+      "table": {
+       "caption": "What happened with the helpers. Both transports gave the same result",
+       "head": [
+        "Helper",
+        "Result"
+       ],
+       "rows": [
+        [
+         "langchain-mcp-adapters",
+         "Not installed here, not tested"
+        ],
+        [
+         "mcp `ClientSessionGroup`",
+         "Clean"
+        ],
+        [
+         "mcp `ClientSessionGroup`, dropping the older of two servers",
+         "Error, wrong order"
+        ],
+        [
+         "mcp `ClientSessionGroup` with your own `exit_stack`",
+         "Error, different task"
+        ],
+        [
+         "openai-agents 0.30.0, MCP servers used directly",
+         "Clean in all 19 patterns, two runs each"
+        ],
+        [
+         "openai-agents 0.30.0, `MCPServerManager`",
+         "Clean"
+        ],
+        [
+         "pydantic-ai 2.84.0, `MCPToolset`",
+         "Read only: it needs fastmcp, which I didn't have"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The openai-agents source explains its row: with mcp 2.x it starts one task per client that opens it, waits for an event and closes it. pydantic-ai has the same idea in a function called `_hold_client`. With an older version of either, check again."
+     }
+    ]
+   },
+   {
+    "id": "where-the-issues-stand",
+    "h": "Where the issues stand",
+    "blocks": [
+     {
+      "p": "As of 25 December 2026:"
+     },
+     {
+      "list": [
+       "[#577](https://github.com/modelcontextprotocol/python-sdk/issues/577), closing out of order: open, marked P1. A pull request that would have allowed any order for stdio, [#3375](https://github.com/modelcontextprotocol/python-sdk/pull/3375), was closed by a bot after 12 seconds, because its author wasn't assigned to the issue. So that's no verdict on the idea.",
+       "[#915](https://github.com/modelcontextprotocol/python-sdk/issues/915), `ClientSessionGroup` with an unreachable server: open, marked P1.",
+       "[#4175](https://github.com/modelcontextprotocol/python-sdk/issues/4175), `ClientSessionGroup` with your own exit stack: open since 20 December.",
+       "[#521](https://github.com/modelcontextprotocol/python-sdk/issues/521) and [#252](https://github.com/modelcontextprotocol/python-sdk/issues/252): closed.",
+       "[pydantic-ai #2818](https://github.com/pydantic/pydantic-ai/issues/2818): closed on 7 May by [running the session in its own task](https://github.com/pydantic/pydantic-ai/pull/4514)."
+      ]
+     },
+     {
+      "p": "I found no issue about the exit hang. That's a few searches, so there may be one."
+     }
+    ]
+   },
+   {
+    "id": "try-yours",
+    "h": "Try yours",
+    "blocks": [
+     {
+      "code": {
+       "lang": "bash",
+       "title": "with mcp 2.x installed and both files in one folder",
+       "text": "python mcp-close-patterns.py fifo opener_done opener_waits crash"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "what it printed here",
+       "text": "pattern             transport  what happened\nfifo                stdio      1x error | says: wrong order\nfifo                http       1x error | says: wrong order\nopener_done         stdio      1x error | says: different task\nopener_done         http       1x error | says: different task\nopener_waits        stdio      1x hang | CPU busy | 1 servers still up\nopener_waits        http       1x error | says: different task\ncrash               stdio      1x hang | CPU idle | 1 servers still up | MY TRACEBACK IS MISSING\ncrash               http       1x error | says: different task | my traceback shows"
+      }
+     },
+     {
+      "p": "`--list` explains the names, `--api owned` runs the same patterns through the class. Downloads: [mcp-close-patterns.py](/notes/mcp-close-patterns.py), [mcp_owner_task.py](/notes/mcp_owner_task.py), and [all 590 runs as CSV](/notes/mcp-close-pattern-runs.csv)."
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "One version of everything, one Mac, asyncio only. No trio, no Windows, no SSE transport.",
+       "My servers exit as soon as their stdin closes. One that doesn't will take longer to close even when you do it right.",
+       "The owner task copies context variables when you call `open()`. Over HTTP my calls still ran with the caller's current values, because the SDK passes them along. The `DELETE` at the end ran with the old ones."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "sources": [
+   [
+    "MCP Python SDK docs: troubleshooting",
+    "https://py.sdk.modelcontextprotocol.io/troubleshooting/"
+   ],
+   [
+    "MCP Python SDK 2.4.1: stdio.py",
+    "https://github.com/modelcontextprotocol/python-sdk/blob/v2.4.1/src/mcp/client/stdio.py"
+   ],
+   [
+    "MCP Python SDK 1.30.0: stdio client",
+    "https://github.com/modelcontextprotocol/python-sdk/blob/v1.30.0/src/mcp/client/stdio/__init__.py"
+   ],
+   [
+    "anyio docs: cancellation and timeouts",
+    "https://anyio.readthedocs.io/en/stable/cancellation.html"
+   ],
+   [
+    "anyio 4.16.0: asyncio backend",
+    "https://github.com/agronholm/anyio/blob/4.16.0/src/anyio/_backends/_asyncio.py"
+   ],
+   [
+    "CPython 3.12: asyncio.run and its shutdown",
+    "https://github.com/python/cpython/blob/3.12/Lib/asyncio/runners.py"
+   ],
+   [
+    "CPython 3.11: asyncio.wait_for",
+    "https://github.com/python/cpython/blob/3.11/Lib/asyncio/tasks.py"
+   ],
+   [
+    "pytest-asyncio 1.5.0: plugin.py",
+    "https://github.com/pytest-dev/pytest-asyncio/blob/v1.5.0/pytest_asyncio/plugin.py"
+   ],
+   [
+    "python-sdk issue 577",
+    "https://github.com/modelcontextprotocol/python-sdk/issues/577"
+   ],
+   [
+    "python-sdk pull request 4049",
+    "https://github.com/modelcontextprotocol/python-sdk/pull/4049"
+   ],
+   [
+    "pydantic-ai pull request 4514",
+    "https://github.com/pydantic/pydantic-ai/pull/4514"
+   ]
+  ],
+  "services": [
+   "llm-application-development"
+  ],
+  "related": [
+   "mcp-tool-timeout",
+   "opentelemetry-failed-to-detach-context-llm-streaming",
+   "asyncio-event-loop-blocked"
   ]
  }
 ]

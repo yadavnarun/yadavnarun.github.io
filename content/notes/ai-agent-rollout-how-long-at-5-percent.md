@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 55
 group: Engineering
 services: voice-ai-agents, ai-automation, architecture-review
-related: how-many-ai-agent-conversations-to-review-each-week, how-many-eval-runs, voice-agent-rollback-calls-in-progress
+related: how-many-ai-agent-conversations-to-review-each-week, how-many-eval-runs, voice-agent-rollback-calls-in-progress, ai-phone-agent-how-many-simultaneous-calls-buffer
 ---
 
 Keep it on a small share until it has handled about 150 conversations that somebody read, and at least one full week has passed. 150 gives you a 95% chance of meeting a fault that hits 1 conversation in 50. At 200 calls a day, 5% gets you there in 15 days. At 50 calls a day it takes 60, so give the agent 22% for two weeks instead.
