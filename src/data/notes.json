@@ -7024,7 +7024,8 @@
    "llm-stream-cut-off-no-error",
    "llm-failover-lost-tool-calls",
    "mcp-tool-result-too-large-1048576-byte-limit",
-   "input-tokens-include-cached-tokens-by-sdk"
+   "input-tokens-include-cached-tokens-by-sdk",
+   "agent-tool-return-value-python-repr-instead-of-json"
   ]
  },
  {
@@ -11886,7 +11887,8 @@
    "llm-stream-cut-off-no-error",
    "agent-tests-that-pass-without-testing",
    "pydantic-field-constraints-structured-output-by-sdk",
-   "pydantic-serializer-warnings-unexpected-value-data-lost"
+   "pydantic-serializer-warnings-unexpected-value-data-lost",
+   "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments"
   ]
  },
  {
@@ -14444,7 +14446,8 @@
    "agent-tool-raises-exception-crash-or-message",
    "ai-agent-infinite-loop-default-step-limits",
    "event-loop-is-closed-asyncopenai-asyncanthropic-second-call",
-   "user-closes-chat-does-ai-agent-keep-running"
+   "user-closes-chat-does-ai-agent-keep-running",
+   "ai-agent-refund-limit-what-api-keys-can-restrict"
   ]
  },
  {
@@ -15020,7 +15023,8 @@
    "agent-tool-raises-exception-crash-or-message",
    "ai-agent-tool-call-long-id-last-digits-wrong",
    "mcp-input-should-be-a-valid-list-json-string",
-   "mcp-attempted-to-exit-cancel-scope-different-task"
+   "mcp-attempted-to-exit-cancel-scope-different-task",
+   "agent-tool-return-value-python-repr-instead-of-json"
   ]
  },
  {
@@ -16777,7 +16781,9 @@
    "agent-tool-raises-exception-crash-or-message",
    "ai-agent-infinite-loop-default-step-limits",
    "ai-agent-shows-wrong-customer-data",
-   "human-checks-every-ai-answer-time-saved-mistakes-missed"
+   "human-checks-every-ai-answer-time-saved-mistakes-missed",
+   "ai-agent-draft-emails-but-not-send-permissions",
+   "ai-agent-refund-limit-what-api-keys-can-restrict"
   ]
  },
  {
@@ -18196,7 +18202,9 @@
    "agent-tool-approval-unlisted-tools-run",
    "mcp-tool-timeout",
    "ai-agent-infinite-loop-default-step-limits",
-   "mcp-input-should-be-a-valid-list-json-string"
+   "mcp-input-should-be-a-valid-list-json-string",
+   "agent-tool-return-value-python-repr-instead-of-json",
+   "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments"
   ]
  },
  {
@@ -27865,7 +27873,8 @@
   "related": [
    "agent-tool-raises-exception-crash-or-message",
    "mcp-tool-timeout",
-   "ai-agent-tool-call-long-id-last-digits-wrong"
+   "ai-agent-tool-call-long-id-last-digits-wrong",
+   "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments"
   ]
  },
  {
@@ -29221,7 +29230,8 @@
   "related": [
    "agent-tests-that-pass-without-testing",
    "ai-phone-agent-last-four-digits-identify-caller",
-   "ai-agent-traces-customer-data-default-settings"
+   "ai-agent-traces-customer-data-default-settings",
+   "ai-agent-draft-emails-but-not-send-permissions"
   ]
  },
  {
@@ -31074,7 +31084,8 @@
   "related": [
    "how-many-ai-agent-conversations-to-review-each-week",
    "agent-tool-approval-unlisted-tools-run",
-   "ai-agent-rollout-how-long-at-5-percent"
+   "ai-agent-rollout-how-long-at-5-percent",
+   "ai-agent-draft-emails-but-not-send-permissions"
   ]
  },
  {
@@ -31564,7 +31575,8 @@
   "related": [
    "llm-stream-cut-off-no-error",
    "agent-tool-approval-unlisted-tools-run",
-   "langgraph-retry-policy-default-errors-tool-runs-twice"
+   "langgraph-retry-policy-default-errors-tool-runs-twice",
+   "ai-agent-refund-limit-what-api-keys-can-restrict"
   ]
  },
  {
@@ -32047,6 +32059,1815 @@
    "llm-stream-cut-off-no-error",
    "json-repair-truncated-output-wrong-values",
    "llm-sdk-default-timeouts-retries"
+  ]
+ },
+ {
+  "slug": "agent-tool-return-value-python-repr-instead-of-json",
+  "name": "What the model sees from your tool",
+  "kind": "Experiment",
+  "short": "Return a datetime, a Pydantic model, None or an empty list from an agent tool, and the model may get Python code or nothing at all. I captured the exact text in four frameworks.",
+  "metaTitle": "Agent Tool Returns Python Repr, Not JSON: What the LLM Sees",
+  "metaDesc": "A datetime in your tool result can turn the whole thing into Python repr, and an empty list into no text. Captured from real requests in 4 frameworks.",
+  "h1": "What the model sees when your tool returns a datetime, None or an empty list",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 71,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "It depends on the framework. In LangChain, one `datetime` or `Decimal` inside a dict turns the whole result from JSON into Python repr, like `{'due': datetime.datetime(2026, 12, 25, 9, 30)}`. The OpenAI Agents SDK sends Python text even for a plain dict. Pydantic AI and the MCP Python SDK send JSON. An empty list reaches the model as no text at all in LangChain and Pydantic AI. The safe move is to return a JSON string yourself.",
+  "sections": [
+   {
+    "id": "the-exact-text-by-return-type",
+    "h": "The exact text, by return type",
+    "blocks": [
+     {
+      "p": "I ran each framework's real agent loop against a dummy LLM server on my laptop and copied the tool result out of the HTTP request it sent. For MCP, it's the text in the server's reply. All values are made up. `DT` stands for `datetime.datetime(2026, 12, 25, 9, 30)`, to keep the table readable."
+     },
+     {
+      "table": {
+       "caption": "Text sent for each return value. langchain-core 1.9.6, mcp 2.4.1, openai-agents 0.30.0, pydantic-ai-slim 2.84.0, all captured on 25 December 2026.",
+       "head": [
+        "Tool returns",
+        "LangChain",
+        "MCP server",
+        "OpenAI Agents",
+        "Pydantic AI"
+       ],
+       "rows": [
+        [
+         "plain dict",
+         "`{\"id\": 7, \"ok\": true, \"note\": null}`",
+         "`{\"id\":7,\"ok\":true,\"note\":null}`",
+         "`{'id': 7, 'ok': True, 'note': None}`",
+         "`{\"id\":7,\"ok\":true,\"note\":null}`"
+        ],
+        [
+         "dict with a datetime",
+         "`{'id': 7, 'ok': True, 'due': DT}`",
+         "`{\"id\":7,\"ok\":true,\"due\":\"2026-12-25T09:30:00\"}`",
+         "`{'id': 7, 'ok': True, 'due': DT}`",
+         "`{\"id\":7,\"ok\":true,\"due\":\"2026-12-25T09:30:00\"}`"
+        ],
+        [
+         "dict with a Decimal",
+         "`{'id': 7, 'ok': True, 'amt': Decimal('10.50')}`",
+         "`{\"id\":7,\"ok\":true,\"amt\":\"10.50\"}`",
+         "`{'id': 7, 'ok': True, 'amt': Decimal('10.50')}`",
+         "`{\"id\":7,\"ok\":true,\"amt\":\"10.50\"}`"
+        ],
+        [
+         "Pydantic model",
+         "`id=7 due=DT`",
+         "`{\"id\":7,\"due\":\"2026-12-25T09:30:00\"}`",
+         "`id=7 due=DT`",
+         "`{\"id\":7,\"due\":\"2026-12-25T09:30:00\"}`"
+        ],
+        [
+         "list of two models",
+         "`[Order(id=7, due=DT), Order(id=8, due=DT)]`",
+         "two text blocks, one JSON object each",
+         "`[Order(id=7, due=DT), Order(id=8, due=DT)]`",
+         "one JSON array"
+        ],
+        [
+         "dataclass",
+         "`Row(id=7, ok=True)`",
+         "`{\"id\":7,\"ok\":true}`",
+         "`Row(id=7, ok=True)`",
+         "`{\"id\":7,\"ok\":true}`"
+        ],
+        [
+         "enum",
+         "`Status.OPEN`",
+         "`\"open\"`",
+         "`Status.OPEN`",
+         "`open`"
+        ],
+        [
+         "bare datetime",
+         "`2026-12-25 09:30:00`",
+         "`\"2026-12-25T09:30:00\"`",
+         "`2026-12-25 09:30:00`",
+         "`2026-12-25T09:30:00`"
+        ],
+        [
+         "non-ASCII dict",
+         "`{\"city\": \"दिल्ली\", \"name\": \"Zoë\"}`",
+         "`{\"city\":\"दिल्ली\",\"name\":\"Zoë\"}`",
+         "`{'city': 'दिल्ली', 'name': 'Zoë'}`",
+         "`{\"city\":\"दिल्ली\",\"name\":\"Zoë\"}`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The enum is a plain `Enum`. A `str` enum returned on its own came out as `open` in all four."
+     },
+     {
+      "p": "LangChain gave the same text through OpenAI Chat Completions, OpenAI Responses and Anthropic. OpenAI Agents gave the same text on both OpenAI APIs. Pydantic AI matched on both OpenAI APIs too. On Anthropic it wraps the text in blocks, and a list becomes one block per item."
+     },
+     {
+      "p": "The LangChain column is the sneaky one. Say your tool returns clean JSON today. Add a `due` column to the query and every quote, `true` and `null` in the result changes, with no error and no warning."
+     },
+     {
+      "p": "Every non-ASCII row came through readable here. If you call `json.dumps` yourself, that's on you: [the default escapes it and costs up to 7x more tokens](/notes/json-dumps-unicode-tool-result-tokens)."
+     }
+    ]
+   },
+   {
+    "id": "empty-results-where-the-text-disappears",
+    "h": "Empty results: where the text disappears",
+    "blocks": [
+     {
+      "p": "This is the part I'd fix first. \"I searched and found nothing\" is an answer, and in several setups the model never gets it."
+     },
+     {
+      "table": {
+       "caption": "What is sent for an empty result. \"Typed\" means the MCP tool has a return annotation like list[Order]. A bare list counts as no annotation.",
+       "head": [
+        "Setup",
+        "None",
+        "Empty list",
+        "Empty string"
+       ],
+       "rows": [
+        [
+         "LangChain",
+         "`null`",
+         "**a list with no text in it**",
+         "**empty text**"
+        ],
+        [
+         "MCP server, typed",
+         "**no text block**",
+         "`[]`",
+         "**one block, empty text**"
+        ],
+        [
+         "MCP server, no annotation",
+         "**no text block**",
+         "**no text block**",
+         "**one block, empty text**"
+        ],
+        [
+         "MCP server, typed, read by OpenAI Agents",
+         "`[]`",
+         "`[]`",
+         "**one block, empty text**"
+        ],
+        [
+         "OpenAI Agents",
+         "`None`",
+         "`[]`",
+         "**empty text**"
+        ],
+        [
+         "Pydantic AI on Anthropic",
+         "`null`",
+         "**empty text**",
+         "**one block, empty text**"
+        ],
+        [
+         "Pydantic AI on OpenAI",
+         "**empty text**",
+         "**empty text**",
+         "**empty text**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Three things surprised me:"
+     },
+     {
+      "list": [
+       "LangChain's `[]` is a real JSON array of zero content parts, so `\"content\": []`. The two characters `[]` never reach the model as text.",
+       "Through MCP into OpenAI Agents, `None` arrives as `[]`. \"The tool returned nothing\" and \"the search found nothing\" look the same.",
+       "In MCP, a `None` inside a list vanishes. A tool typed `list[str | None]` returning `[\"a\", None, \"b\"]` sends two text blocks, `a` and `b`. The full list is only in `structuredContent`."
+      ]
+     },
+     {
+      "p": "That last field matters. MCP servers can send a second, structured copy next to the text. For the typed `None` it held `{\"result\": null}`. Whether the model sees it is up to the client. OpenAI Agents ignores it unless you set `use_structured_content=True`. Pydantic AI's source prefers it when all the visible blocks are text. I read that one and didn't run it."
+     }
+    ]
+   },
+   {
+    "id": "why-each-one-does-it",
+    "h": "Why each one does it",
+    "blocks": [
+     {
+      "p": "I traced these in the installed packages, so the line numbers are for the versions above."
+     },
+     {
+      "table": {
+       "caption": "Where the text gets decided",
+       "head": [
+        "Package",
+        "File and line",
+        "What it does"
+       ],
+       "rows": [
+        [
+         "langchain-core",
+         "`tools/base.py` 1482 to 1484",
+         "tries `json.dumps(content)`, on any exception returns `str(content)`"
+        ],
+        [
+         "langchain-core",
+         "`tools/base.py` 1449",
+         "`all(...)` over an empty list is true, so `[]` counts as ready-made message content"
+        ],
+        [
+         "mcp",
+         "`mcpserver/utilities/func_metadata.py` 691 to 712",
+         "`None` becomes zero blocks, lists are split per item, strings pass as they are, the rest goes through `pydantic_core.to_json`"
+        ],
+        [
+         "mcp",
+         "same file, 261 to 263",
+         "adds a `[]` text block, only when the tool has an output schema"
+        ],
+        [
+         "openai-agents",
+         "`agents/items.py` 1068",
+         "`str(output)`, unless it's a known text, image or file output"
+        ],
+        [
+         "openai-agents",
+         "`agents/mcp/util.py` 1169 to 1172",
+         "zero MCP blocks become an empty Python list, which then goes through `str()`"
+        ],
+        [
+         "pydantic-ai",
+         "`messages.py` 2735 and 2838",
+         "an empty list becomes `None`, and `None` becomes `''`"
+        ],
+        [
+         "pydantic-ai",
+         "`models/anthropic/__init__.py` 3759",
+         "`content=tool_result_content or ''`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The `str()` fallback in LangChain is all or nothing. `json.dumps` can't encode a `datetime`, so it raises, and then the entire object goes through `str()`, including the fields that were fine."
+     }
+    ]
+   },
+   {
+    "id": "is-anyone-fixing-it",
+    "h": "Is anyone fixing it?",
+    "blocks": [
+     {
+      "p": "State of the issues on 25 December 2026:"
+     },
+     {
+      "list": [
+       "[LangChain #41761](https://github.com/langchain-ai/langchain/issues/41761), Pydantic model arrives as repr: open. [One fix](https://github.com/langchain-ai/langchain/pull/41774) was closed without merging.",
+       "[LangChain #30578](https://github.com/langchain-ai/langchain/issues/30578), empty list: closed in August. The reason is fair: `[]` can mean \"no results\" or \"no content blocks\", and LangChain can't tell which. Their advice is to stringify inside the tool.",
+       "[Pydantic AI #8294](https://github.com/pydantic/pydantic-ai/issues/8294), empty list: open. The reporter saw the model decide its own filter was broken and spend an extra request checking it.",
+       "[MCP #3305](https://github.com/modelcontextprotocol/python-sdk/issues/3305), empty list: [fixed on 14 December](https://github.com/modelcontextprotocol/python-sdk/pull/4086) for typed tools. It shipped in 2.4.0. Before that, expect no text there either.",
+       "[MCP #4224](https://github.com/modelcontextprotocol/python-sdk/issues/4224), `None` dropped from lists: opened on the day I wrote this.",
+       "[OpenAI Agents #1847](https://github.com/openai/openai-agents-python/issues/1847), JSON for tool outputs in realtime sessions: [fixed in March](https://github.com/openai/openai-agents-python/pull/2608). A maintainer said in the issue that it shouldn't be realtime only, but the normal `Runner` still uses `str()`, as the table shows."
+      ]
+     },
+     {
+      "p": "I also checked the main branches of LangChain, OpenAI Agents and Pydantic AI today. The lines that cause this are still there."
+     }
+    ]
+   },
+   {
+    "id": "the-fix-return-a-string-you-made-yourself",
+    "h": "The fix: return a string you made yourself",
+    "blocks": [
+     {
+      "p": "A string passes through all of these untouched. If your data is Pydantic models, dates and Decimals, one line does it:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the short fix",
+       "text": "from pydantic_core import to_json\n\nreturn to_json(rows).decode()    # and change the annotation to -> str"
+      }
+     },
+     {
+      "p": "Don't reach for `json.dumps(rows, default=str)`. It gives you valid JSON with repr hidden inside: my test model came out as `{\"order\": \"id=7 due=datetime.datetime(2026, 12, 25, 9, 30)\"}`."
+     },
+     {
+      "p": "The short fix still sends a bare `[]` for no results, and it can raise on odd data. So I wrote [safe_tool_result.py](/notes/safe_tool_result.py), one file, standard library only:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "how to use it",
+       "text": "from safe_tool_result import safe_result\n\n@tool\ndef find_orders(customer: str) -> str:\n    return safe_result(db.find(customer), empty=\"No orders for this customer.\")"
+      }
+     },
+     {
+      "p": "Running the file prints this:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python safe_tool_result.py",
+       "text": "datetime + Decimal  {\"due\": \"2026-12-25T09:30:00\", \"amt\": \"10.50\"}\nNone                {\"result\": null, \"message\": \"The tool finished and returned no value.\"}\nempty list          {\"result\": [], \"count\": 0, \"message\": \"The tool finished and found 0 results.\"}\nempty string        {\"result\": \"\", \"count\": 0, \"message\": \"The tool finished and found 0 results.\"}\nNaN                 {\"score\": \"NaN\"}\nset                 {\"tags\": [\"a\", \"b\"]}\nbytes               {\"pdf\": \"(1024 bytes of binary data)\"}\ncircular            {\"id\": 7, \"self\": \"(circular reference)\"}\nnon-ASCII           {\"city\": \"दिल्ली\"}\nJSON text           {\"id\": 7}\nplain text          \"Order 7 is open.\"\n100,000 rows        Cut to fit: the first 639 results of 100000. Narrow the search for the rest."
+      }
+     },
+     {
+      "p": "A long list is cut on whole rows, and the model is told how many there were. Anything else that's too big, like a dict wrapped around a list, is cut wherever the limit falls and marked as cut. So pass the list itself. The default limit is 20,000 characters, change it with `max_chars` (500 is the lowest it goes). I sent all 13 return values from the script below through 11 setups with the helper on. The model got valid JSON, unchanged, in all 143 runs. Then I threw 55 nastier values at it, like endless generators, a list nested 100,000 deep and a 15-million-character string, each at three size limits. It always returned valid JSON within the limit."
+     },
+     {
+      "p": "Two traps:"
+     },
+     {
+      "list": [
+       "**Change the return annotation to `str`.** I left `list[Order]` on an MCP tool that returned the helper's string, and the model got `Error executing tool lookup`.",
+       "**It can't read your ORM objects.** A plain Python object becomes `(Order object)`. Pick the fields yourself first. You should anyway, or you'll send the model columns it has no business seeing."
+      ]
+     },
+     {
+      "p": "In OpenAI Agents, `@function_tool(output_type=Order)` also gave me proper JSON for a model and a dataclass. It refused `list[Order]` and a plain `dict`, because it needs a strict object schema."
+     }
+    ]
+   },
+   {
+    "id": "what-about-nan-sets-bytes-and-loops",
+    "h": "What about NaN, sets, bytes and loops?",
+    "blocks": [
+     {
+      "p": "Without the helper, on the OpenAI routes and the MCP server:"
+     },
+     {
+      "table": {
+       "caption": "Odd values with no helper",
+       "head": [
+        "Value in a dict",
+        "LangChain",
+        "MCP server",
+        "OpenAI Agents",
+        "Pydantic AI"
+       ],
+       "rows": [
+        [
+         "NaN",
+         "`{\"score\": NaN}`, not valid JSON",
+         "`{\"score\":NaN}`, not valid JSON",
+         "`{'score': nan}`",
+         "`{\"score\":null}`"
+        ],
+        [
+         "set",
+         "Python repr",
+         "JSON array",
+         "Python repr",
+         "JSON array"
+        ],
+        [
+         "bytes that aren't UTF-8",
+         "Python repr",
+         "`Error executing tool lookup`",
+         "Python repr",
+         "base64"
+        ],
+        [
+         "circular reference",
+         "`{'id': 7, 'self': {...}}`",
+         "`Error executing tool lookup`",
+         "`{'id': 7, 'self': {...}}`",
+         "run crashed, RecursionError"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "If your tools raise instead of return, that's a different mess: [what the model sees when a tool throws](/notes/agent-tool-raises-exception-crash-or-message)."
+     }
+    ]
+   },
+   {
+    "id": "and-in-node",
+    "h": "And in Node?",
+    "blocks": [
+     {
+      "p": "I ran the official `openai` package's `runTools` (6.49.0) the same way. Dates come out as ISO strings, `null` as `null`, `[]` as `[]`. But a `Map` or a `Set` arrives as `{}`, so the data is gone. A tool that returns nothing sends the word `undefined`. A `BigInt` or a circular object throws."
+     }
+    ]
+   },
+   {
+    "id": "check-your-own-versions",
+    "h": "Check your own versions",
+    "blocks": [
+     {
+      "p": "[tool_return_table.py](/notes/tool_return_table.py) runs the return values behind the first two tables against whatever you have installed. No API key, the LLM is a dummy on 127.0.0.1, and it skips frameworks it can't find. The MCP part needs `mcp` 2.x. Run it with the Python of your project:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python tool_return_table.py \"openai-agents, resp\"",
+       "text": "== openai-agents, responses (openai-agents 0.30.0)\n  plain dict       python    {'id': 7, 'ok': True, 'note': None}\n  dict + datetime  python    {'id': 7, 'ok': True, 'due': datetime.datetime(2026, 12, 25, 9, 30)}\n  dict + Decimal   python    {'id': 7, 'ok': True, 'amt': Decimal('10.50')}\n  Pydantic model   python    id=7 due=datetime.datetime(2026, 12, 25, 9, 30)\n  list of models   python    [Order(id=7, due=datetime.datetime(2026, 12, 25, 9, 30)), Order(id=8, due=datetime.datetime(2026, 12, 25, 9, 30))]\n  dataclass        python    Row(id=7, ok=True)\n  enum             python    Status.OPEN\n  datetime         python    2026-12-25 09:30:00\n  non-ASCII dict   python    {'city': 'दिल्ली', 'name': 'Zoë'}\n  list of strings  python    ['red', 'blue']\n  None             python    None\n  empty list       json      []\n  empty string     EMPTY     \"\""
+      }
+     },
+     {
+      "p": "`python` means the text is exactly `str(value)`. `EMPTY` means there was no text."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-measure",
+    "h": "What I didn't measure",
+    "blocks": [
+     {
+      "p": "I didn't test whether a real model answers worse because of any of this. A good model can probably read `Decimal('10.50')`. I found no paper comparing Python repr with JSON in tool results. The Pydantic AI report above is one person's observation. I'd still fix it, because the text changes silently when a column is added, and an empty result with no text leaves the model guessing."
+     },
+     {
+      "p": "I also didn't send any of this to a real API, so I can't tell you whether a provider accepts `\"content\": []`. One version of each package, default settings, no streaming."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Why does my LangChain tool return a Python repr instead of JSON?",
+    "a": "Because something in the result can't be encoded by `json.dumps`: a datetime, Decimal, Pydantic model, dataclass, plain `Enum`, set or bytes. LangChain then falls back to `str()` for the whole result. Return a JSON string from the tool instead."
+   },
+   {
+    "q": "Does the OpenAI Agents SDK convert tool output to JSON?",
+    "a": "Not by default in 0.30.0. A dict is sent as `str(dict)`, with single quotes, `True` and `None`. Return a JSON string, or set `output_type` if the result is a Pydantic model or dataclass."
+   },
+   {
+    "q": "What should a tool return when there are no results?",
+    "a": "Text that says so, like `{\"result\": [], \"count\": 0, \"message\": \"No orders for this customer.\"}`. An empty list or `None` can reach the model as an empty string or no content."
+   }
+  ],
+  "sources": [
+   [
+    "LangChain issue 41761: Pydantic model yields a Python repr",
+    "https://github.com/langchain-ai/langchain/issues/41761"
+   ],
+   [
+    "LangChain issue 30578: tools that return a list",
+    "https://github.com/langchain-ai/langchain/issues/30578"
+   ],
+   [
+    "Pydantic AI issue 8294: empty list reaches the model as an empty string",
+    "https://github.com/pydantic/pydantic-ai/issues/8294"
+   ],
+   [
+    "Pydantic AI docs: advanced tool features",
+    "https://pydantic.dev/docs/ai/tools-toolsets/tools-advanced/"
+   ],
+   [
+    "MCP Python SDK issue 3305: empty list gives zero content blocks",
+    "https://github.com/modelcontextprotocol/python-sdk/issues/3305"
+   ],
+   [
+    "MCP Python SDK pull request 4086: send a [] text block",
+    "https://github.com/modelcontextprotocol/python-sdk/pull/4086"
+   ],
+   [
+    "MCP Python SDK issue 4224: None items dropped from content",
+    "https://github.com/modelcontextprotocol/python-sdk/issues/4224"
+   ],
+   [
+    "MCP Python SDK docs: structured output",
+    "https://github.com/modelcontextprotocol/python-sdk/blob/main/docs/servers/structured-output.md"
+   ],
+   [
+    "OpenAI Agents SDK issue 1847: JSON for tool outputs in RealtimeSession",
+    "https://github.com/openai/openai-agents-python/issues/1847"
+   ],
+   [
+    "OpenAI Agents SDK pull request 2608: realtime tool outputs as JSON",
+    "https://github.com/openai/openai-agents-python/pull/2608"
+   ]
+  ],
+  "services": [
+   "llm-application-development"
+  ],
+  "related": [
+   "json-dumps-unicode-tool-result-tokens",
+   "agent-tool-raises-exception-crash-or-message",
+   "mcp-tool-result-too-large-1048576-byte-limit"
+  ]
+ },
+ {
+  "slug": "ai-agent-draft-emails-but-not-send-permissions",
+  "name": "An agent that can draft but not send",
+  "kind": "How-to",
+  "short": "Which Gmail and Outlook permissions let an AI agent write drafts, which of them quietly allow sending too, and a small gateway that has no send route.",
+  "metaTitle": "Let an AI Agent Draft Emails but Not Send Them",
+  "metaDesc": "Gmail now documents a drafts-only scope, and Outlook splits drafts from sending. What each permission also allows, plus a gateway with no send route.",
+  "h1": "Can I let an AI agent draft emails but make it impossible to send them?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 72,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "Yes, with the right permission. In Outlook, grant `Mail.ReadWrite` and leave out `Mail.Send`. In Gmail, the usual draft permission, `gmail.compose`, can also send. Google now documents a narrower one, `gmail.drafts.create`, that only creates drafts, but it's missing from Google's main scopes page and I haven't tested it on a real account. If you can't get it, put a small gateway in front that has no way to send.",
+  "sections": [
+   {
+    "id": "what-to-grant-and-what-comes-with-it",
+    "h": "What to grant, and what comes with it",
+    "blocks": [
+     {
+      "p": "I read all of this on Google's and Microsoft's own pages on 25 December 2026. A scope is just Google's word for a permission."
+     },
+     {
+      "table": {
+       "caption": "What each permission allows, from the official pages. Read, not tested on a live mailbox.",
+       "head": [
+        "What you want",
+        "What to grant",
+        "What that also allows"
+       ],
+       "rows": [
+        [
+         "Gmail: create drafts, nothing else",
+         "`gmail.drafts.create`",
+         "Nothing. It opens 1 of the 79 methods in the Gmail API"
+        ],
+        [
+         "Gmail: read mail and create drafts",
+         "`gmail.readonly` + `gmail.drafts.create`",
+         "Reading all mail and mail settings. No sending"
+        ],
+        [
+         "Gmail: create and edit drafts",
+         "`gmail.drafts`",
+         "Deleting drafts. Google's description says \"send\" too, though no send method lists it. I'd treat it as able to send"
+        ],
+        [
+         "Gmail: drafts, the usual way",
+         "`gmail.compose`",
+         "**Sending**"
+        ],
+        [
+         "Gmail: read, label and draft",
+         "`gmail.modify`",
+         "**Sending**"
+        ],
+        [
+         "Gmail: everything",
+         "`https://mail.google.com/`",
+         "**Sending**, and deleting for good"
+        ],
+        [
+         "Gmail: manage filters",
+         "`gmail.settings.basic`",
+         "**Auto-replies and forwarding filters**"
+        ],
+        [
+         "Google Calendar: create events",
+         "`calendar.events`",
+         "**Emailing invitations** to anyone"
+        ],
+        [
+         "Outlook: drafts for the signed-in user",
+         "`Mail.ReadWrite` (delegated)",
+         "Reading, changing and deleting their mail. No sending"
+        ],
+        [
+         "Outlook: drafts with nobody signed in",
+         "`Mail.ReadWrite` (application)",
+         "The same in every mailbox, unless an admin limits it. No sending"
+        ],
+        [
+         "Outlook: manage inbox rules",
+         "`MailboxSettings.ReadWrite`",
+         "**Auto-replies and forwarding rules**"
+        ],
+        [
+         "Outlook calendar: create events",
+         "`Calendars.ReadWrite`",
+         "**Emailing invitations** to all attendees"
+        ],
+        [
+         "Teams: read and write chats",
+         "`Chat.ReadWrite`",
+         "**Sending chat messages**"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "gmail-the-new-scope-most-guides-miss",
+    "h": "Gmail: the new scope most guides miss",
+    "blocks": [
+     {
+      "p": "Until this autumn \"Gmail has no drafts-only permission\" was right, as far as I can tell from Google's own files. Google's [scopes page](https://developers.google.com/workspace/gmail/api/auth/scopes) describes `gmail.compose` as \"Manage drafts and send emails\", and the pages for [creating a draft](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.drafts/create) and [sending one](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.drafts/send) list the same three scopes."
+     },
+     {
+      "p": "But those pages are older. Google also publishes a [machine-readable description of the API](https://gmail.googleapis.com/$discovery/rest?version=v1), and the 14 December 2026 version has `gmail.drafts.create`, \"Compose new draft emails\". In the copies kept in Google's Python library, it's absent on [5 October](https://github.com/googleapis/google-api-python-client/blob/6ee20fa2fb4f621bd551ebe305936a70a1184492/googleapiclient/discovery_cache/documents/gmail.v1.json) and there on [6 November](https://github.com/googleapis/google-api-python-client/blob/354d888f9a923f5317ba81a2eba16c43a037c65b/googleapiclient/discovery_cache/documents/gmail.v1.json). I also found it on one normal docs page, for the [create_draft tool](https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/create_draft) of Google's Gmail MCP server."
+     },
+     {
+      "p": "You can ask that file what any Gmail scope opens:"
+     },
+     {
+      "code": {
+       "lang": "sh",
+       "title": "prints the methods one scope can call",
+       "text": "curl -s 'https://gmail.googleapis.com/$discovery/rest?version=v1' | python3 -c '\nimport json, sys\nscope = \"https://www.googleapis.com/auth/\" + sys.argv[1]\ndef walk(part):\n    for m in part.get(\"methods\", {}).values():\n        if scope in m[\"scopes\"]:\n            print(m[\"id\"])\n    for child in part.get(\"resources\", {}).values():\n        walk(child)\nwalk(json.load(sys.stdin))' gmail.drafts.create"
+      }
+     },
+     {
+      "p": "It printed one line, `gmail.users.drafts.create`. So a token with only this scope shouldn't be able to list, change or delete drafts either. I like that last part: the agent can't edit a draft after somebody has read it."
+     },
+     {
+      "p": "What I couldn't check is whether Google grants it to your app today. That needs a real account. Ask for it, and if Google refuses the scope, use the gateway below."
+     },
+     {
+      "p": "Three things to watch:"
+     },
+     {
+      "list": [
+       "**Old grants can come back.** With `include_granted_scopes=true`, the new token [also covers scopes the user gave the app before](https://developers.google.com/identity/protocols/oauth2/web-server). If this app ever had `gmail.compose`, make a new OAuth client.",
+       "**`gmail.insert` isn't a drafts permission.** It [puts a message into the mailbox and \"Does not send a message\"](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/insert), but it isn't on the list for creating drafts, and Google says the DRAFT label [can't be applied by hand](https://developers.google.com/workspace/gmail/api/guides/labels). If the user is in the From line, the inserted message gets the SENT label. So it can make mail look sent that never was.",
+       "**The add-on scope sends too.** `gmail.addons.current.action.compose` is for Gmail add-ons and is described as \"Manage drafts and send emails when you interact with the add-on\"."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "outlook-the-split-is-already-there",
+    "h": "Outlook: the split is already there",
+    "blocks": [
+     {
+      "p": "[Microsoft's permission reference](https://learn.microsoft.com/en-us/graph/permissions-reference) says it plainly. For `Mail.ReadWrite`, delegated: \"Allows the app to create, read, update, and delete email in user mailboxes. Does not include permission to send mail.\" The application version says the same for \"all mailboxes without a signed-in user\". `Mail.Send` is separate in both."
+     },
+     {
+      "p": "The method pages agree. [Creating a draft](https://learn.microsoft.com/en-us/graph/api/user-post-messages?view=graph-rest-1.0) takes `Mail.ReadWrite`. [Sending that draft](https://learn.microsoft.com/en-us/graph/api/message-send?view=graph-rest-1.0) takes `Mail.Send`, and under higher permissions that would also do it says \"Not available\"."
+     },
+     {
+      "p": "The price is that `Mail.ReadWrite` also deletes mail and edits drafts, including the ones you wrote. I didn't find a create-only version. Microsoft says that [from 31 December 2026](https://devblogs.microsoft.com/microsoft365dev/graph-api-updates-to-sensitive-email-properties/) it won't be able to change the subject, body or recipients of mail that isn't a draft. Drafts stay editable."
+     },
+     {
+      "p": "For the application kind, have an admin [limit it to the mailboxes you mean](https://learn.microsoft.com/en-us/exchange/permissions-exo/application-rbac), and remove the organization-wide grant in Microsoft Entra ID. The two add up, so if the old one stays, the limit does nothing."
+     }
+    ]
+   },
+   {
+    "id": "mail-that-leaves-without-a-send-permission",
+    "h": "Mail that leaves without a send permission",
+    "blocks": [
+     {
+      "list": [
+       "**Auto-replies and rules in Outlook.** `MailboxSettings.ReadWrite` also says \"Does not include permission to send mail\". But it's all you need to [turn on automatic replies](https://learn.microsoft.com/en-us/graph/api/user-update-mailboxsettings?view=graph-rest-1.0) or [create an inbox rule](https://learn.microsoft.com/en-us/graph/api/mailfolder-post-messagerules?view=graph-rest-1.0), and a rule can have [`forwardTo` and `redirectTo`](https://learn.microsoft.com/en-us/graph/api/resources/messageruleactions?view=graph-rest-1.0).",
+       "**Auto-replies and filters in Gmail.** `gmail.settings.basic` can [set the vacation reply](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.settings/updateVacation) and [create filters](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.settings.filters/create) that forward mail, to [verified addresses or your own domain](https://developers.google.com/workspace/gmail/api/guides/forwarding_settings).",
+       "**Calendar invitations.** Outlook [sends invitations to all attendees](https://learn.microsoft.com/en-us/graph/api/user-post-events?view=graph-rest-1.0), and that \"can't be configured\". In Google Calendar, `sendUpdates` [defaults to guests who don't use Google Calendar](https://developers.google.com/workspace/calendar/api/v3/reference/events/insert), and the caller can change it. An invitation can carry any text the agent put in the event.",
+       "**Chat.** `Chat.ReadWrite` sounds like reading and tidying up, but it's on Microsoft's list for [sending a chat message](https://learn.microsoft.com/en-us/graph/api/chat-post-messages?view=graph-rest-1.0).",
+       "**You.** Somebody presses send without reading. No permission fixes that. I did the math on [how many mistakes a checker lets through](/notes/human-checks-every-ai-answer-time-saved-mistakes-missed)."
+      ]
+     },
+     {
+      "p": "I found nothing official on whether an agent can schedule a send without a send permission, so I can't rule on that one."
+     }
+    ]
+   },
+   {
+    "id": "the-official-mcp-servers-can-send",
+    "h": "The official MCP servers can send",
+    "blocks": [
+     {
+      "p": "An MCP server is a ready-made set of tools for an agent. Both companies have one for mail."
+     },
+     {
+      "p": "**Google.** The [Gmail server](https://developers.google.com/workspace/gmail/api/reference/mcp) lists 30 tools, and `send_message`, `reply` and `forward` are three of them, [generally available since 26 November](https://developers.google.com/workspace/gmail/release-notes). There's a second address, `/mcp/v1self`, with 25 tools and none of those three. Its `create_filter` tool only sets labels, so no forwarding there."
+     },
+     {
+      "p": "The catch is in the [setup guide](https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server). It has you add `gmail.compose` and `gmail.modify`, and both can send. The smaller tool list doesn't shrink the token, so anyone holding it can call the normal Gmail API. By the docs, `gmail.readonly` plus `gmail.drafts.create` is enough to read mail and call `create_draft`."
+     },
+     {
+      "p": "By default Google also [asks a person before mail goes to somebody else](https://developers.google.com/workspace/guides/mcp-elicitation). The person can pick \"always allow\", and these admin rules \"don't apply to standard Google Workspace REST APIs\"."
+     },
+     {
+      "p": "**Microsoft.** The older [Mail server](https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-mail-tools) (preview) has 10 tools. One creates drafts, and `sendMail`, `sendDraft`, `reply` and `replyAll` send. Microsoft now points new projects to [Work IQ MCP](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference), which has no mail tools at all, only general ones: `create_entity` on `/me/messages` makes a draft, `do_action` on `/me/sendMail` sends. Changes of any kind, drafts included, [are blocked until a tenant admin allows them](https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp). That page says a policy can treat the two differently, but control is per tenant for now. Ask your admin if yours can allow drafts and still block sending."
+     },
+     {
+      "p": "If you take a server with send tools, block them by listing what may run, because [a tool that isn't on your approval list just runs](/notes/agent-tool-approval-unlisted-tools-run) in the SDKs I tested."
+     }
+    ]
+   },
+   {
+    "id": "a-gateway-with-no-send-route",
+    "h": "A gateway with no send route",
+    "blocks": [
+     {
+      "p": "Use this when you're stuck with a token that can send, or when you don't want the agent to read and delete mail in Outlook. [draft_only_gateway.py](/notes/draft_only_gateway.py) is one file, no packages."
+     },
+     {
+      "diagram": {
+       "caption": "The token stays on the right side",
+       "text": "agent ----------------> gateway -------------------> Gmail or Microsoft Graph\nhas the gateway key     has the mail token           POST .../drafts or .../messages\n                        knows one address            nothing else is ever called"
+      }
+     },
+     {
+      "code": {
+       "lang": "sh",
+       "title": "start it, then create a draft",
+       "text": "export GATEWAY_KEY=$(openssl rand -hex 24)\npython3 draft_only_gateway.py --provider graph --token-file /run/secrets/mail_token &\nsleep 1\n\ncurl http://127.0.0.1:8025/v1.0/me/messages \\\n  -H \"Authorization: Bearer $GATEWAY_KEY\" -H \"Content-Type: application/json\" \\\n  -d '{\"subject\": \"Invoice 1041\", \"body\": {\"contentType\": \"Text\", \"content\": \"Hi Ana\"},\n       \"toRecipients\": [{\"emailAddress\": {\"address\": \"ana@example.com\"}}]}'"
+      }
+     },
+     {
+      "p": "The trick is to not forward the agent's request at all. The gateway compares the address with one exact string, copies a few known fields out of the body, and builds a new request to a fixed address with its own headers. Anything extra is refused, also a Reply-To, because the person reading the draft might not notice it."
+     },
+     {
+      "p": "**The agent must not hold the real token.** A token works for whoever has it, from anywhere. If the agent can read it in a file, an environment variable or a log, one bad instruction in an incoming email is enough: it skips your gateway and calls the mail API itself. So run the gateway as a different user or on a different machine, and give the agent only the gateway key. It only listens on 127.0.0.1, so from another machine you need a tunnel, like `ssh -L`. If somebody steals that key, they can create drafts."
+     }
+    ]
+   },
+   {
+    "id": "i-tried-to-get-mail-past-it",
+    "h": "I tried to get mail past it",
+    "blocks": [
+     {
+      "p": "[The tests](/notes/draft-only-gateway-tests.py) use a fake mail API on my laptop, with made-up mail and tokens. It's too helpful on purpose: it undoes every encoding, follows `../`, obeys override headers and unpacks batches. I sent 82 tricks straight to it, then through a simple proxy that blocks addresses ending in `/send` or `/sendMail`, then through the gateway."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 draft-only-gateway-tests.py",
+       "text": "Got through                                tried  no proxy  blocks /send  gateway\nPlain send calls                               8         8             2        0\nPath tricks                                   22        22             8        0\nOdd encodings                                 24        24            22        0\nBatch requests                                 6         6             6        0\nMethod and address overrides                  10        10            10        0\nSecond request hidden behind the first         6         6             0        0\nRules, auto-replies, invitations               6         6             6        0\nTotal                                         82        82            54        0\nplus 473 requests that must be refused\nALL PASSED"
+      }
+     },
+     {
+      "p": "This doesn't mean Gmail or Outlook would fall for the odd encodings. My fake one does, and that's the point of it. The batch row is different, because batching is a documented feature: [Gmail](https://developers.google.com/workspace/gmail/api/guides/batch) and [Microsoft Graph](https://learn.microsoft.com/en-us/graph/json-batching) both take several calls in one request, and the outer address never says \"send\"."
+     },
+     {
+      "p": "I also broke the gateway in 12 ways, like matching the start of the address instead of all of it, and the tests failed each time. They pass on Python 3.9, 3.12, 3.14 and 3.15 on a Mac, and they take a second or two."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-test",
+    "h": "What I didn't test",
+    "blocks": [
+     {
+      "list": [
+       "**A real mailbox.** Everything about Gmail and Outlook here comes from their docs. Before you trust it, create one draft on a test account, then try to send with the same token. You want a refusal.",
+       "**Getting tokens.** They expire. The gateway reads the file again for every draft, but something else has to refresh it.",
+       "**Outlook with nobody signed in.** The gateway uses `/me`, and Microsoft says [application permissions don't work there](https://learn.microsoft.com/en-us/graph/api/user-get?view=graph-rest-1.0). You'd have to change its one address to `/users/<mailbox>/messages`.",
+       "**Bad drafts.** The gateway doesn't judge the text or the recipient, and it doesn't limit how many drafts the agent makes.",
+       "**Reading mail.** The gateway can't do it. If the agent needs the inbox, give it a separate read-only token."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does the gmail.compose scope allow sending?",
+    "a": "Yes. Google describes it as \"Manage drafts and send emails\", and it's listed for both `users.drafts.send` and `users.messages.send`. The same goes for `gmail.modify` and `https://mail.google.com/`."
+   },
+   {
+    "q": "Can an app with Mail.ReadWrite send email in Outlook?",
+    "a": "Not by Microsoft's reference, which says the permission \"does not include permission to send mail\". Check that the app wasn't given `Mail.Send` as well, or `MailboxSettings.ReadWrite`, which can switch on auto-replies and forwarding rules."
+   },
+   {
+    "q": "Is telling the agent to only write drafts enough?",
+    "a": "No. An instruction doesn't change what the token can do. If the token can send, a mistake or a bad instruction inside an email can end in a sent message. Take the ability away in the permission or the gateway."
+   }
+  ],
+  "sources": [
+   [
+    "Gmail API: machine-readable description, revision 20261214",
+    "https://gmail.googleapis.com/$discovery/rest?version=v1"
+   ],
+   [
+    "Gmail API: choose scopes",
+    "https://developers.google.com/workspace/gmail/api/auth/scopes"
+   ],
+   [
+    "Gmail API: users.drafts.create",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.drafts/create"
+   ],
+   [
+    "Gmail API: users.drafts.send",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.drafts/send"
+   ],
+   [
+    "Gmail API: users.messages.send",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/send"
+   ],
+   [
+    "Gmail API: users.messages.insert",
+    "https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/insert"
+   ],
+   [
+    "Gmail API: labels",
+    "https://developers.google.com/workspace/gmail/api/guides/labels"
+   ],
+   [
+    "Gmail API: filters",
+    "https://developers.google.com/workspace/gmail/api/guides/filter_settings"
+   ],
+   [
+    "Gmail MCP server: tool list",
+    "https://developers.google.com/workspace/gmail/api/reference/mcp"
+   ],
+   [
+    "Gmail MCP server: create_draft and its scopes",
+    "https://developers.google.com/workspace/gmail/api/reference/mcp/tools_list/create_draft"
+   ],
+   [
+    "Gmail MCP server: setup guide",
+    "https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server"
+   ],
+   [
+    "Google Workspace MCP: user approvals",
+    "https://developers.google.com/workspace/guides/mcp-elicitation"
+   ],
+   [
+    "Google Calendar API: events.insert",
+    "https://developers.google.com/workspace/calendar/api/v3/reference/events/insert"
+   ],
+   [
+    "Microsoft Graph: permissions reference",
+    "https://learn.microsoft.com/en-us/graph/permissions-reference"
+   ],
+   [
+    "Microsoft Graph: create a draft",
+    "https://learn.microsoft.com/en-us/graph/api/user-post-messages?view=graph-rest-1.0"
+   ],
+   [
+    "Microsoft Graph: send a draft",
+    "https://learn.microsoft.com/en-us/graph/api/message-send?view=graph-rest-1.0"
+   ],
+   [
+    "Microsoft Graph: create an inbox rule",
+    "https://learn.microsoft.com/en-us/graph/api/mailfolder-post-messagerules?view=graph-rest-1.0"
+   ],
+   [
+    "Microsoft: Mail MCP server reference",
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-mail-tools"
+   ],
+   [
+    "Microsoft: Work IQ MCP tool reference",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference"
+   ],
+   [
+    "Microsoft: Work IQ MCP policy",
+    "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/policy-governance-mcp"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "agent-tool-approval-unlisted-tools-run",
+   "human-checks-every-ai-answer-time-saved-mistakes-missed",
+   "ai-agent-shows-wrong-customer-data"
+  ]
+ },
+ {
+  "slug": "ai-agent-refund-limit-what-api-keys-can-restrict",
+  "name": "A refund limit for your AI agent",
+  "kind": "Experiment",
+  "short": "What payment keys can limit, from six official docs, and a small tested gate for the part they can't: a daily total that holds when refunds come in parallel.",
+  "metaTitle": "AI Agent Refund Limit: What API Keys Can and Can't Cap",
+  "metaDesc": "Payment keys say who may refund, not how much. What six providers document, why a simple daily total leaks, and a small tested refund gate.",
+  "h1": "Can you cap how much money an AI agent can refund?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 73,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "Yes, but don't expect the API key to do it. In the official docs of six payment providers I found permissions that say whether a key may refund, and none that say how much. Stripe comes closest with approval rules, set next to the key. They can check the amount of one refund and the number of requests. None of the six shows a daily total in money. That part goes in your own code, and the simple version leaks.",
+  "sections": [
+   {
+    "id": "what-each-permission-can-limit",
+    "h": "What each permission can limit",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Read on 25 December 2026. \"Not on the page\" means I didn't find it in the linked docs. It doesn't prove the setting doesn't exist. Rows are alphabetical.",
+       "head": [
+        "Provider",
+        "What the permission says",
+        "Amount per refund",
+        "Daily total in money",
+        "Number of refunds"
+       ],
+       "rows": [
+        [
+         "Adyen",
+         "A role on the API credential. The [common payment roles](https://docs.adyen.com/development-resources/api-credentials/roles/) are broad, like \"use our Checkout API\", and [refunds](https://docs.adyen.com/online-payments/refund/) are part of that API. Only refunds without an original payment have a role of their own",
+         "Not on the page",
+         "Not on the page",
+         "Not on the page"
+        ],
+        [
+         "PayPal",
+         "Refunds have [their own scope](https://github.com/paypal/paypal-rest-api-specifications/blob/main/openapi/payments_payment_v2.json): \"Permission to initiate a refund on a capture transaction\"",
+         "Not in the scope",
+         "Not in the scope",
+         "Not in the scope"
+        ],
+        [
+         "Razorpay",
+         "One set of [API keys](https://razorpay.com/docs/payments/dashboard/account-settings/api-keys/), with no permissions to pick on that page. OAuth for partners has [read_only and read_write](https://razorpay.com/docs/partners/technology-partners/onboard-businesses/integrate-oauth/integration-steps/), each for all resources",
+         "Not on the page",
+         "Not on the page",
+         "Not on the page"
+        ],
+        [
+         "Shopify",
+         "[refundCreate](https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate) needs the orders scope. [write_orders](https://shopify.dev/docs/api/usage/access-scopes) also covers normal order changes",
+         "Not on the page",
+         "Not on the page",
+         "Not on the page"
+        ],
+        [
+         "Square",
+         "[PAYMENTS_WRITE](https://developer.squareup.com/docs/oauth-api/square-permissions) covers refunding and also taking payments. A [personal access token](https://developer.squareup.com/docs/build-basics/access-tokens) is unrestricted",
+         "Not on the page",
+         "Not on the page",
+         "Not in the permission. The API stops at [20 per payment](https://developer.squareup.com/docs/payments-api/refund-payments)"
+        ],
+        [
+         "Stripe, the key",
+         "[None, Read or Write](https://docs.stripe.com/keys/restricted-api-keys) per resource",
+         "Not on the page",
+         "Not on the page",
+         "Not on the page"
+        ],
+        [
+         "Stripe, approval rules",
+         "A [rule](https://docs.stripe.com/account/approvals) that pauses or blocks a refund before it runs",
+         "Yes, a threshold",
+         "Not on the page",
+         "Yes, requests \"within a certain duration\""
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Details that matter if you're setting this up:"
+     },
+     {
+      "list": [
+       "**Stripe:** tag the key as an [agent key](https://docs.stripe.com/keys#agent-keys) and refunds need approval by default. You can loosen that. Also, \"only one active rule can apply to a given action\", so put the amount and the count in one rule, joined with `or`.",
+       "**Shopify:** there's a second door. [returnProcess](https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnProcess) can issue refunds too, and it needs `write_returns` instead. In January 2026 [a developer asked](https://community.shopify.dev/t/proposal-orders-write-transactions-scope/28320) for a separate refund scope, because, by their account, an app had leaked its tokens and somebody used them for refunds. Shopify staff said they'd look at it. I don't see one on the scopes page today.",
+       "**Square:** an [unlinked refund](https://developer.squareup.com/docs/refunds-api/unlinked-refunds) has no original payment, so there's no original amount to compare it with."
+      ]
+     },
+     {
+      "p": "Most of them do stop you from refunding more than the payment. [Stripe](https://docs.stripe.com/refunds), [Adyen](https://docs.adyen.com/online-payments/refund/), [Razorpay](https://razorpay.com/docs/payments/refunds/), [Square](https://developer.squareup.com/docs/payments-api/refund-payments) and PayPal's spec all say so for normal refunds. On Shopify it's a field in the request, [allowOverRefunding](https://shopify.dev/docs/api/admin-graphql/latest/input-objects/RefundInput). It's off by default, and whoever writes the request can switch it on."
+     },
+     {
+      "p": "So here's my reading: with no approval rule and no gate, a leaked or confused key can refund every payment it can reach that's still refundable. On Shopify that's [the last 60 days of orders](https://shopify.dev/docs/api/usage/access-scopes) unless the app also has `read_all_orders`."
+     }
+    ]
+   },
+   {
+    "id": "a-cap-per-refund-isnt-a-budget",
+    "h": "A cap per refund isn't a budget",
+    "blocks": [
+     {
+      "p": "Say the agent can never refund more than 50.00 at once:"
+     },
+     {
+      "table": {
+       "caption": "What still gets through a cap of 50.00 per refund",
+       "head": [
+        "What happens",
+        "Maths",
+        "Money out"
+       ],
+       "rows": [
+        [
+         "40 different orders",
+         "40 x 50",
+         "2,000"
+        ],
+        [
+         "One 300.00 order, split up",
+         "6 x 50",
+         "300"
+        ],
+        [
+         "One 50.00 refund on a 200.00 order. The answer gets lost, and it's tried 3 more times as a new refund",
+         "4 x 50",
+         "200 instead of 50"
+        ],
+        [
+         "With a daily total of 200.00, just before and just after midnight",
+         "2 x 200",
+         "400 within minutes"
+        ],
+        [
+         "A daily total of 200 in each of 3 currencies",
+         "3 separate caps",
+         "200 of each"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "A count puts a ceiling on the first one, but 10 a day at 50.00 is still 500, and it only touches the split-up order if it's below 6. So set both numbers low. If a Stripe rule asks a person above 20.00 or after 10 requests a day, the most that gets out unasked should be 10 x 20 = 200. That's my reading of the page. It doesn't say how long the duration can be, or what happens when requests arrive together, so try it in a sandbox first."
+     }
+    ]
+   },
+   {
+    "id": "the-simple-daily-total-leaks",
+    "h": "The simple daily total leaks",
+    "blocks": [
+     {
+      "p": "This is what most people would write first: add up today's refunds, compare with the cap, pay, write it down. It works in every demo, because a demo has one chat."
+     },
+     {
+      "p": "I ran it against a fake bank on my laptop that takes 0.02 seconds to answer. Made-up orders, 50.00 each, a daily cap of 200.00. **Nothing here touched a real payment provider.** \"Paid\" is counted from the bank's list, not from the agent's."
+     },
+     {
+      "table": {
+       "caption": "5 refund requests per worker, 30 rounds per row. Python 3.15, SQLite 3.54.",
+       "head": [
+        "Version",
+        "Running at once",
+        "Went over 200.00",
+        "Worst round"
+       ],
+       "rows": [
+        [
+         "Check, then pay",
+         "8 threads",
+         "30 of 30",
+         "550.00"
+        ],
+        [
+         "Check, then pay",
+         "8 processes",
+         "30 of 30",
+         "550.00"
+        ],
+        [
+         "Same, inside BEGIN and COMMIT",
+         "8 threads or 8 processes",
+         "30 of 30",
+         "1,600.00"
+        ],
+        [
+         "Same, with a lock in the program",
+         "8 threads",
+         "0 of 30",
+         "200.00"
+        ],
+        [
+         "Same, with a lock in the program",
+         "8 processes",
+         "30 of 30",
+         "550.00"
+        ],
+        [
+         "Check, then pay",
+         "2 threads, same moment",
+         "30 of 30",
+         "250.00"
+        ],
+        [
+         "Check, then pay",
+         "2 threads, random pauses up to 0.2 s",
+         "7 of 30",
+         "250.00"
+        ],
+        [
+         "**The gate below**",
+         "all of the above",
+         "**0 of 30 each**",
+         "**200.00**"
+        ]
+       ]
+      }
+     },
+     {
+      "list": [
+       "**550.00 isn't random.** All eight read \"0.00 so far\" and pay. Then the first three results get written down, and after each one there's still room for one more. 8 + 3 = 11 refunds.",
+       "**The transaction made it worse.** In SQLite, the write after the payment fails if someone else wrote in the meantime ([documented](https://www.sqlite.org/lang_transaction.html)). The money is gone and the log doesn't know, so the total stays low and it keeps paying. That's SQLite. I didn't run other databases.",
+       "**The lock only helps inside one process.** Two servers have two locks.",
+       "**Two chats are enough.** With random pauses it was 45 of 210 rounds over seven runs, between 4 and 9 per run, so yours will differ. That's the nasty kind, since it passes your test and fails on a busy day."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "the-version-that-holds",
+    "h": "The version that holds",
+    "blocks": [
+     {
+      "p": "Reserve first, pay second:"
+     },
+     {
+      "diagram": {
+       "caption": "Three steps, and only the first one is locked",
+       "text": " agent asks for a refund\n        │\n        ▼\n 1. lock, check all caps, write \"open\", unlock ──► no room: refused\n        │\n        ▼\n 2. ask the provider, always with the same key\n        │\n        ├── accepted ──────► 3. \"accepted\", counts for 24 hours\n        ├── refused ───────► 3. \"failed\", gives the room back\n        └── no answer ─────► stays \"open\", keeps counting"
+      }
+     },
+     {
+      "p": "The rule doing the work is the last line. **No answer isn't a no.** An open refund keeps using up the budget until someone knows what happened to it."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "using it",
+       "text": "gate = RefundGate(\"refunds.db\", provider,\n                  caps={\"USD\": {\"each\": 5000, \"day\": 20000}}, max_count=10)\ngate.add_order(\"A-1001\", \"USD\", 12000)            # from your shop, never from the model\n\n# inside the agent's tool: the model picks the amount, your code fills in the rest\ngate.request(\"ticket-81:A-1001\", \"A-1001\", 3000)  # \"accepted\", \"failed\", \"open\" or \"no: <reason>\"\n\ngate.recover()                                    # at startup and every minute"
+      }
+     },
+     {
+      "p": "[refund_gate.py](/notes/refund_gate.py) is 146 lines with no dependencies. You write the small `provider` adapter for your payment API. [refund_gate_test.py](/notes/refund_gate_test.py) is the whole test, fake bank included. Put both in one folder and run `python3 refund_gate_test.py`."
+     },
+     {
+      "table": {
+       "caption": "What I threw at it. Cap 200.00 a day, all with the fake bank.",
+       "head": [
+        "Situation",
+        "What the gate did"
+       ],
+       "rows": [
+        [
+         "Process killed after reserving, before paying",
+         "`recover` sends it with the same key. Paid once"
+        ],
+        [
+         "Process killed after paying, before writing it down",
+         "`recover` finds it at the bank. The day ends at 200.00. Check-then-pay ended at 400.00"
+        ],
+        [
+         "4 busy workers killed at random moments, 15 times",
+         "The day ended at exactly 200.00, and both books matched"
+        ],
+        [
+         "Provider refuses, or the refund fails days later",
+         "The room comes back"
+        ],
+        [
+         "Timeout, and the agent asks 5 times",
+         "\"open\" 5 times, paid at most once"
+        ],
+        [
+         "Still open after 25 hours",
+         "Not sent again. Goes to a person, still counts"
+        ],
+        [
+         "8 requests of 30.00 at once on a 100.00 order",
+         "3 paid"
+        ],
+        [
+         "23:59 and 00:01",
+         "200.00 in total by default. With a calendar day in the local time zone, 400.00"
+        ],
+        [
+         "Several currencies",
+         "One cap each. No cap set means no refund"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "I also broke the gate on purpose in 20 ways, like not counting open refunds or dropping the order check. The test missed one at first (a window of 1 hour instead of 24), so I added a check for it. Now it catches all 20."
+     },
+     {
+      "h3": "Three choices you should know about"
+     },
+     {
+      "steps": [
+       "**It counts the last 24 hours, not the calendar day.** That kills the midnight trick and every time zone question. If finance wants calendar days, set `tz=\"Europe/Paris\"` or yours, and know that two days can touch.",
+       "**It stops resending after 20 hours.** [Stripe](https://docs.stripe.com/api/idempotent_requests) may drop keys once they're 24 hours old, and [Shopify](https://shopify.dev/docs/apps/build/apis/graphql-admin/implementing-idempotency) does it after 24 hours. After that, the same key can pay again. Adyen says [7 to 14 days](https://docs.adyen.com/development-resources/api-idempotency/). Look yours up and change the number. What else goes wrong when [a tool runs twice](/notes/langgraph-retry-policy-default-errors-tool-runs-twice) is its own note.",
+       "**The key names the decision, not the attempt.** Ticket plus order, made by your code. If the model invents keys, every retry is a new refund. The price is that a second partial refund in the same ticket gets refused until your code gives it a new key."
+      ]
+     },
+     {
+      "p": "One trap with Stripe: if an approval rule stops a refund, you get an `approval_required` error, but the refund isn't dead. A person can approve it within 14 days and then [it completes by itself](https://docs.stripe.com/account/approvals). So your adapter must not report that as \"failed\". Return \"waiting\" from `find`, and close it when the approval event comes in."
+     }
+    ]
+   },
+   {
+    "id": "what-still-needs-a-person",
+    "h": "What still needs a person",
+    "blocks": [
+     {
+      "list": [
+       "**Picking the numbers.** Start from what you'd be fine losing on the worst day.",
+       "**Everything the gate refuses.** Too big, too many, no cap for that currency. If a person approves those in chat, check that [the refund tool is really on the approval list](/notes/agent-tool-approval-unlisted-tools-run).",
+       "**Refunds that stay open.** Someone has to look in the provider's dashboard, then call `settle(key, \"accepted\")` or `settle(key, \"failed\")`.",
+       "**Refunds that fail later.** The customer still has no money. Stripe says you then need [another way to pay them](https://docs.stripe.com/refunds#failed-refunds).",
+       "**Whether the refund is deserved.** The gate limits the damage. It has no idea if the parcel really was broken, or if [the order belongs to the person asking](/notes/ai-agent-shows-wrong-customer-data)."
+      ]
+     },
+     {
+      "p": "And the agent must not hold the payment key itself, or it can skip the gate. Keep the key in the service that runs the gate, with the fewest permissions you can give it. Refunds made by people in the dashboard don't pass through here either, so they don't count unless you add them."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "No real provider, not even a sandbox. The permission table is from reading. The gate ran against a fake bank only.",
+       "One machine and one SQLite file. For several servers you need a shared database and a lock that covers the whole check, and I haven't run that.",
+       "I killed processes. I didn't pull the power plug.",
+       "Other providers. A daily total does exist elsewhere: [Pay.nl](https://support.pay.nl/en/knowledge/card-refund-limits-en) has one for card refunds, listed under payment terminals. So ask yours.",
+       "Pages behind a login. Your dashboard or your contract may have limits the public docs don't mention."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can a Stripe restricted key have a refund limit?",
+    "a": "Not according to the docs page. A key gets None, Read or Write per resource. The amount threshold lives in approval rules, which are set up separately. You can limit a rule to agent keys."
+   },
+   {
+    "q": "Should the agent say \"you've been refunded\"?",
+    "a": "Only on \"accepted\", and even then \"the refund is on its way\" is safer, because it can still fail at the bank. On \"open\", say it's being checked."
+   }
+  ],
+  "sources": [
+   [
+    "Stripe: restricted API keys",
+    "https://docs.stripe.com/keys/restricted-api-keys"
+   ],
+   [
+    "Stripe: API keys for autonomous agents",
+    "https://docs.stripe.com/keys#agent-keys"
+   ],
+   [
+    "Stripe: set up two-party approvals",
+    "https://docs.stripe.com/account/approvals"
+   ],
+   [
+    "Stripe: refunds",
+    "https://docs.stripe.com/refunds"
+   ],
+   [
+    "Stripe: idempotent requests",
+    "https://docs.stripe.com/api/idempotent_requests"
+   ],
+   [
+    "Shopify: API access scopes",
+    "https://shopify.dev/docs/api/usage/access-scopes"
+   ],
+   [
+    "Shopify: refundCreate, API version 2026-10",
+    "https://shopify.dev/docs/api/admin-graphql/latest/mutations/refundCreate"
+   ],
+   [
+    "Shopify: returnProcess",
+    "https://shopify.dev/docs/api/admin-graphql/latest/mutations/returnProcess"
+   ],
+   [
+    "Shopify: implementing idempotency",
+    "https://shopify.dev/docs/apps/build/apis/graphql-admin/implementing-idempotency"
+   ],
+   [
+    "Shopify developer forum: proposal for a separate refund scope, January 2026",
+    "https://community.shopify.dev/t/proposal-orders-write-transactions-scope/28320"
+   ],
+   [
+    "Square: OAuth permissions",
+    "https://developer.squareup.com/docs/oauth-api/square-permissions"
+   ],
+   [
+    "Square: refund payments",
+    "https://developer.squareup.com/docs/payments-api/refund-payments"
+   ],
+   [
+    "Square: unlinked refunds",
+    "https://developer.squareup.com/docs/refunds-api/unlinked-refunds"
+   ],
+   [
+    "PayPal: Payments API v2 specification, version 2.12",
+    "https://github.com/paypal/paypal-rest-api-specifications/blob/main/openapi/payments_payment_v2.json"
+   ],
+   [
+    "Adyen: API credential roles",
+    "https://docs.adyen.com/development-resources/api-credentials/roles/"
+   ],
+   [
+    "Adyen: refunds",
+    "https://docs.adyen.com/online-payments/refund/"
+   ],
+   [
+    "Adyen: API idempotency",
+    "https://docs.adyen.com/development-resources/api-idempotency/"
+   ],
+   [
+    "Razorpay: API keys",
+    "https://razorpay.com/docs/payments/dashboard/account-settings/api-keys/"
+   ],
+   [
+    "Razorpay: OAuth integration steps",
+    "https://razorpay.com/docs/partners/technology-partners/onboard-businesses/integrate-oauth/integration-steps/"
+   ],
+   [
+    "Razorpay: refunds",
+    "https://razorpay.com/docs/payments/refunds/"
+   ],
+   [
+    "Pay.nl: card refund limits",
+    "https://support.pay.nl/en/knowledge/card-refund-limits-en"
+   ],
+   [
+    "SQLite: transactions",
+    "https://www.sqlite.org/lang_transaction.html"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "agent-tool-approval-unlisted-tools-run",
+   "langgraph-retry-policy-default-errors-tool-runs-twice",
+   "ai-agent-shows-wrong-customer-data"
+  ]
+ },
+ {
+  "slug": "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments",
+  "name": "The agent that wipes fields nobody mentioned",
+  "kind": "Debugging",
+  "short": "You asked for a new email and the phone number vanished. I ran one tool through 22 Python and 6 Node setups, and tested five ways to write the update tool.",
+  "metaTitle": "AI Agent Overwrites Fields with Null: Why, and the Fix",
+  "metaDesc": "OpenAI strict mode makes every optional tool argument required, so models send null for fields nobody mentioned. Schemas from 8 libraries, tested fix.",
+  "h1": "Why your AI agent blanks out fields nobody asked it to change",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 74,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "Your update tool probably writes every argument it gets, where `None` means two things: \"not mentioned\" and \"clear this\". OpenAI's strict mode makes that worse. It marks every optional argument as required, so the model has to send something, often null or an empty string, for fields nobody talked about. Turning strict off isn't enough if your defaults are `None`. Ignore nulls and blanks, and let the model clear a field only by naming it in a separate `clear_fields` list.",
+  "sections": [
+   {
+    "id": "one-email-change-one-lost-phone-number",
+    "h": "One email change, one lost phone number",
+    "blocks": [
+     {
+      "p": "This is OpenAI Agents SDK 0.30.0 with default settings. The customer is made up, and a fake LLM on my laptop sends the shortest call the schema allows."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "\"change the email to new@example.com\"",
+       "text": "before {'email': 'old@example.com', 'phone': '+1 202-555-0143', 'language': 'de'}\ncall   {\"customer_id\": \"c_1\", \"email\": \"new@example.com\", \"phone\": null, \"language\": \"en\"}\nafter  {'email': 'new@example.com', 'phone': None, 'language': 'en'}"
+      }
+     },
+     {
+      "p": "The tool is what most people would write:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "",
+       "text": "def update_customer(customer_id: str, email: str | None = None,\n                    phone: str | None = None, language: str = \"en\") -> str:\n    record.update(email=email, phone=phone, language=language)"
+      }
+     },
+     {
+      "p": "The phone is gone, and a German customer now speaks English. No error anywhere."
+     },
+     {
+      "p": "People do run into this. In [a Palantir forum thread](https://community.palantir.com/t/agent-deleting-other-fields/6101) from February, an agent changes one of a dozen optional fields and the others get deleted. Better prompting didn't reliably fix it. The thread doesn't say what the model sent, so I can't tell if strict mode was involved."
+     }
+    ]
+   },
+   {
+    "id": "what-strict-mode-demands",
+    "h": "What strict mode demands",
+    "blocks": [
+     {
+      "p": "[OpenAI's docs](https://developers.openai.com/api/docs/guides/function-calling) say it in one line: \"All fields in `properties` must be marked as `required`.\" An optional value stays in `required` and gets `null` as an allowed type. So the model can't leave a field out. It can only choose what to put there."
+     },
+     {
+      "p": "You can get this without asking for it. If you leave out `strict`, Chat Completions stays non-strict, but the Responses API will \"attempt to normalize your schema into strict mode when possible\"."
+     },
+     {
+      "p": "Claude is different. `strict: true` there makes inputs follow your schema, and [the schema rules](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules) allow optional properties. The same page still recommends making everything required and allowing null, to avoid losing values. For an update tool, that advice brings you right back here."
+     }
+    ]
+   },
+   {
+    "id": "what-each-framework-really-sends",
+    "h": "What each framework really sends",
+    "blocks": [
+     {
+      "p": "I registered the tool above everywhere and read the request on the wire."
+     },
+     {
+      "table": {
+       "caption": "Same tool, 25 December 2026. \"Left out\" and \"null\" describe the shortest call the schema allows",
+       "head": [
+        "Setup",
+        "strict in the request",
+        "Required besides the ID",
+        "Phone in the call"
+       ],
+       "rows": [
+        [
+         "Anthropic SDK 2.25.0, tool runner",
+         "not sent",
+         "none",
+         "left out"
+        ],
+        [
+         "Anthropic SDK, `strict=True`",
+         "true",
+         "none",
+         "left out"
+        ],
+        [
+         "Google Gen AI SDK 3.12.0",
+         "not sent",
+         "none",
+         "left out"
+        ],
+        [
+         "Instructor 1.18.0, `TOOLS` and `TOOLS_STRICT`",
+         "not sent",
+         "none",
+         "left out"
+        ],
+        [
+         "LangChain 1.7.1 agent, chat",
+         "not sent",
+         "none",
+         "left out"
+        ],
+        [
+         "LangChain 1.7.1 agent, Responses",
+         "false",
+         "none",
+         "left out"
+        ],
+        [
+         "LangChain agent, `strict=True`, both APIs",
+         "true",
+         "**all**",
+         "**null**"
+        ],
+        [
+         "LiveKit Agents 1.9.7, Python, `inference.LLM`",
+         "true",
+         "**all**",
+         "**null**"
+        ],
+        [
+         "LiveKit Agents 1.12.1, Node",
+         "not sent",
+         "`language`",
+         "left out"
+        ],
+        [
+         "LiveKit Agents, Node, `strictToolSchema`, `.nullish()`",
+         "true",
+         "**all**",
+         "**null**"
+        ],
+        [
+         "OpenAI Agents SDK 0.30.0, function tool, both APIs",
+         "true",
+         "**all**",
+         "**null**"
+        ],
+        [
+         "OpenAI Agents SDK, `strict_mode=False`",
+         "false",
+         "none",
+         "left out"
+        ],
+        [
+         "OpenAI Agents SDK, MCP tool",
+         "false",
+         "none",
+         "left out"
+        ],
+        [
+         "OpenAI Agents SDK, MCP, `convert_schemas_to_strict`",
+         "true",
+         "**all**",
+         "**null**"
+        ],
+        [
+         "OpenAI Python 3.76.1, `pydantic_function_tool`",
+         "true",
+         "**all**",
+         "**null**"
+        ],
+        [
+         "OpenAI Node 6.49.0, `zodFunction`, `.nullish()`",
+         "true",
+         "**all**",
+         "**null**"
+        ],
+        [
+         "Pydantic AI 2.84.0, chat",
+         "not sent",
+         "none",
+         "left out"
+        ],
+        [
+         "Pydantic AI 2.84.0, Responses",
+         "false",
+         "none",
+         "left out"
+        ],
+        [
+         "Pydantic AI, `strict=True`, both APIs",
+         "true",
+         "**all**",
+         "**null**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "LangChain agents run on LangGraph, version 1.3.6 here, and I had langchain-openai 1.8.11. With plain `.optional()` in zod, both strict Node setups refuse to send anything. The error asks for `.nullable()`, and adding it gets you the null."
+     },
+     {
+      "p": "Your versions may differ. [strict-required-fields.py](/notes/strict-required-fields.py) and [strict-required-fields.mjs](/notes/strict-required-fields.mjs) print this table for what you have installed. No API key needed."
+     },
+     {
+      "h3": "Defaults that aren't null"
+     },
+     {
+      "p": "`language: str = \"en\"` is a trap of its own. Under strict it's required, and in most setups null isn't allowed:"
+     },
+     {
+      "list": [
+       "**LangChain, OpenAI Agents function tools, both OpenAI helpers:** the model sees `\"default\": \"en\"` and has to send a string.",
+       "**Pydantic AI:** the default is removed from the strict schema. The model has to send a language and never learns that `en` was your default.",
+       "**LiveKit:** null is allowed, and the SDK turns it back into `en`."
+      ]
+     },
+     {
+      "p": "Without strict, Python fills in `en` when the model leaves it out. So your tool overwrites the language either way. An update tool shouldn't have defaults other than `None`."
+     },
+     {
+      "h3": "MCP tools in the OpenAI Agents SDK"
+     },
+     {
+      "p": "They stay non-strict unless you set `convert_schemas_to_strict`. Since [0.29.0](https://github.com/openai/openai-agents-python/releases/tag/v0.29.0), from 21 December, the SDK removes the nulls it forced before calling your server. In my run, a server with a plain `\"type\": \"string\"` never saw the phone. But if your schema already allowed null, which is what `str | None` publishes, the null goes through as a real value."
+     }
+    ]
+   },
+   {
+    "id": "how-often-does-a-real-model-do-this",
+    "h": "How often does a real model do this?",
+    "blocks": [
+     {
+      "p": "I didn't measure that. My fake LLM shows what the schema forces and nothing else. Others have looked:"
+     },
+     {
+      "list": [
+       "A LangChain maintainer [tested two OpenAI models](https://github.com/langchain-ai/langchain/issues/35837#issuecomment-7295435650) on the Responses API. With `strict` left out, an optional text parameter was filled in all 12 runs. With `strict=False`, in none of 12. Null wasn't allowed in that schema, so it couldn't show up. If a parameter had a default, the models mostly sent it. If not, they made up a value, usually `\"\"`.",
+       "In [an OpenAI forum thread](https://community.openai.com/t/strict-json-schema-nullable-fields-come-back-as-instead-of-null/1427823) from December, someone counted around 20 of 50 documents with `\"\"` where null belonged. That's data extraction with gpt-4o-mini, not a tool call, and it's their own count."
+      ]
+     },
+     {
+      "p": "So expect `\"\"` as well as null. An `if value is not None` check lets an empty string through."
+     }
+    ]
+   },
+   {
+    "id": "the-fixes-on-the-same-three-cases",
+    "h": "The fixes, on the same three cases",
+    "blocks": [
+     {
+      "p": "I wrote the tool five ways and ran each through LangChain, OpenAI Agents and Pydantic AI, strict on and off, on the Responses API. All three gave the same result every time. Here `language` defaults to `None`."
+     },
+     {
+      "table": {
+       "caption": "What happens to the record. With strict off, the fake LLM leaves out whatever nobody mentioned",
+       "head": [
+        "How the tool decides",
+        "Strict on, change email",
+        "Strict on, model fills in empty text",
+        "Strict on, remove phone",
+        "Strict off, change email",
+        "Strict off, remove phone"
+       ],
+       "rows": [
+        [
+         "Writes everything",
+         "**wipes phone, language**",
+         "**wipes phone, language**",
+         "**wipes email, language**",
+         "**wipes phone, language**",
+         "**wipes email, language**"
+        ],
+        [
+         "Ignores `None`",
+         "right",
+         "**wipes phone, language**",
+         "phone stays",
+         "right",
+         "phone stays"
+        ],
+        [
+         "`MISSING` sentinel",
+         "**wipes phone, language**",
+         "**wipes phone, language**",
+         "**wipes email, language**",
+         "right",
+         "right"
+        ],
+        [
+         "`model_fields_set`",
+         "**wipes phone, language**",
+         "**wipes phone, language**",
+         "**wipes email, language**",
+         "right",
+         "right"
+        ],
+        [
+         "`clear_fields` list, blanks ignored",
+         "right",
+         "right",
+         "right",
+         "right",
+         "right"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "**Strict off alone changes nothing.** Look at the first row. The model leaves the phone out, Python fills in `None`, and your code writes it."
+     },
+     {
+      "p": "**Ignoring nulls is the quick fix,** and you lose the ability to clear a field. The user says \"delete my phone number\", the tool says \"saved\", and the number is still there."
+     },
+     {
+      "p": "**Sentinels only work with strict off.** Pydantic has [`MISSING`](https://pydantic.dev/docs/validation/latest/concepts/types/) for \"no value was provided\", stable since 2.14. You can also take one Pydantic model as the argument and use `model_dump(exclude_unset=True)`. With strict off, both arrived intact in the Anthropic SDK, LangChain, the MCP Python SDK, OpenAI Agents and Pydantic AI. Google's SDK crashed on `MISSING` but was fine with the model. LiveKit in Python is always strict with `inference.LLM`, so there both saw null as if someone had sent it."
+     },
+     {
+      "p": "What you give up with strict off is the guarantee. OpenAI calls non-strict arguments \"best effort\", so wrong types and missing fields are possible and your validation has to catch them. And nothing stops the model from sending a null anyway."
+     },
+     {
+      "p": "**`clear_fields` works in both modes,** because clearing is now something the model has to say out loud."
+     }
+    ]
+   },
+   {
+    "id": "the-version-id-ship",
+    "h": "The version I'd ship",
+    "blocks": [
+     {
+      "code": {
+       "lang": "python",
+       "title": "",
+       "text": "from typing import Literal\nfrom safe_update import safe_update\n\ndef update_customer(customer_id: str, email: str | None = None,\n                    phone: str | None = None, language: str | None = None,\n                    clear_fields: list[Literal[\"email\", \"phone\"]] | None = None) -> str:\n    \"\"\"Update a customer. A field that is null stays as it is.\n\n    To empty a field, put its name in clear_fields. Only do that if the user asked for it.\n    \"\"\"\n    patch = safe_update({\"email\": email, \"phone\": phone, \"language\": language},\n                        clear_fields, clearable={\"email\", \"phone\"})\n    if not patch:\n        return \"Nothing to change.\"\n    db.update(customer_id, **patch)\n    cleared = \", \".join(clear_fields or []) or \"nothing\"\n    return f\"Wrote: {', '.join(patch)}. Cleared: {cleared}.\""
+      }
+     },
+     {
+      "p": "[safe_update.py](/notes/safe_update.py) is one small function, standard library only:"
+     },
+     {
+      "list": [
+       "`None`, `\"\"`, blank text and empty lists or dicts never reach the patch.",
+       "`0` and `False` do, because they're real values. If your model fills numbers with 0, use a minimum in the schema.",
+       "A field is cleared only if it's in `clear_fields` and you listed it as clearable.",
+       "Setting and clearing the same field raises a `ValueError` that says what's wrong. When I tried it, LangChain and Pydantic AI ended the run, and OpenAI Agents only told the model \"An error occurred while running the tool\". So catch it and [pass the text on yourself](/notes/agent-tool-raises-exception-crash-or-message).",
+       "It doesn't catch the text `\"null\"` or `\"N/A\"`. Somebody's surname could be Null, so that's your call."
+      ]
+     },
+     {
+      "p": "It has 14 tests. I broke the code in 18 ways and they caught 15. The other three only change an error text, or how Python tuples and sets are treated, and JSON arguments don't contain those. [null-fixes.py](/notes/null-fixes.py) runs the comparison above, if you put it next to the other two Python files."
+     },
+     {
+      "p": "Two more things:"
+     },
+     {
+      "steps": [
+       "**Write the rule into the tool description.** In [a paper from November](https://arxiv.org/abs/2611.41768), spelling out what an omitted or null field means raised accuracy by about 40 points when the rule was an unusual one. The same paper tried two interfaces with explicit operations on one small model. On top of the written rules they gained another 5.8 and 6.7 points, below the 8 the authors had set as their bar. So `clear_fields` protects your data from nulls and blanks. A made-up value still gets written, and I can't promise it makes the model smarter.",
+       "**Return what was cleared.** GitLab [planned the same](https://gitlab.com/gitlab-org/gitlab/-/issues/621520) for its MCP tools: \"Also cleared: labels, assignees\". Then the damage at least gets noticed."
+      ]
+     },
+     {
+      "p": "If your tool forwards arguments to an API, drop the nulls before the request. In [JSON Merge Patch](https://www.rfc-editor.org/rfc/rfc7396), null means \"remove this\"."
+     }
+    ]
+   },
+   {
+    "id": "the-issues-behind-this-checked-today",
+    "h": "The issues behind this, checked today",
+    "blocks": [
+     {
+      "table": {
+       "caption": "State on 25 December 2026",
+       "head": [
+        "Issue",
+        "State"
+       ],
+       "rows": [
+        [
+         "[LangChain 35837](https://github.com/langchain-ai/langchain/issues/35837), Responses API turns strict on",
+         "Closed as not planned on 25 November. But since langchain-openai 1.8.8, from 7 December, [it sends `strict: false`](https://docs.langchain.com/oss/python/integrations/chat/openai)"
+        ],
+        [
+         "[OpenAI Agents 3733](https://github.com/openai/openai-agents-python/issues/3733), optional fields marked required",
+         "Closed in July as intended. The advice there is `strict_mode=False`"
+        ],
+        [
+         "[OpenAI Agents 4390](https://github.com/openai/openai-agents-python/issues/4390), defaults rejected on Azure",
+         "Closed as not planned on 31 August, after going stale. A maintainer couldn't reproduce it on OpenAI's own API"
+        ],
+        [
+         "[OpenAI Agents 6801](https://github.com/openai/openai-agents-python/issues/6801), optional MCP arguments become mandatory",
+         "Closed on 20 December, fixed in 0.29.0"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "If you're on langchain-openai older than 1.8.8 and use the Responses API, update or pass `strict=False`."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "No real model and no real API. Whether OpenAI accepts each of these schemas is a separate question.",
+       "One version of each library, one flat tool. Nested objects can behave differently.",
+       "What OpenAI does when `strict` is left out on the Responses API. I only have their docs and the LangChain test for that."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can I fix this with a better prompt?",
+    "a": "Not under strict mode. The model has to send a value for every field, so the best a prompt can do is get you null, or a repeat of the old value if the model happens to know it. What null does to the record is decided in your code."
+   },
+   {
+    "q": "Should I turn strict mode off for all tools?",
+    "a": "No. For a search or a lookup, a null filter is usually harmless and the type guarantee is useful. The trouble is with tools that write, where null and \"not mentioned\" must not end up the same."
+   },
+   {
+    "q": "Is null the same as leaving the argument out?",
+    "a": "In JSON, no. In a Python function with `phone=None`, yes, and that's where the difference gets lost."
+   }
+  ],
+  "sources": [
+   [
+    "OpenAI docs: function calling, strict mode",
+    "https://developers.openai.com/api/docs/guides/function-calling"
+   ],
+   [
+    "Claude docs: structured outputs schema rules",
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
+   ],
+   [
+    "LangChain docs: ChatOpenAI strict mode",
+    "https://docs.langchain.com/oss/python/integrations/chat/openai"
+   ],
+   [
+    "LangChain issue 35837, maintainer's test",
+    "https://github.com/langchain-ai/langchain/issues/35837#issuecomment-7295435650"
+   ],
+   [
+    "OpenAI Agents SDK 0.29.0 release notes",
+    "https://github.com/openai/openai-agents-python/releases/tag/v0.29.0"
+   ],
+   [
+    "OpenAI Agents SDK issue 6801",
+    "https://github.com/openai/openai-agents-python/issues/6801"
+   ],
+   [
+    "OpenAI forum: nullable fields come back as empty text",
+    "https://community.openai.com/t/strict-json-schema-nullable-fields-come-back-as-instead-of-null/1427823"
+   ],
+   [
+    "Palantir forum: agent deleting other fields",
+    "https://community.palantir.com/t/agent-deleting-other-fields/6101"
+   ],
+   [
+    "Pydantic docs: the MISSING sentinel",
+    "https://pydantic.dev/docs/validation/latest/concepts/types/"
+   ],
+   [
+    "Šuppa and Kopčan, Absence Conventions in Stateful Tool Use, 2026",
+    "https://arxiv.org/abs/2611.41768"
+   ],
+   [
+    "RFC 7396: JSON Merge Patch",
+    "https://www.rfc-editor.org/rfc/rfc7396"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ],
+  "related": [
+   "mcp-input-should-be-a-valid-list-json-string",
+   "pydantic-dict-field-empty-structured-output",
+   "agent-tool-raises-exception-crash-or-message"
   ]
  }
 ]

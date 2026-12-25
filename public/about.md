@@ -74,6 +74,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [A person approves every AI answer](https://narun.in/notes/human-checks-every-ai-answer-time-saved-mistakes-missed): Checking AI answers before they go out usually saves time on paper. The number to worry about is how many mistakes your checker waves through, and you can measure it.
 - [The user closed the chat](https://narun.in/notes/user-closes-chat-does-ai-agent-keep-running): I hung up on 13 kinds of endpoint and three agent SDKs in the middle of a refund. Some finished with nobody watching. Some paid the money and never wrote it down.
 - [The limit you never set](https://narun.in/notes/claude-reply-cut-off-default-max-tokens-by-framework): Claude needs a max_tokens on every request, so your framework picks one for you. I captured the number each library sends and what your code sees when Claude hits it.
+- [What the model sees from your tool](https://narun.in/notes/agent-tool-return-value-python-repr-instead-of-json): Return a datetime, a Pydantic model, None or an empty list from an agent tool, and the model may get Python code or nothing at all. I captured the exact text in four frameworks.
+- [An agent that can draft but not send](https://narun.in/notes/ai-agent-draft-emails-but-not-send-permissions): Which Gmail and Outlook permissions let an AI agent write drafts, which of them quietly allow sending too, and a small gateway that has no send route.
+- [A refund limit for your AI agent](https://narun.in/notes/ai-agent-refund-limit-what-api-keys-can-restrict): What payment keys can limit, from six official docs, and a small tested gate for the part they can't: a daily total that holds when refunds come in parallel.
+- [The agent that wipes fields nobody mentioned](https://narun.in/notes/ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments): You asked for a new email and the phone number vanished. I ran one tool through 22 Python and 6 Node setups, and tested five ways to write the update tool.
 
 ## Profiles
 

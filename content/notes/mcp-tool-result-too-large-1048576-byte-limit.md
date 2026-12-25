@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 36
 group: Engineering
 services: llm-application-development, architecture-review
-related: mcp-tool-timeout, json-dumps-unicode-tool-result-tokens, llm-stream-cut-off-no-error, agent-tool-raises-exception-crash-or-message, ai-agent-tool-call-long-id-last-digits-wrong, mcp-input-should-be-a-valid-list-json-string, mcp-attempted-to-exit-cancel-scope-different-task
+related: mcp-tool-timeout, json-dumps-unicode-tool-result-tokens, llm-stream-cut-off-no-error, agent-tool-raises-exception-crash-or-message, ai-agent-tool-call-long-id-last-digits-wrong, mcp-input-should-be-a-valid-list-json-string, mcp-attempted-to-exit-cancel-scope-different-task, agent-tool-return-value-python-repr-instead-of-json
 ---
 
 Your text is in that message twice. The MCP Python SDK 2.x puts a tool's string into `content` and again into `structuredContent`, and its client refuses any single SSE event over 1,048,576 bytes. So a default tool fails at 524,217 plain ASCII characters. Set `structured_output=False` on the tool and it gets to 1,048,467. You can also raise the cap in the client with `max_sse_event_size`, but a smaller result is usually the better fix.

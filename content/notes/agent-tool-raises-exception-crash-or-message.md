@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 43
 group: Engineering
 services: llm-application-development, ai-automation
-related: langgraph-retry-policy-default-errors-tool-runs-twice, agent-tool-approval-unlisted-tools-run, mcp-tool-timeout, ai-agent-infinite-loop-default-step-limits, mcp-input-should-be-a-valid-list-json-string
+related: langgraph-retry-policy-default-errors-tool-runs-twice, agent-tool-approval-unlisted-tools-run, mcp-tool-timeout, ai-agent-infinite-loop-default-step-limits, mcp-input-should-be-a-valid-list-json-string, agent-tool-return-value-python-repr-instead-of-json, ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments
 ---
 
 By default, an exception inside a tool ends the run in LangChain, LangGraph and Pydantic AI. OpenAI Agents (0.30.0), LiveKit and the MCP Python SDK (2.4.1) send the model a generic sentence. The Anthropic and Google SDK loops send it the full exception text, passwords included. An unknown tool name ends the run in OpenAI Agents and Google. Wrong arguments go back to the model everywhere, but OpenAI Agents doesn't say which one was wrong.

@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 19
 group: Engineering
 services: llm-application-development, ai-automation
-related: hindi-text-breaks-python-search-libraries, llm-stream-cut-off-no-error, llm-failover-lost-tool-calls, mcp-tool-result-too-large-1048576-byte-limit, input-tokens-include-cached-tokens-by-sdk
+related: hindi-text-breaks-python-search-libraries, llm-stream-cut-off-no-error, llm-failover-lost-tool-calls, mcp-tool-result-too-large-1048576-byte-limit, input-tokens-include-cached-tokens-by-sdk, agent-tool-return-value-python-repr-instead-of-json
 ---
 
 If your tool returns `json.dumps(result)`, every non-ASCII character (Hindi, Cyrillic, é, emoji) reaches the model as an escape code like `\u0915`. In OpenAI's `o200k_base` tokenizer, the same search result cost 5.8x more tokens in Hindi, 6.9x in Russian, 4.8x in Arabic and 2.8x in Chinese. English barely moved. The fix is `json.dumps(result, ensure_ascii=False)`. Some agent frameworks also escape for you, so check those paths too.

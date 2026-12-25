@@ -1,10 +1,10 @@
 {
-  "/": 6008,
+  "/": 6318,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 9596,
-  "/about": 4606,
+  "/notes": 10179,
+  "/about": 4887,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -85,5 +85,9 @@
   "/notes/how-long-to-keep-ai-agent-call-recordings-transcripts-logs": 4567,
   "/notes/human-checks-every-ai-answer-time-saved-mistakes-missed": 4218,
   "/notes/user-closes-chat-does-ai-agent-keep-running": 3737,
-  "/notes/claude-reply-cut-off-default-max-tokens-by-framework": 4302
+  "/notes/claude-reply-cut-off-default-max-tokens-by-framework": 4302,
+  "/notes/agent-tool-return-value-python-repr-instead-of-json": 4080,
+  "/notes/ai-agent-draft-emails-but-not-send-permissions": 4817,
+  "/notes/ai-agent-refund-limit-what-api-keys-can-restrict": 4111,
+  "/notes/ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments": 3959
 }

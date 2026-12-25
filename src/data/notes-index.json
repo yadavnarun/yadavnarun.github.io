@@ -1065,5 +1065,64 @@
   "services": [
    "llm-application-development"
   ]
+ },
+ {
+  "slug": "agent-tool-return-value-python-repr-instead-of-json",
+  "name": "What the model sees from your tool",
+  "kind": "Experiment",
+  "short": "Return a datetime, a Pydantic model, None or an empty list from an agent tool, and the model may get Python code or nothing at all. I captured the exact text in four frameworks.",
+  "h1": "What the model sees when your tool returns a datetime, None or an empty list",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 71,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
+ },
+ {
+  "slug": "ai-agent-draft-emails-but-not-send-permissions",
+  "name": "An agent that can draft but not send",
+  "kind": "How-to",
+  "short": "Which Gmail and Outlook permissions let an AI agent write drafts, which of them quietly allow sending too, and a small gateway that has no send route.",
+  "h1": "Can I let an AI agent draft emails but make it impossible to send them?",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 72,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "ai-agent-refund-limit-what-api-keys-can-restrict",
+  "name": "A refund limit for your AI agent",
+  "kind": "Experiment",
+  "short": "What payment keys can limit, from six official docs, and a small tested gate for the part they can't: a daily total that holds when refunds come in parallel.",
+  "h1": "Can you cap how much money an AI agent can refund?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 73,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments",
+  "name": "The agent that wipes fields nobody mentioned",
+  "kind": "Debugging",
+  "short": "You asked for a new email and the phone number vanished. I ran one tool through 22 Python and 6 Node setups, and tested five ways to write the update tool.",
+  "h1": "Why your AI agent blanks out fields nobody asked it to change",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 74,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
  }
 ]

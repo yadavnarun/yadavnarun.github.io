@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 68
 group: Engineering
 services: ai-automation, architecture-review
-related: how-many-ai-agent-conversations-to-review-each-week, agent-tool-approval-unlisted-tools-run, ai-agent-rollout-how-long-at-5-percent
+related: how-many-ai-agent-conversations-to-review-each-week, agent-tool-approval-unlisted-tools-run, ai-agent-rollout-how-long-at-5-percent, ai-agent-draft-emails-but-not-send-permissions
 ---
 
 Usually yes, it saves time. Say writing an answer takes 4 minutes, 5% of AI drafts are wrong, and the checker stops 70% of those plus 5% of the good ones. If every stopped draft is rewritten from scratch, checking wins when it takes under about 3 minutes 40 seconds. But 15 wrong answers per 1,000 still go out. That 70% is my example. Measure yours with about 100 planted mistakes.
