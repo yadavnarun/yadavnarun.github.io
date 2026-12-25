@@ -745,4 +745,40 @@ Cut the history at a user message, never at a message count. A cut by count can 
 
 Full text: https://narun.in/notes/trim-chat-history-tool-use-without-tool-result.md
 
+## Note: Why RAG nDCG goes above 1: chunks that repeat the document id
+
+URL: https://narun.in/notes/rag-ndcg-above-1-duplicate-chunks
+Updated: 2026-12-25
+
+nDCG goes above 1 when several chunks from one correct document each earn points, while the perfect ranking you divide by counts that document once. Three chunks from the only correct document score 2.13. Two other mistakes never pass 1 and are harder to spot: a perfect ranking that isn't cut at k scores too low, and one built only from what you retrieved scores too high.
+
+Full text: https://narun.in/notes/rag-ndcg-above-1-duplicate-chunks.md
+
+## Note: Your agent's approval list, and the tools that aren't on it
+
+URL: https://narun.in/notes/agent-tool-approval-unlisted-tools-run
+Updated: 2026-12-25
+
+If you list the tools that need human approval, a tool that isn't on the list runs without asking. I tested LangChain, the OpenAI Agents SDK and Pydantic AI, and it was the same for a forgotten tool, a misspelled name and a tool the MCP server added later. No error, no warning. The fix is to turn the list around: name the tools that may run alone, and let everything else ask.
+
+Full text: https://narun.in/notes/agent-tool-approval-unlisted-tools-run.md
+
+## Note: Why your voice agent stops hearing the caller mid-call, with no error
+
+URL: https://narun.in/notes/voice-agent-stops-hearing-caller-silent-websocket
+Updated: 2026-12-25
+
+Your speech-to-text WebSocket went quiet without closing, and most clients don't treat that as an error. Either the connection is dead, or it's alive and the provider stopped transcribing. Dead: plain aiohttp and Node never noticed in my 90 second tests, and Python `websockets` took 31 to 48 seconds or never. Alive but stuck: nothing I tested noticed. You need a short ping deadline and a "speech heard, no transcript" timer.
+
+Full text: https://narun.in/notes/voice-agent-stops-hearing-caller-silent-websocket.md
+
+## Note: Do Pydantic limits like gt, le and pattern reach the model?
+
+URL: https://narun.in/notes/pydantic-field-constraints-structured-output-by-sdk
+Updated: 2026-12-25
+
+It depends on the library. OpenAI's Python helper sends every limit I tried. Anthropic's helper moves number, length and `pattern` limits into the field's description, where they're only a hint. google-genai's `response_schema` accepts `ge` and `le` but raises an error for `gt`, `lt` and `multiple_of`. pydantic-ai drops `gt` and `lt` for Gemini without telling you. So keep the limits in your model, and check every answer against them yourself.
+
+Full text: https://narun.in/notes/pydantic-field-constraints-structured-output-by-sdk.md
+
 _Last updated 2026-12-23._

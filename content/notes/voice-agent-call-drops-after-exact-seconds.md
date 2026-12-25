@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 20
 group: Engineering
 services: voice-ai-agents, architecture-review
-related: phone-audio-sounds-wrong-voice-agent, voice-agent-rollback-calls-in-progress, voice-agent-latency-wrong-span
+related: phone-audio-sounds-wrong-voice-agent, voice-agent-rollback-calls-in-progress, voice-agent-latency-wrong-span, voice-agent-stops-hearing-caller-silent-websocket
 ---
 
 A call that dies 32 seconds after the answer usually means the side that picked up never got the SIP ACK. 30 seconds with no audio is LiveKit's media timeout, or 15 once audio has flowed. 60 seconds without audio matches the timeout at Plivo or Twilio. Exactly 10 minutes is the default maximum on Vapi and ElevenLabs. Some clocks start at the answer and others at the last packet, so check that first.

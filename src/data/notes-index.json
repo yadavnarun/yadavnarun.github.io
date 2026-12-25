@@ -576,5 +576,66 @@
    "llm-application-development",
    "ai-automation"
   ]
+ },
+ {
+  "slug": "rag-ndcg-above-1-duplicate-chunks",
+  "name": "When nDCG goes above 1",
+  "kind": "Debugging",
+  "short": "Three chunks from one correct document can score 2.13 out of 1. I put the same rankings through eight formulas to see which mistake gives which number.",
+  "h1": "Why RAG nDCG goes above 1: chunks that repeat the document id",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 39,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "agent-tool-approval-unlisted-tools-run",
+  "name": "Tools nobody put on the approval list",
+  "kind": "Experiment",
+  "short": "Three agent SDKs, one fake shop server, and what happens to a tool you forgot to list, misspelled, or got from the MCP server a minute ago.",
+  "h1": "Your agent's approval list, and the tools that aren't on it",
+  "updated": "2026-12-25",
+  "minutes": 8,
+  "order": 40,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "voice-agent-stops-hearing-caller-silent-websocket",
+  "name": "The line that went quiet",
+  "kind": "Debugging",
+  "short": "How long each WebSocket client takes to notice that speech-to-text stopped answering, and the two checks that catch it.",
+  "h1": "Why your voice agent stops hearing the caller mid-call, with no error",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 41,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "pydantic-field-constraints-structured-output-by-sdk",
+  "name": "Where your Pydantic limits end up",
+  "kind": "Experiment",
+  "short": "gt, le, pattern, max_length and friends through eight Python libraries. Some send them, some turn them into text, one refuses and one drops them.",
+  "h1": "Do Pydantic limits like gt, le and pattern reach the model?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 42,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
  }
 ]

@@ -1,10 +1,10 @@
 {
-  "/": 3570,
+  "/": 3845,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 5180,
-  "/about": 2453,
+  "/notes": 5723,
+  "/about": 2695,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -53,5 +53,9 @@
   "/notes/langgraph-retry-policy-default-errors-tool-runs-twice": 3693,
   "/notes/mcp-tool-result-too-large-1048576-byte-limit": 4654,
   "/notes/opentelemetry-failed-to-detach-context-llm-streaming": 4146,
-  "/notes/trim-chat-history-tool-use-without-tool-result": 4221
+  "/notes/trim-chat-history-tool-use-without-tool-result": 4221,
+  "/notes/rag-ndcg-above-1-duplicate-chunks": 4098,
+  "/notes/agent-tool-approval-unlisted-tools-run": 3355,
+  "/notes/voice-agent-stops-hearing-caller-silent-websocket": 4283,
+  "/notes/pydantic-field-constraints-structured-output-by-sdk": 4493
 }

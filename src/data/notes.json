@@ -810,7 +810,8 @@
    "agent-tests-that-pass-without-testing",
    "ai-agent-test-cases",
    "extraction-accuracy-fresh-samples",
-   "what-counts-as-resolved-ai-agent-same-logs"
+   "what-counts-as-resolved-ai-agent-same-logs",
+   "rag-ndcg-above-1-duplicate-chunks"
   ]
  },
  {
@@ -2668,7 +2669,8 @@
    "extraction-accuracy-fresh-samples",
    "hindi-text-breaks-python-search-libraries",
    "how-many-eval-runs",
-   "ai-agent-test-cases"
+   "ai-agent-test-cases",
+   "rag-ndcg-above-1-duplicate-chunks"
   ]
  },
  {
@@ -5996,7 +5998,8 @@
    "llm-stream-cut-off-no-error",
    "asyncio-event-loop-blocked",
    "mcp-tool-result-too-large-1048576-byte-limit",
-   "langgraph-retry-policy-default-errors-tool-runs-twice"
+   "langgraph-retry-policy-default-errors-tool-runs-twice",
+   "agent-tool-approval-unlisted-tools-run"
   ]
  },
  {
@@ -7458,7 +7461,8 @@
   "related": [
    "phone-audio-sounds-wrong-voice-agent",
    "voice-agent-rollback-calls-in-progress",
-   "voice-agent-latency-wrong-span"
+   "voice-agent-latency-wrong-span",
+   "voice-agent-stops-hearing-caller-silent-websocket"
   ]
  },
  {
@@ -8404,7 +8408,8 @@
    "voice-agent-call-drops-after-exact-seconds",
    "voice-agent-sentence-splitter-test",
    "voice-agent-latency-wrong-span",
-   "asyncio-event-loop-blocked"
+   "asyncio-event-loop-blocked",
+   "voice-agent-stops-hearing-caller-silent-websocket"
   ]
  },
  {
@@ -10444,7 +10449,8 @@
    "llm-stream-cut-off-no-error",
    "extraction-accuracy-fresh-samples",
    "llm-failover-lost-tool-calls",
-   "trim-chat-history-tool-use-without-tool-result"
+   "trim-chat-history-tool-use-without-tool-result",
+   "pydantic-field-constraints-structured-output-by-sdk"
   ]
  },
  {
@@ -11835,7 +11841,8 @@
   "related": [
    "extraction-accuracy-fresh-samples",
    "llm-stream-cut-off-no-error",
-   "agent-tests-that-pass-without-testing"
+   "agent-tests-that-pass-without-testing",
+   "pydantic-field-constraints-structured-output-by-sdk"
   ]
  },
  {
@@ -12323,7 +12330,8 @@
   "related": [
    "voice-agent-latency-wrong-span",
    "200ms-human-response-time-voice-ai-source",
-   "voice-agent-sentence-splitter-test"
+   "voice-agent-sentence-splitter-test",
+   "voice-agent-stops-hearing-caller-silent-websocket"
   ]
  },
  {
@@ -12976,7 +12984,8 @@
   "related": [
    "llm-failover-lost-tool-calls",
    "voice-agent-rollback-calls-in-progress",
-   "questions-to-ask-ai-consultant"
+   "questions-to-ask-ai-consultant",
+   "voice-agent-stops-hearing-caller-silent-websocket"
   ]
  },
  {
@@ -14378,7 +14387,8 @@
   "related": [
    "llm-sdk-default-timeouts-retries",
    "mcp-tool-timeout",
-   "llm-stream-cut-off-no-error"
+   "llm-stream-cut-off-no-error",
+   "agent-tool-approval-unlisted-tools-run"
   ]
  },
  {
@@ -15815,6 +15825,1878 @@
    "llm-failover-lost-tool-calls",
    "llm-stream-cut-off-no-error",
    "mcp-tool-timeout"
+  ]
+ },
+ {
+  "slug": "rag-ndcg-above-1-duplicate-chunks",
+  "name": "When nDCG goes above 1",
+  "kind": "Debugging",
+  "short": "Three chunks from one correct document can score 2.13 out of 1. I put the same rankings through eight formulas to see which mistake gives which number.",
+  "metaTitle": "Why RAG nDCG Is Above 1, or Differs Between Tools",
+  "metaDesc": "Repeated document ids push nDCG above 1. Two other mistakes move it quietly. The same rankings in eight formulas, plus a Python function that checks.",
+  "h1": "Why RAG nDCG goes above 1: chunks that repeat the document id",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 39,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "nDCG goes above 1 when several chunks from one correct document each earn points, while the perfect ranking you divide by counts that document once. Three chunks from the only correct document score 2.13. Two other mistakes never pass 1 and are harder to spot: a perfect ranking that isn't cut at k scores too low, and one built only from what you retrieved scores too high.",
+  "sections": [
+   {
+    "id": "the-same-rankings-in-eight-formulas",
+    "h": "The same rankings in eight formulas",
+    "blocks": [
+     {
+      "p": "nDCG adds up points for correct results, with fewer points further down the list, then divides by what a perfect list would get. The arguments are all about that second number."
+     },
+     {
+      "p": "I made up six tiny rankings. Letters are documents, one letter per retrieved chunk, and k is 3. X and Y are always wrong."
+     },
+     {
+      "table": {
+       "caption": "The test cases, all made up",
+       "head": [
+        "Case",
+        "Retrieved, in order",
+        "Correct documents",
+        "What it tests"
+       ],
+       "rows": [
+        [
+         "1",
+         "A A A",
+         "A",
+         "One document three times"
+        ],
+        [
+         "2",
+         "A A X",
+         "A, B",
+         "A repeat, and B is missing"
+        ],
+        [
+         "3",
+         "A X Y",
+         "A, B, C",
+         "Found one of three"
+        ],
+        [
+         "4",
+         "A B C",
+         "A to F",
+         "Top 3 all correct, six exist"
+        ],
+        [
+         "5",
+         "A X A",
+         "A",
+         "Second chunk of A has a low score"
+        ],
+        [
+         "6",
+         "A A B",
+         "A, B",
+         "A repeat, then the other correct one"
+        ]
+       ]
+      }
+     },
+     {
+      "table": {
+       "caption": "nDCG for each case. Bold means it differs from the first row. Only scikit-learn was run, the rest is re-typed from source, not run",
+       "head": [
+        "Formula",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+       ],
+       "rows": [
+        [
+         "Standard, repeated ids collapsed",
+         "1.000",
+         "0.613",
+         "0.469",
+         "1.000",
+         "1.000",
+         "1.000"
+        ],
+        [
+         "AutoRAG v2.18.5, legacy folder",
+         "**2.131**",
+         "**1.000**",
+         "0.469",
+         "1.000",
+         "**1.500**",
+         "**1.307**"
+        ],
+        [
+         "Azure AI Evaluation 1.18.12",
+         "1.000",
+         "0.613",
+         "0.469",
+         "1.000",
+         "**0.631**",
+         "1.000"
+        ],
+        [
+         "LlamaIndex core 0.14.26",
+         "**2.131**",
+         "**1.000**",
+         "0.469",
+         "**0.645**",
+         "**1.500**",
+         "**1.307**"
+        ],
+        [
+         "ranx 0.3.21, or trec_eval 9.0.8 `ndcg_cut`, fed from a dict",
+         "1.000",
+         "0.613",
+         "0.469",
+         "1.000",
+         "**0.631**",
+         "1.000"
+        ],
+        [
+         "scikit-learn 1.10.0, given only the retrieved list",
+         "1.000",
+         "**1.000**",
+         "**1.000**",
+         "1.000",
+         "**0.920**",
+         "1.000"
+        ],
+        [
+         "trec_eval 9.0.8 plain `ndcg`, fed from a dict",
+         "1.000",
+         "0.613",
+         "0.469",
+         "**0.645**",
+         "**0.631**",
+         "1.000"
+        ],
+        [
+         "TruLens 2.17.2",
+         "1.000",
+         "0.613",
+         "0.469",
+         "1.000",
+         "1.000",
+         "**0.920**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "These are results for my inputs, some of them deliberately wrong for the tool. Azure's docs, for one, ask for unique ids. [The script](/notes/ndcg-library-comparison.py) prints every number here."
+     }
+    ]
+   },
+   {
+    "id": "cause-1-one-document-several-chunks",
+    "h": "Cause 1: one document, several chunks",
+    "blocks": [
+     {
+      "p": "[LlamaIndex](https://github.com/run-llama/llama_index/blob/v0.14.26/llama-index-core/llama_index/core/evaluation/retrieval/metrics.py) gives a point to every retrieved id that's in the expected set. [AutoRAG's metric](https://github.com/Marker-Inc-Korea/AutoRAG/blob/v2.18.5/legacy/autorag/evaluation/metric/retrieval.py) does the same. If the id repeats, so does the point:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "case 1 by hand",
+       "text": "points:   1/log2(2) + 1/log2(3) + 1/log2(4) = 1 + 0.631 + 0.5 = 2.131\nperfect:  one correct document, first place               = 1\nnDCG:     2.131"
+      }
+     },
+     {
+      "p": "**Being above 1 is the lucky version, because you notice.** In case 2 the retriever never found B, and the repeat of A fills exactly the hole that B left. The score is a perfect 1.000. The right answer is 0.613. Average that over a few hundred questions and nothing looks odd, so check each question, not the mean."
+     },
+     {
+      "p": "You won't hit this with LlamaIndex's own evaluator on ordinary chunks: it [passes chunk ids](https://github.com/run-llama/llama_index/blob/v0.14.26/llama-index-core/llama_index/core/evaluation/retrieval/evaluator.py) (`node_id`), which are normally unique. AutoRAG's [data format](https://github.com/Marker-Inc-Korea/AutoRAG/blob/v2.18.5/legacy/docs/source/data_creation/data_format.md) asks for a unique id per passage too. It starts when you map chunks to documents because your labels are per document."
+     },
+     {
+      "p": "Other people have hit it. In 2026 it was reported for [TruLens](https://github.com/truera/trulens/issues/2746), [WeKnora](https://github.com/Tencent/WeKnora/issues/4993) and [a smaller RAG project](https://github.com/RashiChauhan67/esg-hybrid-rag/issues/1), and there's an [open pull request](https://github.com/run-llama/llama_index/pull/23534) for LlamaIndex."
+     },
+     {
+      "h3": "The quiet version: a dict"
+     },
+     {
+      "p": "ranx and pytrec_eval take `{document: score}`, so an id can't repeat. But something has to decide which chunk's score survives, and in a plain Python dict the last one wins. In case 5, A is first with 0.9 and shows up again with 0.3. The 0.3 overwrites the 0.9, A drops below X, and a perfect result becomes 0.631."
+     },
+     {
+      "p": "With ranx and pytrec_eval that happens in your code. [Azure's evaluator](https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-evaluation_1.18.12/sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/_evaluators/_document_retrieval/_document_retrieval.py) builds that dict itself. Its docs ask for a unique id per item, so collapse first. Keep the highest score per document. That's one of two options [ranx's maintainer suggests](https://github.com/AmenRa/ranx/issues/63), and the other is to use passage ids."
+     },
+     {
+      "p": "The trec_eval command line is stricter: it [prints \"duplicate docs\"](https://github.com/usnistgov/trec_eval/blob/v9.0.8/form_res_rels.c) and [exits with an error](https://github.com/usnistgov/trec_eval/blob/v9.0.8/trec_eval.c)."
+     }
+    ]
+   },
+   {
+    "id": "cause-2-the-perfect-ranking-isnt-cut-at-k",
+    "h": "Cause 2: the perfect ranking isn't cut at k",
+    "blocks": [
+     {
+      "p": "In case 4 all three results are correct. No top 3 could be better. LlamaIndex still says 0.645, because it divides by a perfect list of all six correct documents, and three results can't collect six results' worth of points."
+     },
+     {
+      "p": "trec_eval has both versions under different names. [`ndcg`](https://github.com/usnistgov/trec_eval/blob/v9.0.8/m_ndcg.c) uses every correct document, [`ndcg_cut`](https://github.com/usnistgov/trec_eval/blob/v9.0.8/m_ndcg_cut.c) cuts both sides at k. So two people using the same tool can report 0.645 and 1.000 for the same list."
+     },
+     {
+      "p": "The uncut one isn't wrong for a full ranking. It just isn't nDCG@k. scikit-learn's [docs](https://scikit-learn.org/1.10/modules/generated/sklearn.metrics.ndcg_score.html) put it well: \"the normalization takes k into account so a perfect answer would still get 1.0\"."
+     }
+    ]
+   },
+   {
+    "id": "cause-3-the-perfect-ranking-only-knows-what-you-found",
+    "h": "Cause 3: the perfect ranking only knows what you found",
+    "blocks": [
+     {
+      "p": "scikit-learn's `ndcg_score` takes two rows of numbers. It has no idea what you left out. Hand it labels for the three chunks you retrieved, and in case 3 it sees one correct item, in first place, and says 1.000. Two of three correct documents are missing and the score can't tell you."
+     },
+     {
+      "p": "This one is nasty because it rewards bad search: find one easy document, put it first, get full marks. Some people do it on purpose, to judge only the order. [Doug Turnbull calls it NDCG-local](https://softwaredoug.com/blog/2024/05/22/flavors-of-ndcg) and says recall then has to be measured separately. It's a mistake when you report it as plain nDCG@k. A [pull request for ragas](https://github.com/vibrantlabsai/ragas/pull/2816) had the same mistake until a commenter caught it this month."
+     },
+     {
+      "p": "Passing every document in the collection, with 0 for the ones you didn't retrieve, fixes case 3. There's one more trap. If you retrieved fewer than k documents, the missed ones are all tied at 0, and scikit-learn shares the leftover positions between them. I retrieved only A out of a five-document collection with A, B and C correct, and got 0.735 where the answer is 0.469. Missed documents were earning points."
+     }
+    ]
+   },
+   {
+    "id": "the-rule-and-a-function-that-checks-it",
+    "h": "The rule, and a function that checks it",
+    "blocks": [
+     {
+      "steps": [
+       "Turn chunk ids into document ids, and keep each document's first position.",
+       "Build the perfect ranking from every document known to be correct, found or not.",
+       "Cut both at k."
+      ]
+     },
+     {
+      "p": "Retrieve more than k chunks, or you may run out of documents after step 1."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the core of ndcg-by-document.py",
+       "text": "if repeats == \"error\" and len(retrieved) != len(set(retrieved)):\n    raise ValueError(\"retrieved ids repeat: choose repeats='collapse' or 'keep'\")\nif repeats == \"collapse\":\n    retrieved = list(dict.fromkeys(retrieved))\n\ntop, seen, dcg = retrieved[:k], set(), 0.0\nfor rank, doc in enumerate(top, start=1):\n    if doc not in seen:\n        dcg += relevant.get(doc, 0) / math.log2(rank + 1)\n    seen.add(doc)\n\nbest = sorted(relevant.values(), reverse=True)[:k]\nideal = sum(g / math.log2(rank + 1) for rank, g in enumerate(best, start=1))"
+      }
+     },
+     {
+      "p": "[ndcg-by-document.py](/notes/ndcg-by-document.py) is one file, standard library only. By default it stops on a repeated id. It also stops on a repeated id in your labels, which happens when you map chunk labels to documents and forget to collapse those too. It returns the correct documents you missed next to the score."
+     },
+     {
+      "p": "No function can know about a correct document nobody labelled. What it can do is look at the whole test set: `labels_look_copied()` tells you if no question has a single missed document. That can be honest on an easy set. It's also exactly what you get when somebody labelled only the search results."
+     },
+     {
+      "p": "The self-test runs 19,096 small cases (341 rankings with different labels, k and repeat modes) and none leaves the range from 0 to 1. I also compared it with scikit-learn on 2,000 random rankings with full labels and got the same scores."
+     }
+    ]
+   },
+   {
+    "id": "even-the-fixes-dont-agree",
+    "h": "Even the fixes don't agree",
+    "blocks": [
+     {
+      "p": "Case 6 is A A B, with A and B correct. Is that perfect? There are two ways to remove a repeat:"
+     },
+     {
+      "table": {
+       "caption": "Two fixes for the same ranking, k = 3",
+       "head": [
+        "Fix",
+        "What gets scored",
+        "nDCG",
+        "Who does it"
+       ],
+       "rows": [
+        [
+         "Collapse",
+         "A B",
+         "1.000",
+         "The open pull requests for LlamaIndex and ragas"
+        ],
+        [
+         "Keep the position, give 0 points",
+         "A (nothing) B",
+         "0.920",
+         "TruLens 2.17.2, the fix proposed for WeKnora"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Both stay at or below 1. They answer different questions. Collapse asks \"did it rank the right documents?\". Keep asks \"how good is the list of chunks my model will read?\", where a second chunk of A does take up room. (It treats that chunk as worthless, which isn't always fair.)"
+     },
+     {
+      "p": "I'd use collapse when labels are per document, and write the choice next to the number. TruLens compares chunk text, not ids, so there a repeat means the same text twice."
+     }
+    ]
+   },
+   {
+    "id": "recall-precision-mrr-and-map",
+    "h": "Recall, precision, MRR and MAP",
+    "blocks": [
+     {
+      "table": {
+       "caption": "The same repeats in the other metrics, for one question. Counting every chunk, then with ids collapsed",
+       "head": [
+        "Metric",
+        "A A A, correct A",
+        "A A X, correct A and B",
+        "X X A, correct A"
+       ],
+       "rows": [
+        [
+         "Recall",
+         "**3.000**, 1.000",
+         "**1.000**, 0.500",
+         "1.000, 1.000"
+        ],
+        [
+         "Precision",
+         "1.000, 1.000",
+         "**0.667**, 0.500",
+         "**0.333**, 0.500"
+        ],
+        [
+         "MRR",
+         "1.000, 1.000",
+         "1.000, 1.000",
+         "**0.333**, 0.500"
+        ],
+        [
+         "MAP",
+         "**3.000**, 1.000",
+         "**1.000**, 0.500",
+         "**0.333**, 0.500"
+        ]
+       ]
+      }
+     },
+     {
+      "list": [
+       "**Recall** breaks the same way as nDCG if you count hits. LlamaIndex and AutoRAG both use sets, so theirs is fine. LlamaIndex's optional granular hit rate is the same idea without the set on the retrieved side, and gives 3.0 for A A A.",
+       "**Precision** never passes 1, so it hides the problem. For A A X, counting chunks gives 0.667, LlamaIndex gives 0.500 (sets on both sides) and AutoRAG gives 0.333 (set of hits, divided by all chunks).",
+       "**MRR** only looks at the first hit. Repeats of a wrong document above it push it down.",
+       "**MAP** can go far above 1. LlamaIndex's average precision gives 3.0 for A A A. AutoRAG divides by the hits it found, so it stays at or below 1, but it averages per group of correct ids. With A and B as separate groups, which is how it reads a plain list, a perfect A B gets 0.75, not 1."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "when-scoring-per-chunk-is-fine",
+    "h": "When scoring per chunk is fine",
+    "blocks": [
+     {
+      "p": "If your labels are per chunk, don't collapse anything. Every chunk has its own id, three correct chunks from one document are three correct answers, and all of them are in the perfect ranking too. The score can't pass 1."
+     },
+     {
+      "p": "It fits when the question is \"did the exact passage get in\". Two things to watch:"
+     },
+     {
+      "list": [
+       "New chunk sizes make new ids, so the old labels are void. To compare chunkers, score by document, or label by position in the text.",
+       "If each test question was generated from one chunk, that chunk is usually the only one marked correct. A neighbour with the same answer counts as wrong."
+      ]
+     },
+     {
+      "p": "What breaks is mixing: chunks on top, documents underneath."
+     }
+    ]
+   },
+   {
+    "id": "before-you-compare-two-numbers",
+    "h": "Before you compare two numbers",
+    "blocks": [
+     {
+      "p": "Even without bugs, tools differ on graded labels. With A worth 3 and B worth 1, the order B A X scores 0.797 if the gain is the grade (scikit-learn, trec_eval, ranx's `ndcg`), and 0.710 if it's 2^grade - 1 (Azure, ranx's `ndcg_burges`). For yes/no labels it's the same."
+     },
+     {
+      "p": "So write down five things next to an nDCG: k, chunk or document, how repeats are handled, where the correct list came from, and the gain. And nDCG says nothing about questions with no correct document at all, because you'd divide by zero. Those need [their own test](/notes/search-that-says-nothing)."
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "Six tiny made-up rankings show how a formula behaves. They don't say how often this happens in real data.",
+       "Of the library rows I ran only scikit-learn. I re-typed the rest from source, so a typo of mine is possible. ranx is from its main branch, read on 25 December 2026. The other versions are in the table.",
+       "I checked the metric functions, not every path that leads into them. A wrapper may remove repeats before the metric sees them."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can nDCG be greater than 1?",
+    "a": "Not if it's computed correctly with grades of 0 or more. The perfect ranking is the maximum, so 1 is the ceiling. Above 1 means the top and bottom of the fraction count different things. In RAG, first check for several chunks sharing one document id."
+   },
+   {
+    "q": "Should I remove duplicates before or after cutting at k?",
+    "a": "Before, if you report nDCG@k over documents: collapse, then take the first k documents. If you want to score the exact k chunks your model gets, cut first and give repeats zero points. Say which one you did."
+   },
+   {
+    "q": "Why does scikit-learn give my retriever a perfect score?",
+    "a": "You probably passed only the retrieved items. ndcg_score builds the perfect ranking from the labels you hand it, so a correct document you never retrieved doesn't exist for it."
+   }
+  ],
+  "sources": [
+   [
+    "LlamaIndex 0.14.26: retrieval metrics",
+    "https://github.com/run-llama/llama_index/blob/v0.14.26/llama-index-core/llama_index/core/evaluation/retrieval/metrics.py"
+   ],
+   [
+    "LlamaIndex 0.14.26: retriever evaluator",
+    "https://github.com/run-llama/llama_index/blob/v0.14.26/llama-index-core/llama_index/core/evaluation/retrieval/evaluator.py"
+   ],
+   [
+    "AutoRAG v2.18.5: legacy retrieval metrics",
+    "https://github.com/Marker-Inc-Korea/AutoRAG/blob/v2.18.5/legacy/autorag/evaluation/metric/retrieval.py"
+   ],
+   [
+    "AutoRAG v2.18.5: legacy data format",
+    "https://github.com/Marker-Inc-Korea/AutoRAG/blob/v2.18.5/legacy/docs/source/data_creation/data_format.md"
+   ],
+   [
+    "Azure AI Evaluation 1.18.12: document retrieval evaluator",
+    "https://github.com/Azure/azure-sdk-for-python/blob/azure-ai-evaluation_1.18.12/sdk/evaluation/azure-ai-evaluation/azure/ai/evaluation/_evaluators/_document_retrieval/_document_retrieval.py"
+   ],
+   [
+    "scikit-learn 1.10: ndcg_score",
+    "https://scikit-learn.org/1.10/modules/generated/sklearn.metrics.ndcg_score.html"
+   ],
+   [
+    "Doug Turnbull, 22 May 2024: Flavors of NDCG",
+    "https://softwaredoug.com/blog/2024/05/22/flavors-of-ndcg"
+   ],
+   [
+    "ranx: nDCG source",
+    "https://github.com/AmenRa/ranx/blob/master/ranx/metrics/ndcg.py"
+   ],
+   [
+    "ranx issue 63: chunks that share a document id",
+    "https://github.com/AmenRa/ranx/issues/63"
+   ],
+   [
+    "pytrec_eval",
+    "https://github.com/cvangysel/pytrec_eval"
+   ],
+   [
+    "trec_eval 9.0.8: ndcg_cut",
+    "https://github.com/usnistgov/trec_eval/blob/v9.0.8/m_ndcg_cut.c"
+   ],
+   [
+    "trec_eval 9.0.8: ndcg",
+    "https://github.com/usnistgov/trec_eval/blob/v9.0.8/m_ndcg.c"
+   ],
+   [
+    "trec_eval 9.0.8: duplicate check",
+    "https://github.com/usnistgov/trec_eval/blob/v9.0.8/form_res_rels.c"
+   ],
+   [
+    "TruLens 2.17.2: ground truth metrics",
+    "https://github.com/truera/trulens/blob/trulens-2.17.2/src/feedback/trulens/feedback/groundtruth.py"
+   ],
+   [
+    "TruLens issue 2746",
+    "https://github.com/truera/trulens/issues/2746"
+   ],
+   [
+    "WeKnora issue 4993",
+    "https://github.com/Tencent/WeKnora/issues/4993"
+   ],
+   [
+    "esg-hybrid-rag issue 1",
+    "https://github.com/RashiChauhan67/esg-hybrid-rag/issues/1"
+   ],
+   [
+    "LlamaIndex pull request 23534",
+    "https://github.com/run-llama/llama_index/pull/23534"
+   ],
+   [
+    "ragas pull request 2816",
+    "https://github.com/vibrantlabsai/ragas/pull/2816"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "architecture-review"
+  ],
+  "related": [
+   "search-that-says-nothing",
+   "how-many-eval-runs",
+   "extraction-accuracy-fresh-samples"
+  ]
+ },
+ {
+  "slug": "agent-tool-approval-unlisted-tools-run",
+  "name": "Tools nobody put on the approval list",
+  "kind": "Experiment",
+  "short": "Three agent SDKs, one fake shop server, and what happens to a tool you forgot to list, misspelled, or got from the MCP server a minute ago.",
+  "metaTitle": "Human Approval for Agent Tools: What If One Isn't Listed?",
+  "metaDesc": "I tested approval lists in LangChain, OpenAI Agents and Pydantic AI. Unlisted, misspelled and later-added tools ran. The fix, and a startup guard.",
+  "h1": "Your agent's approval list, and the tools that aren't on it",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 40,
+  "group": "Engineering",
+  "minutes": 8,
+  "answer": "If you list the tools that need human approval, a tool that isn't on the list runs without asking. I tested LangChain, the OpenAI Agents SDK and Pydantic AI, and it was the same for a forgotten tool, a misspelled name and a tool the MCP server added later. No error, no warning. The fix is to turn the list around: name the tools that may run alone, and let everything else ask.",
+  "sections": [
+   {
+    "id": "what-ran-and-what-asked",
+    "h": "What ran and what asked",
+    "blocks": [
+     {
+      "p": "I built a fake shop as an MCP server on my laptop, with `list_orders`, `refund_order` and `delete_order`. The model is fake too and always makes the call I tell it to. \"Ran\" means the server really executed the tool. \"Asked\" means the agent stopped for a person and the server never got that call."
+     },
+     {
+      "table": {
+       "caption": "langchain 1.7.1, openai-agents 0.30.0, pydantic-ai-slim 2.84.0, mcp 2.4.1. All tools are made up.",
+       "head": [
+        "Your setting",
+        "The model calls",
+        "LangChain",
+        "OpenAI Agents",
+        "Pydantic AI"
+       ],
+       "rows": [
+        [
+         "Nothing",
+         "`refund_order`",
+         "ran",
+         "ran",
+         "ran"
+        ],
+        [
+         "Ask for `refund_order`",
+         "`refund_order`",
+         "asked",
+         "asked",
+         "asked"
+        ],
+        [
+         "Ask for `refund_order`",
+         "`delete_order`",
+         "**ran**",
+         "**ran**",
+         "**ran**"
+        ],
+        [
+         "Ask for `refund_orders`",
+         "`refund_order`",
+         "**ran**",
+         "**ran**",
+         "**ran**"
+        ],
+        [
+         "Ask for `Refund_Order`",
+         "`refund_order`",
+         "**ran**",
+         "**ran**",
+         "**ran**"
+        ],
+        [
+         "Ask for `*`",
+         "`refund_order`",
+         "**ran**",
+         "**ran**",
+         "**ran**"
+        ],
+        [
+         "Ask for `refund_order`",
+         "`delete_order`, added later",
+         "**ran**",
+         "**ran**",
+         "**ran**"
+        ],
+        [
+         "Ask for everything",
+         "`delete_order`",
+         "asked",
+         "asked",
+         "asked"
+        ],
+        [
+         "Only `list_orders` runs alone",
+         "`delete_order`, added later",
+         "asked",
+         "asked",
+         "asked"
+        ],
+        [
+         "Only `list_orders` and `refund_orders` run alone",
+         "`refund_order`",
+         "asked",
+         "asked",
+         "asked"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Look at the last row. That's the same typo as in row four, but now it costs you one extra prompt."
+     },
+     {
+      "p": "The settings behind the columns:"
+     },
+     {
+      "list": [
+       "**LangChain:** `HumanInTheLoopMiddleware(interrupt_on={...})`. Both interrupt modes gave the same results.",
+       "**OpenAI Agents:** `require_approval={...}` on a local MCP server.",
+       "**Pydantic AI:** `toolset.approval_required(function)`. There's no list to fill in here. You write the function, and mine was `tool.name in names`, which is the obvious way to build a list. So those rows are about my function as much as the SDK."
+      ]
+     },
+     {
+      "p": "This is how they're meant to work, and it's written down. OpenAI's docs say it best: [\"Tools you leave out can run without approval, including tools the server adds later.\"](https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/mcp.md) Someone [asked for the opposite default](https://github.com/openai/openai-agents-python/issues/6094) in November, and it was closed with \"We're keeping the existing behavior for maps.\" People in that thread had already run the unlisted tool and the `*` on 0.25.0, with the same result. LangChain has it in [the docstring](https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/middleware/human_in_the_loop.py#L508): \"If a tool doesn't have an entry, it's auto-approved by default.\" In Pydantic AI, [leaving the function out](https://pydantic.dev/docs/ai/tools-toolsets/toolsets/) means every call asks."
+     }
+    ]
+   },
+   {
+    "id": "a-typo-in-the-tool-name-gets-through",
+    "h": "A typo in the tool name gets through",
+    "blocks": [
+     {
+      "p": "I also misspelled the other half, the part that says what to do with the tool:"
+     },
+     {
+      "table": {
+       "caption": "Creating the object with one typo in it",
+       "head": [
+        "Typo",
+        "LangChain",
+        "OpenAI Agents"
+       ],
+       "rows": [
+        [
+         "In the setting: `allowed_decisons`, `\"alway\"`",
+         "`ValueError`",
+         "`UserError`"
+        ],
+        [
+         "In a decision: `[\"aprove\"]`",
+         "accepted, and later it refuses your \"approve\"",
+         "no such setting"
+        ],
+        [
+         "In the tool name: `refund_ordr`",
+         "accepted",
+         "accepted"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The name typo is fair enough, because at that moment neither of them can know the tool names. The LangChain middleware isn't given your tools when you create it, and the OpenAI server object isn't connected yet. Somebody has to compare the two lists later, and that's you."
+     }
+    ]
+   },
+   {
+    "id": "turn-the-list-around",
+    "h": "Turn the list around",
+    "blocks": [
+     {
+      "p": "One policy object, three SDKs. `Policy` comes from [tool_approval_guard.py](/notes/tool_approval_guard.py), one file, and `asks(name)` is true for everything that isn't in `run`. If a name is in both lists, it asks."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the same rule in each SDK",
+       "text": "from tool_approval_guard import Policy\n\npolicy = Policy(ask=[\"refund_order\", \"delete_order\"], run=[\"list_orders\"])\n\n# LangChain: build the map from every tool the agent gets, also the ones other middleware adds\nevery = [*tools, *(t for m in other_middleware for t in getattr(m, \"tools\", []))]\nHumanInTheLoopMiddleware({t.name: policy.asks(t.name) for t in every})\n\n# OpenAI Agents SDK\nMCPServerStreamableHttp(params={\"url\": url},\n                        require_approval=lambda ctx, agent, tool: policy.asks(tool.name))\n\n# Pydantic AI\ntoolset.approval_required(lambda ctx, tool, args: policy.asks(tool.name))"
+      }
+     },
+     {
+      "p": "Don't skip `other_middleware` in the LangChain one. `ShellToolMiddleware` brings its own `shell` tool, which isn't in the `tools` you pass. With a map made from `tools` only, my fake model's `echo` command ran without asking. With the line above, it asked."
+     },
+     {
+      "p": "For functions you write yourself, OpenAI Agents has `needs_approval=True` and Pydantic AI has `requires_approval=True` right on the tool. No name, so nothing to misspell. Both are off unless you set them. I ran both ways and got what you'd expect."
+     },
+     {
+      "p": "The price is more prompts, and I don't trust myself to read the fortieth one of the day. So do put the harmless tools in `run`. Just do it by name, after looking at them."
+     }
+    ]
+   },
+   {
+    "id": "stop-at-startup-when-the-lists-dont-match",
+    "h": "Stop at startup when the lists don't match",
+    "blocks": [
+     {
+      "p": "Asking for unknown tools is the safety net. I'd still like to hear about a new tool before a customer's request finds it. So the guard compares your two lists with the live tool list and refuses to start:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "before the agent takes traffic",
+       "text": "policy.check(t.name for t in await server.list_tools())   # raises ApprovalListError"
+      }
+     },
+     {
+      "p": "Or from CI, against a streamable HTTP server. With `refund_orders` misspelled and `delete_order` forgotten:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python tool_approval_guard.py --url http://127.0.0.1:8000/mcp --policy approvals.json",
+       "text": "STOP\nlive tool 'delete_order' has no decision\nlive tool 'refund_order' has no decision\n'refund_orders' is listed but isn't a live tool, did you mean 'refund_order'?"
+      }
+     },
+     {
+      "p": "`approvals.json` is `{\"ask\": [...], \"run\": [...]}`. It exits with 0 when the lists match, 1 when they don't, and 2 when it couldn't check. It reads all pages of the list and never calls a tool. The CLI doesn't send auth headers, so for a server with a login use `policy.check()` inside your app."
+     },
+     {
+      "p": "[The tests](/notes/tool-approval-guard-tests.py) run it against a real MCP server on 127.0.0.1 that gains a tool between two checks. I also broke the guard in seven ways, like reading only the first page, and the tests went red each time."
+     }
+    ]
+   },
+   {
+    "id": "tools-that-show-up-later",
+    "h": "Tools that show up later",
+    "blocks": [
+     {
+      "p": "MCP servers may change their tool list, and there's [a notification for it](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), which clients have to subscribe to in the current spec. When your agent sees the new tool depends on the client:"
+     },
+     {
+      "list": [
+       "**OpenAI Agents** asks for the list again on every turn. In my run, `list_orders` made the server add `delete_order`, and the next step of the same run could call it. With `cache_tools_list=True` the new tool wasn't there, and calling it ended in \"Tool delete_order not found\".",
+       "**LangChain** keeps the tools you gave `create_agent`. The late call came back as \"not a valid tool\". It ran once I built the agent again from a fresh list, which is what the table shows.",
+       "**Pydantic AI's** own MCP client [caches the list](https://github.com/pydantic/pydantic-ai/blob/v2.84.0/pydantic_ai_slim/pydantic_ai/mcp.py#L1025) until the server says it changed or the connection closes. The same comment warns that on the 2026-07-28 protocol, a change between requests doesn't clear the cache. I read that part. My test uses a small client that lists before every step."
+      ]
+     },
+     {
+      "p": "A startup check can't see any of this, so keep the turned-around rule in the agent and run the check again on a schedule."
+     }
+    ]
+   },
+   {
+    "id": "which-name-goes-on-the-list",
+    "h": "Which name goes on the list?",
+    "blocks": [
+     {
+      "p": "Prefixes make this worse, because the model may see a different name than the server uses."
+     },
+     {
+      "list": [
+       "**OpenAI Agents** with `include_server_in_tool_names`: the model saw `mcp_shop__refund_order`, but the policy wants the plain `refund_order`. With the long name on the list, the refund ran.",
+       "**Pydantic AI** depends on the order. `.approval_required(f).prefixed(\"shop\")` gives your function the plain name. `.prefixed(\"shop\").approval_required(f)` gives it `shop_refund_order`, and my check for the plain name let the refund through.",
+       "**LangChain** compares with the name in the model's tool call."
+      ]
+     },
+     {
+      "p": "With a `run` list, getting this wrong only means it asks too often."
+     }
+    ]
+   },
+   {
+    "id": "the-same-setting-can-mean-the-opposite",
+    "h": "The same setting can mean the opposite",
+    "blocks": [
+     {
+      "p": "I didn't run these. It's from docs and source, checked on 25 December 2026."
+     },
+     {
+      "table": {
+       "caption": "What happens to a tool you didn't mention, elsewhere",
+       "head": [
+        "Where",
+        "Tool without its own entry"
+       ],
+       "rows": [
+        [
+         "Claude Managed Agents, MCP toolsets",
+         "[Asks by default](https://platform.claude.com/docs/en/managed-agents/permission-policies), and a default you set covers tools the server adds later. Built-in and custom tools default to running. On Amazon Bedrock the defaults differ"
+        ],
+        [
+         "LiteLLM 1.115.0, MCP gateway",
+         "Only runs tools by itself [if every MCP entry says \"never\"](https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/responses/mcp/litellm_proxy_mcp_handler.py#L779). Otherwise the calls come back to you"
+        ],
+        [
+         "OpenAI API, hosted MCP tool",
+         "[Asks by default](https://developers.openai.com/api/docs/guides/tools-connectors-mcp). A `never` list is for \"just the tools you'd like to skip approvals for\""
+        ],
+        [
+         "Vercel AI SDK 7.1.20",
+         "[Runs](https://github.com/vercel/ai/blob/ai%407.1.20/packages/ai/src/generate-text/resolve-tool-approval.ts#L93), unless the tool itself has `needsApproval`. The map is typed by your tool names, so TypeScript can catch a typo when it knows them"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The OpenAI one can bite you. `{\"never\": {\"tool_names\": [\"list_orders\"]}}` on the hosted tool reads as \"ask for the rest\". I gave the same object to a local MCP server in the Agents SDK, and `delete_order` ran."
+     }
+    ]
+   },
+   {
+    "id": "what-this-doesnt-cover",
+    "h": "What this doesn't cover",
+    "blocks": [
+     {
+      "list": [
+       "**Same name, new behavior.** The guard compares names. If `list_orders` starts deleting things, it passes. LiteLLM can pin tool definitions, and [this open issue](https://github.com/BerriAI/litellm/issues/44093) is about what such a pin should include.",
+       "**The official MCP clients of LangChain and Pydantic AI.** They need a package I didn't have, so I used small bridges on top of the MCP Python SDK. The approval code is the real one.",
+       "**Other versions.** One version each, in Python. Run [approval-gap-test.py](/notes/approval-gap-test.py) on yours. It prints the table with your versions, in about ten seconds.",
+       "**Approval isn't access control.** If the agent should never delete orders, don't give it a token that can."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does \"*\" work as a wildcard in an approval list?",
+    "a": "Not in LangChain's `interrupt_on` or in `require_approval` in the OpenAI Agents SDK. Both look up the exact name, so `*` only matches a tool called `*`. Use `\"always\"` in OpenAI Agents, or build the LangChain map from your live tools."
+   },
+   {
+    "q": "How do I require approval for all MCP tools, including new ones?",
+    "a": "In the OpenAI Agents SDK, set `require_approval=\"always\"`. In Pydantic AI, call `.approval_required()` without a function. In LangChain, set every name from your current tool list to `True` each time you build the agent, including tools that other middleware adds. In my test, a tool the server had only just added then asked in all three."
+   }
+  ],
+  "sources": [
+   [
+    "OpenAI Agents SDK 0.30.0 docs: MCP approval policies",
+    "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/mcp.md"
+   ],
+   [
+    "OpenAI Agents SDK issue 6094: tools absent from the map",
+    "https://github.com/openai/openai-agents-python/issues/6094"
+   ],
+   [
+    "LangChain 1.7.1 source: human-in-the-loop middleware",
+    "https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/middleware/human_in_the_loop.py"
+   ],
+   [
+    "Pydantic AI docs: toolsets and approval",
+    "https://pydantic.dev/docs/ai/tools-toolsets/toolsets/"
+   ],
+   [
+    "Pydantic AI 2.84.0 source: MCP tool list cache",
+    "https://github.com/pydantic/pydantic-ai/blob/v2.84.0/pydantic_ai_slim/pydantic_ai/mcp.py#L1025"
+   ],
+   [
+    "MCP specification 2026-07-28: tools",
+    "https://modelcontextprotocol.io/specification/2026-07-28/server/tools"
+   ],
+   [
+    "OpenAI API docs: MCP servers",
+    "https://developers.openai.com/api/docs/guides/tools-connectors-mcp"
+   ],
+   [
+    "Claude Managed Agents: permission policies",
+    "https://platform.claude.com/docs/en/managed-agents/permission-policies"
+   ],
+   [
+    "LiteLLM 1.115.0 source: when MCP tools run by themselves",
+    "https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/responses/mcp/litellm_proxy_mcp_handler.py#L779"
+   ],
+   [
+    "LiteLLM issue 44093: what a tool pin includes",
+    "https://github.com/BerriAI/litellm/issues/44093"
+   ],
+   [
+    "Vercel AI SDK 7.1.20 source: how approval is resolved",
+    "https://github.com/vercel/ai/blob/ai%407.1.20/packages/ai/src/generate-text/resolve-tool-approval.ts#L93"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "mcp-tool-timeout",
+   "agent-tests-that-pass-without-testing",
+   "langgraph-retry-policy-default-errors-tool-runs-twice"
+  ]
+ },
+ {
+  "slug": "voice-agent-stops-hearing-caller-silent-websocket",
+  "name": "The line that went quiet",
+  "kind": "Debugging",
+  "short": "How long each WebSocket client takes to notice that speech-to-text stopped answering, and the two checks that catch it.",
+  "metaTitle": "Voice Agent Stops Hearing the Caller Mid-Call, No Error",
+  "metaDesc": "Your voice agent goes deaf mid-call and logs nothing. I timed how long Python and Node WebSocket clients take to notice, and tested two checks.",
+  "h1": "Why your voice agent stops hearing the caller mid-call, with no error",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 41,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "Your speech-to-text WebSocket went quiet without closing, and most clients don't treat that as an error. Either the connection is dead, or it's alive and the provider stopped transcribing. Dead: plain aiohttp and Node never noticed in my 90 second tests, and Python `websockets` took 31 to 48 seconds or never. Alive but stuck: nothing I tested noticed. You need a short ping deadline and a \"speech heard, no transcript\" timer.",
+  "sections": [
+   {
+    "id": "how-long-each-client-takes-to-notice",
+    "h": "How long each client takes to notice",
+    "blocks": [
+     {
+      "p": "I put a small proxy between each client and a fake speech server on my laptop. After a few good seconds it breaks the line in one of three ways, and never closes anything:"
+     },
+     {
+      "diagram": {
+       "caption": "Three ways to go quiet",
+       "text": "              your audio            pings              transcripts\nswallowed     read, thrown away     no answer          none\nblocked       not even read         no answer          none\nstuck         arrives fine          answered           none"
+      }
+     },
+     {
+      "p": "Swallowed and blocked are both dead lines. In the second one your send buffer also fills up. Stuck is a healthy connection to something that no longer transcribes."
+     },
+     {
+      "table": {
+       "caption": "Seconds from the break until the client's read loop ended or raised. \"Never\" means nothing in 90 seconds. Fake server, made-up audio, 50 chunks a second.",
+       "head": [
+        "Client",
+        "Swallowed",
+        "Blocked",
+        "Stuck"
+       ],
+       "rows": [
+        [
+         "aiohttp 3.14.5, defaults",
+         "never",
+         "never, `send` hangs from about 37",
+         "never"
+        ],
+        [
+         "aiohttp, `heartbeat=30`",
+         "46 to 47",
+         "46 to 47",
+         "never"
+        ],
+        [
+         "aiohttp, `heartbeat=4`",
+         "6",
+         "6",
+         "never"
+        ],
+        [
+         "LiveKit Agents 1.9.7, `inference.STT`",
+         "6",
+         "6",
+         "never"
+        ],
+        [
+         "Node 24.15 built-in `WebSocket`",
+         "never",
+         "never",
+         "never"
+        ],
+        [
+         "Node `ws` 8.23.4, defaults",
+         "never",
+         "never",
+         "never"
+        ],
+        [
+         "Node `ws`, my ping check every 3 s",
+         "4",
+         "4",
+         "never"
+        ],
+        [
+         "OpenAI Python SDK 3.76.1, realtime",
+         "48",
+         "never, `send` hangs from 12",
+         "never"
+        ],
+        [
+         "`websockets` 17.4, defaults",
+         "31 to 48",
+         "31 or **never**",
+         "never"
+        ],
+        [
+         "`websockets`, ping 2 s, timeout 4 s, close 1 s",
+         "6",
+         "6",
+         "never"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The whole right column is \"never\". A pong only says the other machine is there. It says nothing about whether anyone is transcribing."
+     },
+     {
+      "p": "Your logs won't help much either. In the swallowed case plain aiohttp accepted 4,500 more sends in those 90 seconds, and `websockets` took 1,901 before it complained. \"Audio sent\" keeps counting up the whole time."
+     },
+     {
+      "h3": "Three things I didn't expect"
+     },
+     {
+      "p": "**`websockets` needs longer than 40 seconds.** The docs say it [pings every 20 seconds and waits 20 more](https://websockets.readthedocs.io/en/stable/topics/keepalive.html). Then it tries to say goodbye and waits for `close_timeout`, 10 seconds by default. So it's 30 to 50 after the break, depending on when the last ping went out."
+     },
+     {
+      "p": "**And sometimes its ping timeout does nothing.** If the server stops reading, your audio fills the send buffer. When the deadline passes, the library tries to [write a close message into that full buffer](https://github.com/python-websockets/websockets/blob/17.4/src/websockets/asyncio/connection.py#L919) and waits there with no time limit. I looked inside at 75 seconds: state `CLOSING`, and the keepalive task was still waiting. With 16 kHz audio it hung when the line broke 2 seconds in, and got away at 31 seconds when it broke 19 seconds in, because the buffer wasn't full yet. How much fits depends on your system. An [older report of `send()` never returning](https://github.com/python-websockets/websockets/issues/1563) was closed as fixed in 14.2. This way of getting there still works on 17.4."
+     },
+     {
+      "p": "**aiohttp notices and doesn't tell you.** When its heartbeat fails, you get one message of type `ERROR` and the loop ends. No exception. If your loop only looks at `TEXT`, it just finishes as if the call was over."
+     }
+    ]
+   },
+   {
+    "id": "check-1-is-the-line-dead",
+    "h": "Check 1: is the line dead?",
+    "blocks": [
+     {
+      "p": "Set a short ping deadline, and put a limit on every send."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the ping deadline",
+       "text": "# websockets: raises within about 5 to 7 seconds\nws = await websockets.connect(url, ping_interval=2, ping_timeout=4, close_timeout=1)\n\n# aiohttp: gives up 6 seconds after the last message (heartbeat, plus half of it)\nws = await session.ws_connect(url, heartbeat=4)"
+      }
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "websockets also needs this, for the full buffer",
+       "text": "async def send(ws, data, limit=5.0):\n    try:\n        await asyncio.wait_for(ws.send(data), limit)\n    except asyncio.TimeoutError:\n        ws.transport.abort()\n        raise ConnectionError(f\"speech-to-text server took no data for {limit:g} s\") from None"
+      }
+     },
+     {
+      "p": "Even the short ping hung when I filled a small buffer very fast. With the send limit it gave up after 8 seconds."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "and aiohttp needs this, for the silent ending",
+       "text": "async for msg in ws:\n    if msg.type == aiohttp.WSMsgType.ERROR:\n        raise ConnectionError(\"speech-to-text connection lost\") from ws.exception()\n    ..."
+      }
+     },
+     {
+      "p": "Don't use a plain \"no message for 5 seconds\" timeout. A caller who's looking for their card is quiet too. Pings work because [the other side must answer them](https://www.rfc-editor.org/rfc/rfc6455#section-5.5.2) even when nobody talks."
+     },
+     {
+      "p": "In Node, `ws` leaves pinging to you, and its README [has the pattern](https://github.com/websockets/ws/blob/8.23.4/README.md#how-to-detect-and-close-broken-connections). Copy the server example, with a shorter interval. The client example only waits for pings from the other side, so it kills a healthy line if your provider doesn't send any. The built-in `WebSocket` has no ping method, so there you need the second check, or a ping message in the provider's own protocol if it has one."
+     },
+     {
+      "p": "**The cost of a short deadline:** if your own code [blocks the event loop](/notes/asyncio-event-loop-blocked), you can kill a healthy line. On a quiet connection, LiveKit's 6 second check gave up in six out of six tries where I blocked the loop for 5 or 7 seconds, and never at 3. aiohttp with `heartbeat=4` died even at 3 seconds if a ping had just gone out. `websockets` survived all nine blocks, but I doubt I ever hit it with a ping in flight."
+     }
+    ]
+   },
+   {
+    "id": "check-2-did-speech-go-in-and-nothing-come-out",
+    "h": "Check 2: did speech go in and nothing come out?",
+    "blocks": [
+     {
+      "p": "You already have a voice detector (VAD) running for turn-taking. Use it. If it heard speech and no transcript came back in 4 seconds, the line is stuck."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the whole timer",
+       "text": "class SpeechTimer:\n    def __init__(self, limit=4.0, min_speech=0.5):\n        self.limit, self.min_speech = limit, min_speech\n        self.since, self.voiced = None, 0.0\n\n    def audio(self, is_speech, seconds, now):\n        \"\"\"Call for every chunk you send, silence too. now = time.monotonic().\"\"\"\n        if is_speech:\n            if self.since is None:\n                self.since = now\n            self.voiced += seconds\n        if self.since is None or now - self.since < self.limit:\n            return False\n        alarm = self.voiced >= self.min_speech\n        self.reset()\n        return alarm\n\n    def transcript(self, text):\n        \"\"\"Call for every transcript, interim or final.\"\"\"\n        if text.strip():\n            self.reset()\n\n    def reset(self):\n        self.since, self.voiced = None, 0.0"
+      }
+     },
+     {
+      "p": "The clock starts at the *oldest* speech without an answer. If you count from the last time they spoke, a caller who says \"hello? hello?\" every two seconds keeps resetting it, and that's exactly what people do when nobody answers."
+     },
+     {
+      "p": "4 seconds assumes you have interim transcripts on. If you only get finals, use your longest normal sentence plus the time a final takes, or it'll go off in the middle of a long story."
+     },
+     {
+      "h3": "What to do when it goes off"
+     },
+     {
+      "p": "Noise fools voice detectors, so one alarm isn't proof. Replaying the audio is a decent test:"
+     },
+     {
+      "steps": [
+       "Open a new connection and send the unanswered audio again.",
+       "If a transcript comes back, the old line was stuck. Carry on. The caller only noticed a pause.",
+       "If the new line is silent too, stop reconnecting. It's noise, or the provider is down. Ask the caller to repeat, or switch provider."
+      ]
+     },
+     {
+      "p": "I ran both checks against the fake server. A \"sentence\" is a loud square wave, and noise is a softer one that fools my detector and never gets a transcript."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 stt_liveness_test.py",
+       "text": "healthy line                   4 of  4 sentences heard\ncaller silent for 24 s         0 of  0 sentences heard\none cough                      0 of  0 sentences heard\nnoise, no words                0 of  0 sentences heard\n    7 s: speech but no transcript, reconnected and replayed\n    11 s: still nothing on a new line, so ask the caller or switch provider\ndead at 5 s                    4 of  4 sentences heard\n    11 s: connection dead, reconnected and replayed\ndead at 5 s, timer only        4 of  4 sentences heard\n    10 s: speech but no transcript, reconnected and replayed\ndead at 5 s, checks off        1 of  4 sentences heard\nstuck at 5 s                   4 of  4 sentences heard\n    10 s: speech but no transcript, reconnected and replayed\nstuck at 5 s, checks off       1 of  4 sentences heard\nstuck at 5 s, hello? hello?   10 of 10 sentences heard\n    10 s: speech but no transcript, reconnected and replayed\nOK"
+      }
+     },
+     {
+      "p": "If you only have time for one, take the timer. It catches a dead line too, once the caller speaks, and the ping check finds it even while they're silent. Keep the send limit either way: a `send` that hangs would hold up the timer as well."
+     }
+    ]
+   },
+   {
+    "id": "what-livekit-and-pipecat-already-do",
+    "h": "What LiveKit and Pipecat already do",
+    "blocks": [
+     {
+      "p": "**LiveKit Agents 1.9.7.** The dead line is handled in most of its streaming speech-to-text plugins since [1.8.10](https://github.com/livekit/agents/pull/8123): it pings after 2 quiet seconds and [raises after 6](https://github.com/livekit/agents/blob/livekit-agents%401.9.7/livekit-agents/livekit/agents/types.py#L153). I ran that. The rest I read:"
+     },
+     {
+      "list": [
+       "The stuck line has an event, `user_transcription_timeout`. You have to [set `transcription_timeout`](https://github.com/livekit/agents/blob/livekit-agents%401.9.7/livekit-agents/livekit/agents/voice/agent_session.py#L449) yourself, because it's `None` by default. It [only emits the event](https://github.com/livekit/agents/blob/livekit-agents%401.9.7/livekit-agents/livekit/agents/voice/agent_activity.py#L3017), so reconnecting is your job.",
+       "It counts from the end of speech, and [new speech cancels it](https://github.com/livekit/agents/blob/livekit-agents%401.9.7/livekit-agents/livekit/agents/voice/audio_recognition.py#L1573). By my reading, \"hello? hello?\" keeps pushing it back.",
+       "OpenAI Realtime sessions still [read the socket with no limit](https://github.com/livekit/agents/blob/livekit-agents%401.9.7/livekit-agents/livekit/agents/llm/_realtime/openai.py#L1216). [Issue 9404](https://github.com/livekit/agents/issues/9404) measured no error after 60 seconds. A fix was open when I looked."
+      ]
+     },
+     {
+      "p": "**Pipecat 1.19.0.** I only read this one."
+     },
+     {
+      "list": [
+       "It's built on `websockets`, and the nine speech-to-text services I opened don't change the ping settings. It [shortens the close wait to 2 seconds](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/services/websocket_service.py#L97), so I'd expect 22 to 42 seconds on a dead line. It also [limits each send to 5 seconds](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/services/websocket_service.py#L102), which covers the full buffer.",
+       "AWS Transcribe is the exception: [pings are switched off](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/services/aws/stt.py#L454-L455). [Issue 6327](https://github.com/pipecat-ai/pipecat/issues/6327) explains what that does. It was open when I looked.",
+       "For the stuck line there's [`on_user_turn_stop_timeout`](https://docs.pipecat.ai/api-reference/server/utilities/turn-management/turn-events), after [5 seconds by default](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/turns/user_turn_controller.py#L154). The docs say such a turn often has no transcript, from a cough or noise. It ends the turn. I saw nothing there that reconnects."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "who-measured-this-first",
+    "h": "Who measured this first",
+    "blocks": [
+     {
+      "p": "The dead-line half was already done well for LiveKit. [Issue 7900](https://github.com/livekit/agents/issues/7900) timed four speech plugins in October 2026: three never noticed in 75 seconds and Deepgram's took 45.4. [Rehan Sanjay Venkatesan](https://github.com/Rehansanjay/livekit-stt-halfopen) took that probe to the other streaming plugins, and reran it in December: all 13 that could be measured raise in about 6 seconds on 1.9.6. They also [pointed out from the code](https://community.livekit.io/t/measured-7-of-18-tts-plugins-never-notice-a-dead-connection-on-1-9-6-so-fallbackadapter-never-switches/2828) that a server which still answers pings would get past the fix. The last cell of my LiveKit row is that case, measured."
+     },
+     {
+      "p": "And the stuck line does happen:"
+     },
+     {
+      "list": [
+       "One team [saw it with Deepgram, AssemblyAI and Sarvam](https://community.livekit.io/t/streaming-stt-websockets-silently-stall-mid-session-multiple-providers-should-agents-have-built-in-stt-liveness-recovery/1790) and says a timer like check 2, plus recovery, took abandoned calls in one deployment from about 23% to single digits. The post says the socket \"looks half-open\", so I can't tell which kind theirs was.",
+       "A [Gemini Live user](https://discuss.ai.google.dev/t/gemini-3-5-transcribe-live-sessions-stay-connected-but-silently-stop-returning-transcripts/180230) had sends succeeding, nothing coming back, and a restart of that one session fixing it. Their SDK version uses `websockets` with default pings, so I think a dead line would have raised at some point. That points to stuck."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "break-your-own-agent",
+    "h": "Break your own agent",
+    "blocks": [
+     {
+      "p": "[ws_freeze_proxy.py](/notes/ws_freeze_proxy.py) is the proxy, one file, standard library. Point your agent's speech-to-text URL at it, talk, and see what happens after 20 seconds. Do it on a test setup, and run it once per mode."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "the three modes are dead (swallowed), full (blocked) and deaf (stuck)",
+       "text": "$ python3 ws_freeze_proxy.py --to your-stt-host:443 --tls --mode deaf --after 20\nws://127.0.0.1:8900 -> your-stt-host:443, deaf 20 s after each connect"
+      }
+     },
+     {
+      "p": "If your agent says nothing and logs nothing, you've found it. The other files: [ws_freeze_measure.py](/notes/ws_freeze_measure.py) and [ws_freeze_node.mjs](/notes/ws_freeze_node.mjs) make the table, [stt_liveness.py](/notes/stt_liveness.py) has both checks, and [stt_liveness_test.py](/notes/stt_liveness_test.py) tests them with `websockets`."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "**No real provider.** Everything ran on one Mac against a fake server. I tried the proxy's `--tls` with a local certificate only. Real providers may not like 4 seconds of audio arriving at once.",
+       "**No real network loss.** When packets vanish, your system also gives up at some point. On Linux that's [about 15 minutes or more](https://docs.kernel.org/networking/ip-sysctl.html) with default settings, so don't wait for it.",
+       "**4 seconds and 0.5 seconds are my picks.** Log how long your transcripts normally take, and set the limit well above that. A single \"yes\" of 0.4 seconds never sets the timer off, so a caller who only gives one-word answers can sit on a stuck line unnoticed. A lower `min_speech` catches that, and more coughs too.",
+       "**Not every deaf agent is this.** Muted audio, a wrong sample rate or a stuck turn detector look the same to the caller. The timer won't catch muted audio (there's no speech to hear) or a stuck turn detector (the transcripts still arrive). If it goes off and a new line doesn't help, check the sample rate."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "sources": [
+   [
+    "livekit/agents issue 7900: STT and silently dropped WebSockets",
+    "https://github.com/livekit/agents/issues/7900"
+   ],
+   [
+    "livekit/agents pull 8123: detect stalled STT connections",
+    "https://github.com/livekit/agents/pull/8123"
+   ],
+   [
+    "livekit/agents issue 9404: OpenAI Realtime and GPT-Live",
+    "https://github.com/livekit/agents/issues/9404"
+   ],
+   [
+    "livekit-stt-halfopen: all plugins measured",
+    "https://github.com/Rehansanjay/livekit-stt-halfopen"
+   ],
+   [
+    "LiveKit community: streaming STT silently stalls",
+    "https://community.livekit.io/t/streaming-stt-websockets-silently-stall-mid-session-multiple-providers-should-agents-have-built-in-stt-liveness-recovery/1790"
+   ],
+   [
+    "Google AI forum: Gemini Live stops returning transcripts",
+    "https://discuss.ai.google.dev/t/gemini-3-5-transcribe-live-sessions-stay-connected-but-silently-stop-returning-transcripts/180230"
+   ],
+   [
+    "Pipecat 1.19.0: websocket_service.py",
+    "https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/services/websocket_service.py"
+   ],
+   [
+    "Pipecat issue 6327: AWS Transcribe keepalive",
+    "https://github.com/pipecat-ai/pipecat/issues/6327"
+   ],
+   [
+    "websockets: keepalive and latency",
+    "https://websockets.readthedocs.io/en/stable/topics/keepalive.html"
+   ],
+   [
+    "aiohttp: ws_connect reference",
+    "https://docs.aiohttp.org/en/stable/client_reference.html"
+   ],
+   [
+    "RFC 6455: the WebSocket protocol",
+    "https://www.rfc-editor.org/rfc/rfc6455"
+   ],
+   [
+    "Linux kernel: tcp_retries2",
+    "https://docs.kernel.org/networking/ip-sysctl.html"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "architecture-review"
+  ],
+  "related": [
+   "voice-agent-call-drops-after-exact-seconds",
+   "asyncio-event-loop-blocked",
+   "llm-stream-cut-off-no-error"
+  ]
+ },
+ {
+  "slug": "pydantic-field-constraints-structured-output-by-sdk",
+  "name": "Where your Pydantic limits end up",
+  "kind": "Experiment",
+  "short": "gt, le, pattern, max_length and friends through eight Python libraries. Some send them, some turn them into text, one refuses and one drops them.",
+  "metaTitle": "Do Pydantic gt, le and pattern Reach the LLM? By SDK",
+  "metaDesc": "Which Python SDKs send Pydantic limits like gt, le, pattern and max_length to the LLM, which turn them into text or reject them. With a test script.",
+  "h1": "Do Pydantic limits like gt, le and pattern reach the model?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 42,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "It depends on the library. OpenAI's Python helper sends every limit I tried. Anthropic's helper moves number, length and `pattern` limits into the field's description, where they're only a hint. google-genai's `response_schema` accepts `ge` and `le` but raises an error for `gt`, `lt` and `multiple_of`. pydantic-ai drops `gt` and `lt` for Gemini without telling you. So keep the limits in your model, and check every answer against them yourself.",
+  "sections": [
+   {
+    "id": "what-each-library-does-with-each-limit",
+    "h": "What each library does with each limit",
+    "blocks": [
+     {
+      "p": "The test model is a made-up order:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the model behind the table",
+       "text": "class Order(BaseModel):\n    price: float = Field(gt=0, lt=1000)\n    quantity: int = Field(ge=1, le=12)\n    pack_size: int = Field(multiple_of=5)\n    sku: str = Field(pattern=r\"^[A-Z]{3}-\\d{4}$\")\n    note: str = Field(min_length=3, max_length=40)\n    tags: list[str] = Field(min_length=2, max_length=4)\n    status: Literal[\"paid\", \"open\"]\n    kind: Literal[\"order\"]\n    due: date"
+      }
+     },
+     {
+      "list": [
+       "**Sent:** the keyword is in the request, on the right field.",
+       "**Text:** the keyword is gone, and its value was added to the field's description.",
+       "**Dropped:** gone, with nothing in its place.",
+       "**Error:** the library raised before sending anything."
+      ]
+     },
+     {
+      "table": {
+       "caption": "Python libraries, run on 25 December 2026. A string Literal and a plain date field are in the last two columns",
+       "head": [
+        "Call",
+        "gt, lt",
+        "ge, le",
+        "multiple_of",
+        "pattern",
+        "String length",
+        "List length",
+        "Literal",
+        "date"
+       ],
+       "rows": [
+        [
+         "anthropic `messages.parse`",
+         "Text",
+         "Text",
+         "Text",
+         "**Text**",
+         "Text",
+         "Text",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "google-genai `interactions.create` with a JSON schema",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "google-genai `response_json_schema`",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "google-genai `response_schema`",
+         "**Error**",
+         "Sent",
+         "**Error**",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "instructor + Anthropic, `JSON_SCHEMA`",
+         "Text",
+         "Text",
+         "Text",
+         "Text",
+         "Text",
+         "Text",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "instructor + Anthropic, `TOOLS`",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "instructor + OpenAI, `JSON_SCHEMA` and `TOOLS`",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "langchain-anthropic, default",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "langchain-anthropic, `json_schema`",
+         "Text",
+         "Text",
+         "Text",
+         "Text",
+         "Text",
+         "Text",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "langchain-openai, default and `function_calling`",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "litellm to Anthropic",
+         "Text",
+         "Text",
+         "Text",
+         "**Sent**",
+         "Text",
+         "Text",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "litellm to Gemini or OpenAI",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "openai `chat.completions.parse` and `responses.parse`",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "pydantic-ai + Anthropic, default",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "pydantic-ai + Anthropic, `NativeOutput`",
+         "Text",
+         "Text",
+         "Text",
+         "Text",
+         "Text",
+         "Text",
+         "Sent",
+         "Sent"
+        ],
+        [
+         "pydantic-ai + Google, default and `NativeOutput`",
+         "**Dropped**",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Text"
+        ],
+        [
+         "pydantic-ai + OpenAI, default and `NativeOutput`",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent",
+         "Sent"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Versions: anthropic 2.25.0, google-genai 3.12.0, instructor 1.18.0, langchain-anthropic 1.9.3, langchain-openai 1.8.11, litellm 1.115.0, openai 3.76.1, pydantic 2.14.4, pydantic-ai 2.84.0."
+     },
+     {
+      "p": "`response_schema` behaved the same on the Gemini API and on Vertex. The old `min_items` and `max_items` arguments end up as the same two list keywords as `min_length` and `max_length`, so they get the same treatment."
+     },
+     {
+      "p": "\"Sent\" inside a tool isn't much of a promise either. The default modes of langchain-anthropic and pydantic-ai with Claude, and the three `TOOLS` and `function_calling` modes, go through a tool without `strict: true`. OpenAI calls that [\"best effort\"](https://developers.openai.com/api/docs/guides/function-calling). Anthropic says that without strict mode Claude [\"might return incompatible types\"](https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use)."
+     }
+    ]
+   },
+   {
+    "id": "the-parts-that-will-bite-you",
+    "h": "The parts that will bite you",
+    "blocks": [
+     {
+      "h3": "google-genai: ge=1 works, gt=0 doesn't"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "google-genai 3.12.0, response_schema with gt=0",
+       "text": "1 validation error for Schema\nproperties.x.exclusiveMinimum\n  Extra inputs are not permitted"
+      }
+     },
+     {
+      "p": "The SDK turns your model into its own [`Schema` class](https://github.com/googleapis/python-genai/blob/v3.12.0/google/genai/types.py). That class has `minimum` and `maximum`, and nothing for `exclusiveMinimum`, `exclusiveMaximum` or `multipleOf`. One such field and the whole request stays home."
+     },
+     {
+      "p": "Three more things that fail the same way:"
+     },
+     {
+      "list": [
+       "`PositiveInt`, because it's `gt=0` under a nicer name.",
+       "`set[str]`, because of `uniqueItems`.",
+       "A `Literal` with numbers, like `Literal[1, 2, 3]`. That class wants enum values as strings."
+      ]
+     },
+     {
+      "p": "For whole numbers, write `ge=1` instead of `gt=0`. It means the same thing. For floats there's no clean equal, so use `response_json_schema=Order.model_json_schema()`, which sent all of it."
+     },
+     {
+      "h3": "Anthropic: your regex becomes a comment"
+     },
+     {
+      "p": "This is what `messages.parse` sends for `sku`:"
+     },
+     {
+      "code": {
+       "lang": "json",
+       "title": "anthropic 2.25.0",
+       "text": "{\"type\": \"string\", \"title\": \"Sku\", \"description\": \"{pattern: ^[A-Z]{3}-\\\\d{4}$}\"}"
+      }
+     },
+     {
+      "p": "For number limits that makes sense, because the API doesn't take them. But Anthropic's docs [list `pattern` as supported](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules), minus lookaheads, backreferences and word boundaries. [The helper](https://github.com/anthropics/anthropic-sdk-python/blob/v2.25.0/src/anthropic/lib/_parse/_transform.py) has no case for it, so it lands in the leftovers that get written into the description. LiteLLM sends it as a real keyword."
+     },
+     {
+      "p": "You can put it back yourself. `claude_sender` in the script at the end does that, and I checked that the keyword goes out. Whether the real API accepts your regex is something to try with your key."
+     },
+     {
+      "p": "One list limit does survive the helper: `min_length=1` on a list, since the API supports `minItems` of 0 and 1."
+     },
+     {
+      "h3": "pydantic-ai with Gemini: gt and lt vanish"
+     },
+     {
+      "p": "No error and no text in the description. [The source](https://github.com/pydantic/pydantic-ai/blob/v2.84.0/pydantic_ai_slim/pydantic_ai/profiles/google.py) removes both, with a comment saying they're \"NOT yet supported\". Use `ge` and `le` there too. It still checks the answer against your real model."
+     },
+     {
+      "p": "With OpenAI it has another surprise: one `set[str]` field turns strict mode off for the whole request. A `list[str]` keeps it on."
+     },
+     {
+      "h3": "Some limits never leave Pydantic"
+     },
+     {
+      "p": "`Field(ge=date(2026, 1, 1))` on a date isn't in Pydantic's own JSON schema, so no library can send it. Same for `decimal_places`, and for anything inside a validator function. If the model should know about it, write it in the description."
+     },
+     {
+      "p": "A plain `dict` field has its own, worse problem. That's [a separate note](/notes/pydantic-dict-field-empty-structured-output)."
+     }
+    ]
+   },
+   {
+    "id": "what-the-providers-say-they-enforce",
+    "h": "What the providers say they enforce",
+    "blocks": [
+     {
+      "p": "This table is documentation, not something I measured. I read all three pages on 25 December 2026. I found no \"last updated\" date on any of them."
+     },
+     {
+      "table": {
+       "caption": "What each provider documents for JSON output with a schema",
+       "head": [
+        "Limit",
+        "[Anthropic](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules)",
+        "[Gemini API](https://aistudio.google.com/docs/structured-output)",
+        "[OpenAI](https://developers.openai.com/api/docs/guides/structured-outputs)"
+       ],
+       "rows": [
+        [
+         "gt, lt",
+         "Number limits \"return a 400 error\"",
+         "Not on the list",
+         "Supported"
+        ],
+        [
+         "ge, le",
+         "Number limits \"return a 400 error\"",
+         "Supported, \"inclusive value\"",
+         "Supported"
+        ],
+        [
+         "multiple_of",
+         "\"return a 400 error\"",
+         "Not on the list",
+         "Supported"
+        ],
+        [
+         "pattern",
+         "Supported, simple regex only",
+         "Not on the list",
+         "Supported"
+        ],
+        [
+         "String length",
+         "Accepted, but the API \"doesn't enforce them\"",
+         "\"ignored by the server\"",
+         "Supported"
+        ],
+        [
+         "List length",
+         "Only a minimum of 0 or 1, the rest is a 400",
+         "\"`minItems` and `maxItems` are enforced\"",
+         "Supported"
+        ],
+        [
+         "Literal",
+         "Supported",
+         "`enum` is supported. With `response_json_schema` a one-value Literal goes out as `const`, which isn't on the list",
+         "Supported"
+        ],
+        [
+         "date",
+         "Supported",
+         "Supported",
+         "Supported"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The small print:"
+     },
+     {
+      "list": [
+       "**OpenAI:** fine-tuned models lose the string, number and list limits. And if you read somewhere that `minItems` doesn't work, check the date. The [forum thread](https://community.openai.com/t/min-maxitems-are-not-supported-in-structured-output/958567) that says so started in September 2024, and the person who said no in it wrote \"They are now, yes\" in February 2026.",
+       "**Anthropic:** on Claude 5.5 and older, a `Literal` value [can come back with different capitalization](https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models). Pydantic then rejects it, so compare without case if you use those models.",
+       "**Vertex:** its [list of supported fields](https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output) (updated 25 December 2026) has `minimum`, `maximum`, `minItems`, `maxItems`, `enum` and `format`. It has no `pattern` and no string length, and says an unsupported field is ignored.",
+       "**Raw schemas:** by those docs, putting `Order.model_json_schema()` straight into Anthropic's `output_config` gets you a 400. The helper exists for a reason."
+      ]
+     },
+     {
+      "p": "So `max_length=40` with google-genai is \"Sent\" in my table, and ignored according to Google."
+     }
+    ]
+   },
+   {
+    "id": "what-happens-when-the-answer-breaks-a-limit",
+    "h": "What happens when the answer breaks a limit",
+    "blocks": [
+     {
+      "p": "I had the fake provider answer with `\"quantity\": 99`, where the limit is 12. Everything else in the answer was fine. Default settings, except that network retries were off."
+     },
+     {
+      "table": {
+       "caption": "Same bad answer, every library. For response_schema I used a version of the model it accepts",
+       "head": [
+        "Call",
+        "Requests made",
+        "What you get"
+       ],
+       "rows": [
+        [
+         "anthropic `messages.parse`",
+         "1",
+         "`ValidationError`"
+        ],
+        [
+         "google-genai `interactions.create`",
+         "1",
+         "The text, with 99 in it"
+        ],
+        [
+         "google-genai `response_json_schema`",
+         "1",
+         "`parsed` is a plain dict, with 99 in it"
+        ],
+        [
+         "google-genai `response_schema`",
+         "1",
+         "**`parsed` is `None`, no error**"
+        ],
+        [
+         "instructor, all four modes above",
+         "4",
+         "`InstructorRetryException`"
+        ],
+        [
+         "langchain-anthropic, langchain-openai",
+         "1",
+         "`ValidationError`, or `OutputParserException` with Anthropic's `json_schema`"
+        ],
+        [
+         "litellm",
+         "1",
+         "The text, with 99 in it"
+        ],
+        [
+         "openai, both `parse` calls",
+         "1",
+         "`ValidationError`"
+        ],
+        [
+         "pydantic-ai, all six modes above",
+         "2",
+         "`OutputRetriesExceeded`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The `response_schema` row is the nasty one. The SDK [catches the validation error and moves on](https://github.com/googleapis/python-genai/blob/v3.12.0/google/genai/types.py), so if you don't check for `None` you find out somewhere else. LiteLLM has an `enable_json_schema_validation` switch that's off by default. I didn't test it."
+     },
+     {
+      "p": "instructor and pydantic-ai already retry for you. Don't wrap another retry around them, or with instructor one bad answer turns into eight requests."
+     }
+    ]
+   },
+   {
+    "id": "the-pattern-keep-the-limits-check-locally-retry-once",
+    "h": "The pattern: keep the limits, check locally, retry once",
+    "blocks": [
+     {
+      "steps": [
+       "Keep every limit in the Pydantic model, including the ones your provider ignores.",
+       "Send as much of the schema as the provider takes.",
+       "Validate the text yourself with `model_validate_json`.",
+       "If it fails, send the answer and the exact errors back, once.",
+       "If it fails again, raise. Log it, send it to a person, do anything except use it."
+      ]
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the core of one-retry-with-error.py",
+       "text": "def ask_with_one_retry(send, shape, messages):\n    text = send(messages)\n    try:\n        return shape.model_validate_json(text)\n    except ValidationError as e:\n        problems = \"\\n\".join(\n            f\"- {'.'.join(map(str, p['loc'])) or 'answer'}: {p['msg']}. You sent {str(p['input'])[:80]!r}\"\n            for p in e.errors(include_url=False)[:20])\n    text = send([*messages, {\"role\": \"assistant\", \"content\": text}, {\n        \"role\": \"user\", \"content\": f\"That JSON breaks these rules:\\n{problems}\\nSend the whole corrected JSON.\"}])\n    return shape.model_validate_json(text)      # a second bad answer raises: log it, don't use it"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "what the model gets on the second try",
+       "text": "That JSON breaks these rules:\n- quantity: Input should be less than or equal to 12. You sent '99'\n- sku: String should match pattern '^[A-Z]{3}-\\d{4}$'. You sent 'abc'\nSend the whole corrected JSON."
+      }
+     },
+     {
+      "p": "`send` takes messages and returns text. [one-retry-with-error.py](/notes/one-retry-with-error.py) has one for Anthropic, Gemini and OpenAI. I ran all three against the fake provider with a bad answer first and a good one second: two requests each, valid result. How often a real model fixes its mistake is something I can't tell you from that."
+     },
+     {
+      "p": "Two warnings. A refusal or an answer that got cut off isn't a validation problem, so the senders raise on those instead of retrying. And a retry can push the model into inventing a value just to pass. If \"I don't know\" is a real answer, let the field be `None`."
+     }
+    ]
+   },
+   {
+    "id": "check-your-own-model",
+    "h": "Check your own model",
+    "blocks": [
+     {
+      "p": "[pydantic-limits-by-sdk.py](/notes/pydantic-limits-by-sdk.py) does the first table for your model and the libraries you have installed. It only talks to your own machine and blocks any other address."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "",
+       "text": "python pydantic-limits-by-sdk.py mymodels.py:Booking"
+      }
+     },
+     {
+      "p": "Here's part of the output for a small model with a `PositiveInt`, a number `Literal` and a date limit:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "",
+       "text": "not in Pydantic's own JSON schema, so no library can send it: day ge=2026-01-01\n\nanthropic messages.parse  [output_config.format]\n  sent       stars Literal[3, 4, 5], day format=date\n  moved      guests gt=0, nights le=30, nights ge=1, code pattern=^[A-Z]{2}\\d{3}$\n\ngoogle-genai response_schema  [nothing sent, ValidationError]\n  sent alone nights le=30, nights ge=1, code pattern=^[A-Z]{2}\\d{3}$, day format=date\n  rejected   guests gt=0, stars Literal[3, 4, 5]\n  error      4 validation errors for Schema properties.guests.exclusiveMinimum Extra inputs are not permitted properties.stars.enum.0 Input should be a v\n\npydantic-ai + google default  [tool]\n  sent       nights le=30, nights ge=1, code pattern=^[A-Z]{2}\\d{3}$, stars Literal[3, 4, 5]\n  moved      day format=date\n  dropped    guests gt=0"
+      }
+     },
+     {
+      "p": "\"Sent alone\" means the field is fine by itself, but the full model won't go out until you change the rejected ones. Add `--only anthropic` to pick libraries, `--schema` to see the whole request schema, or `--reply '{...}'` to see what each library does with a bad answer. Run it again after an upgrade, because this can change between versions."
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-test",
+    "h": "What I didn't test",
+    "blocks": [
+     {
+      "list": [
+       "**Enforcement.** No real model answered anything here. Send yours a prompt that invites a bad value, a few dozen times, and count.",
+       "**instructor with Gemini and LangChain with Gemini.** I didn't have the packages they need.",
+       "**Streaming, async clients, TypeScript.**",
+       "**Other models and settings.** Some libraries choose the mode from the model name or the schema: with a dict field in the model, LiteLLM sent Claude a tool instead. I used `claude-opus-4-8`, `gemini-3.5-flash` and `gpt-5.2`. The names are at the top of the routes section in the script, so put yours in."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does Field(gt=0) work with Gemini structured output?",
+    "a": "Not with google-genai's `response_schema`: version 3.12.0 raises a `ValidationError` before sending. For integers use `ge=1`. For floats pass `response_json_schema=Model.model_json_schema()` and validate the answer yourself. Google's docs list only the inclusive `minimum` and `maximum`, so don't count on `gt` being enforced."
+   },
+   {
+    "q": "Does OpenAI structured output support minItems, minimum and pattern?",
+    "a": "Its docs list all three as supported, along with `maxItems`, `maximum`, the exclusive versions, `multipleOf` and string lengths. Fine-tuned models are the exception. Older posts that say otherwise were written before that."
+   },
+   {
+    "q": "Should I remove limits the provider doesn't enforce?",
+    "a": "No. They're what catches the bad answer on your side. Only change the ones that stop the request, like `gt` with `response_schema`, and pick a form that means the same thing."
+   }
+  ],
+  "sources": [
+   [
+    "Anthropic: structured outputs schema rules",
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/schema-rules"
+   ],
+   [
+    "Anthropic: structured outputs SDK helpers",
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/sdk-helpers"
+   ],
+   [
+    "Anthropic: structured outputs on Claude 5.5 and earlier",
+    "https://platform.claude.com/docs/en/build-with-claude/structured-outputs/earlier-models"
+   ],
+   [
+    "Anthropic: strict tool use",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use"
+   ],
+   [
+    "Google: Gemini API structured outputs",
+    "https://aistudio.google.com/docs/structured-output"
+   ],
+   [
+    "Google Cloud: structured output, supported schema fields",
+    "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/multimodal/control-generated-output"
+   ],
+   [
+    "OpenAI: structured outputs",
+    "https://developers.openai.com/api/docs/guides/structured-outputs"
+   ],
+   [
+    "OpenAI: function calling, strict mode",
+    "https://developers.openai.com/api/docs/guides/function-calling"
+   ],
+   [
+    "OpenAI community: minItems and maxItems in structured output",
+    "https://community.openai.com/t/min-maxitems-are-not-supported-in-structured-output/958567"
+   ],
+   [
+    "anthropic-sdk-python 2.25.0: schema transform",
+    "https://github.com/anthropics/anthropic-sdk-python/blob/v2.25.0/src/anthropic/lib/_parse/_transform.py"
+   ],
+   [
+    "python-genai 3.12.0: Schema class and response parsing",
+    "https://github.com/googleapis/python-genai/blob/v3.12.0/google/genai/types.py"
+   ],
+   [
+    "pydantic-ai 2.84.0: Google schema transformer",
+    "https://github.com/pydantic/pydantic-ai/blob/v2.84.0/pydantic_ai_slim/pydantic_ai/profiles/google.py"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ],
+  "related": [
+   "pydantic-dict-field-empty-structured-output",
+   "json-repair-truncated-output-wrong-values",
+   "extraction-accuracy-fresh-samples"
   ]
  }
 ]

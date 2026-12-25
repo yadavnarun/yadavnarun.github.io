@@ -54,5 +54,9 @@
   <url><loc>https://narun.in/notes/mcp-tool-result-too-large-1048576-byte-limit</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/opentelemetry-failed-to-detach-context-llm-streaming</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/trim-chat-history-tool-use-without-tool-result</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/rag-ndcg-above-1-duplicate-chunks</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/agent-tool-approval-unlisted-tools-run</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/voice-agent-stops-hearing-caller-silent-websocket</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/pydantic-field-constraints-structured-output-by-sdk</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/about</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
 </urlset>

@@ -59,6 +59,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - ["Server-sent event exceeded the 1048576 byte limit" with a 600 KB MCP result](https://narun.in/notes/mcp-tool-result-too-large-1048576-byte-limit): Why a 600 KB MCP tool result breaks a 1 MiB limit, why the same tool only fails sometimes, and how to get big results through.
 - ["Failed to detach context" when you stream from an LLM: harmless or not?](https://narun.in/notes/opentelemetry-failed-to-detach-context-llm-streaming): What "Failed to detach context" means when you stream from an LLM, when you can ignore it, and when it files your next spans under a stream you already dropped.
 - [How to trim chat history without breaking tool calls](https://narun.in/notes/trim-chat-history-tool-use-without-tool-result): I ran every window size through eight history trimmers. Some send a tool result without its call, one hides half of a parallel call, and the usual fix can hand you an empty list.
+- [Why RAG nDCG goes above 1: chunks that repeat the document id](https://narun.in/notes/rag-ndcg-above-1-duplicate-chunks): Three chunks from one correct document can score 2.13 out of 1. I put the same rankings through eight formulas to see which mistake gives which number.
+- [Your agent's approval list, and the tools that aren't on it](https://narun.in/notes/agent-tool-approval-unlisted-tools-run): Three agent SDKs, one fake shop server, and what happens to a tool you forgot to list, misspelled, or got from the MCP server a minute ago.
+- [Why your voice agent stops hearing the caller mid-call, with no error](https://narun.in/notes/voice-agent-stops-hearing-caller-silent-websocket): How long each WebSocket client takes to notice that speech-to-text stopped answering, and the two checks that catch it.
+- [Do Pydantic limits like gt, le and pattern reach the model?](https://narun.in/notes/pydantic-field-constraints-structured-output-by-sdk): gt, le, pattern, max_length and friends through eight Python libraries. Some send them, some turn them into text, one refuses and one drops them.
 
 ## FAQ
 

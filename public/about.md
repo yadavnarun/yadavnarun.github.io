@@ -42,6 +42,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [MCP results and the 1 MiB limit](https://narun.in/notes/mcp-tool-result-too-large-1048576-byte-limit): Why a 600 KB MCP tool result breaks a 1 MiB limit, why the same tool only fails sometimes, and how to get big results through.
 - [The span that never let go](https://narun.in/notes/opentelemetry-failed-to-detach-context-llm-streaming): What "Failed to detach context" means when you stream from an LLM, when you can ignore it, and when it files your next spans under a stream you already dropped.
 - [Trimming history without breaking tool calls](https://narun.in/notes/trim-chat-history-tool-use-without-tool-result): I ran every window size through eight history trimmers. Some send a tool result without its call, one hides half of a parallel call, and the usual fix can hand you an empty list.
+- [When nDCG goes above 1](https://narun.in/notes/rag-ndcg-above-1-duplicate-chunks): Three chunks from one correct document can score 2.13 out of 1. I put the same rankings through eight formulas to see which mistake gives which number.
+- [Tools nobody put on the approval list](https://narun.in/notes/agent-tool-approval-unlisted-tools-run): Three agent SDKs, one fake shop server, and what happens to a tool you forgot to list, misspelled, or got from the MCP server a minute ago.
+- [The line that went quiet](https://narun.in/notes/voice-agent-stops-hearing-caller-silent-websocket): How long each WebSocket client takes to notice that speech-to-text stopped answering, and the two checks that catch it.
+- [Where your Pydantic limits end up](https://narun.in/notes/pydantic-field-constraints-structured-output-by-sdk): gt, le, pattern, max_length and friends through eight Python libraries. Some send them, some turn them into text, one refuses and one drops them.
 
 ## Profiles
 

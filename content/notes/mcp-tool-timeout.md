@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 17
 group: Engineering
 services: llm-application-development, ai-automation
-related: llm-sdk-default-timeouts-retries, llm-stream-cut-off-no-error, asyncio-event-loop-blocked, mcp-tool-result-too-large-1048576-byte-limit, langgraph-retry-policy-default-errors-tool-runs-twice
+related: llm-sdk-default-timeouts-retries, llm-stream-cut-off-no-error, asyncio-event-loop-blocked, mcp-tool-result-too-large-1048576-byte-limit, langgraph-retry-policy-default-errors-tool-runs-twice, agent-tool-approval-unlisted-tools-run
 ---
 
 There is no standard MCP tool timeout. The TypeScript SDK gives up after 60 seconds, the OpenAI Agents SDK after 5, Codex after 300, Gemini CLI after 10 minutes. Progress messages usually don't extend it. And the tool can keep running after the client has left: in my tests with the Python SDK, sync tools finished their work as long as the server stayed up, and async tools stopped halfway whenever the cancel reached them.
