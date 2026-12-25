@@ -1183,5 +1183,63 @@
   "services": [
    "llm-application-development"
   ]
+ },
+ {
+  "slug": "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words",
+  "name": "They replied CANCEL and got unsubscribed",
+  "kind": "How-to",
+  "short": "Why a customer who replies CANCEL to an appointment text stops getting your messages, which words do it on 15 services, and how they get back in.",
+  "h1": "A customer replied CANCEL to an appointment text and now gets nothing from you",
+  "updated": "2026-12-25",
+  "minutes": 12,
+  "order": 79,
+  "group": "Engineering",
+  "services": [
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "undo-ai-agent-changes-crm-records-restore-window",
+  "name": "Undoing what the agent did",
+  "kind": "Method",
+  "short": "What 12 tools let you restore after a bad agent run, for how long, and a small tested undo journal for the changes they don't cover.",
+  "h1": "If your AI agent changes the wrong records, can you undo it?",
+  "updated": "2026-12-25",
+  "minutes": 11,
+  "order": 80,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "ai-phone-agent-duplicate-contacts-crm-phone-number-match",
+  "name": "Duplicate contacts from phone calls",
+  "kind": "Experiment",
+  "short": "Why a phone agent keeps adding people you already have. What nine CRMs check on create, 2,000 test lookups across ten number formats, and a script that lists the duplicates in your export.",
+  "h1": "Why does our AI phone agent keep creating duplicate contacts in the CRM?",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 81,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "agent-tool-returns-image-base64-text-or-omitted-by-framework",
+  "name": "What the model sees when a tool returns a screenshot",
+  "kind": "Experiment",
+  "short": "Return a screenshot from an agent tool and the model may get an image, 213,000 tokens of base64, or a line saying the output was omitted. I read the outgoing request in six frameworks.",
+  "h1": "Your agent's tool returns a screenshot: does the model see an image, base64 text or nothing?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 82,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
  }
 ]

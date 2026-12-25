@@ -82,6 +82,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [Days until you notice a worse agent](https://narun.in/notes/ai-agent-got-worse-how-many-days-to-notice): Chats per day against size of the drop gives you days to an alert. Three alert rules with the same false alarm rate, what breaks them, and a script for your numbers.
 - [Fixed article, old answer](https://narun.in/notes/ai-agent-still-gives-old-answer-after-help-article-update): Documented sync times from nine vendors, the five places an old help article hides, and a marker-sentence test that narrows down which one you have.
 - [Does the model see your Args section?](https://narun.in/notes/tool-docstring-args-description-sent-to-model-by-framework): One tool, twelve ways to document it, eleven setups. I read the schema out of the real request to see where the parameter text lands, and which lines never get sent.
+- [They replied CANCEL and got unsubscribed](https://narun.in/notes/customer-replied-cancel-appointment-text-unsubscribed-opt-out-words): Why a customer who replies CANCEL to an appointment text stops getting your messages, which words do it on 15 services, and how they get back in.
+- [Undoing what the agent did](https://narun.in/notes/undo-ai-agent-changes-crm-records-restore-window): What 12 tools let you restore after a bad agent run, for how long, and a small tested undo journal for the changes they don't cover.
+- [Duplicate contacts from phone calls](https://narun.in/notes/ai-phone-agent-duplicate-contacts-crm-phone-number-match): Why a phone agent keeps adding people you already have. What nine CRMs check on create, 2,000 test lookups across ten number formats, and a script that lists the duplicates in your export.
+- [What the model sees when a tool returns a screenshot](https://narun.in/notes/agent-tool-returns-image-base64-text-or-omitted-by-framework): Return a screenshot from an agent tool and the model may get an image, 213,000 tokens of base64, or a line saying the output was omitted. I read the outgoing request in six frameworks.
 
 ## Profiles
 

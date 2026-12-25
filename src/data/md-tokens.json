@@ -1,10 +1,10 @@
 {
-  "/": 6631,
+  "/": 6959,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 10719,
-  "/about": 5165,
+  "/notes": 11274,
+  "/about": 5455,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -93,5 +93,9 @@
   "/notes/bot-still-replies-after-human-takes-over-chat": 4119,
   "/notes/ai-agent-got-worse-how-many-days-to-notice": 3972,
   "/notes/ai-agent-still-gives-old-answer-after-help-article-update": 5439,
-  "/notes/tool-docstring-args-description-sent-to-model-by-framework": 3898
+  "/notes/tool-docstring-args-description-sent-to-model-by-framework": 3898,
+  "/notes/customer-replied-cancel-appointment-text-unsubscribed-opt-out-words": 5012,
+  "/notes/undo-ai-agent-changes-crm-records-restore-window": 4888,
+  "/notes/ai-phone-agent-duplicate-contacts-crm-phone-number-match": 4352,
+  "/notes/agent-tool-returns-image-base64-text-or-omitted-by-framework": 4369
 }

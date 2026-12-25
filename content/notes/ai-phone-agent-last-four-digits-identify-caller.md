@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 59
 group: Engineering
 services: voice-ai-agents, ai-automation
-related: parse-spoken-phone-number-double-triple-hindi, ai-agent-tool-call-long-id-last-digits-wrong, ai-agent-test-cases, ai-agent-shows-wrong-customer-data
+related: parse-spoken-phone-number-double-triple-hindi, ai-agent-tool-call-long-id-last-digits-wrong, ai-agent-test-cases, ai-agent-shows-wrong-customer-data, ai-phone-agent-duplicate-contacts-crm-phone-number-match
 ---
 
 No, unless your customer list is tiny. If phone endings are evenly spread, about 18% of 2,000 customers share their last four digits with someone else on the list. With 10,000 it's 63%. Birth date alone isn't enough either. Birth date plus last four almost always finds one record, even at 50,000 customers. But that only finds the record. It doesn't prove the caller is that person, so check that separately before sharing anything private.

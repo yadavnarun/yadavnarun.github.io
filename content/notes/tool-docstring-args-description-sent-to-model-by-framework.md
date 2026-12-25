@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 78
 group: Engineering
 services: llm-application-development
-related: agent-tool-return-value-python-repr-instead-of-json, pydantic-field-constraints-structured-output-by-sdk, mcp-input-should-be-a-valid-list-json-string
+related: agent-tool-return-value-python-repr-instead-of-json, pydantic-field-constraints-structured-output-by-sdk, mcp-input-should-be-a-valid-list-json-string, agent-tool-returns-image-base64-text-or-omitted-by-framework
 ---
 
 Yes, in all 11 setups I tested, if it's a clean Google-style docstring. What changes is where it lands. OpenAI Agents, Pydantic AI, LiveKit and Anthropic's helper put each line on its parameter. MCP, google-genai and LangChain's `@tool` leave it inside the tool description. The text you should worry about is whatever comes after `Args`: in 5 of the 11 setups, a rule written down there never reached the model.

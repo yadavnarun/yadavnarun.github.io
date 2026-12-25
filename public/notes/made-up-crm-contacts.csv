@@ -1,0 +1,21 @@
+Record ID,First name,Last name,Phone,Mobile,Email,Country
+101,Priya,Shah,(07700) 900 123,,priya.shah@example.com,United Kingdom
+102,Unknown,Caller,+447700900123,,,
+103,Priya,Shah,00447700900123,,,United Kingdom
+104,Daniel,Shah,07700 900123,,,United Kingdom
+105,Marta,Okafor,020 7946 0100 ext. 12,,marta@example.org,United Kingdom
+106,Leo,Brandt,+44 20 7946 0100 x34,,leo@example.org,United Kingdom
+107,Jonas,Weber,030 23125 120,,jonas@example.net,Germany
+108,Weber,Jonas,+49 (0)30 23125120,,,Germany
+109,Camille,Roy,01 99 00 12 20,06 39 98 12 20,camille@example.com,France
+110,Camille,Roy,+33639981220,,camille.roy@example.net,
+111,Grace,Lin,(02) 7010 1220,,grace@example.com,Australia
+112,Tom,Reid,(03) 7010 1220,,tom@example.com,Australia
+113,Ana,Lopez,212-555-0142,,ana@example.com,United States
+114,Ana,Lopez,+12125550142,,ana@example.com,United States
+115,Bea,Novak,+12125550177,,,United States
+116,,,212.555.0177,,,United States
+117,Sam,Hill,7.7009E+09,,sam@example.com,United Kingdom
+118,Unknown,Caller,anonymous,,,
+119,Unknown,Caller,+266696687,,,
+120,Ivy,Chen,,,ivy@example.com,United Kingdom

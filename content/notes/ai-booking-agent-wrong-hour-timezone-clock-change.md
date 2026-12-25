@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 65
 group: Engineering
 services: voice-ai-agents, ai-automation
-related: next-friday-date-parser-test, ai-agent-test-cases, ai-agent-tool-call-long-id-last-digits-wrong
+related: next-friday-date-parser-test, ai-agent-test-cases, ai-agent-tool-call-long-id-last-digits-wrong, customer-replied-cancel-appointment-text-unsubscribed-opt-out-words
 ---
 
 Measure how far off the booking is. Off by your full UTC offset means local time and UTC got mixed up. Off by one hour usually means an offset from the wrong side of a clock change, or old time zone data. The fix: the model passes a local date, a local time and nothing else, and your code adds the zone from up-to-date data. Then compare what the calendar saved with what the caller said.

@@ -10921,7 +10921,8 @@
    "voice-agent-tts-text-filter-removes-words",
    "mask-customer-data-before-llm-what-gets-through",
    "ai-phone-agent-last-four-digits-identify-caller",
-   "ai-booking-agent-wrong-hour-timezone-clock-change"
+   "ai-booking-agent-wrong-hour-timezone-clock-change",
+   "ai-phone-agent-duplicate-contacts-crm-phone-number-match"
   ]
  },
  {
@@ -15026,7 +15027,8 @@
    "ai-agent-tool-call-long-id-last-digits-wrong",
    "mcp-input-should-be-a-valid-list-json-string",
    "mcp-attempted-to-exit-cancel-scope-different-task",
-   "agent-tool-return-value-python-repr-instead-of-json"
+   "agent-tool-return-value-python-repr-instead-of-json",
+   "agent-tool-returns-image-base64-text-or-omitted-by-framework"
   ]
  },
  {
@@ -16785,7 +16787,8 @@
    "ai-agent-shows-wrong-customer-data",
    "human-checks-every-ai-answer-time-saved-mistakes-missed",
    "ai-agent-draft-emails-but-not-send-permissions",
-   "ai-agent-refund-limit-what-api-keys-can-restrict"
+   "ai-agent-refund-limit-what-api-keys-can-restrict",
+   "undo-ai-agent-changes-crm-records-restore-window"
   ]
  },
  {
@@ -19055,7 +19058,8 @@
    "voice-agent-end-of-turn-defaults",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
    "trim-chat-history-tool-use-without-tool-result",
-   "bot-still-replies-after-human-takes-over-chat"
+   "bot-still-replies-after-human-takes-over-chat",
+   "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words"
   ]
  },
  {
@@ -26703,7 +26707,8 @@
    "parse-spoken-phone-number-double-triple-hindi",
    "ai-agent-tool-call-long-id-last-digits-wrong",
    "ai-agent-test-cases",
-   "ai-agent-shows-wrong-customer-data"
+   "ai-agent-shows-wrong-customer-data",
+   "ai-phone-agent-duplicate-contacts-crm-phone-number-match"
   ]
  },
  {
@@ -28811,7 +28816,8 @@
    "zero-data-retention-features-that-still-store-data",
    "mask-customer-data-before-llm-what-gets-through",
    "how-long-to-keep-ai-agent-call-recordings-transcripts-logs",
-   "ai-agent-still-gives-old-answer-after-help-article-update"
+   "ai-agent-still-gives-old-answer-after-help-article-update",
+   "undo-ai-agent-changes-crm-records-restore-window"
   ]
  },
  {
@@ -29240,7 +29246,8 @@
    "ai-phone-agent-last-four-digits-identify-caller",
    "ai-agent-traces-customer-data-default-settings",
    "ai-agent-draft-emails-but-not-send-permissions",
-   "ai-agent-still-gives-old-answer-after-help-article-update"
+   "ai-agent-still-gives-old-answer-after-help-article-update",
+   "ai-phone-agent-duplicate-contacts-crm-phone-number-match"
   ]
  },
  {
@@ -29646,7 +29653,8 @@
   "related": [
    "next-friday-date-parser-test",
    "ai-agent-test-cases",
-   "ai-agent-tool-call-long-id-last-digits-wrong"
+   "ai-agent-tool-call-long-id-last-digits-wrong",
+   "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words"
   ]
  },
  {
@@ -32560,7 +32568,8 @@
    "json-dumps-unicode-tool-result-tokens",
    "agent-tool-raises-exception-crash-or-message",
    "mcp-tool-result-too-large-1048576-byte-limit",
-   "tool-docstring-args-description-sent-to-model-by-framework"
+   "tool-docstring-args-description-sent-to-model-by-framework",
+   "agent-tool-returns-image-base64-text-or-omitted-by-framework"
   ]
  },
  {
@@ -33879,7 +33888,8 @@
   "related": [
    "mcp-input-should-be-a-valid-list-json-string",
    "pydantic-dict-field-empty-structured-output",
-   "agent-tool-raises-exception-crash-or-message"
+   "agent-tool-raises-exception-crash-or-message",
+   "undo-ai-agent-changes-crm-records-restore-window"
   ]
  },
  {
@@ -34317,7 +34327,8 @@
   "related": [
    "whatsapp-bot-wait-time-multiple-messages",
    "user-closes-chat-does-ai-agent-keep-running",
-   "langgraph-retry-policy-default-errors-tool-runs-twice"
+   "langgraph-retry-policy-default-errors-tool-runs-twice",
+   "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words"
   ]
  },
  {
@@ -36010,7 +36021,2059 @@
   "related": [
    "agent-tool-return-value-python-repr-instead-of-json",
    "pydantic-field-constraints-structured-output-by-sdk",
-   "mcp-input-should-be-a-valid-list-json-string"
+   "mcp-input-should-be-a-valid-list-json-string",
+   "agent-tool-returns-image-base64-text-or-omitted-by-framework"
+  ]
+ },
+ {
+  "slug": "customer-replied-cancel-appointment-text-unsubscribed-opt-out-words",
+  "name": "They replied CANCEL and got unsubscribed",
+  "kind": "How-to",
+  "short": "Why a customer who replies CANCEL to an appointment text stops getting your messages, which words do it on 15 services, and how they get back in.",
+  "metaTitle": "Customer Replied CANCEL and Got Unsubscribed From Texts",
+  "metaDesc": "CANCEL is an opt-out word on 13 of 15 SMS services I checked. The word list, 60 test replies, safer reminder wording and how customers opt back in.",
+  "h1": "A customer replied CANCEL to an appointment text and now gets nothing from you",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 79,
+  "group": "Engineering",
+  "minutes": 12,
+  "answer": "They meant the appointment. Your SMS service heard \"stop texting me\". CANCEL is an opt-out word on 13 of the 15 services I checked, usually next to STOP, END, QUIT and UNSUBSCRIBE, so your texts to that person are now blocked. Leave the block alone. Cancel the visit, call or email them, and if they want texts again, they send START to the same number. Then take CANCEL out of your reminder.",
+  "sections": [
+   {
+    "id": "is-this-what-happened-to-you",
+    "h": "Is this what happened to you?",
+    "blocks": [
+     {
+      "p": "Open the conversation and look at their last message. If it's one word from the table below, that's your answer. The error on your next text confirms it:"
+     },
+     {
+      "list": [
+       "**Bird:** [`E12077`](https://bird.com/docs/guides/sms/opt-outs-and-keywords)",
+       "**HighLevel:** \"[Cannot send messages as DND is active for SMS](https://help.gohighlevel.com/support/solutions/articles/48001213941-lc-messaging-policy)\"",
+       "**Plivo:** [error 200](https://www.plivo.com/docs/messaging/concepts/dnd-service)",
+       "**Telnyx:** [`40300`, \"Blocked due to STOP message\"](https://developers.telnyx.com/docs/messaging/messages/advanced-opt-in-out)",
+       "**Twilio:** [error 21610](https://www.twilio.com/docs/api/errors/21610)"
+      ]
+     },
+     {
+      "p": "It's a common trap. A [feature request at DriveCentric](https://drivecentric.canny.io/feature-requests/p/do-not-opt-out-of-text-for-cancel-to-an-appointment-confirmation-reminder), which makes software for car dealers, got 122 votes for exactly this. Even Telnyx's own [appointment tutorial](https://developers.telnyx.com/docs/messaging/messages/appointment-reminder) has a sample that says \"Reply CONFIRM to confirm or CANCEL to cancel\", and CANCEL is on Telnyx's opt-out list."
+     }
+    ]
+   },
+   {
+    "id": "which-words-do-it",
+    "h": "Which words do it",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Default words and matching rules on each company's own pages, read on 25 December 2026. \"Not documented\" means I didn't find it on the pages I read. It doesn't mean there is no rule.",
+       "head": [
+        "Service",
+        "Opts out",
+        "Opts back in",
+        "Matching rule",
+        "What gets blocked"
+       ],
+       "rows": [
+        [
+         "[Adobe Journey Optimizer](https://experienceleague.adobe.com/en/docs/journey-optimizer/using/channels/mobile/mobile-opt-out)",
+         "STOP, QUIT, CANCEL, END, UNSUBSCRIBE, **NO**",
+         "SUBSCRIBE, YES, UNSTOP, START, CONTINUE, RESUME, BEGIN",
+         "Not documented",
+         "The sender that got the reply"
+        ],
+        [
+         "[Artera](https://artera.helpjuice.com/sms-basics/cancel-opt-out-workflow) (US)",
+         "STOP, STOPALL, UNSUBSCRIBE, CANCEL, END, QUIT, PARAR",
+         "START, YES, UNSTOP, INICIAR",
+         "Whole message",
+         "The line that got the reply"
+        ],
+        [
+         "[AWS End User Messaging](https://docs.aws.amazon.com/sms-voice/latest/userguide/keywords-required.html)",
+         "ARRET, CANCEL, END, OPT-OUT, OPTOUT, QUIT, REMOVE, STOP, TD, UNSUBSCRIBE",
+         "START, UNSTOP (named for toll-free, you add them)",
+         "[Unclear](https://docs.aws.amazon.com/sms-voice/latest/userguide/keywords.html): \"begins with a keyword\" in one place, \"contains an opt-out keyword\" in another",
+         "Your AWS account"
+        ],
+        [
+         "[Bird](https://bird.com/docs/guides/sms/opt-outs-and-keywords)",
+         "STOP named. The full list depends on the country",
+         "START",
+         "Not documented",
+         "One sender, one customer"
+        ],
+        [
+         "[Customer.io](https://docs.customer.io/messaging/channels/sms/opt-outs/keyword-opt-out.md)",
+         "STOP, CANCEL, UNSUBSCRIBE, OPTOUT, END, QUIT, REVOKE, STOPALL",
+         "START, UNSTOP",
+         "Not documented. It says it \"normalizes\" words, not how",
+         "The sender that got the reply"
+        ],
+        [
+         "[Gladly](https://help.gladly.com/docs/opt-out-of-sms-messages)",
+         "STOP, CANCEL, UNSUBSCRIBE, END, QUIT, STOPALL, REVOKE, OPTOUT",
+         "START, YES, UNSTOP",
+         "Whole message, one word",
+         "The number that got the reply"
+        ],
+        [
+         "[HighLevel](https://help.gohighlevel.com/support/solutions/articles/155000004684-configure-sms-compliance-settings)",
+         "STOP, STOPALL, CANCEL, UNSUBSCRIBE, END, QUIT",
+         "[START, YES, UNSTOP](https://help.gohighlevel.com/support/solutions/articles/48001213941-lc-messaging-policy)",
+         "Not documented",
+         "The contact"
+        ],
+        [
+         "[Infobip](https://www.infobip.com/docs/sms/compliance) (toll-free)",
+         "STOP",
+         "START, UNSTOP",
+         "Not documented",
+         "The toll-free number"
+        ],
+        [
+         "[Klaviyo](https://help.klaviyo.com/hc/en-us/articles/29928896469531)",
+         "STOP, QUIT, END, CANCEL, UNSUBSCRIBE, REVOKE, OPT OUT ([US list](https://help.klaviyo.com/hc/en-us/articles/35575786638107))",
+         "START, UNSTOP",
+         "**Contains the word.** Whole message if you switch it",
+         "Not documented"
+        ],
+        [
+         "[OneSignal](https://documentation.onesignal.com/docs/en/sms-consent-keyword-management)",
+         "STOP, UNSUBSCRIBE, CANCEL",
+         "START, UNSTOP, YES",
+         "Not documented",
+         "The sender that got the reply"
+        ],
+        [
+         "[Plivo](https://www.plivo.com/docs/messaging/concepts/dnd-service)",
+         "STOP, END, QUIT, CANCEL, UNSUBSCRIBE, UNSUB, STOP ALL",
+         "START, YES, RESUME, UNSTOP, GO",
+         "Whole message, going by its examples",
+         "The number, or the whole 10DLC campaign"
+        ],
+        [
+         "[RingCentral](https://developers.ringcentral.com/guide/messaging/sms/high-volume/opt-out) (High Volume SMS)",
+         "STOP, UNSUBSCRIBE, QUIT, CANCEL, END",
+         "START, SUBSCRIBE, RESUME, CONTINUE, UNSTOP",
+         "Not documented",
+         "That pair of numbers"
+        ],
+        [
+         "[Telnyx](https://developers.telnyx.com/docs/messaging/messages/advanced-opt-in-out)",
+         "STOP, STOPALL, STOP ALL, UNSUBSCRIBE, CANCEL, END, QUIT, REVOKE, OPT OUT, OPTOUT, OPT-OUT",
+         "START, UNSTOP",
+         "[Whole message](https://support.telnyx.com/en/articles/1270091-sms-opt-out-keywords-and-stop-words)",
+         "Every number on the messaging profile"
+        ],
+        [
+         "[Twilio](https://help.twilio.com/articles/223134027)",
+         "STOP, STOPALL, UNSUBSCRIBE, CANCEL, END, REVOKE, OPTOUT, QUIT",
+         "START, YES, UNSTOP",
+         "Whole message, one word",
+         "The number, plus the Messaging Service if you send through one"
+        ],
+        [
+         "[Vonage](https://developer.vonage.com/en/opt-out-assist/guides/key-word-setup) (short codes)",
+         "STOP, END, QUIT, CANCEL, UNSUBSCRIBE, REVOKE, OPT OUT",
+         "START, JOIN",
+         "Not documented",
+         "[The number that got the reply](https://developer.vonage.com/en/opt-out-assist/technical-details)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "If your booking software isn't here, ask its support which SMS service it uses. US toll-free numbers can differ: [AWS](https://docs.aws.amazon.com/sms-voice/latest/userguide/keywords-required.html) and [Telnyx](https://support.telnyx.com/en/articles/6989758-toll-free-opt-out-words) say STOP is the only opt-out word there."
+     },
+     {
+      "p": "Same table with the exact quotes: [sms-opt-out-words-by-provider.csv](/notes/sms-opt-out-words-by-provider.csv)."
+     }
+    ]
+   },
+   {
+    "id": "which-replies-get-caught",
+    "h": "Which replies get caught",
+    "blocks": [
+     {
+      "p": "The matching rule decides whether \"cancel my 3pm\" is a cancelled visit or a lost customer. So I made up 60 replies to a reminder and ran them through the rules, using the seven opt-out words in the US rule: STOP, QUIT, END, REVOKE, OPT OUT, CANCEL and UNSUBSCRIBE. START, UNSTOP and YES count as opting back in. This is my own code, written from the docs. I didn't text any real service."
+     },
+     {
+      "table": {
+       "caption": "20 of the 60 made-up replies. \"Strict\" ignores only upper and lower case and outer spaces. \"Cleaned\" also ignores punctuation and emoji.",
+       "head": [
+        "Reply",
+        "Whole message, strict",
+        "Whole message, cleaned",
+        "First word",
+        "Contains"
+       ],
+       "rows": [
+        [
+         "CANCEL",
+         "opts out",
+         "opts out",
+         "opts out",
+         "opts out"
+        ],
+        [
+         "Cancel.",
+         "-",
+         "opts out",
+         "opts out",
+         "opts out"
+        ],
+        [
+         "cancel 😞",
+         "-",
+         "opts out",
+         "opts out",
+         "opts out"
+        ],
+        [
+         "Cancel my 3pm",
+         "-",
+         "-",
+         "opts out",
+         "opts out"
+        ],
+        [
+         "Can I cancel my 3pm?",
+         "-",
+         "-",
+         "-",
+         "opts out"
+        ],
+        [
+         "Don't cancel, I'm on my way",
+         "-",
+         "-",
+         "-",
+         "opts out"
+        ],
+        [
+         "Canceled",
+         "-",
+         "-",
+         "-",
+         "-"
+        ],
+        [
+         "End of the day works better",
+         "-",
+         "-",
+         "opts out",
+         "opts out"
+        ],
+        [
+         "I'll stop by at 5",
+         "-",
+         "-",
+         "-",
+         "opts out"
+        ],
+        [
+         "Which room is the quit smoking class?",
+         "-",
+         "-",
+         "-",
+         "opts out"
+        ],
+        [
+         "STOP 🛑",
+         "-",
+         "opts out",
+         "opts out",
+         "opts out"
+        ],
+        [
+         "Stop texting me",
+         "-",
+         "-",
+         "opts out",
+         "opts out"
+        ],
+        [
+         "Can you please stop texting me",
+         "-",
+         "-",
+         "-",
+         "opts out"
+        ],
+        [
+         "Don't text me again",
+         "-",
+         "-",
+         "-",
+         "-"
+        ],
+        [
+         "SOTP",
+         "-",
+         "-",
+         "-",
+         "-"
+        ],
+        [
+         "ARRET (French, on the AWS list)",
+         "-",
+         "-",
+         "-",
+         "-"
+        ],
+        [
+         "PARAR (Spanish, on the Artera list)",
+         "-",
+         "-",
+         "-",
+         "-"
+        ],
+        [
+         "No",
+         "-",
+         "-",
+         "-",
+         "-"
+        ],
+        [
+         "YES",
+         "opts in",
+         "opts in",
+         "opts in",
+         "opts in"
+        ],
+        [
+         "Yes, see you then",
+         "-",
+         "-",
+         "opts in",
+         "opts in"
+        ]
+       ]
+      }
+     },
+     {
+      "table": {
+       "caption": "All 60. 20 were written as real requests to stop texts, 40 as something else. These count my made-up set. They aren't rates for your customers.",
+       "head": [
+        "Rule",
+        "Not asking to stop, blocked anyway (of 40)",
+        "Asking to stop, caught (of 20)"
+       ],
+       "rows": [
+        [
+         "Whole message, strict",
+         "2",
+         "4"
+        ],
+        [
+         "Whole message, cleaned",
+         "6",
+         "7"
+        ],
+        [
+         "First word",
+         "11",
+         "9"
+        ],
+        [
+         "Contains",
+         "18",
+         "11"
+        ]
+       ]
+      }
+     },
+     {
+      "list": [
+       "**A bare CANCEL is caught by every rule.** No setting here saves a reminder that asks for it.",
+       "**Every rule missed real requests.** Even \"contains\" missed 9 of 20, like \"Don't text me again\" and \"SOTP\". Somebody has to read the replies. Some services add a check on meaning: Klaviyo's is [on by default](https://help.klaviyo.com/hc/en-us/articles/35737275447067) for US subscribers, Telnyx's is [optional](https://developers.telnyx.com/docs/messaging/messages/advanced-opt-in-out).",
+       "**Punctuation is a gap in the docs.** I found nothing from the whole-message services on \"Cancel.\" with a full stop. Text it from your own phone and see.",
+       "**The list matters as much as the rule.** With every word in the table switched on, \"ARRET\" and \"PARAR\" are caught, and so is a plain \"No\", because it's on Adobe's list. \"ARRÊT\" with its accent still wasn't caught in my code.",
+       "**If you write your own matcher, compare whole words.** A plain text search for \"stop\" also finds \"unstop\", and a search for \"end\" finds \"weekend\"."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "reminder-wording-that-doesnt-clash",
+    "h": "Reminder wording that doesn't clash",
+    "blocks": [
+     {
+      "p": "Never ask for a word on the list. Use a letter, or a link:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "two reminders with no clash",
+       "text": "Oak Clinic, 555-0100: your visit is Tue 5 Jan, 3pm. Reply C to confirm or R if you can't make it. Reply STOP to end texts.\n\nOak Clinic, 555-0100: your visit is Tue 5 Jan, 3pm. Need another time? oakclinic.example/v/123 or call us. Reply STOP to end texts."
+      }
+     },
+     {
+      "p": "C and R aren't on any list above. DriveCentric fixed its reminder the same way, with C and R. Your system has to understand those letters, and a person should see anything it doesn't."
+     },
+     {
+      "list": [
+       "**Don't write \"Reply STOP to cancel\".** Next to an appointment, that reads like \"cancel my visit\". \"STOP to end texts\" has one meaning.",
+       "**Leave the word \"cancel\" out.** My guess is that people type back the words they see.",
+       "**\"Reply YES or NO\" is risky.** NO opts out on one list. YES opts back in on seven, so an old customer answering an old text can switch texts on without knowing it."
+      ]
+     },
+     {
+      "p": "I wouldn't just switch CANCEL off at the service. [Twilio](https://help.twilio.com/articles/360034798533) lets you, but the US rule still counts the word, so honouring it becomes your job."
+     }
+    ]
+   },
+   {
+    "id": "what-to-do-with-a-caught-reply",
+    "h": "What to do with a caught reply",
+    "blocks": [
+     {
+      "table": {
+       "caption": "My suggestion for a small clinic, salon or service business.",
+       "head": [
+        "They wrote",
+        "Texts",
+        "Booking",
+        "Staff"
+       ],
+       "rows": [
+        [
+         "CANCEL, alone, after a reminder",
+         "Off, and stay off",
+         "Cancel it if there's exactly one upcoming visit. More than one: a person asks",
+         "Call or email today to confirm"
+        ],
+        [
+         "Cancel my 3pm",
+         "If the service didn't block it, still on",
+         "Cancel it, confirm by text",
+         "Nothing, unless it fails"
+        ],
+        [
+         "STOP or UNSUBSCRIBE",
+         "Off, and stay off",
+         "Leave it alone",
+         "Note that reminders are off, call or email instead"
+        ],
+        [
+         "Please stop texting me",
+         "Switch them off yourself, today",
+         "Leave it alone",
+         "Same"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The reply shouldn't get lost: [Twilio](https://help.twilio.com/articles/223134027), [Telnyx](https://developers.telnyx.com/docs/messaging/messages/appointment-reminder) and [Vonage](https://developer.vonage.com/en/opt-out-assist/technical-details) say they still pass it to your system. Make it create a task for a person, because your \"visit cancelled\" text will be blocked too. If a bot answers your texts, it needs [the same stop signal as when a person takes over](/notes/bot-still-replies-after-human-takes-over-chat)."
+     },
+     {
+      "p": "Don't text them from your second number. The block may not cover it, but the person asked you to stop, and [Plivo](https://www.plivo.com/docs/messaging/concepts/dnd-service) and [Bird](https://bird.com/docs/guides/sms/opt-outs-and-keywords) both warn against it."
+     },
+     {
+      "p": "Check shared phones too. [Artera](https://artera.helpjuice.com/sms-basics/cancel-opt-out-workflow) opts out every patient linked to the number, so one parent's CANCEL can end reminders for the whole family."
+     }
+    ]
+   },
+   {
+    "id": "how-they-get-back-in",
+    "h": "How they get back in",
+    "blocks": [
+     {
+      "steps": [
+       "Ask once, when you call or email about the visit: \"Your reply also switched off our reminders. Do you want them back?\" If they say no, that's the end of it.",
+       "They text **START** from their own phone, to the same number they replied to. [Telnyx](https://support.telnyx.com/en/articles/1270091-sms-opt-out-keywords-and-stop-words) and [Twilio](https://help.twilio.com/articles/223134027) both say it has to be that number. Just the word: [Plivo](https://www.plivo.com/docs/messaging/concepts/dnd-service) ignores it with punctuation or other words.",
+       "Use START, not YES. On [US toll-free numbers at Twilio](https://www.twilio.com/docs/messaging/tutorials/advanced-opt-out), YES won't lift the block.",
+       "Send a normal reminder and check that it arrives. Your booking tool and the SMS service can each keep a list. [Customer.io](https://docs.customer.io/messaging/channels/sms/opt-outs/keyword-opt-out.md) says clearing its own doesn't clear the provider's."
+      ]
+     },
+     {
+      "p": "Some services let staff lift a block. Only do that when the customer has clearly asked for texts again, and write down who asked and when. \"They probably meant the appointment\" isn't a request."
+     }
+    ]
+   },
+   {
+    "id": "the-us-rule-in-short",
+    "h": "The US rule, in short",
+    "blocks": [
+     {
+      "p": "This part is US only and it isn't legal advice. Other countries have their own rules, and I haven't covered them."
+     },
+     {
+      "p": "The FCC changed its opt-out rule in a [final rule published on 26 October 2026](https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls), in force since 25 November 2026. It replaced the \"one opt-out stops everything\" part that had been delayed to 31 January 2027. I found no later change in the Federal Register up to today. For texts covered by the rule:"
+     },
+     {
+      "list": [
+       "**\"Cancel\" is on the official list**, with stop, quit, end, revoke, opt out and unsubscribe. I found no exception for appointment texts.",
+       "**You can name replying as the only way to opt out**, if every text says so clearly. Showing one word is enough, but all seven have to work. In the table, Klaviyo (for the US), Telnyx and Vonage's short codes list all seven. Customer.io, Gladly and Twilio have OPTOUT without the space. The others leave out at least REVOKE on the page I read, so ask them.",
+       "**If you haven't named a method, any reasonable one counts.** \"Please don't text me anymore\" has to be honoured, keyword or not. I'd honour it either way.",
+       "**An opt-out from a plain reminder can cover just that kind of message.** One sent in reply to marketing covers all your marketing. Your SMS service may block more than the rule asks.",
+       "**The deadline is a reasonable time, at most ten business days.**",
+       "**The confirmation text may only confirm.** The [earlier version](https://www.ecfr.gov/on/2026-11-01/title-47/section-64.1200) let it ask which messages you meant to stop. That line is gone, and the FCC has [asked for comments](https://www.federalregister.gov/documents/2026/10/26/2026-21820/modernizing-the-ability-of-consumers-to-control-robocalls) on whether to allow it. So ask by phone or email."
+      ]
+     },
+     {
+      "p": "Clinics that text without consent under the healthcare exemption have a [stricter set](https://www.ecfr.gov/current/title-47/section-64.1200): every text must offer STOP, and opt-outs count immediately."
+     }
+    ]
+   },
+   {
+    "id": "check-your-own-texts",
+    "h": "Check your own texts",
+    "blocks": [
+     {
+      "p": "[sms-reply-word-check.py](/notes/sms-reply-word-check.py) needs only Python and sends nothing. Put it in one folder with the [word table](/notes/sms-opt-out-words-by-provider.csv) and the [60 made-up replies](/notes/sms-made-up-test-replies.csv):"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "check a reminder, then a file of replies",
+       "text": "python3 sms-reply-word-check.py --reminder \"Your visit is Tue 5 Jan, 3pm. Reply YES or NO. Reply STOP to cancel.\"\npython3 sms-reply-word-check.py sms-made-up-test-replies.csv --provider Twilio"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "what the first one prints",
+       "text": "CLASH  asks for NO: opt-out word on 1 of 15 lists (Adobe Journey Optimizer)\nCLASH  \"STOP to cancel\" can be read as \"cancel my visit\". Write \"STOP to end texts\".\nNOTE   asks for YES: opt-in word on 7 of 15 lists. If somebody has opted out, it can opt them back in"
+      }
+     },
+     {
+      "p": "For your own replies, use a text file with one per line. The most useful ones to read are the requests to stop that no column caught."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does CANCEL unsubscribe someone from texts?",
+    "a": "On most services, yes, when it's the whole message. It's a documented opt-out word on 13 of the 15 services I checked. The other two, Bird and Infobip, don't print a full list on the pages I read."
+   },
+   {
+    "q": "Can I undo it, since they only meant the appointment?",
+    "a": "Not on a guess. Cancel the visit, then ask them by phone or email. If they want texts again, they send START to the same number."
+   },
+   {
+    "q": "Does \"cancel my appointment\" also unsubscribe them?",
+    "a": "It depends on the matching rule. Artera, Gladly, Plivo, Telnyx and Twilio document whole-message matching, so it shouldn't there. Klaviyo's default catches the word anywhere in the message."
+   }
+  ],
+  "sources": [
+   [
+    "FCC final rule on revoking consent, Federal Register, 26 October 2026",
+    "https://www.federalregister.gov/documents/2026/10/26/2026-21821/enhancing-the-ability-of-consumers-to-control-the-robocalls"
+   ],
+   [
+    "FCC proposed rule, Federal Register, 26 October 2026",
+    "https://www.federalregister.gov/documents/2026/10/26/2026-21820/modernizing-the-ability-of-consumers-to-control-robocalls"
+   ],
+   [
+    "47 CFR 64.1200, current text",
+    "https://www.ecfr.gov/current/title-47/section-64.1200"
+   ],
+   [
+    "Adobe Journey Optimizer: opt-out management",
+    "https://experienceleague.adobe.com/en/docs/journey-optimizer/using/channels/mobile/mobile-opt-out"
+   ],
+   [
+    "Artera: cancel and opt-out workflow",
+    "https://artera.helpjuice.com/sms-basics/cancel-opt-out-workflow"
+   ],
+   [
+    "AWS End User Messaging: required opt-out keywords",
+    "https://docs.aws.amazon.com/sms-voice/latest/userguide/keywords-required.html"
+   ],
+   [
+    "AWS End User Messaging: keywords",
+    "https://docs.aws.amazon.com/sms-voice/latest/userguide/keywords.html"
+   ],
+   [
+    "Bird: opt-outs and keywords",
+    "https://bird.com/docs/guides/sms/opt-outs-and-keywords"
+   ],
+   [
+    "Customer.io: opt-outs",
+    "https://docs.customer.io/messaging/channels/sms/opt-outs/keyword-opt-out.md"
+   ],
+   [
+    "Gladly: opt-out of SMS messages",
+    "https://help.gladly.com/docs/opt-out-of-sms-messages"
+   ],
+   [
+    "HighLevel: SMS compliance settings",
+    "https://help.gohighlevel.com/support/solutions/articles/155000004684-configure-sms-compliance-settings"
+   ],
+   [
+    "HighLevel: messaging policy",
+    "https://help.gohighlevel.com/support/solutions/articles/48001213941-lc-messaging-policy"
+   ],
+   [
+    "Infobip: SMS compliance",
+    "https://www.infobip.com/docs/sms/compliance"
+   ],
+   [
+    "Klaviyo: compliance keywords",
+    "https://help.klaviyo.com/hc/en-us/articles/29928896469531"
+   ],
+   [
+    "Klaviyo: opt-out keywords for the US, updated 3 November 2026",
+    "https://help.klaviyo.com/hc/en-us/articles/35575786638107"
+   ],
+   [
+    "OneSignal: SMS consent keywords",
+    "https://documentation.onesignal.com/docs/en/sms-consent-keyword-management"
+   ],
+   [
+    "Plivo: DND service",
+    "https://www.plivo.com/docs/messaging/concepts/dnd-service"
+   ],
+   [
+    "RingCentral: opt-in and opt-out for High Volume SMS",
+    "https://developers.ringcentral.com/guide/messaging/sms/high-volume/opt-out"
+   ],
+   [
+    "Telnyx: advanced opt-in and opt-out",
+    "https://developers.telnyx.com/docs/messaging/messages/advanced-opt-in-out"
+   ],
+   [
+    "Telnyx: opt-out keywords and stop words",
+    "https://support.telnyx.com/en/articles/1270091-sms-opt-out-keywords-and-stop-words"
+   ],
+   [
+    "Twilio: support for opt-out keywords",
+    "https://help.twilio.com/articles/223134027"
+   ],
+   [
+    "Twilio: Advanced Opt-Out",
+    "https://www.twilio.com/docs/messaging/tutorials/advanced-opt-out"
+   ],
+   [
+    "Vonage: Opt-Out Assist keyword set-up",
+    "https://developer.vonage.com/en/opt-out-assist/guides/key-word-setup"
+   ]
+  ],
+  "services": [
+   "ai-automation"
+  ],
+  "related": [
+   "bot-still-replies-after-human-takes-over-chat",
+   "ai-booking-agent-wrong-hour-timezone-clock-change",
+   "whatsapp-bot-wait-time-multiple-messages"
+  ]
+ },
+ {
+  "slug": "undo-ai-agent-changes-crm-records-restore-window",
+  "name": "Undoing what the agent did",
+  "kind": "Method",
+  "short": "What 12 tools let you restore after a bad agent run, for how long, and a small tested undo journal for the changes they don't cover.",
+  "metaTitle": "Can You Undo What an AI Agent Changed? 12 Tools Checked",
+  "metaDesc": "Deleted records often come back for 7 to 90 days. Overwritten fields mostly don't. Restore rules for 12 tools, plus a tested undo journal.",
+  "h1": "If your AI agent changes the wrong records, can you undo it?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 80,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "Deleted records, usually yes. Overwritten fields, often not. I read the official docs of 12 tools that agents write to. Nine keep deleted records for a stated time, from 7 to 90 days. Only two describe a way to put an old value back into the live record: HubSpot, for 14 days, and Google Sheets, by rolling back the whole file. So save the old value yourself before every write.",
+  "sections": [
+   {
+    "id": "what-each-tool-can-bring-back",
+    "h": "What each tool can bring back",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Official pages, read on 25 December 2026. \"I found no statement\" means the linked pages don't say. It doesn't prove the feature is missing. Rows are alphabetical.",
+       "head": [
+        "Tool",
+        "Deleted record",
+        "Overwritten field",
+        "Changes made through the API or an app",
+        "Who can restore"
+       ],
+       "rows": [
+        [
+         "Airtable",
+         "[7 days](https://support.airtable.com/articles/4837035377-managing-trash-in-airtable) in the base's trash",
+         "Old values are [view-only](https://support.airtable.com/articles/3516802427-record-level-revision-history-in-airtable), for 2 weeks to 3 years by plan. A [snapshot](https://support.airtable.com/docs/taking-and-restoring-base-snapshots) comes back as a new base",
+         "API edits show up in the history. Undo doesn't reach them",
+         "Editors and up, for records"
+        ],
+        [
+         "Freshdesk",
+         "[30 days](https://support.freshdesk.com/support/solutions/articles/217539-spam-and-trash) in Trash",
+         "I found no way back. The [activity log](https://support.freshdesk.com/support/solutions/articles/37589-viewing-ticket-activity-history) keeps only a timestamp for text fields",
+         "The API has [delete and restore](https://developers.freshdesk.com/api/) calls",
+         "I found no statement"
+        ],
+        [
+         "Gmail",
+         "[30 days](https://support.google.com/mail/answer/7401?hl=en) in Trash. On Workspace, an admin gets [25 more](https://support.google.com/a/answer/112445?hl=en)",
+         "Doesn't apply to received mail. Deleted drafts are gone",
+         "[trash](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/trash) uses the bin. [delete](https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.messages/delete) \"cannot be undone\"",
+         "The user, then an admin"
+        ],
+        [
+         "Google Calendar",
+         "[30 days](https://support.google.com/calendar/answer/37113?hl=en) in that calendar's trash",
+         "I found no statement",
+         "Deleted events keep their details on the organizer's calendar [\"so that they can be restored\"](https://developers.google.com/workspace/calendar/api/v3/reference/events)",
+         "Anyone who can change events there"
+        ],
+        [
+         "Google Sheets",
+         "Rows: [version history](https://support.google.com/docs/answer/190843?hl=en). A whole file: [30 days](https://support.google.com/drive/answer/2375102?hl=en) in Trash",
+         "Version history, for the whole file. No period given, and versions may be merged",
+         "[\"Each time the content changes\"](https://developers.google.com/workspace/drive/api/guides/change-overview) there's a new revision. The API isn't named",
+         "Anyone who can edit the file"
+        ],
+        [
+         "HubSpot",
+         "[90 days](https://knowledge.hubspot.com/records/restore-deleted-records)",
+         "[14 days](https://knowledge.hubspot.com/object-settings/restore-crm-changes), on paid plans",
+         "Contacts deleted by API [go to the bin](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide). Field restore lists \"an installed integration app\". Plain API calls aren't named",
+         "Deleted: people who can add and edit users. Fields: Super Admin"
+        ],
+        [
+         "Outlook mail, Exchange Online",
+         "[14 days](https://learn.microsoft.com/en-us/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder) after leaving Deleted Items. An admin can set up to 30",
+         "Old copies are kept only if the mailbox is on hold or under a retention policy",
+         "[permanentDelete](https://learn.microsoft.com/en-us/graph/api/message-permanentdelete?view=graph-rest-1.0) hides it from Outlook. [Admins](https://learn.microsoft.com/en-us/exchange/recipients-in-exchange-online/manage-user-mailboxes/recover-deleted-messages) can still get it until the period ends",
+         "The user, then an admin"
+        ],
+        [
+         "Pipedrive",
+         "[30 days](https://support.pipedrive.com/en/article/restore-data)",
+         "I found no restore. The [changelog](https://developers.pipedrive.com/docs/api/v1/openapi.yaml) in the API has old and new values",
+         "API deletes get the [same 30 days](https://developers.pipedrive.com/docs/api/v1/Deals)",
+         "Depends on plan and permissions"
+        ],
+        [
+         "Salesforce",
+         "[15 days](https://trailhead.salesforce.com/content/learn/modules/large-data-volumes/perform-data-deletes-and-extracts), or less if the bin fills up",
+         "I found no restore. [Field history](https://trailhead.salesforce.com/content/learn/modules/field-audit-trail-basics/get-started-with-field-audit-trail) covers up to 20 fields per object, for 18 months, or up to 24 through the API",
+         "Bulk API hard delete skips the bin. It's off by default",
+         "I found no statement"
+        ],
+        [
+         "Shopify, products",
+         "[Never](https://help.shopify.com/en/manual/products/add-update-products). \"Deleted products can't be restored\"",
+         "I found no restore. The [activity log](https://help.shopify.com/en/manual/shopify-admin/activity-logs) has some old values, for 18 months, starting 6 October 2026",
+         "[Same for the API](https://shopify.dev/docs/api/admin-graphql/latest/mutations/productDelete). App changes are logged",
+         "Nobody. Owner and admins can read the full log"
+        ],
+        [
+         "WooCommerce, products",
+         "There's a trash. WordPress empties its own after [30 days](https://developer.wordpress.org/advanced-administration/wordpress/wp-config/) by default, but that page doesn't name products",
+         "I found no statement",
+         "[force=true](https://developer.woocommerce.com/docs/apis/rest-api/v3/products/) deletes for good. The default is false",
+         "I found no statement"
+        ],
+        [
+         "Zendesk",
+         "[30 days](https://support.zendesk.com/hc/en-us/articles/4408835089050-Viewing-and-recovering-deleted-tickets)",
+         "I found no restore. Ticket audits keep the [previous value](https://developer.zendesk.com/documentation/ticketing/reference-guides/ticket-audit-events-reference/)",
+         "[Delete and restore](https://developer.zendesk.com/api-reference/ticketing/tickets/tickets/) both work by API. Archived tickets come back only that way",
+         "Admins, and agents with permission"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "For Salesforce I used Trailhead, its training site, because the help pages wouldn't load for me."
+     }
+    ]
+   },
+   {
+    "id": "three-things-to-know-before-you-rely-on-it",
+    "h": "Three things to know before you rely on it",
+    "blocks": [
+     {
+      "p": "**A history isn't an undo.** Five of the 12 (Airtable, Pipedrive, Salesforce, Shopify, Zendesk) can show you at least some old values, but I found no button there that puts them back. Somebody has to copy them over, or write a script. That's fine for 10 records and awful for 4,000."
+     },
+     {
+      "p": "**Agent changes get fewer buttons.** HubSpot lets you restore a single value from its history, but that action [\"only appears when the source is a CRM UI edit, import, or workflow\"](https://knowledge.hubspot.com/records/view-record-property-history). In Airtable, you [\"can't undo an edit made\"](https://support.airtable.com/articles/3516802427-record-level-revision-history-in-airtable) by an automation or through the API. So test the restore with a change your agent made. A change you made by hand proves nothing."
+     },
+     {
+      "p": "**Some calls skip the bin.** Don't hand these to an agent:"
+     },
+     {
+      "list": [
+       "Gmail `messages.delete`. It needs the full `https://mail.google.com/` scope, while moving to Trash works with `gmail.modify`.",
+       "Google Calendar's \"This and following events\" and \"All following\". Those events never reach the trash.",
+       "HubSpot's [GDPR delete](https://developers.hubspot.com/docs/api-reference/legacy/crm/objects/contacts/gdpr/gdpr-delete-contact), Zendesk's permanent delete, Salesforce's hard delete, `force=true` in WooCommerce.",
+       "Any product delete in Shopify. Archive instead."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "the-journal-write-it-down-first",
+    "h": "The journal: write it down first",
+    "blocks": [
+     {
+      "p": "The idea is old. Before each write, save the old value, the new value, the record ID and the run ID. To undo a run, walk back through the list, newest first."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "how you use it",
+       "text": "from agent_undo_journal import Journal\n\nj = Journal(\"journal.db\", YourTool())       # a small class around your CRM\nj.update(\"run_7\", \"contacts\", 12, email=\"new@example.com\")\n\nfor line in j.undo(\"run_7\"):\n    print(line)"
+      }
+     },
+     {
+      "p": "The part that matters is one check: **only touch a field that still holds what the agent put there.** Here's a made-up run. The agent changed Ann's status, email and phone, and created a second contact. Then a person fixed the phone and linked a deal to the new contact. The agent's last write timed out, but it had landed."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "what undo printed",
+       "text": "undone update contacts 1 status: back to 'won'\nkept   create contacts 2: in use by deal 1\nkept   update contacts 1 phone: now '555-0199', the agent wrote '555-0100' over None\nundone update contacts 1 email: back to 'old@example.com'\nundone update contacts 1 status: back to 'new'"
+      }
+     },
+     {
+      "p": "The \"kept\" lines are your to-do list. A person decides those."
+     }
+    ]
+   },
+   {
+    "id": "the-hard-cases",
+    "h": "The hard cases",
+    "blocks": [
+     {
+      "p": "I tested it against a small fake CRM in SQLite with made-up records. Next to it ran the version most people would write first: copy the whole record before each write, then put the copies back in reverse order."
+     },
+     {
+      "table": {
+       "caption": "Is the record right after the undo? 13 of the 25 cases, Python 3.15",
+       "head": [
+        "What happened",
+        "Put the copies back",
+        "Journal"
+       ],
+       "rows": [
+        [
+         "The agent wrote the same field twice",
+         "right",
+         "right"
+        ],
+        [
+         "A person edited that field afterwards",
+         "**wipes their edit**",
+         "right"
+        ],
+        [
+         "A person edited a different field afterwards",
+         "**wipes their edit**",
+         "right"
+        ],
+        [
+         "The person went back to the agent's first value",
+         "**wipes their edit**",
+         "right"
+        ],
+        [
+         "Update timed out, but it had landed",
+         "right",
+         "right"
+        ],
+        [
+         "Update timed out and was lost, then a person edited",
+         "**wipes their edit**",
+         "right"
+        ],
+        [
+         "Create timed out, but it had landed",
+         "**record stays**",
+         "right"
+        ],
+        [
+         "Created record, a person linked a deal to it",
+         "**deletes it anyway**",
+         "right"
+        ],
+        [
+         "Killed between journal and write, then a person edited",
+         "**wipes their edit**",
+         "right"
+        ],
+        [
+         "Killed right after the write",
+         "right",
+         "right"
+        ],
+        [
+         "The undo itself was killed halfway, then run again",
+         "right",
+         "right"
+        ],
+        [
+         "Two runs at once, undo both, 100 rounds",
+         "100 right",
+         "100 right"
+        ],
+        [
+         "Two runs at once, undo only one, 100 rounds",
+         "**0 right**",
+         "100 right"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Over all 25 cases, putting copies back was wrong in 12. The journal got all 25 when the CRM supports conditional writes, meaning \"write this only if the old value is still there\". Without that it got 24. The one it can't win: a person saves in the split second between a read and a write, the agent's or the undo's."
+     },
+     {
+      "p": "What makes it work:"
+     },
+     {
+      "list": [
+       "**No answer is its own state.** After a timeout or a crash the entry stays open, and the next write to that record is refused until `settle()` has looked. New value there: it landed. Old value: it didn't, as far as we can see now. Something else: a person was there, or the tool tidied the value, so leave it and report it.",
+       "**Creates carry a tag.** If the answer gets lost, you never learn the new ID. So the journal puts its own reference into the record and searches for it later. Your tool needs a searchable field for that.",
+       "**Stop at the first conflict.** If a person's value blocks the newest change to a field, older changes to that field stay too. Otherwise the undo could jump over the person's decision.",
+       "**One writer per record.** I took that rule out to see. Undoing one of two runs then failed in 9 of 100 rounds with conditional writes, and in 90 of 100 without. That's down to timing, so your numbers will differ.",
+       "**Store what the tool stored.** My fake CRM lowercases emails. Compare with what you sent and every one looks like a person edited it."
+      ]
+     },
+     {
+      "p": "My first version had a bug here too: a lost write followed by a good one blocked the undo. Random histories found it, and 300 of them are now in the test, with 0 wrong."
+     },
+     {
+      "p": "Conditional writes exist in real tools. Google Calendar takes an [If-Match header](https://developers.google.com/workspace/calendar/api/guides/version-resources), Zendesk has [safe_update](https://developer.zendesk.com/documentation/ticketing/managing-tickets/creating-and-updating-tickets/). Both check the whole record, so an unrelated edit makes you read again."
+     },
+     {
+      "p": "I'm not the first to say undo should respect people. [This piece on CRM syncs](https://sdtimes.com/crm/your-crm-sync-is-lossy-heres-what-ai-agents-need-to-do-instead/) refuses an undo once a person has worked the record. It also has a trap I'd copy into your tests: if your \"create\" sometimes matches an existing record, record which one happened, or the undo deletes somebody's real customer."
+     }
+    ]
+   },
+   {
+    "id": "what-no-undo-can-fix",
+    "h": "What no undo can fix",
+    "blocks": [
+     {
+      "list": [
+       "**Sent messages.** Gmail's Undo Send lasts [30 seconds at most](https://support.google.com/mail/answer/2819488?hl=en).",
+       "**Invitations and cancellations.** Deleting a meeting from the organizer's calendar through Microsoft Graph [sends a cancellation](https://learn.microsoft.com/en-us/graph/api/event-delete?view=graph-rest-1.0) to the attendees. In Google Calendar, guests of a restored event have to RSVP again.",
+       "**Automations that already ran.** HubSpot says restoring a workflow's changes [won't restore](https://knowledge.hubspot.com/workflows/restore-workflow-crm-property-changes) what other workflows did because of it. A webhook that fired has fired.",
+       "**The undo is a write as well.** Setting a status back can trigger the same automations again. HubSpot recommends turning the workflow off before you restore. I'd do the same for anything that listens to those fields.",
+       "**What people did with the wrong value** while it was there."
+      ]
+     },
+     {
+      "p": "So sort the agent's tools by this. A field can be journaled. An email needs [a person's OK](/notes/agent-tool-approval-unlisted-tools-run) before it goes out, and money needs [a hard limit](/notes/ai-agent-refund-limit-what-api-keys-can-restrict)."
+     }
+    ]
+   },
+   {
+    "id": "before-you-give-it-write-access",
+    "h": "Before you give it write access",
+    "blocks": [
+     {
+      "steps": [
+       "Take permanent deletes away from the token, or at least from the tool list.",
+       "Send every agent write through the journal. One tool that goes around it leaves a hole.",
+       "Name the person who can restore. In HubSpot that needs a Super Admin, and you don't want to find out who that is at 6pm on a Friday.",
+       "Do a fire drill in a test account: let the agent change 20 records, edit three by hand, undo, compare.",
+       "Fix the cause as well. [Blanked-out fields](/notes/ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments) often come from the tool's schema."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "I read the docs of the 12 tools. I didn't try a restore in any of them, and plans and windows change.",
+       "The journal ran against SQLite only. You write the small class for your tool, and that's where new bugs will live.",
+       "If a slow request lands after the undo, the journal can't know. It says \"not there now\", and running `undo` again picks it up. My test covers that.",
+       "If a person types exactly the value the agent wrote, it looks like the agent's.",
+       "If a write times out and the tool tidied the value or filled in defaults, the journal can't tell that from a person's edit. It leaves it and puts it on your list.",
+       "Stop other runs that write to the same records before you undo. To undo several runs, pass them in one call, `j.undo(\"run_7\", \"run_8\")`. One at a time, older run first, can leave the older run's value behind.",
+       "If your tool raises an error in the middle of an undo, the undo stops there. Run it again. A record that raises every time blocks everything older, so fix that one first.",
+       "Deleting a created record again is two steps, look and delete. If a person links something to it in between, it still goes to the bin.",
+       "The journal is full of customer data. Protect it like the CRM and [delete it on a schedule](/notes/delete-customer-data-from-ai-agent-what-stays)."
+      ]
+     },
+     {
+      "p": "[agent_undo_journal.py](/notes/agent_undo_journal.py) is the journal, standard library only. Put [agent_undo_journal_test.py](/notes/agent_undo_journal_test.py) in the same folder and run `python3 agent_undo_journal_test.py` for all 25 cases. Use it on a test account first."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can HubSpot undo changes made by an AI agent?",
+    "a": "Partly. Super Admins on paid plans can roll supported records back to a point in the last 14 days, and the source list includes installed integration apps. The page doesn't mention plain API calls, so try it with your own agent's changes. Deleted records can be restored for 90 days."
+   },
+   {
+    "q": "Isn't a daily backup enough?",
+    "a": "It helps with a disaster. For one bad run it's clumsy, because restoring yesterday's copy also throws away what people did today. You'd have to pick out the agent's changes anyway, and that's what the journal records."
+   }
+  ],
+  "sources": [
+   [
+    "Airtable: managing trash",
+    "https://support.airtable.com/articles/4837035377-managing-trash-in-airtable"
+   ],
+   [
+    "Airtable: record-level revision history",
+    "https://support.airtable.com/articles/3516802427-record-level-revision-history-in-airtable"
+   ],
+   [
+    "Airtable: snapshots",
+    "https://support.airtable.com/docs/taking-and-restoring-base-snapshots"
+   ],
+   [
+    "Freshdesk: spam and trash (23 October 2026)",
+    "https://support.freshdesk.com/support/solutions/articles/217539-spam-and-trash"
+   ],
+   [
+    "Freshdesk: ticket activity history",
+    "https://support.freshdesk.com/support/solutions/articles/37589-viewing-ticket-activity-history"
+   ],
+   [
+    "Gmail: delete or recover messages",
+    "https://support.google.com/mail/answer/7401?hl=en"
+   ],
+   [
+    "Google Workspace: restore a user's deleted email",
+    "https://support.google.com/a/answer/112445?hl=en"
+   ],
+   [
+    "Google Calendar: delete an event",
+    "https://support.google.com/calendar/answer/37113?hl=en"
+   ],
+   [
+    "Google Docs and Sheets: find what's changed",
+    "https://support.google.com/docs/answer/190843?hl=en"
+   ],
+   [
+    "HubSpot: restore CRM changes (16 November 2026)",
+    "https://knowledge.hubspot.com/object-settings/restore-crm-changes"
+   ],
+   [
+    "HubSpot: restore deleted records (7 October 2026)",
+    "https://knowledge.hubspot.com/records/restore-deleted-records"
+   ],
+   [
+    "HubSpot: property history (16 October 2026)",
+    "https://knowledge.hubspot.com/records/view-record-property-history"
+   ],
+   [
+    "Microsoft: Recoverable Items in Exchange Online (18 December 2026)",
+    "https://learn.microsoft.com/en-us/exchange/security-and-compliance/recoverable-items-folder/recoverable-items-folder"
+   ],
+   [
+    "Pipedrive: restore data",
+    "https://support.pipedrive.com/en/article/restore-data"
+   ],
+   [
+    "Salesforce Trailhead: data deletes and extracts",
+    "https://trailhead.salesforce.com/content/learn/modules/large-data-volumes/perform-data-deletes-and-extracts"
+   ],
+   [
+    "Salesforce Trailhead: field history and Field Audit Trail",
+    "https://trailhead.salesforce.com/content/learn/modules/field-audit-trail-basics/get-started-with-field-audit-trail"
+   ],
+   [
+    "Shopify: store activity log",
+    "https://help.shopify.com/en/manual/shopify-admin/activity-logs"
+   ],
+   [
+    "Shopify: delete a product",
+    "https://help.shopify.com/en/manual/products/add-update-products"
+   ],
+   [
+    "WooCommerce REST API: products",
+    "https://developer.woocommerce.com/docs/apis/rest-api/v3/products/"
+   ],
+   [
+    "Zendesk: recovering deleted tickets (1 May 2026)",
+    "https://support.zendesk.com/hc/en-us/articles/4408835089050-Viewing-and-recovering-deleted-tickets"
+   ],
+   [
+    "Zendesk: ticket audit events",
+    "https://developer.zendesk.com/documentation/ticketing/reference-guides/ticket-audit-events-reference/"
+   ],
+   [
+    "SD Times: CRM syncs and AI agents (23 November 2026)",
+    "https://sdtimes.com/crm/your-crm-sync-is-lossy-heres-what-ai-agents-need-to-do-instead/"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments",
+   "agent-tool-approval-unlisted-tools-run",
+   "delete-customer-data-from-ai-agent-what-stays"
+  ]
+ },
+ {
+  "slug": "ai-phone-agent-duplicate-contacts-crm-phone-number-match",
+  "name": "Duplicate contacts from phone calls",
+  "kind": "Experiment",
+  "short": "Why a phone agent keeps adding people you already have. What nine CRMs check on create, 2,000 test lookups across ten number formats, and a script that lists the duplicates in your export.",
+  "metaTitle": "AI Phone Agent Duplicate Contacts in Your CRM: Why and Fix",
+  "metaDesc": "Callers give a number, several CRMs match on email. What nine CRMs check on create, a test of phone matching rules, and a script to find your duplicates.",
+  "h1": "Why does our AI phone agent keep creating duplicate contacts in the CRM?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 81,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "Because the caller gives you a phone number and no email, and several CRMs only spot duplicates by email. So the agent has to search by phone first, and that search misses when the number is stored in another format, or when the contact was created seconds ago. Put every number in one format, let one call at a time decide per number, and compare names before you attach or create anything.",
+  "sections": [
+   {
+    "id": "what-your-crm-checks-when-the-agent-creates-a-contact",
+    "h": "What your CRM checks when the agent creates a contact",
+    "blocks": [
+     {
+      "p": "Look yours up here first. If phone isn't checked, nothing stops the second contact except your own code."
+     },
+     {
+      "table": {
+       "caption": "A plain create call through the API, from official docs read on 25 December 2026. Alphabetical. I read these and didn't call any of them.",
+       "head": [
+        "CRM",
+        "Same email exists",
+        "Same phone exists"
+       ],
+       "rows": [
+        [
+         "ActiveCampaign",
+         "[Fails with a 422](https://developers.activecampaign.com/reference/create-a-new-contact)",
+         "Email is normally required. If phone-only contacts are on and there's no email, the phone must be unique"
+        ],
+        [
+         "Allo",
+         "Page doesn't say",
+         "[Fails with a 409](https://help.withallo.com/en/v2/api-reference/crm/create-person) that includes the existing IDs, unless you allow duplicates"
+        ],
+        [
+         "Attio",
+         "[Throws an error](https://docs.attio.com/rest-api/endpoint-reference/people/create-a-person-record)",
+         "Phone [isn't marked unique](https://docs.attio.com/docs/standard-objects/standard-objects-people), email is"
+        ],
+        [
+         "Follow Up Boss",
+         "[Creates a new person](https://docs.followupboss.com/reference/people-post) by default. With `deduplicate=true` you get the existing one back",
+         "Same as email"
+        ],
+        [
+         "HighLevel",
+         "[Fails with a 400](https://marketplace.gohighlevel.com/docs/ghl/contacts/create-contact) if your location doesn't allow duplicates by email",
+         "Same, if it doesn't allow duplicates by phone"
+        ],
+        [
+         "HubSpot",
+         "Email is the [primary unique identifier](https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide)",
+         "Phone isn't named as an identifier. A first name alone is enough to create a contact"
+        ],
+        [
+         "Microsoft Dataverse (Dynamics 365)",
+         "[Creates it](https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/create-entity-web-api). Duplicate detection is off for API creates unless you send `MSCRM.SuppressDuplicateDetection: false` and have active rules",
+         "Same as email"
+        ],
+        [
+         "Wix",
+         "[Fails by default](https://dev.wix.com/docs/api-reference/crm/members-contacts/contacts/contacts-v5/create-contact)",
+         "Fails by default. Only the main phone counts, not extra ones"
+        ],
+        [
+         "Zoho CRM",
+         "[Rejected](https://www.zoho.com/crm/developer/docs/api/v8/insert-records.html) as `DUPLICATE_DATA`",
+         "Rejected only if you marked the phone field [as unique](https://www.zoho.com/crm/developer/docs/api/v8/upsert-records.html)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "I left out Close, Intercom, Keap, Pipedrive, Salesforce and Zendesk, because I couldn't find or open an official page that settles it. To find out, create the same made-up person twice in a test account."
+     }
+    ]
+   },
+   {
+    "id": "which-phone-lookup-finds-the-contact",
+    "h": "Which phone lookup finds the contact",
+    "blocks": [
+     {
+      "p": "I made 200 contacts, 40 each for Australia, France, Germany, the UK and the US, and stored every one in ten formats. Then each one \"called\" from their own number in the `+447700900123` style that [Twilio, for example, sends](https://www.twilio.com/docs/voice/twiml). After that, 100 people who aren't in the list called too, ten times each."
+     },
+     {
+      "p": "The contacts are made up, and so are the format shares: each format gets an equal tenth. All numbers come from ranges set aside for film and drama by [NANPA](https://web.archive.org/web/20261214060306/https://www.nanpa.com/numbering/555-line-numbers), [Ofcom](https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama), the [Bundesnetzagentur](https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html), [Arcep](https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf) and [ACMA](https://web.archive.org/web/20250112123032/https://www.acma.gov.au/phone-numbers-use-tv-shows-films-and-creative-works)."
+     },
+     {
+      "table": {
+       "caption": "2,000 lookups by contacts and 1,000 by strangers. Every miss becomes a duplicate if the agent creates on \"not found\".",
+       "head": [
+        "Lookup rule",
+        "Contact missed",
+        "Found, plus somebody else",
+        "Stranger matched to a contact"
+       ],
+       "rows": [
+        [
+         "Exact text",
+         "1,800",
+         "0",
+         "0"
+        ],
+        [
+         "All digits, punctuation removed",
+         "1,320",
+         "0",
+         "0"
+        ],
+        [
+         "Last 10 digits",
+         "720",
+         "0",
+         "0"
+        ],
+        [
+         "Last 9 digits",
+         "400",
+         "0",
+         "80"
+        ],
+        [
+         "Last 8 digits",
+         "400",
+         "320",
+         "240"
+        ],
+        [
+         "Last 7 digits",
+         "400",
+         "802",
+         "240"
+        ],
+        [
+         "Normalised, every number read as UK",
+         "1,040",
+         "0",
+         "0"
+        ],
+        [
+         "Normalised with each contact's own country",
+         "0",
+         "0",
+         "0"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Don't read the last row as 100% accuracy. I wrote both the formats and the normaliser, so it only shows that the ten formats are covered. The stranger column depends on my list too. I planted numbers that share an ending in two area codes, like 212 555 0110 and 312 555 0110."
+     },
+     {
+      "p": "What the misses are made of:"
+     },
+     {
+      "list": [
+       "**Last ten digits is a US habit.** French and Australian numbers have nine digits after the leading 0. Stored as `(02) 7010 1220`, the last ten are 0270101220. The caller ID ends in 1270101220, because the 1 of +61 slid in. Same phone, no match.",
+       "**Extensions and `.0` break every last-digits rule.** `07700 900 123 ext. 204` ends in 204. A spreadsheet export that turns the number into `7700900123.0` ends in an extra zero. Those two formats are all 400 misses at last nine.",
+       "**Going shorter finds nobody new.** From nine digits to seven, the misses stay at 400 and the wrong people pile up.",
+       "**The default country matters more than the digits rule.** With everything read as UK, over half the lookups missed. Worse, 330 of the 2,000 stored numbers silently turned into a different UK number that looks valid. This is a real setting: Close [reads a number without a country code](https://developer.close.com/api/resources/contacts/create) using the requesting user's country, or the US."
+      ]
+     },
+     {
+      "p": "So store `+` and country code in every record, and fix old records with the contact's own country, never one default for the whole list."
+     },
+     {
+      "p": "Then search the way your CRM wants it. HubSpot says to [leave the country code out](https://developers.hubspot.com/docs/api-reference/latest/crm/search-the-crm) when searching phone numbers. Zendesk wants [digits only, without the plus](https://developer.zendesk.com/documentation/voice/talk-partner-edition/retrieving-the-zendesk-user-id-of-a-caller), and a leading `*` to catch other formats."
+     }
+    ]
+   },
+   {
+    "id": "three-callers-no-format-can-fix",
+    "h": "Three callers no format can fix",
+    "blocks": [
+     {
+      "p": "**Withheld caller ID.** Twilio sends the word [`anonymous`](https://www.twilio.com/en-us/changelog/changes-to-withheld-caller-id-behavior) in place of the number, or [another word like `unknown`](https://www.twilio.com/docs/voice/twiml). Strip that down to digits and you get an empty string, which equals every contact with no phone. In my little check it matched four of five records, the four without a number. Older records may hold `266696687`, which is ANONYMOUS typed on a keypad. Treat all of these as no number: skip the lookup and ask."
+     },
+     {
+      "p": "**A shared phone.** A family or an office can be several real people on one number. A phone match gives you candidates. Ask for the name and compare it yourself, without [reading the options out](/notes/ai-phone-agent-last-four-digits-identify-caller)."
+     },
+     {
+      "p": "**The same person on another phone.** No rule finds them, because the number really is new. Ask if they've been in touch before and under which number or email. Prove who they are before you open that record or add the new number to it."
+     }
+    ]
+   },
+   {
+    "id": "two-calls-at-once",
+    "h": "Two calls at once",
+    "blocks": [
+     {
+      "p": "Someone hangs up and redials. A webhook gets sent twice. Both runs search, both find nobody, both create. I ran that against a pretend CRM, 100 pairs per box:"
+     },
+     {
+      "table": {
+       "caption": "Pairs that ended with the right number of contacts, out of 100. Pretend CRM in memory, two threads per pair.",
+       "head": [
+        "What the agent does",
+        "Same person, same moment",
+        "Same person, right after, search lags",
+        "Two people, one phone",
+        "Same person, name misheard"
+       ],
+       "rows": [
+        [
+         "Search, then create",
+         "0",
+         "0",
+         "100",
+         "0"
+        ],
+        [
+         "Same, with a lock per number",
+         "100",
+         "0",
+         "0",
+         "100"
+        ],
+        [
+         "CRM refuses a second contact with that number",
+         "100",
+         "100",
+         "0",
+         "100"
+        ],
+        [
+         "Lock, own list, compare names",
+         "100",
+         "100",
+         "100",
+         "0"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The second column is the sneaky one. A lock makes the calls take turns, but the second one still searches an index that hasn't caught up. HubSpot says new records [may take a few moments](https://developers.hubspot.com/docs/api-reference/latest/crm/search-the-crm) to show up in search. Aircall says its Salesforce integration can create a duplicate when two calls come [less than five minutes apart](https://support.aircall.io/en-gb/articles/23862324493597), for this reason."
+     },
+     {
+      "p": "So keep a small table of your own: number, name, contact ID. Write to it right after the create, and read it along with the CRM search while you hold the lock."
+     },
+     {
+      "p": "No row wins everywhere. Comparing names keeps two people apart, and it makes a second contact when speech-to-text turns Priya into Pria. I'd still take that one and put the pair on a list for a person, because HubSpot, for one, [can't unmerge records](https://knowledge.hubspot.com/records/merge-records)."
+     },
+     {
+      "diagram": {
+       "caption": "What the agent does with a caller's number",
+       "text": " caller ID\n    │\n    ├─ withheld or blank ──► no lookup, ask for a number\n    ▼\n put it in + format, take the lock for that number\n    │\n    ▼\n read your own list AND search the CRM\n    │\n    ├─ nobody ────────────► create, write it to your list\n    ├─ same name ─────────► use that contact\n    └─ other name(s) ─────► create, put the pair on the check list\n    │\n    ▼\n release the lock"
+      }
+     },
+     {
+      "p": "One more source of twins: retries. HighLevel's docs warn that [retrying a create that timed out](https://marketplace.gohighlevel.com/docs/ghl/contacts/create-contact) can make a second contact. Check whether the first one landed before you send it again."
+     }
+    ]
+   },
+   {
+    "id": "find-the-duplicates-you-already-have",
+    "h": "Find the duplicates you already have",
+    "blocks": [
+     {
+      "p": "[crm_duplicate_check.py](/notes/crm_duplicate_check.py) reads a CSV export and lists duplicate groups by each rule, plus the shared numbers to check by hand. It never merges, changes the file or goes online. It prints your record IDs and the last three digits, no names."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "on 20 made-up contacts, using the column titles in that file",
+       "text": "$ python3 crm_duplicate_check.py made-up-crm-contacts.csv --id \"Record ID\" --name \"First name\" \"Last name\" --phone Phone Mobile --email Email --country Country --default-country GB\n20 contacts\n\nrule                          groups  contacts\nsame email                         1         2\nsame phone, exact text             0         0\nsame last 10 digits                4        10\nsame phone, normalised             6        14\n  same name too                    4         8\n  a name is missing                1         2\n  shared number                    2         6\n\nphone fields: 20 blank, 17 ok, 2 withheld, 1 damaged by a spreadsheet\n\nSame number and same name. Probably one person:\n  number ending 123: 101, 103\n  number ending 120: 107, 108\n  number ending 220: 109, 110\n  number ending 142: 113, 114\n\nSame number, a name is missing. Check:\n  number ending 177: 115, 116\n\nShared number: different names or extensions. Check by hand, don't merge on the number:\n  number ending 123: 101, 102, 103, 104\n  number ending 100: 105, 106"
+      }
+     },
+     {
+      "list": [
+       "**Start with \"same name too\".** Those are the safest to merge, but look first. A parent and child can share a name and a phone.",
+       "**A group can be in two lists.** The number ending 123 has Priya twice, Daniel once and an \"Unknown Caller\".",
+       "**Look at the phone fields line.** Lots of \"no country code\" means you need a country column or a default. Lots of \"wrong length for its country\" can mean the country you gave is wrong."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "where-the-normaliser-stops",
+    "h": "Where the normaliser stops",
+    "blocks": [
+     {
+      "list": [
+       "It reads local formats for Australia, Canada, France, Germany, the UK and the US. Numbers from elsewhere only count if they start with + or with what the contact's own country dials first for abroad: 011 in the US and Canada, 0011 in Australia, 00 in the other three. Their digits stay as typed.",
+       "It checks length and first digit. It can't tell if a number is in use.",
+       "It refuses to guess: `7.7009E+09`, two numbers in one field, or a German number that could start with either the country code or an area code.",
+       "German direct-dial endings are part of the number, so `030 23125-0` and `030 23125-120` count as two numbers. For a German office, check by company too.",
+       "There are proper phone libraries. I had none on this machine, so I haven't compared."
+      ]
+     },
+     {
+      "p": "The race test is threads on one laptop, not live calls. The lock expires after 30 seconds, so a slower CRM call could still let a second one in. The lock and the list sit in a SQLite file, which only covers calls on one machine. On several servers, put both in a database they all share."
+     }
+    ]
+   },
+   {
+    "id": "files",
+    "h": "Files",
+    "blocks": [
+     {
+      "list": [
+       "[crm_duplicate_check.py](/notes/crm_duplicate_check.py): the checker, up to 300,000 rows. `normalise()` in it is what the agent can use too.",
+       "[crm_duplicate_check_test.py](/notes/crm_duplicate_check_test.py): 15 tests.",
+       "[made-up-crm-contacts.csv](/notes/made-up-crm-contacts.csv): the 20 contacts above.",
+       "[phone-match-test.py](/notes/phone-match-test.py): the lookup table, plus misses per format and country.",
+       "[crm-race-test.py](/notes/crm-race-test.py): the two-calls table. `handle_call()` is the last row."
+      ]
+     },
+     {
+      "p": "Python 3.9 or newer, standard library only."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can I just make the phone number unique in the CRM?",
+    "a": "Only if your customers never share a phone. It stops duplicates from fast repeat calls, but in my test it also turned two people on one phone into a single contact every time. For families and offices, keep the number non-unique and compare names."
+   },
+   {
+    "q": "Should an AI agent merge duplicates by itself?",
+    "a": "I wouldn't let it. A shared number looks just like a duplicate from the outside, and some CRMs can't undo a merge. Let the agent flag the pair and let a person decide."
+   },
+   {
+    "q": "Is matching on the last 10 digits good enough?",
+    "a": "For a US-only list with clean fields, often. In my test it missed every contact with an extension or a stray `.0`, and French and Australian numbers in local formats. Store the full number with its country code and match on that."
+   }
+  ],
+  "sources": [
+   [
+    "ActiveCampaign: create a contact",
+    "https://developers.activecampaign.com/reference/create-a-new-contact"
+   ],
+   [
+    "Allo: create person",
+    "https://help.withallo.com/en/v2/api-reference/crm/create-person"
+   ],
+   [
+    "Attio: create a person record",
+    "https://docs.attio.com/rest-api/endpoint-reference/people/create-a-person-record"
+   ],
+   [
+    "Attio: people object",
+    "https://docs.attio.com/docs/standard-objects/standard-objects-people"
+   ],
+   [
+    "Close: create a contact",
+    "https://developer.close.com/api/resources/contacts/create"
+   ],
+   [
+    "Follow Up Boss: create a person",
+    "https://docs.followupboss.com/reference/people-post"
+   ],
+   [
+    "HighLevel: create contact",
+    "https://marketplace.gohighlevel.com/docs/ghl/contacts/create-contact"
+   ],
+   [
+    "HubSpot: contacts API guide",
+    "https://developers.hubspot.com/docs/api-reference/latest/crm/objects/contacts/guide"
+   ],
+   [
+    "HubSpot: search the CRM",
+    "https://developers.hubspot.com/docs/api-reference/latest/crm/search-the-crm"
+   ],
+   [
+    "HubSpot: merge records",
+    "https://knowledge.hubspot.com/records/merge-records"
+   ],
+   [
+    "Microsoft: create a table row with the Web API (27 October 2026)",
+    "https://learn.microsoft.com/en-us/power-apps/developer/data-platform/webapi/create-entity-web-api"
+   ],
+   [
+    "Wix: create contact",
+    "https://dev.wix.com/docs/api-reference/crm/members-contacts/contacts/contacts-v5/create-contact"
+   ],
+   [
+    "Wix: matching and duplicate contacts",
+    "https://dev.wix.com/docs/api-reference/crm/members-contacts/contacts/contacts-v5/matching-contacts"
+   ],
+   [
+    "Zendesk: finding a caller by phone number",
+    "https://developer.zendesk.com/documentation/voice/talk-partner-edition/retrieving-the-zendesk-user-id-of-a-caller"
+   ],
+   [
+    "Zoho CRM API v8: insert records",
+    "https://www.zoho.com/crm/developer/docs/api/v8/insert-records.html"
+   ],
+   [
+    "Zoho CRM API v8: duplicate check fields",
+    "https://www.zoho.com/crm/developer/docs/api/v8/upsert-records.html"
+   ],
+   [
+    "Aircall: duplicates from consecutive calls in Salesforce",
+    "https://support.aircall.io/en-gb/articles/23862324493597"
+   ],
+   [
+    "Twilio: what's in the From field",
+    "https://www.twilio.com/docs/voice/twiml"
+   ],
+   [
+    "Twilio: withheld caller ID change (17 May 2023)",
+    "https://www.twilio.com/en-us/changelog/changes-to-withheld-caller-id-behavior"
+   ],
+   [
+    "NANPA: 555 line numbers (archived 14 December 2026)",
+    "https://web.archive.org/web/20261214060306/https://www.nanpa.com/numbering/555-line-numbers"
+   ],
+   [
+    "Ofcom: numbers for drama",
+    "https://www.ofcom.org.uk/phones-and-broadband/phone-numbers/numbers-for-drama"
+   ],
+   [
+    "Bundesnetzagentur: drama numbers",
+    "https://bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Nummerierung/DramaNumbers/artikel.html"
+   ],
+   [
+    "Arcep decision 2025-2215: French numbering plan",
+    "https://www.arcep.fr/uploads/tx_gsavis/25-2215.pdf"
+   ],
+   [
+    "ACMA: numbers for creative works (archived 12 January 2025)",
+    "https://web.archive.org/web/20250112123032/https://www.acma.gov.au/phone-numbers-use-tv-shows-films-and-creative-works"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "ai-automation"
+  ],
+  "related": [
+   "ai-phone-agent-last-four-digits-identify-caller",
+   "parse-spoken-phone-number-double-triple-hindi",
+   "ai-agent-shows-wrong-customer-data"
+  ]
+ },
+ {
+  "slug": "agent-tool-returns-image-base64-text-or-omitted-by-framework",
+  "name": "What the model sees when a tool returns a screenshot",
+  "kind": "Experiment",
+  "short": "Return a screenshot from an agent tool and the model may get an image, 213,000 tokens of base64, or a line saying the output was omitted. I read the outgoing request in six frameworks.",
+  "metaTitle": "Tool Returns Image as Base64 Text: Fix by Agent Framework",
+  "metaDesc": "Your agent's tool returns a screenshot. Six frameworks tested on the real request: which send an image, which send 213,000 tokens of text, which drop it.",
+  "h1": "Your agent's tool returns a screenshot: does the model see an image, base64 text or nothing?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 82,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "If your tool returns a base64 string or a data URL, the model gets text in every framework I tested. My 236 KB screenshot became about 213,000 tokens. To send a real image you need the framework's own image type, and even that isn't always enough: the OpenAI Agents SDK drops it on Chat Completions, LiveKit Agents refuses it, and google-genai's automatic function calling turns it back into text.",
+  "sections": [
+   {
+    "id": "what-went-out-by-framework",
+    "h": "What went out, by framework",
+    "blocks": [
+     {
+      "p": "I ran each framework's real agent loop against a dummy LLM server on my laptop and read the request it sent after the tool ran. The screenshot is made up: a generated 1280x800 PNG, 236,004 bytes, 314,672 characters as base64. \"Image\" means I decoded the image part and got the same bytes back."
+     },
+     {
+      "table": {
+       "caption": "What the model is sent. Captured on 25 December 2026, default settings. The base64 column covers a plain base64 string and a data URL. \"Read\" means I read the source and didn't run it. Also installed: langchain-core 1.9.6, langchain-anthropic 1.9.3, langchain-openai 1.8.11, litellm 1.115.0, mcp 2.4.1.",
+       "head": [
+        "Setup",
+        "Raw bytes",
+        "Base64 string",
+        "The framework's own image type",
+        "Image from an MCP server"
+       ],
+       "rows": [
+        [
+         "Anthropic SDK 2.25.0, tool runner",
+         "a list of 236,004 numbers",
+         "text",
+         "image",
+         "image"
+        ],
+        [
+         "google-genai 3.12.0, automatic function calling",
+         "text",
+         "text",
+         "**text**",
+         "**text**"
+        ],
+        [
+         "LangChain 1.7.1 on Anthropic",
+         "text",
+         "text",
+         "image",
+         "image (read)"
+        ],
+        [
+         "LangChain 1.7.1 on Chat Completions",
+         "text",
+         "text",
+         "image, in a place OpenAI documents as text only",
+         "same (read)"
+        ],
+        [
+         "LangChain 1.7.1 on Responses",
+         "text",
+         "text",
+         "image",
+         "image (read)"
+        ],
+        [
+         "LiveKit Agents 1.9.7",
+         "**lost**",
+         "text",
+         "**lost**",
+         "**text**"
+        ],
+        [
+         "OpenAI Agents SDK 0.30.0 on Chat Completions",
+         "text",
+         "text",
+         "**lost**",
+         "**lost**"
+        ],
+        [
+         "OpenAI Agents SDK 0.30.0 on Responses",
+         "text",
+         "text",
+         "image",
+         "image"
+        ],
+        [
+         "Pydantic AI 2.84.0 on Anthropic",
+         "text",
+         "text",
+         "image",
+         "image (read)"
+        ],
+        [
+         "Pydantic AI 2.84.0 on Chat Completions",
+         "text",
+         "text",
+         "image, in a user message",
+         "same (read)"
+        ],
+        [
+         "Pydantic AI 2.84.0 on Responses",
+         "text",
+         "text",
+         "image",
+         "image (read)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "With Pydantic AI on Gemini I only ran its own type. Gemini 3 gets the image inside the function response, Gemini 2.5 gets it as a separate part after it."
+     },
+     {
+      "p": "The dummy server accepts anything. It shows what your framework sends. It can't show whether the real API would reject it, or how well the model reads it."
+     }
+    ]
+   },
+   {
+    "id": "what-the-text-version-costs",
+    "h": "What the text version costs",
+    "blocks": [
+     {
+      "table": {
+       "caption": "The same screenshot, three ways. The text rows are counted with tiktoken's o200k_base. Other models use other tokenizers.",
+       "head": [
+        "Sent as",
+        "Characters",
+        "Tokens"
+       ],
+       "rows": [
+        [
+         "base64 text",
+         "314,672",
+         "213,035"
+        ],
+        [
+         "Python's text for raw bytes",
+         "683,305",
+         "387,574"
+        ],
+        [
+         "real image on Claude",
+         "",
+         "1,334"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The last row is arithmetic. Anthropic's docs give [⌈width / 28⌉ × ⌈height / 28⌉](https://platform.claude.com/docs/en/build-with-claude/vision) visual tokens, so 46 × 29. By that count, text is about 160 times more here, and it stays in the history for every later call. My image has a block of random noise in it. Yours will compress differently, so measure your own."
+     }
+    ]
+   },
+   {
+    "id": "what-each-api-accepts-in-a-tool-result",
+    "h": "What each API accepts in a tool result",
+    "blocks": [
+     {
+      "table": {
+       "caption": "From the official docs, opened on 25 December 2026",
+       "head": [
+        "API",
+        "Image inside the tool result?"
+       ],
+       "rows": [
+        [
+         "Anthropic Messages",
+         "[Yes](https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls), as an `image` block"
+        ],
+        [
+         "Gemini generateContent",
+         "[Yes, for Gemini 3](https://aistudio.google.com/docs/function-calling?generate-content=true), in `functionResponse.parts`"
+        ],
+        [
+         "OpenAI Chat Completions",
+         "[No](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create): \"For tool messages, only type `text` is supported.\""
+        ],
+        [
+         "OpenAI Responses",
+         "[Yes](https://developers.openai.com/api/reference/resources/responses/methods/create), as `input_image` in `function_call_output`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "That third row explains half of my first table. The frameworks each do something different on Chat Completions. Pydantic AI moves the image to a user message, wrapped in tags that name the tool. The OpenAI Agents SDK removes it. LangChain sends it inside the tool message anyway. A comment in LiteLLM's source says providers \"either reject or silently ignore media placed there\"."
+     }
+    ]
+   },
+   {
+    "id": "the-quiet-one-openai-agents-sdk-on-chat-completions",
+    "h": "The quiet one: OpenAI Agents SDK on Chat Completions",
+    "blocks": [
+     {
+      "p": "Return only a `ToolOutputImage` and the model gets the words `[tool output omitted]`. At least the SDK logs a warning."
+     },
+     {
+      "p": "Return text plus an image and it's worse. The text goes through, the image is gone, and nothing is logged. An MCP tool that returns a caption and a screenshot does exactly this. The model reads \"Login page\" and has no idea there was a picture."
+     },
+     {
+      "p": "The warning mentions `preserve_tool_output_all_content=True`. You can't set that on `OpenAIChatCompletionsModel`, it never passes the flag on. [Someone asked for the option](https://github.com/openai/openai-agents-python/issues/5228) in September and closed it themselves 21 minutes later, because the Responses model worked for them. The other setting, `strict_feature_validation=True`, raises an error for the image-only case. For text plus image it stayed silent too when I tried it."
+     },
+     {
+      "p": "What works: `OpenAIResponsesModel`. Or `LitellmModel`, which does set the flag. With an `openai/` model, LiteLLM then moved the image to a user message."
+     }
+    ]
+   },
+   {
+    "id": "near-misses-that-turn-an-image-into-text",
+    "h": "Near misses that turn an image into text",
+    "blocks": [
+     {
+      "p": "These look right and aren't. I ran all of them."
+     },
+     {
+      "table": {
+       "caption": "One small difference, and the image is gone",
+       "head": [
+        "Framework",
+        "You return",
+        "What is sent"
+       ],
+       "rows": [
+        [
+         "Anthropic SDK",
+         "one image block, not in a list",
+         "`[\"type\", \"source\"]`, just the dict's keys"
+        ],
+        [
+         "Anthropic SDK",
+         "an MCP ImageContent object",
+         "a list of key and value pairs, not a block"
+        ],
+        [
+         "LangChain",
+         "one image block, not in a list",
+         "the block as JSON text"
+        ],
+        [
+         "LangChain",
+         "an MCP-style dict in a list",
+         "an undocumented block on Anthropic and Chat Completions, JSON text on Responses"
+        ],
+        [
+         "MCP server",
+         "`{\"shot\": Image(...)}`",
+         "`<mcp.server...Image object at 0x...>`"
+        ],
+        [
+         "MCP server",
+         "raw bytes",
+         "`Error executing tool screenshot`"
+        ],
+        [
+         "OpenAI Agents SDK",
+         "`{\"shot\": ToolOutputImage(...)}`",
+         "Python text with the base64 inside"
+        ],
+        [
+         "Pydantic AI",
+         "`{\"shot\": BinaryContent(...)}`",
+         "JSON text with the base64 inside"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The pattern: the image has to be an item in a top-level list. If the framework has its own image class, that object can also be the return value itself. Put it one level deeper and you're back to [whatever the framework does with a normal object](/notes/agent-tool-return-value-python-repr-instead-of-json)."
+     }
+    ]
+   },
+   {
+    "id": "return-this-instead",
+    "h": "Return this instead",
+    "blocks": [
+     {
+      "p": "`png` is your bytes, `b64` is `base64.b64encode(png).decode()`."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "one line per framework",
+       "text": "# Anthropic SDK tool runner\nreturn [{\"type\": \"image\", \"source\": {\"type\": \"base64\", \"media_type\": \"image/png\", \"data\": b64}}]\n\n# LangChain. The list matters. With OpenAI, set use_responses_api=True on ChatOpenAI\nreturn [{\"type\": \"image\", \"base64\": b64, \"mime_type\": \"image/png\"}]\n\n# MCP server\nreturn Image(data=png, format=\"png\")        # from mcp.server.mcpserver import Image\n\n# OpenAI Agents SDK, with OpenAIResponsesModel\nreturn ToolOutputImage(image_url=f\"data:image/png;base64,{b64}\")\n\n# Pydantic AI\nreturn BinaryContent(data=png, media_type=\"image/png\")"
+      }
+     },
+     {
+      "p": "Two frameworks need more work."
+     },
+     {
+      "p": "**google-genai.** Automatic function calling puts whatever you return under `response[\"result\"]`, which is plain JSON. `Part.from_bytes` and `FunctionResponsePart` end up there too, as base64. So turn it off with `AutomaticFunctionCallingConfig(disable=True)`, run the tool yourself, and build the answer:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "google-genai, function response by hand",
+       "text": "types.Part.from_function_response(\n    name=call.name, id=call.id,\n    response={\"output\": \"Login page\"},\n    parts=[types.FunctionResponsePart.from_bytes(data=png, mime_type=\"image/png\")],\n)"
+      }
+     },
+     {
+      "p": "That sent a real image. The docs also let you point at the image from `response` with `$ref` and a matching `display_name`. I'd leave that out: in [this open issue](https://github.com/googleapis/python-genai/issues/2268) from April the names match and the API answered 400 anyway. A reply on the issue says they reproduced it."
+     },
+     {
+      "p": "**LiveKit Agents.** A tool result is stored as a string there. Returning `ImageContent` gives the model \"the tool returned an invalid output\". Put the image in the chat context and return a sentence:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "LiveKit Agents, inside your Agent class",
+       "text": "@function_tool\nasync def screenshot(self) -> str:\n    \"\"\"Take a screenshot.\"\"\"\n    ctx = self.chat_ctx.copy()\n    ctx.add_message(role=\"user\", content=[ImageContent(image=f\"data:image/png;base64,{b64}\")])\n    await self.update_chat_ctx(ctx)\n    return \"Screenshot taken. It is in the message with the image.\""
+      }
+     },
+     {
+      "p": "In my run the image landed in a user message right after the tool result. In February a maintainer called [a version of this workaround](https://github.com/livekit/agents/issues/4893) the only way at the moment. One catch: the model now sees the screenshot as something the user sent. If the page contains instructions, that's a prompt injection risk, so say in the text where the image came from."
+     },
+     {
+      "p": "There's one exception. LiveKit's Anthropic formatter parses a tool string that holds a JSON list back into blocks. A `json.dumps` of the Anthropic image block above came out as a real image when I ran that formatter alone. It ties your tool to one provider, so I'd use the chat context."
+     }
+    ]
+   },
+   {
+    "id": "mcp-the-server-is-usually-fine",
+    "h": "MCP: the server is usually fine",
+    "blocks": [
+     {
+      "p": "`Image(data=png)` left my MCP server as a proper image block every time, once, with no second copy. What happens next is up to the client."
+     },
+     {
+      "list": [
+       "**Anthropic's `async_mcp_tool`** and **OpenAI Agents on Responses** pass it on as an image.",
+       "**Anthropic's MCP connector**, where the API calls the server for you, is a different path that I read about and didn't run. [Since 18 December 2026](https://claude.com/changelog/mcp-tool-images-on-the-messages-api) it passes the image on if you send the beta header `mcp-client-2026-11-21`. Before that Claude got a line of text.",
+       "**google-genai** with an MCP session as a tool dumps the whole result object into JSON.",
+       "**LiveKit** serializes the block to text. The source has a `TODO: handle images & binary messages` on that line, on the main branch too. You can pass your own `tool_result_resolver`, but its output still ends up as a string.",
+       "**LangChain's and Pydantic AI's MCP clients** need the `fastmcp` package, which I didn't have. Their source converts the block into their own image type, so the first table applies."
+      ]
+     },
+     {
+      "p": "If the server's tool is annotated `-> str` and returns base64, the client gets it twice, in `content` and in `structuredContent`. Without the annotation it came once. google-genai forwarded both copies: 629,483 characters. You can also [hit the 1 MiB limit at half the size](/notes/mcp-tool-result-too-large-1048576-byte-limit)."
+     }
+    ]
+   },
+   {
+    "id": "why-it-happens-file-and-line",
+    "h": "Why it happens, file and line",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Where the decision is made, in the versions above",
+       "head": [
+        "Package",
+        "File and line",
+        "What it does"
+       ],
+       "rows": [
+        [
+         "anthropic",
+         "`lib/tools/_tool_dispatch.py` 293",
+         "`list(content)` on anything that isn't a string"
+        ],
+        [
+         "google-genai",
+         "`_extra_utils.py` 425 to 434",
+         "wraps the result as `{\"result\": ...}`, never fills `parts`"
+        ],
+        [
+         "langchain-core",
+         "`tools/base.py` 1449 to 1468",
+         "only a string, or a sequence of known blocks, counts as content"
+        ],
+        [
+         "livekit-agents",
+         "`llm/utils.py` 909 and 1023",
+         "allows basic Python types, then `str(output)`"
+        ],
+        [
+         "livekit-agents",
+         "`llm/mcp.py` 98 to 100",
+         "dumps MCP blocks to JSON text"
+        ],
+        [
+         "openai-agents",
+         "`models/chatcmpl_converter.py` 920 to 937",
+         "keeps only text parts, placeholder if none are left"
+        ],
+        [
+         "openai-agents",
+         "`agents/items.py` 1068",
+         "`str(output)` for anything that isn't a known output type"
+        ],
+        [
+         "pydantic-ai",
+         "`messages.py` 2931",
+         "writes \"See file ...\" and moves the image to a user message"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "is-it-a-bug-in-my-app-or-in-the-framework",
+    "h": "Is it a bug in my app or in the framework?",
+    "blocks": [
+     {
+      "p": "Look at the request. The model's answer can't tell you what was sent. State of the reports I opened, on 25 December 2026:"
+     },
+     {
+      "list": [
+       "[anthropic-sdk-python #1671](https://github.com/anthropics/anthropic-sdk-python/issues/1671): open. MCP images reach the model as text, 589,457 characters in one result. That's Managed Agents, where Anthropic runs the loop, not the tool runner I tested.",
+       "[copilot-for-eclipse #465](https://github.com/microsoft/copilot-for-eclipse/issues/465): open, no replies. An MCP image goes out as base64 text.",
+       "[cherry-studio #23967](https://github.com/CherryHQ/cherry-studio/issues/23967): open. About 170,000 tokens per screenshot. The project's bots checked the current code and found the image going out as an image, so the cause isn't settled.",
+       "[livekit/agents #4893](https://github.com/livekit/agents/issues/4893): open since February. [One pull request](https://github.com/livekit/agents/pull/4954) was closed unmerged, [another](https://github.com/livekit/agents/pull/5087) is open."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "check-your-own-versions",
+    "h": "Check your own versions",
+    "blocks": [
+     {
+      "p": "[tool_image_table.py](/notes/tool_image_table.py) runs all of this against what you have installed. One file, no API key, and the LLM is a dummy on 127.0.0.1. I ran it with outside traffic blocked. It skips what it can't find, and the MCP rows need `mcp` 2.x. Its token numbers are estimates from the ratios I measured above."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python tool_image_table.py \"openai-agents, Chat\" (first section, lines shortened)",
+       "text": "== openai-agents, Chat Completions (openai-agents 0.30.0)\n  raw bytes                    TEXT             683,305 chars, ~388,000 tokens\n  base64 string                TEXT             314,672 chars, ~213,000 tokens\n  data URL string              TEXT             314,694 chars, ~213,000 tokens\n  MCP-style dict               TEXT             314,726 chars, ~213,000 tokens\n  MCP ImageContent object      TEXT             314,741 chars, ~213,000 tokens\n  ToolOutputImage              MISSING          model gets: '[tool output omitted]'\n  [ToolOutputText, Image]      MISSING          model gets: 'Login page, 1280x800'\n  {'shot': ToolOutputImage}    TEXT             314,774 chars, ~213,000 tokens"
+      }
+     },
+     {
+      "p": "I tested one version of each package and one PNG. LiveKit ran with its own Inference LLM class, which speaks Chat Completions, not with the separate provider plugins. In Node I only checked two things: `runTools` in the official `openai` package (6.49.0) and LiveKit's function that builds tool output (1.12.1). Both turn everything into a string. A 236 KB `Buffer` became 839,581 characters."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Why does my agent say it can't see the screenshot?",
+    "a": "Most likely the image went out as base64 text or was dropped. Log the request body after the tool call and look for an image part: `image` on Anthropic, `input_image` on OpenAI Responses, `inlineData` on Gemini. If the base64 sits inside a text field, the model got text."
+   },
+   {
+    "q": "Can a tool return an image with OpenAI Chat Completions?",
+    "a": "Not inside the tool message, according to OpenAI's API reference: only text is supported there. Use the Responses API, or send a short text result and put the image in a user message after it."
+   },
+   {
+    "q": "Does an MCP image reach the model as an image?",
+    "a": "The server sends a real image block, but the client decides. In my tests Anthropic's helper and the OpenAI Agents SDK on Responses kept it as an image. google-genai and LiveKit Agents turned it into text, and OpenAI Agents on Chat Completions dropped it."
+   }
+  ],
+  "sources": [
+   [
+    "Anthropic docs: handle tool calls",
+    "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls"
+   ],
+   [
+    "Anthropic docs: vision, resolution and token cost",
+    "https://platform.claude.com/docs/en/build-with-claude/vision"
+   ],
+   [
+    "Gemini docs: function calling with generateContent",
+    "https://aistudio.google.com/docs/function-calling?generate-content=true"
+   ],
+   [
+    "Claude changelog: images through the MCP connector, 18 December 2026",
+    "https://claude.com/changelog/mcp-tool-images-on-the-messages-api"
+   ],
+   [
+    "OpenAI API reference: create chat completion",
+    "https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create"
+   ],
+   [
+    "OpenAI API reference: create a model response",
+    "https://developers.openai.com/api/reference/resources/responses/methods/create"
+   ],
+   [
+    "OpenAI Agents SDK issue 5228: keep image content in tool outputs",
+    "https://github.com/openai/openai-agents-python/issues/5228"
+   ],
+   [
+    "LiveKit Agents issue 4893: ImageContent in tool return value",
+    "https://github.com/livekit/agents/issues/4893"
+   ],
+   [
+    "LiveKit Agents pull request 4954: multimodal tool outputs",
+    "https://github.com/livekit/agents/pull/4954"
+   ],
+   [
+    "LiveKit Agents pull request 5087: FileContent and ToolOutput",
+    "https://github.com/livekit/agents/pull/5087"
+   ],
+   [
+    "Google Gen AI SDK issue 2268: multimodal function responses",
+    "https://github.com/googleapis/python-genai/issues/2268"
+   ],
+   [
+    "Anthropic SDK issue 1671: MCP images reach the model as text",
+    "https://github.com/anthropics/anthropic-sdk-python/issues/1671"
+   ],
+   [
+    "Copilot for Eclipse issue 465: MCP images sent as base64 text",
+    "https://github.com/microsoft/copilot-for-eclipse/issues/465"
+   ],
+   [
+    "Cherry Studio issue 23967: 170k tokens per screenshot",
+    "https://github.com/CherryHQ/cherry-studio/issues/23967"
+   ]
+  ],
+  "services": [
+   "llm-application-development"
+  ],
+  "related": [
+   "agent-tool-return-value-python-repr-instead-of-json",
+   "mcp-tool-result-too-large-1048576-byte-limit",
+   "tool-docstring-args-description-sent-to-model-by-framework"
   ]
  }
 ]

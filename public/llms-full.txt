@@ -1105,4 +1105,40 @@ Yes, in all 11 setups I tested, if it's a clean Google-style docstring. What cha
 
 Full text: https://narun.in/notes/tool-docstring-args-description-sent-to-model-by-framework.md
 
+## Note: A customer replied CANCEL to an appointment text and now gets nothing from you
+
+URL: https://narun.in/notes/customer-replied-cancel-appointment-text-unsubscribed-opt-out-words
+Updated: 2026-12-25
+
+They meant the appointment. Your SMS service heard "stop texting me". CANCEL is an opt-out word on 13 of the 15 services I checked, usually next to STOP, END, QUIT and UNSUBSCRIBE, so your texts to that person are now blocked. Leave the block alone. Cancel the visit, call or email them, and if they want texts again, they send START to the same number. Then take CANCEL out of your reminder.
+
+Full text: https://narun.in/notes/customer-replied-cancel-appointment-text-unsubscribed-opt-out-words.md
+
+## Note: If your AI agent changes the wrong records, can you undo it?
+
+URL: https://narun.in/notes/undo-ai-agent-changes-crm-records-restore-window
+Updated: 2026-12-25
+
+Deleted records, usually yes. Overwritten fields, often not. I read the official docs of 12 tools that agents write to. Nine keep deleted records for a stated time, from 7 to 90 days. Only two describe a way to put an old value back into the live record: HubSpot, for 14 days, and Google Sheets, by rolling back the whole file. So save the old value yourself before every write.
+
+Full text: https://narun.in/notes/undo-ai-agent-changes-crm-records-restore-window.md
+
+## Note: Why does our AI phone agent keep creating duplicate contacts in the CRM?
+
+URL: https://narun.in/notes/ai-phone-agent-duplicate-contacts-crm-phone-number-match
+Updated: 2026-12-25
+
+Because the caller gives you a phone number and no email, and several CRMs only spot duplicates by email. So the agent has to search by phone first, and that search misses when the number is stored in another format, or when the contact was created seconds ago. Put every number in one format, let one call at a time decide per number, and compare names before you attach or create anything.
+
+Full text: https://narun.in/notes/ai-phone-agent-duplicate-contacts-crm-phone-number-match.md
+
+## Note: Your agent's tool returns a screenshot: does the model see an image, base64 text or nothing?
+
+URL: https://narun.in/notes/agent-tool-returns-image-base64-text-or-omitted-by-framework
+Updated: 2026-12-25
+
+If your tool returns a base64 string or a data URL, the model gets text in every framework I tested. My 236 KB screenshot became about 213,000 tokens. To send a real image you need the framework's own image type, and even that isn't always enough: the OpenAI Agents SDK drops it on Chat Completions, LiveKit Agents refuses it, and google-genai's automatic function calling turns it back into text.
+
+Full text: https://narun.in/notes/agent-tool-returns-image-base64-text-or-omitted-by-framework.md
+
 _Last updated 2026-12-23._
