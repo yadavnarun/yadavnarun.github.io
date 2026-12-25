@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 14
 group: Reference
 services: ai-automation, architecture-review, llm-application-development, mvp-development
-related: ai-agent-handover-what-can-be-transferred, ai-agent-test-cases, ai-voice-agent-card-payments, what-counts-as-resolved-ai-agent-same-logs, customer-service-ai-statistics-checked
+related: ai-agent-handover-what-can-be-transferred, ai-agent-test-cases, ai-voice-agent-card-payments, what-counts-as-resolved-ai-agent-same-logs, customer-service-ai-statistics-checked, how-many-past-tickets-to-scope-ai-agent, ai-agent-traces-customer-data-default-settings
 ---
 
 Ask what they have running with real users, who writes the code, how you'll both know it works before launch, whose accounts and API keys it runs on, what it costs to run at ten times the volume, and what happens if they vanish. All 14 are below, with what a good answer sounds like and how I'd answer them myself.

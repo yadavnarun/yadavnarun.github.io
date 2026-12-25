@@ -781,4 +781,40 @@ It depends on the library. OpenAI's Python helper sends every limit I tried. Ant
 
 Full text: https://narun.in/notes/pydantic-field-constraints-structured-output-by-sdk.md
 
+## Note: Your agent's tool raised an error. Does the run die, and what does the model see?
+
+URL: https://narun.in/notes/agent-tool-raises-exception-crash-or-message
+Updated: 2026-12-25
+
+By default, an exception inside a tool ends the run in LangChain, LangGraph and Pydantic AI. OpenAI Agents (0.30.0), LiveKit and the MCP Python SDK (2.4.1) send the model a generic sentence. The Anthropic and Google SDK loops send it the full exception text, passwords included. An unknown tool name ends the run in OpenAI Agents and Google. Wrong arguments go back to the model everywhere, but OpenAI Agents doesn't say which one was wrong.
+
+Full text: https://narun.in/notes/agent-tool-raises-exception-crash-or-message.md
+
+## Note: How many past tickets should you read before you scope an AI agent?
+
+URL: https://narun.in/notes/how-many-past-tickets-to-scope-ai-agent
+Updated: 2026-12-25
+
+Read 300 to 500 past tickets, picked at random across a whole year. On two public datasets with 150 to 200 contact reasons each, 300 covered about 92% of the volume and 500 about 95%. Broad labels need around 100. Very fine ones need well over 1,000. Stop when no more than 7 in every 100 tickets you've read have a reason you saw only once. Don't read just one week. It can look finished when it isn't.
+
+Full text: https://narun.in/notes/how-many-past-tickets-to-scope-ai-agent.md
+
+## Note: How long should your bot wait when people send five messages in a row?
+
+URL: https://narun.in/notes/whatsapp-bot-wait-time-multiple-messages
+Updated: 2026-12-25
+
+I'd start at 5 seconds, restart the wait on every message, cap it at 30, and throw the reply away if another message lands while it's being written. No short wait catches most of them, though. In three public chat logs, none from WhatsApp, 3 seconds caught 5 to 9% of follow-up messages, 5 seconds 11 to 18%, and 15 seconds about half. 65 to 81% of turns were a single message, which waits for nothing. Measure your own log.
+
+Full text: https://narun.in/notes/whatsapp-bot-wait-time-multiple-messages.md
+
+## Note: Do AI agent traces store customer conversations by default, and where do they go?
+
+URL: https://narun.in/notes/ai-agent-traces-customer-data-default-settings
+Updated: 2026-12-25
+
+Often yes. Of the five agent libraries I tested, one traces from the first run: the OpenAI Agents SDK, which sends tool arguments and results to OpenAI. The other four send nothing until tracing is switched on, and then they include the whole conversation unless you say no. Each has a setting that removes the content. In two of them, customer text still got out through error messages.
+
+Full text: https://narun.in/notes/ai-agent-traces-customer-data-default-settings.md
+
 _Last updated 2026-12-23._

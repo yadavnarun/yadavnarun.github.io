@@ -637,5 +637,67 @@
    "llm-application-development",
    "ai-automation"
   ]
+ },
+ {
+  "slug": "agent-tool-raises-exception-crash-or-message",
+  "name": "What the model sees when a tool fails",
+  "kind": "Experiment",
+  "short": "I broke one tool call in six ways across eight agent setups and saved the exact text the model got. When the tool crashed, two of them handed it the made-up database password.",
+  "h1": "Your agent's tool raised an error. Does the run die, and what does the model see?",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 43,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "how-many-past-tickets-to-scope-ai-agent",
+  "name": "How many past tickets to read",
+  "kind": "Experiment",
+  "short": "300 random tickets covered about 92% of the volume on two public datasets. One busy week of city requests did much worse, and looked finished anyway.",
+  "h1": "How many past tickets should you read before you scope an AI agent?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 44,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "voice-ai-agents",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "whatsapp-bot-wait-time-multiple-messages",
+  "name": "How long a chat bot should wait",
+  "kind": "Experiment",
+  "short": "People send one thought in three messages. I measured what each second of waiting buys on three public chat logs, and the popular 3 seconds buys very little.",
+  "h1": "How long should your bot wait when people send five messages in a row?",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 45,
+  "group": "Engineering",
+  "services": [
+   "whatsapp-telegram-bots",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "ai-agent-traces-customer-data-default-settings",
+  "name": "Your traces are a second copy of the chat",
+  "kind": "Experiment",
+  "short": "Which agent libraries send customer messages and tool data out in their traces by default, where they send them, and the exact setting that stops it.",
+  "h1": "Do AI agent traces store customer conversations by default, and where do they go?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 46,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "architecture-review",
+   "ai-automation"
+  ]
  }
 ]

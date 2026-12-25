@@ -63,6 +63,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [Your agent's approval list, and the tools that aren't on it](https://narun.in/notes/agent-tool-approval-unlisted-tools-run): Three agent SDKs, one fake shop server, and what happens to a tool you forgot to list, misspelled, or got from the MCP server a minute ago.
 - [Why your voice agent stops hearing the caller mid-call, with no error](https://narun.in/notes/voice-agent-stops-hearing-caller-silent-websocket): How long each WebSocket client takes to notice that speech-to-text stopped answering, and the two checks that catch it.
 - [Do Pydantic limits like gt, le and pattern reach the model?](https://narun.in/notes/pydantic-field-constraints-structured-output-by-sdk): gt, le, pattern, max_length and friends through eight Python libraries. Some send them, some turn them into text, one refuses and one drops them.
+- [Your agent's tool raised an error. Does the run die, and what does the model see?](https://narun.in/notes/agent-tool-raises-exception-crash-or-message): I broke one tool call in six ways across eight agent setups and saved the exact text the model got. When the tool crashed, two of them handed it the made-up database password.
+- [How many past tickets should you read before you scope an AI agent?](https://narun.in/notes/how-many-past-tickets-to-scope-ai-agent): 300 random tickets covered about 92% of the volume on two public datasets. One busy week of city requests did much worse, and looked finished anyway.
+- [How long should your bot wait when people send five messages in a row?](https://narun.in/notes/whatsapp-bot-wait-time-multiple-messages): People send one thought in three messages. I measured what each second of waiting buys on three public chat logs, and the popular 3 seconds buys very little.
+- [Do AI agent traces store customer conversations by default, and where do they go?](https://narun.in/notes/ai-agent-traces-customer-data-default-settings): Which agent libraries send customer messages and tool data out in their traces by default, where they send them, and the exact setting that stops it.
 
 ## FAQ
 

@@ -46,6 +46,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [Tools nobody put on the approval list](https://narun.in/notes/agent-tool-approval-unlisted-tools-run): Three agent SDKs, one fake shop server, and what happens to a tool you forgot to list, misspelled, or got from the MCP server a minute ago.
 - [The line that went quiet](https://narun.in/notes/voice-agent-stops-hearing-caller-silent-websocket): How long each WebSocket client takes to notice that speech-to-text stopped answering, and the two checks that catch it.
 - [Where your Pydantic limits end up](https://narun.in/notes/pydantic-field-constraints-structured-output-by-sdk): gt, le, pattern, max_length and friends through eight Python libraries. Some send them, some turn them into text, one refuses and one drops them.
+- [What the model sees when a tool fails](https://narun.in/notes/agent-tool-raises-exception-crash-or-message): I broke one tool call in six ways across eight agent setups and saved the exact text the model got. When the tool crashed, two of them handed it the made-up database password.
+- [How many past tickets to read](https://narun.in/notes/how-many-past-tickets-to-scope-ai-agent): 300 random tickets covered about 92% of the volume on two public datasets. One busy week of city requests did much worse, and looked finished anyway.
+- [How long a chat bot should wait](https://narun.in/notes/whatsapp-bot-wait-time-multiple-messages): People send one thought in three messages. I measured what each second of waiting buys on three public chat logs, and the popular 3 seconds buys very little.
+- [Your traces are a second copy of the chat](https://narun.in/notes/ai-agent-traces-customer-data-default-settings): Which agent libraries send customer messages and tool data out in their traces by default, where they send them, and the exact setting that stops it.
 
 ## Profiles
 

@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 35
 group: Engineering
 services: llm-application-development, ai-automation
-related: llm-sdk-default-timeouts-retries, mcp-tool-timeout, llm-stream-cut-off-no-error, agent-tool-approval-unlisted-tools-run
+related: llm-sdk-default-timeouts-retries, mcp-tool-timeout, llm-stream-cut-off-no-error, agent-tool-approval-unlisted-tools-run, agent-tool-raises-exception-crash-or-message
 ---
 
 LangGraph's default `RetryPolicy()` retries every error it has no rule against, so the answer depends on your HTTP client. In 1.3.6 a read timeout is retried with `httpx` and not with `requests`. A 400 is retried with `requests` and not with `httpx`. And yes, it can run your tool twice: if the server commits and the reply gets lost, the retry places a second order. Nodes without a retry policy don't retry.

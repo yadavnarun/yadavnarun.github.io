@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 40
 group: Engineering
 services: llm-application-development, ai-automation, architecture-review
-related: mcp-tool-timeout, agent-tests-that-pass-without-testing, langgraph-retry-policy-default-errors-tool-runs-twice
+related: mcp-tool-timeout, agent-tests-that-pass-without-testing, langgraph-retry-policy-default-errors-tool-runs-twice, agent-tool-raises-exception-crash-or-message
 ---
 
 If you list the tools that need human approval, a tool that isn't on the list runs without asking. I tested LangChain, the OpenAI Agents SDK and Pydantic AI, and it was the same for a forgotten tool, a misspelled name and a tool the MCP server added later. No error, no warning. The fix is to turn the list around: name the tools that may run alone, and let everything else ask.
