@@ -1203,7 +1203,8 @@
    "ai-agent-test-cases",
    "ticket-to-pr-agents",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
-   "ai-agent-traces-customer-data-default-settings"
+   "ai-agent-traces-customer-data-default-settings",
+   "pydantic-serializer-warnings-unexpected-value-data-lost"
   ]
  },
  {
@@ -4184,7 +4185,8 @@
    "ai-debt-collection-call-rules",
    "voice-agent-rollback-calls-in-progress",
    "ai-agent-test-cases",
-   "ai-agent-traces-customer-data-default-settings"
+   "ai-agent-traces-customer-data-default-settings",
+   "mask-customer-data-before-llm-what-gets-through"
   ]
  },
  {
@@ -9638,7 +9640,8 @@
    "voice-agent-call-drops-after-exact-seconds",
    "ai-agent-handover-what-can-be-transferred",
    "ai-voice-agent-card-payments",
-   "ai-voice-agent-uptime-sla-what-vendors-commit-to"
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to",
+   "ai-agent-rollout-how-long-at-5-percent"
   ]
  },
  {
@@ -10896,7 +10899,8 @@
    "hindi-text-breaks-python-search-libraries",
    "next-friday-date-parser-test",
    "ai-voice-agent-card-payments",
-   "voice-agent-tts-text-filter-removes-words"
+   "voice-agent-tts-text-filter-removes-words",
+   "mask-customer-data-before-llm-what-gets-through"
   ]
  },
  {
@@ -11863,7 +11867,8 @@
    "extraction-accuracy-fresh-samples",
    "llm-stream-cut-off-no-error",
    "agent-tests-that-pass-without-testing",
-   "pydantic-field-constraints-structured-output-by-sdk"
+   "pydantic-field-constraints-structured-output-by-sdk",
+   "pydantic-serializer-warnings-unexpected-value-data-lost"
   ]
  },
  {
@@ -14417,7 +14422,8 @@
    "mcp-tool-timeout",
    "llm-stream-cut-off-no-error",
    "agent-tool-approval-unlisted-tools-run",
-   "agent-tool-raises-exception-crash-or-message"
+   "agent-tool-raises-exception-crash-or-message",
+   "ai-agent-infinite-loop-default-step-limits"
   ]
  },
  {
@@ -16743,7 +16749,8 @@
    "mcp-tool-timeout",
    "agent-tests-that-pass-without-testing",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
-   "agent-tool-raises-exception-crash-or-message"
+   "agent-tool-raises-exception-crash-or-message",
+   "ai-agent-infinite-loop-default-step-limits"
   ]
  },
  {
@@ -17731,7 +17738,8 @@
    "pydantic-dict-field-empty-structured-output",
    "json-repair-truncated-output-wrong-values",
    "extraction-accuracy-fresh-samples",
-   "ai-agent-tool-call-long-id-last-digits-wrong"
+   "ai-agent-tool-call-long-id-last-digits-wrong",
+   "pydantic-serializer-warnings-unexpected-value-data-lost"
   ]
  },
  {
@@ -18159,7 +18167,8 @@
   "related": [
    "langgraph-retry-policy-default-errors-tool-runs-twice",
    "agent-tool-approval-unlisted-tools-run",
-   "mcp-tool-timeout"
+   "mcp-tool-timeout",
+   "ai-agent-infinite-loop-default-step-limits"
   ]
  },
  {
@@ -19466,7 +19475,8 @@
    "agent-tests-that-pass-without-testing",
    "opentelemetry-failed-to-detach-context-llm-streaming",
    "questions-to-ask-ai-consultant",
-   "zero-data-retention-features-that-still-store-data"
+   "zero-data-retention-features-that-still-store-data",
+   "mask-customer-data-before-llm-what-gets-through"
   ]
  },
  {
@@ -20618,7 +20628,8 @@
   "related": [
    "how-many-eval-runs",
    "how-many-past-tickets-to-scope-ai-agent",
-   "what-counts-as-resolved-ai-agent-same-logs"
+   "what-counts-as-resolved-ai-agent-same-logs",
+   "ai-agent-rollout-how-long-at-5-percent"
   ]
  },
  {
@@ -21358,7 +21369,8 @@
   "related": [
    "ai-agent-traces-customer-data-default-settings",
    "questions-to-ask-ai-consultant",
-   "ai-agent-handover-what-can-be-transferred"
+   "ai-agent-handover-what-can-be-transferred",
+   "mask-customer-data-before-llm-what-gets-through"
   ]
  },
  {
@@ -23485,7 +23497,8 @@
   "related": [
    "how-many-eval-runs",
    "what-counts-as-resolved-ai-agent-same-logs",
-   "ai-agent-test-cases"
+   "ai-agent-test-cases",
+   "ai-agent-rollout-how-long-at-5-percent"
   ]
  },
  {
@@ -23962,6 +23975,2238 @@
    "json-repair-truncated-output-wrong-values",
    "pydantic-field-constraints-structured-output-by-sdk",
    "mcp-tool-result-too-large-1048576-byte-limit"
+  ]
+ },
+ {
+  "slug": "ai-agent-rollout-how-long-at-5-percent",
+  "name": "How long to stay at 5% of traffic",
+  "kind": "Method",
+  "short": "Two weeks at 5% is 700 conversations for one company and 35 for another. How to turn days into conversations, with tables, a stop rule and a calculator.",
+  "metaTitle": "AI Agent Rollout: How Long to Stay at 5% of Traffic",
+  "metaDesc": "Stay until 150 AI conversations have been read and a full week has passed. Days by call volume and share, a tested early-stop rule and a free script.",
+  "h1": "How long should a new AI agent stay on 5% of your calls?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 55,
+  "group": "Engineering",
+  "minutes": 12,
+  "answer": "Keep it on a small share until it has handled about 150 conversations that somebody read, and at least one full week has passed. 150 gives you a 95% chance of meeting a fault that hits 1 conversation in 50. At 200 calls a day, 5% gets you there in 15 days. At 50 calls a day it takes 60, so give the agent 22% for two weeks instead.",
+  "sections": [
+   {
+    "id": "the-table-days-until-youve-probably-seen-it",
+    "h": "The table: days until you've probably seen it",
+    "blocks": [
+     {
+      "p": "Find your daily volume. That's all your calls or chats, including the ones people still handle."
+     },
+     {
+      "table": {
+       "caption": "Days until a fault in 2% of AI conversations has a 95% chance of showing up at least once, if every AI conversation gets read. Shares are rounded up",
+       "head": [
+        "Calls or chats a day",
+        "At 5%",
+        "At 10%",
+        "At 25%",
+        "At 100%",
+        "Share that does it in one week",
+        "In two weeks"
+       ],
+       "rows": [
+        [
+         "20",
+         "150",
+         "75",
+         "30",
+         "8",
+         "not even 100%",
+         "54%"
+        ],
+        [
+         "50",
+         "60",
+         "30",
+         "12",
+         "3",
+         "43%",
+         "22%"
+        ],
+        [
+         "100",
+         "30",
+         "15",
+         "6",
+         "2",
+         "22%",
+         "11%"
+        ],
+        [
+         "200",
+         "15",
+         "8",
+         "3",
+         "1",
+         "11%",
+         "5.4%"
+        ],
+        [
+         "500",
+         "6",
+         "3",
+         "2",
+         "1",
+         "4.3%",
+         "2.2%"
+        ],
+        [
+         "1,000",
+         "3",
+         "2",
+         "1",
+         "1",
+         "2.2%",
+         "1.1%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So 5% is a fine number if you get about 214 a day and wait two weeks, or about 430 a day and wait one. Anything under 7 days in this table is still 7 days for you, and I'll get to why."
+     },
+     {
+      "p": "The 2% is my example. Pick the rarest fault you'd want to catch before more customers meet the agent:"
+     },
+     {
+      "table": {
+       "caption": "AI conversations needed for a 95% chance, and what that means at a 5% share",
+       "head": [
+        "Fault hits",
+        "To see it once",
+        "To see it 3 times",
+        "Days to see it once, 50 a day",
+        "200 a day",
+        "1,000 a day"
+       ],
+       "rows": [
+        [
+         "1 in 10",
+         "29",
+         "61",
+         "12",
+         "3",
+         "1"
+        ],
+        [
+         "1 in 20",
+         "59",
+         "124",
+         "24",
+         "6",
+         "2"
+        ],
+        [
+         "1 in 50",
+         "149",
+         "313",
+         "60",
+         "15",
+         "3"
+        ],
+        [
+         "1 in 100",
+         "299",
+         "628",
+         "120",
+         "30",
+         "6"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Once is enough for something harmful, like a wrong payment. For a clumsy answer you may want three before you call it a pattern, and three cost about twice as many conversations as one."
+     },
+     {
+      "p": "The maths is one line. With `v` conversations a day, share `s` and fault rate `f`, the chance of seeing it within `d` days is `1 - (1 - s × f)^(v × d)`. It's the same idea I used for [test runs before launch](/notes/how-many-eval-runs). Here the calendar gets a say too."
+     }
+    ]
+   },
+   {
+    "id": "a-small-share-buys-time-and-thats-all",
+    "h": "A small share buys time, and that's all",
+    "blocks": [
+     {
+      "p": "It sounds like 5% should mean fewer burned customers. But on average you meet a 2% fault after 50 AI conversations, whatever the share. What the share changes is how many more pile up before somebody looks."
+     },
+     {
+      "table": {
+       "caption": "Average number of customers who get the 2% fault before you stop, if you stop at the first one you read",
+       "head": [
+        "Calls or chats a day",
+        "Share",
+        "AI conversations read every evening",
+        "Read once a week"
+       ],
+       "rows": [
+        [
+         "50",
+         "5%",
+         "1.0",
+         "1.2"
+        ],
+        [
+         "50",
+         "25%",
+         "1.1",
+         "2.1"
+        ],
+        [
+         "50",
+         "100%",
+         "1.6",
+         "7"
+        ],
+        [
+         "200",
+         "5%",
+         "1.1",
+         "1.9"
+        ],
+        [
+         "200",
+         "25%",
+         "1.6",
+         "7"
+        ],
+        [
+         "200",
+         "100%",
+         "4.1",
+         "28"
+        ],
+        [
+         "1,000",
+         "5%",
+         "1.6",
+         "7"
+        ],
+        [
+         "1,000",
+         "25%",
+         "5.0",
+         "35"
+        ],
+        [
+         "1,000",
+         "100%",
+         "20",
+         "140"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "At 50 a day, going from 5% to 25% costs 0.1 extra bad conversations if you read them every evening, and saves you seven weeks. At 1,000 a day the small share really earns its keep, and nobody reads 1,000 chats in an evening anyway."
+     },
+     {
+      "p": "**So a small business should take a bigger share and read everything the same day.** This is for faults you can apologise for. If one mistake can move money or leak data, block it in code. A percentage only decides which customer gets it."
+     },
+     {
+      "p": "And if nobody acts, this is what each step costs:"
+     },
+     {
+      "table": {
+       "caption": "Two example ramps, with a 2% fault that nobody fixes",
+       "head": [
+        "Step",
+        "AI conversations",
+        "Customers who get the fault",
+        "Rarest fault you'd have seen by now, at 95%"
+       ],
+       "rows": [
+        [
+         "50 a day: 22% for 2 weeks",
+         "154",
+         "3",
+         "1.9%"
+        ],
+        [
+         "then 50% for 1 week",
+         "175",
+         "3.5",
+         "0.9%"
+        ],
+        [
+         "then 100%, first week",
+         "350",
+         "7",
+         "0.4%"
+        ],
+        [
+         "500 a day: 5% for 1 week",
+         "175",
+         "3.5",
+         "1.7%"
+        ],
+        [
+         "then 25% for 1 week",
+         "875",
+         "17.5",
+         "0.3%"
+        ],
+        [
+         "then 100%, first week",
+         "3,500",
+         "70",
+         "0.07%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The last column adds up the steps, so it only holds if the agent stays the same. Change the prompt, the model or a tool and the count starts again."
+     }
+    ]
+   },
+   {
+    "id": "when-to-stop-early",
+    "h": "When to stop early",
+    "blocks": [
+     {
+      "p": "One wrong payment or one leaked record: stop. No statistics needed."
+     },
+     {
+      "p": "For ordinary bad conversations you need a number, because a good agent has some too. If 1% of its conversations go wrong, there's only a 22% chance of 150 in a row without one. \"Zero problems\" would block nearly everyone."
+     },
+     {
+      "p": "The trap is looking every day. Say 5% bad is fine for you, and the agent really is at 5%. You keep a running total and pause when it's so high that a 5% agent would get there at most 5% of the time. That's the usual test, and it's meant for one look:"
+     },
+     {
+      "bars": {
+       "caption": "False alarms within 150 AI conversations, for an agent that is exactly as good as you asked for",
+       "rows": [
+        {
+         "label": "Look once, at 150",
+         "value": 3.9,
+         "note": "3.9%"
+        },
+        {
+         "label": "Look every 50",
+         "value": 7.2,
+         "note": "7.2%"
+        },
+        {
+         "label": "Look every 10",
+         "value": 12.3,
+         "note": "12.3%"
+        },
+        {
+         "label": "Look after each one",
+         "value": 20,
+         "note": "20%"
+        }
+       ]
+      }
+     },
+     {
+      "p": "Those are exact, and 20,000 simulated rollouts per row landed within half a point. If you get 10 AI conversations a day, \"every 10\" is every evening."
+     },
+     {
+      "p": "Here's a rule that already pays for the looking. Check it as often as you like and all the looks together give a false alarm 5% of the time:"
+     },
+     {
+      "table": {
+       "caption": "Stop if you count this many bad ones. For \"5% bad is fine\", first 150 AI conversations. Shortened, the script prints every row",
+       "head": [
+        "Bad ones",
+        "Within the first"
+       ],
+       "rows": [
+        [
+         "3",
+         "9"
+        ],
+        [
+         "4",
+         "17"
+        ],
+        [
+         "5",
+         "27"
+        ],
+        [
+         "6",
+         "37"
+        ],
+        [
+         "8",
+         "60"
+        ],
+        [
+         "10",
+         "86"
+        ],
+        [
+         "12",
+         "112"
+        ],
+        [
+         "15",
+         "150"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "I tested it on made-up agents, 20,000 rollouts each, looking after every conversation:"
+     },
+     {
+      "table": {
+       "caption": "What the stop table does, simulated",
+       "head": [
+        "Really bad",
+        "It stops you by 150",
+        "Half of those stops come by conversation",
+        "Bad conversations by then, on average"
+       ],
+       "rows": [
+        [
+         "5% (fine)",
+         "5%",
+         "33",
+         "7"
+        ],
+        [
+         "10%",
+         "66%",
+         "59",
+         "8"
+        ],
+        [
+         "15%",
+         "98%",
+         "34",
+         "6"
+        ],
+        [
+         "20%",
+         "over 99.9%",
+         "20",
+         "5"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "It's weak in the middle. An agent that's twice as bad as you wanted gets through a third of the time. So passing means \"not terrible\", and you still read what you find. A different \"fine\" rate needs a different table, and the script prints it."
+     },
+     {
+      "p": "Two counters, then. **The same fault three times: fix that fault. Too many bad ones of any kind: pause the rollout.** Calls already on the line are [a separate job](/notes/voice-agent-rollback-calls-in-progress)."
+     },
+     {
+      "h3": "Don't put a percentage on one day"
+     },
+     {
+      "p": "[Kustomer's guide](https://www.kustomer.com/resources/blog/cx-ops-playbook/) gives \"an escalation rate above 25%\" as an example of a pause trigger for the harder topics, reviewed daily. It doesn't say how many conversations that needs. So I took an agent that hands over 15% of its conversations, every day, never getting worse, and applied 25% to each day's number alone:"
+     },
+     {
+      "bars": {
+       "caption": "Chance of at least one false pause in 14 days. Real rate 15%, pause above 25%",
+       "rows": [
+        {
+         "label": "5 AI conversations a day",
+         "value": 92,
+         "note": "92%"
+        },
+        {
+         "label": "10 a day",
+         "value": 94,
+         "note": "94%"
+        },
+        {
+         "label": "20 a day",
+         "value": 62,
+         "note": "62%"
+        },
+        {
+         "label": "50 a day",
+         "value": 35,
+         "note": "35%"
+        },
+        {
+         "label": "100 a day",
+         "value": 4,
+         "note": "4%"
+        }
+       ]
+      }
+     },
+     {
+      "p": "At 5 a day, two handovers is 40%. Use the running total and a count."
+     }
+    ]
+   },
+   {
+    "id": "faults-that-150-conversations-cant-show-you",
+    "h": "Faults that 150 conversations can't show you",
+    "blocks": [
+     {
+      "p": "**Some faults keep a calendar.** Take 500 a day at 10%, with 5% of the week's traffic on Sundays, and a fault that hits 1 in 5 Sunday conversations. Start on Monday. By Friday you have about 298 conversations, and the simple maths says 95%. The real chance is zero, because Sunday hasn't happened. After the full week it's 97%. That's why 7 days is the floor. If you do something special at month end, stay small through one month end, or test that part separately."
+     },
+     {
+      "p": "**Some hit one group.** If a fault breaks 1 in 5 conversations for a group, you need 14 conversations from that group. The total depends on its size:"
+     },
+     {
+      "list": [
+       "Half your traffic: 29 AI conversations in total",
+       "1 in 10: 149",
+       "1 in 20: 299",
+       "1 in 50: 748"
+      ]
+     },
+     {
+      "p": "For a small group you care about, say callers in a second language, count its conversations separately. Or send that group more."
+     },
+     {
+      "p": "**Some never get noticed.** Everything above assumes somebody reads and spots it. If you wait for complaints, most of the table falls apart:"
+     },
+     {
+      "table": {
+       "caption": "A 2% fault, by how many of the cases somebody notices",
+       "head": [
+        "Cases noticed",
+        "AI conversations for a 95% chance",
+        "Average number of customers hit before the first is noticed",
+        "Days, 50 a day at 25%"
+       ],
+       "rows": [
+        [
+         "All",
+         "149",
+         "1",
+         "12"
+        ],
+        [
+         "4 in 5",
+         "186",
+         "1.3",
+         "15"
+        ],
+        [
+         "1 in 2",
+         "299",
+         "2",
+         "24"
+        ],
+        [
+         "1 in 20",
+         "2,995",
+         "20",
+         "240"
+        ],
+        [
+         "None",
+         "never",
+         "all of them",
+         "never"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "I don't know what share of your customers complain, so the \"1 in 20\" is only an example. A polite wrong answer can easily be in the last row. When there are too many to read, [read a random sample](/notes/how-many-ai-agent-conversations-to-review-each-week) and treat the unread ones as unnoticed."
+     }
+    ]
+   },
+   {
+    "id": "why-5-is-awkward-when-youre-small",
+    "h": "Why 5% is awkward when you're small",
+    "blocks": [
+     {
+      "p": "5% of 20 is one call. If the split is random, 36% of your days have no AI call at all. At 50 a day, a week gives you anywhere from 11 to 24 (that covers 90% of weeks)."
+     },
+     {
+      "p": "The dial isn't always the share, either. [Amazon Connect](https://docs.aws.amazon.com/connect/latest/adminguide/distribute-by-percentage.html) says of its random split that exact percentages \"might or might not occur\". On [Ada's email channel](https://docs.ada.cx/docs/channels/email/email-configuration/launch-controls) each person lands in an AI group or a human group, and the docs say they may keep that group when you change the percentage. **Count the conversations the agent really handled.**"
+     },
+     {
+      "p": "You can also skip percentages: give the agent every call in a two-hour block and move the block each day, so mornings, evenings and the weekend all get a turn. Always giving it Tuesday afternoon teaches you about Tuesday afternoon."
+     }
+    ]
+   },
+   {
+    "id": "what-the-published-advice-gives-you",
+    "h": "What the published advice gives you",
+    "blocks": [
+     {
+      "p": "I read these on 25 December 2026 and ran their numbers at two sizes. Alphabetical."
+     },
+     {
+      "table": {
+       "caption": "The last two columns are my calculation: chance that a 2% fault shows up at least once, if every AI conversation is read",
+       "head": [
+        "Guide",
+        "First live step",
+        "AI conversations at 50 a day",
+        "At 500 a day",
+        "Sees it, 50 a day",
+        "Sees it, 500 a day"
+       ],
+       "rows": [
+        [
+         "[AssemblyAI](https://www.assemblyai.com/blog/voice-agent-launch-runbook)",
+         "1 to 2% for a business day, then 10% for a full week with a weekend (counted here: the week)",
+         "35",
+         "350",
+         "50%",
+         "99.9%"
+        ],
+        [
+         "[CallSphere](https://callsphere.ai/blog/ai-voice-agent-pilot-program-what-to-expect)",
+         "10 to 20% for two weeks",
+         "70 to 140",
+         "700 to 1,400",
+         "75 to 94%",
+         "over 99.9%"
+        ],
+        [
+         "[Decagon](https://decagon.ai/glossary/what-is-canary-deployment)",
+         "1 to 5%, usually 24 to 72 hours",
+         "0.5 to 7.5",
+         "5 to 75",
+         "1 to 14%",
+         "10 to 78%"
+        ],
+        [
+         "[Future AGI](https://futureagi.com/blog/agent-rollout-strategies-2026/)",
+         "1 to 5% for 24 to 72 hours",
+         "0.5 to 7.5",
+         "5 to 75",
+         "1 to 14%",
+         "10 to 78%"
+        ],
+        [
+         "[Kustomer](https://www.kustomer.com/resources/blog/cx-ops-playbook/)",
+         "5 to 10%, typically two to three weeks",
+         "35 to 105",
+         "350 to 1,050",
+         "50 to 88%",
+         "99.9% or more"
+        ],
+        [
+         "[The Neural Base](https://theneuralbase.com/ai-for-customer-support/learn/intermediate/rollout-pattern/)",
+         "5 to 10%, decide after 500 to 1,000",
+         "takes 100 to 400 days",
+         "takes 10 to 40 days",
+         "over 99.9%",
+         "over 99.9%"
+        ],
+        [
+         "[TestMu AI](https://www.testmuai.com/blog/voice-agent-production-readiness-checklist/)",
+         "5% until 299 calls with no critical failure",
+         "takes 120 days",
+         "takes 12 days",
+         "99.8%",
+         "99.8%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "None of this makes them wrong. Most don't say what volume they have in mind, and hours can be plenty at 100,000 chats a day. CallSphere wants at least 500 calls over the whole pilot, and AssemblyAI tells you to gate on conversation counts. AssemblyAI and Future AGI also run a shadow stage first, where no customer hears the agent. I left that out. Those two and Decagon describe swapping a new version in for an old one, so a brand new agent has less to compare against. TestMu AI has the closest thing to this page: the same 149 and 299, worked out in days for 2,400 calls a day. I didn't find a version for 50."
+     },
+     {
+      "p": "[Arize](https://arize.com/glossary/canary-evaluation-ai-systems/) says low-traffic systems often can't run a meaningful canary. The same page says a small one still catches crashes, obviously broken behaviour and guardrail violations, just not a small quality gain. I agree, and a bigger share with a person reading gets you more out of it."
+     }
+    ]
+   },
+   {
+    "id": "run-it-with-your-numbers",
+    "h": "Run it with your numbers",
+    "blocks": [
+     {
+      "p": "[ai-agent-rollout-days.py](/notes/ai-agent-rollout-days.py) is one file, only Python needed, and it sends nothing anywhere."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "run it",
+       "text": "python3 ai-agent-rollout-days.py plan --volume 50 --share 5\npython3 ai-agent-rollout-days.py stop --normal 5 --count 150"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output of the first one",
+       "text": "50 conversations a day, 5% to the AI = 2.5 a day on average\nDays with no AI conversation at all: 8%\nFault in 2% of AI conversations, 100% of cases noticed, read every 1 day(s)\n\n                          AI conversations   days at this share\n  95% sure to see it 1x             149             60\n  95% sure to see it 3x             313            126\n\nBad conversations before you stop, on average, if one case is enough: 1.0\nShare that does it in 7 days: 42.7%\nShare that does it in 14 days: 21.4%"
+      }
+     },
+     {
+      "p": "Add `--fault`, `--noticed` and `--read-every` for your own case. `check` tests the day counts and the stop rule against made-up rollouts. The daily 25% pause, the Sunday fault and the identical threes came from separate runs that aren't in the file."
+     }
+    ]
+   },
+   {
+    "id": "where-this-is-weak",
+    "h": "Where this is weak",
+    "blocks": [
+     {
+      "list": [
+       "**Conversations aren't separate coin flips.** If the same person calls three times about the same thing, that's closer to one conversation. In a simulation where results came in identical threes, the stop table's false alarms went from 5% to 29%. Count callers when you can.",
+       "**95% isn't certain.** One rollout in 20 misses the 2% fault. If you have ten different faults like that, expect to miss some.",
+       "**It finds faults. It doesn't prove the agent beats what you had.** That takes far more conversations.",
+       "All volumes, fault rates and agents here are made up. Only the guides are real."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Can I skip the 5% stage if I only get 20 calls a day?",
+    "a": "Skip the 5%, keep the caution. At 5% you'd wait 150 days. At 54% it's two weeks, with about 11 calls a day, and one person can read those every evening."
+   },
+   {
+    "q": "How long should I stay at 25% or 50%?",
+    "a": "At least one more full week each. By then you're looking for rarer faults: 299 conversations for one that hits 1 in 100, counting earlier ones only if the agent hasn't changed."
+   },
+   {
+    "q": "We've had a clean week at 5%. Is that enough?",
+    "a": "At 1,000 a day it's about 350 conversations, so a 2% fault would almost surely have shown up. At 50 a day it's about 17, and a 2% fault stays hidden 70% of the time."
+   }
+  ],
+  "sources": [
+   [
+    "AssemblyAI: The voice agent launch runbook, 3 December 2026",
+    "https://www.assemblyai.com/blog/voice-agent-launch-runbook"
+   ],
+   [
+    "Ada: Launch controls for email, updated 20 August 2026",
+    "https://docs.ada.cx/docs/channels/email/email-configuration/launch-controls"
+   ],
+   [
+    "Amazon Connect: Distribute by percentage, read 25 December 2026",
+    "https://docs.aws.amazon.com/connect/latest/adminguide/distribute-by-percentage.html"
+   ],
+   [
+    "Arize: What is canary evaluation, updated 14 August 2026",
+    "https://arize.com/glossary/canary-evaluation-ai-systems/"
+   ],
+   [
+    "CallSphere: Running an AI voice agent pilot program, 8 April 2026",
+    "https://callsphere.ai/blog/ai-voice-agent-pilot-program-what-to-expect"
+   ],
+   [
+    "Decagon: What is canary deployment, read 25 December 2026",
+    "https://decagon.ai/glossary/what-is-canary-deployment"
+   ],
+   [
+    "Future AGI: Agent rollout strategies in 2026, updated 20 May 2026",
+    "https://futureagi.com/blog/agent-rollout-strategies-2026/"
+   ],
+   [
+    "Kustomer: The CX ops playbook, updated 21 September 2026",
+    "https://www.kustomer.com/resources/blog/cx-ops-playbook/"
+   ],
+   [
+    "The Neural Base: Rollout pattern, April 2026",
+    "https://theneuralbase.com/ai-for-customer-support/learn/intermediate/rollout-pattern/"
+   ],
+   [
+    "TestMu AI: Voice agent production readiness checklist, 16 December 2026",
+    "https://www.testmuai.com/blog/voice-agent-production-readiness-checklist/"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "how-many-ai-agent-conversations-to-review-each-week",
+   "how-many-eval-runs",
+   "voice-agent-rollback-calls-in-progress"
+  ]
+ },
+ {
+  "slug": "mask-customer-data-before-llm-what-gets-through",
+  "name": "What your PII masker lets through",
+  "kind": "Experiment",
+  "short": "I put made-up customers through LangChain's and LiteLLM's maskers and read what the model received. Which places and formats got through, what masking breaks, and a leak checker for your own agent.",
+  "metaTitle": "Mask Customer Data Before the LLM: What Gets Through",
+  "metaDesc": "I read the exact requests behind LangChain and LiteLLM masking. Tool data, spoken emails, names and Indian numbers got through. Leak checker included.",
+  "h1": "Can you hide customer data from the AI, and what still gets through?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 56,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "Partly. Maskers catch a normally typed email or 16-digit card. In LangChain, the default settings only check user messages, so an email that comes back from a tool reaches the model untouched. With every switch on, tool-call arguments, the system prompt, older replies and older tool data still got through. So did names, addresses and spoken emails. Mask the whole request right before it's sent, and test it with planted values.",
+  "sections": [
+   {
+    "id": "which-places-get-checked",
+    "h": "Which places get checked",
+    "blocks": [
+     {
+      "p": "I gave an agent nine made-up email addresses, one for each place customer data can sit. The model was a fake server on my laptop that wrote down the exact JSON it received. The masker is LangChain's `PIIMiddleware`, with all five built-in types."
+     },
+     {
+      "table": {
+       "caption": "LangChain 1.7.1, Python. What the model received. \"All on\" means apply_to_output and apply_to_tool_results are true as well",
+       "head": [
+        "Where the email was",
+        "Default settings",
+        "All on"
+       ],
+       "rows": [
+        [
+         "User message",
+         "masked",
+         "masked"
+        ],
+        [
+         "Older user message, passed in as history",
+         "masked",
+         "masked"
+        ],
+        [
+         "Tool result",
+         "**raw**",
+         "masked"
+        ],
+        [
+         "The agent's own reply, sent back on the next turn",
+         "**raw**",
+         "masked"
+        ],
+        [
+         "Tool-call arguments",
+         "**raw**",
+         "**raw**"
+        ],
+        [
+         "System prompt",
+         "**raw**",
+         "**raw**"
+        ],
+        [
+         "Older reply, passed in as history",
+         "**raw**",
+         "**raw**"
+        ],
+        [
+         "Older tool-call arguments, passed in as history",
+         "**raw**",
+         "**raw**"
+        ],
+        [
+         "Older tool result, passed in as history",
+         "**raw**",
+         "**raw**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The tool result is the one I'd worry about first. A support agent looks up a customer, and the CRM answers with the full record. That's more personal data than the customer typed, and by default nobody checks it."
+     },
+     {
+      "p": "\"Passed in as history\" means your app loads old messages from its database and hands them over with the new one. In a saved LangGraph thread, user messages, tool results and replies are handled in the turn they happen, so there it's mostly the arguments."
+     },
+     {
+      "p": "LangChain says part of this itself. The [docs](https://docs.langchain.com/oss/python/langchain/middleware/built-in) say tool-call arguments aren't checked, and the [source](https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/middleware/pii.py) says not to rely on the detectors as the sole safeguard. There are open issues for [arguments](https://github.com/langchain-ai/langchain/issues/42605) and [history](https://github.com/langchain-ai/langchain/issues/40704). The second one also reports old user messages getting through, and in 1.7.1 those came out masked. So check again after an upgrade."
+     },
+     {
+      "h3": "How a masked email comes back"
+     },
+     {
+      "p": "If the masker hid the email, how can the model write it into a tool call? It reads the spelling your masker missed. Everything on, the customer says \"Send it to asha dot rao at example dot com\", and this is the second request:"
+     },
+     {
+      "code": {
+       "lang": "json",
+       "title": "what the model received, shortened",
+       "text": "{\"role\": \"user\", \"content\": \"Send it to asha dot rao at example dot com\"}\n{\"role\": \"assistant\", \"tool_calls\": [{\"function\": {\"name\": \"send_receipt\", \"arguments\": \"{\\\"to\\\": \\\"asha.rao@example.com\\\"}\"}}]}\n{\"role\": \"tool\", \"content\": \"sent\"}"
+      }
+     },
+     {
+      "p": "My fake model was told to write that address. A real one would very likely do the same, because that's its job here."
+     },
+     {
+      "h3": "The stream can look cleaner than the request"
+     },
+     {
+      "p": "With everything on, LangChain's `stream_events(version=\"v3\")` showed the tool arguments masked. The next request to the model had them raw. So don't check your masker by looking at the screen. Look at the request."
+     }
+    ]
+   },
+   {
+    "id": "which-formats-get-caught",
+    "h": "Which formats get caught",
+    "blocks": [
+     {
+      "p": "Now only the user message, 26 ways to write something personal. LiteLLM's built-in content filter has no patterns on until you pick some, so I tried two sets: `email`, `credit_card` and `us_phone`, then all 55 patterns from its PII and payment card groups."
+     },
+     {
+      "table": {
+       "caption": "Made-up people, Stripe's published test cards. LangChain 1.7.1 with all types, LiteLLM 1.115.0 content filter",
+       "head": [
+        "What the customer wrote",
+        "LangChain",
+        "LiteLLM, 3 patterns",
+        "LiteLLM, 55 patterns"
+       ],
+       "rows": [
+        [
+         "`asha.rao@example.com`, also in brackets",
+         "caught",
+         "caught",
+         "caught"
+        ],
+        [
+         "`asha.rao @ example.com`",
+         "**through**",
+         "**through**",
+         "**through**"
+        ],
+        [
+         "asha dot rao at example dot com",
+         "**through**",
+         "**through**",
+         "**through**"
+        ],
+        [
+         "Email in a Hindi sentence, spaces around it",
+         "caught",
+         "caught",
+         "caught"
+        ],
+        [
+         "Email touching a Hindi letter, before or after",
+         "**through**",
+         "**through**",
+         "**through**"
+        ],
+        [
+         "16-digit card: plain, single spaces, dashes",
+         "caught",
+         "caught",
+         "caught"
+        ],
+        [
+         "16-digit card with dots or double spaces",
+         "**through**",
+         "**through**",
+         "**through**"
+        ],
+        [
+         "15-digit Amex, plain or spaced",
+         "**through**",
+         "caught",
+         "caught"
+        ],
+        [
+         "19-digit UnionPay",
+         "**through**",
+         "**through**",
+         "caught, except the last digit"
+        ],
+        [
+         "16-digit card in Hindi digits",
+         "caught",
+         "**through**",
+         "**through**"
+        ],
+        [
+         "`+1 202-555-0143`",
+         "**through**",
+         "caught",
+         "caught"
+        ],
+        [
+         "`9876543210`",
+         "**through**",
+         "caught, as a US phone",
+         "caught, as a US phone"
+        ],
+        [
+         "`+91 98765 43210`",
+         "**through**",
+         "**through**",
+         "**through**"
+        ],
+        [
+         "Phone number said in words",
+         "**through**",
+         "**through**",
+         "**through**"
+        ],
+        [
+         "Indian PAN, or 12 digits spaced like an Aadhaar",
+         "**through**",
+         "**through**",
+         "**through**"
+        ],
+        [
+         "Name, in English or Hindi",
+         "**through**",
+         "**through**",
+         "**through**"
+        ],
+        [
+         "`742 Maple Street`",
+         "**through**",
+         "**through**",
+         "caught"
+        ],
+        [
+         "Flat 12B, Lotus Residency, 4th Cross",
+         "**through**",
+         "**through**",
+         "**through**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "To be fair to LangChain, it doesn't claim phones, names, addresses or IDs. Its types are email, card, IP, MAC address and URL, and you bring your own pattern for the rest. The Hindi one is a [known issue](https://github.com/langchain-ai/langchain/issues/40002): Python's `\\b` sees no word boundary between ल and a. It isn't only Hindi, the reporter lists Chinese, Arabic and accented letters too."
+     },
+     {
+      "p": "**More patterns isn't simply better.** The 55 also changed four of my five harmless sentences. `Order 482917365` became `Order [US_SSN_NO_DASH_REDACTED]`, and a product code turned into an Indian passport. Your agent then can't find the order."
+     }
+    ]
+   },
+   {
+    "id": "the-other-tools-i-checked",
+    "h": "The other tools I checked",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Alphabetical. What each one does for the text going to the model",
+       "head": [
+        "Tool",
+        "What I found",
+        "How I know"
+       ],
+       "rows": [
+        [
+         "LangChain for JavaScript, `piiMiddleware`",
+         "By default checks only the newest user message. Copies tool-call arguments over unchanged",
+         "Read [the source](https://github.com/langchain-ai/langchainjs/blob/8f3084a95d7bb1b0b384244728e517a3f3f4b366/libs/langchain/src/agents/middleware/pii.ts)"
+        ],
+        [
+         "LiteLLM content filter",
+         "Checked all six places I tried: system prompt, history, arguments, tool results, replies, user",
+         "Ran it"
+        ],
+        [
+         "LiteLLM with Presidio",
+         "Skips tool-call arguments unless you set `pii_entities_config`. The other five were checked",
+         "Ran it with a stand-in for Presidio, and it's in [the docs](https://docs.litellm.ai/docs/proxy/guardrails/pii_masking_v2)"
+        ],
+        [
+         "LiveKit Agents 1.9.7",
+         "Its PII redaction cleans stored session data and [doesn't affect live sessions](https://docs.livekit.io/testing/observability/pii-redaction). I found no masker for the model's input. You'd write one in `llm_node`. Its Deepgram options include `redact`, for the transcript itself, which I didn't test",
+         "Read"
+        ],
+        [
+         "OpenAI Agents SDK 0.30.0",
+         "No masker inside. `call_model_input_filter` lets you add one, and mine covered user text, arguments and tool results",
+         "Ran it"
+        ],
+        [
+         "Presidio 2.2.366",
+         "Has recognizers for PAN and Aadhaar, but [they're off by default](https://github.com/data-privacy-stack/presidio/blob/2.2.366/presidio-analyzer/presidio_analyzer/conf/default_recognizers.yaml). India is in the default phone regions",
+         "Read, not installed here"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "One trap in the OpenAI SDK. An input guardrail that spots an email stops the run, but by default it runs [in parallel](https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/guardrails.md) with the model. My detector took half a second. The run was stopped, and the model already had the raw message. With `run_in_parallel=False` it received nothing."
+     },
+     {
+      "p": "For names and addresses you need a detector that understands language, like Presidio, which loads a [spaCy model](https://github.com/data-privacy-stack/presidio/blob/2.2.366/presidio-analyzer/presidio_analyzer/conf/default.yaml) by default. That still isn't a guarantee, and [its README](https://github.com/data-privacy-stack/presidio/blob/2.2.366/README.MD) says so."
+     }
+    ]
+   },
+   {
+    "id": "what-masking-breaks",
+    "h": "What masking breaks",
+    "blocks": [
+     {
+      "p": "An agent that sends receipts needs the address. \"Change my email from asha.rao@example.com to asha.new@example.com\" is what the customer says. This is what the tool gets when the model copies what it can see:"
+     },
+     {
+      "table": {
+       "caption": "LangChain strategies and my placeholder version. The model is scripted to copy both values into the tool call",
+       "head": [
+        "Strategy",
+        "Old address",
+        "New address"
+       ],
+       "rows": [
+        [
+         "`redact`",
+         "`[REDACTED_EMAIL]`",
+         "`[REDACTED_EMAIL]`"
+        ],
+        [
+         "`mask`",
+         "`asha.rao@****.com`",
+         "`asha.new@****.com`"
+        ],
+        [
+         "`hash`",
+         "`<email_hash:f00fd4a8>`",
+         "`<email_hash:ead3afb5>`"
+        ],
+        [
+         "Placeholders, turned back for this tool",
+         "`asha.rao@example.com`",
+         "`asha.new@example.com`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "With `redact`, the two addresses look the same. `mask` still tells the model the whole name before the @. And `hash` has no secret in it, so anyone with a list of addresses can look one up. I hashed a list of 100,000 made-up ones and found the right customer straight away."
+     },
+     {
+      "p": "And with `apply_to_output` on, the customer reads `[REDACTED_EMAIL]` in the answer too."
+     },
+     {
+      "p": "So use placeholders. The model sees `<EMAIL_ilnmjcpakdpk>`, and the tool gets the real thing:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "with pii_placeholders.py",
+       "text": "masker = Placeholders(PATTERNS, restore_for={\"send_receipt\"})\nagent = create_agent(model, tools, middleware=[masker])        # last in the list\nresult = agent.invoke({\"messages\": [(\"user\", text)]})\nanswer = masker.restore(result[\"messages\"][-1].text, result[\"messages\"])"
+      }
+     },
+     {
+      "p": "[pii_placeholders.py](/notes/pii_placeholders.py) works at the last step, on the finished messages. All nine places from the first table came out masked. It doesn't touch tool definitions, so keep customer data out of those. A few things to know:"
+     },
+     {
+      "list": [
+       "**List the tools that may see real data.** Anything else gets the placeholder. Otherwise a tricked model could send the real address anywhere.",
+       "**It only turns back values from the same conversation.** If someone types another customer's placeholder, it stays a placeholder.",
+       "**Your saved conversation keeps the raw values.** That's where they're looked up. LangChain's own masker isn't clean there either: with everything on, the raw user message was still in the saved checkpoints.",
+       "**Its patterns are wide.** They caught 21 of the 26 formats, but I wrote them with this list in front of me, so don't read that as a score. Names, addresses and the spoken phone number still got through. An 11-digit tracking number got masked for nothing, and so did a date with a time, `2026-12-03 10:30`. A listed tool gets the real one back, but the model can't read it.",
+       "**A spoken email comes back spoken.** Your tool has to turn \"at\" and \"dot\" into an address. For numbers, I have [a parser](/notes/parse-spoken-phone-number-double-triple-hindi).",
+       "A real model has to copy the placeholder exactly. I only tested with a scripted one."
+      ]
+     },
+     {
+      "p": "The cheapest fix comes before all that: don't fetch it. If the agent needs the delivery date, the tool should return the delivery date and not the whole customer."
+     }
+    ]
+   },
+   {
+    "id": "test-your-own-agent",
+    "h": "Test your own agent",
+    "blocks": [
+     {
+      "p": "[pii_leak_check.py](/notes/pii_leak_check.py) is the fake model from this test, one file, no packages. You plant values, run your agent against it, and it tells you where each one arrived:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "in your test",
+       "text": "with LeakCheck() as check:\n    user = check.plant(\"user text\", \"asha.rao@example.com\")\n    tool = check.plant(\"tool result\", \"meera.iyer@example.com\")\n    check.replies = [call_tool(\"find_customer\", {\"q\": \"Meera\"}), \"Done.\"]\n    run_your_agent(base_url=check.url, text=user.text, tool_returns=tool.text)\n    check.assert_clean()"
+      }
+     },
+     {
+      "p": "Run it alone and you get a demo with an email-only masker:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python pii_leak_check.py",
+       "text": "user text             masked\nspoken email          LEAKED      user message, request 1\ntool result           LEAKED      tool result, request 1\nold tickets           NOT TESTED"
+      }
+     },
+     {
+      "p": "The last line is why I wrote it. Every value travels with a harmless tag word. If the tag didn't arrive, the text never reached the model, and \"no leak found\" means nothing. That fails the test too. It also finds a value in another spelling, like a card with dots or a spoken email the model wrote out properly."
+     },
+     {
+      "p": "Got just a masking function? `python pii_leak_check.py yourfile:mask` runs it on the 26 formats and the five harmless sentences."
+     }
+    ]
+   },
+   {
+    "id": "ask-this-before-you-buy",
+    "h": "Ask this before you buy",
+    "blocks": [
+     {
+      "steps": [
+       "Show me the exact request the model gets after a customer lookup. Not the chat window, the request.",
+       "Which of these are masked: system prompt, history, tool results, tool-call arguments?",
+       "What happens with a spoken email, a name, an address, and numbers from our country?",
+       "Which tools get the real value back, and who decides that?",
+       "Is there a test that fails when a planted value reaches the model?"
+      ]
+     },
+     {
+      "p": "Masking also covers only this one path. The same text can sit in [your traces](/notes/ai-agent-traces-customer-data-default-settings), and the provider may keep [files, batches and more](/notes/zero-data-retention-features-that-still-store-data) even with zero data retention. Whether masked data still counts as personal data is a question for your lawyer. I'm only showing what arrived."
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "One version of each library, one short chat, on a Mac, with the internet blocked. LiteLLM published 1.115.1 the same day, and I didn't test that one.",
+       "One example per format. This shows what can get through, not how often it does.",
+       "Chat Completions only. My checker doesn't read the Responses API, images, PDFs or audio.",
+       "For LiteLLM I ran the gateway's own masking code without starting the gateway. FastAPI wasn't installed, so I used a stand-in for its error class. My Presidio stand-in knew every planted email, so that row shows where it looks and nothing about how well Presidio detects.",
+       "[pii-masker-probe.py](/notes/pii-masker-probe.py) repeats my LangChain, LiteLLM and OpenAI SDK runs, and refuses to start while the internet is reachable. [test_pii_leak_check.py](/notes/test_pii_leak_check.py) has 21 tests for the checker and the placeholders."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "sources": [
+   [
+    "LangChain docs: PII detection middleware",
+    "https://docs.langchain.com/oss/python/langchain/middleware/built-in"
+   ],
+   [
+    "LangChain 1.7.1 source: pii.py",
+    "https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/middleware/pii.py"
+   ],
+   [
+    "LangChain 1.7.1 source: the detectors",
+    "https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/middleware/_redaction.py"
+   ],
+   [
+    "LangChain issue 42605: tool-call arguments",
+    "https://github.com/langchain-ai/langchain/issues/42605"
+   ],
+   [
+    "LangChain issue 40704: supplied history",
+    "https://github.com/langchain-ai/langchain/issues/40704"
+   ],
+   [
+    "LangChain issue 40002: non-ASCII neighbours",
+    "https://github.com/langchain-ai/langchain/issues/40002"
+   ],
+   [
+    "LiteLLM docs: built-in content filter",
+    "https://docs.litellm.ai/docs/proxy/guardrails/litellm_content_filter"
+   ],
+   [
+    "LiteLLM docs: Presidio masking",
+    "https://docs.litellm.ai/docs/proxy/guardrails/pii_masking_v2"
+   ],
+   [
+    "LiveKit docs: PII redaction",
+    "https://docs.livekit.io/testing/observability/pii-redaction"
+   ],
+   [
+    "OpenAI Agents SDK 0.30.0 docs: guardrails",
+    "https://github.com/openai/openai-agents-python/blob/v0.30.0/docs/guardrails.md"
+   ],
+   [
+    "Presidio 2.2.366: default recognizers",
+    "https://github.com/data-privacy-stack/presidio/blob/2.2.366/presidio-analyzer/presidio_analyzer/conf/default_recognizers.yaml"
+   ],
+   [
+    "Stripe docs: test card numbers",
+    "https://docs.stripe.com/testing"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "ai-agent-traces-customer-data-default-settings",
+   "zero-data-retention-features-that-still-store-data",
+   "parse-spoken-phone-number-double-triple-hindi"
+  ]
+ },
+ {
+  "slug": "pydantic-serializer-warnings-unexpected-value-data-lost",
+  "name": "The Pydantic warning that isn't the data loss",
+  "kind": "Debugging",
+  "short": "What the Pydantic serializer warning means, whether your data is gone, and the dumps that lose data without any warning.",
+  "metaTitle": "PydanticSerializationUnexpectedValue: Is Data Lost?",
+  "metaDesc": "Pydantic serializer warnings mean a value didn't match its type. Usually the data is still in the dump. The silent cases lose it. Tested on 2.14.4.",
+  "h1": "Pydantic serializer warnings: did you lose data?",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 57,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "Probably not. `PydanticSerializationUnexpectedValue` means a value didn't match its field's type, so Pydantic dumped it by its real type. On pydantic 2.14.4, 10 of my 11 cases that warned kept the data. The exception had a wrong model nested inside a union member. The silent dumps are worse: 10 of the 12 cases with no warning lost data. So compare the object with its dump, and don't trust the warning either way.",
+  "sections": [
+   {
+    "id": "which-dumps-warn-and-which-lose-data",
+    "h": "Which dumps warn, and which lose data",
+    "blocks": [
+     {
+      "p": "I built small models without validation, the way SDKs do it, put a marker in the part at risk, and looked for it in the dump. `A` and `B` are ordinary models with one field each."
+     },
+     {
+      "table": {
+       "caption": "Pydantic 2.14.4, made-up data. model_dump and model_dump_json agreed on every row",
+       "head": [
+        "What's in the field",
+        "Field type",
+        "Warns",
+        "Data in the dump"
+       ],
+       "rows": [
+        [
+         "Wrong model",
+         "`A` or `A | None`",
+         "No",
+         "**Lost**, you get `{}`"
+        ],
+        [
+         "Wrong model",
+         "`list[A]`, `dict[str, A]`",
+         "No",
+         "**Lost**, each item is `{}`"
+        ],
+        [
+         "Wrong model",
+         "`A | B`, `list[A | B]`",
+         "Yes",
+         "Kept"
+        ],
+        [
+         "Right model with a wrong model inside it",
+         "`Holder | B`",
+         "Yes",
+         "**Lost**, inner part is `{}`"
+        ],
+        [
+         "Unknown tag",
+         "Tagged union",
+         "Yes",
+         "Kept"
+        ],
+        [
+         "Subclass of `A` with an extra field",
+         "`A` or `A | B`",
+         "No",
+         "**Extra field lost**"
+        ],
+        [
+         "Dataclass subclass with an extra field",
+         "The base dataclass",
+         "No",
+         "**Extra field lost**"
+        ],
+        [
+         "Plain Python object with an extra attribute",
+         "`A`",
+         "No",
+         "**Extra attribute lost**"
+        ],
+        [
+         "Raw dict with a new key",
+         "`A`",
+         "Yes",
+         "Kept"
+        ],
+        [
+         "Raw dict with a new key",
+         "One TypedDict",
+         "No",
+         "**New key lost**"
+        ],
+        [
+         "Raw dict with a new key",
+         "Union of two TypedDicts",
+         "Yes",
+         "Kept"
+        ],
+        [
+         "Model with a deleted field",
+         "The model itself",
+         "No",
+         "The rest is kept"
+        ],
+        [
+         "Model with a deleted field",
+         "Union",
+         "Yes",
+         "The rest is kept"
+        ],
+        [
+         "String in `int`, list in `str`, tuple in `list`",
+         "Plain type",
+         "Yes",
+         "Kept, wrong type and all"
+        ],
+        [
+         "Value outside a `Literal`",
+         "`Literal[\"x\"]`",
+         "No",
+         "Kept"
+        ],
+        [
+         "Item appended to a default list",
+         "`list[str]`, dumped with `exclude_unset=True`",
+         "No",
+         "**Whole list lost**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "[pydantic_warning_cases.py](/notes/pydantic_warning_cases.py) prints all 23 rows for your version. Add `--text` for the warnings."
+     }
+    ]
+   },
+   {
+    "id": "why-the-bad-case-is-the-quiet-one",
+    "h": "Why the bad case is the quiet one",
+    "blocks": [
+     {
+      "code": {
+       "lang": "python",
+       "title": "same wrong object, two field types",
+       "text": "class Usage(BaseModel):\n    tokens: int = 0\n\nclass Error(BaseModel):\n    text: str\n\nclass Note(BaseModel):\n    text: str\n\nclass Reply(BaseModel):\n    usage: Usage\n\nclass Reply2(BaseModel):\n    usage: Usage | Error\n\nbad = Note(text=\"hello\")\nReply.model_construct(usage=bad).model_dump()    # {'usage': {}}                 silent\nReply2.model_construct(usage=bad).model_dump()   # {'usage': {'text': 'hello'}}  warning"
+      }
+     },
+     {
+      "p": "In a union, Pydantic has to pick a member, so it checks the class. Nothing fits, so it warns and dumps the object by its own type. You get everything."
+     },
+     {
+      "p": "In a plain field it doesn't check the class. [The serializer](https://github.com/pydantic/pydantic/blob/v2.14.4/pydantic-core/src/serializers/type_serializers/model.rs) accepts any object that has a `__dict__`, copies the fields it knows, and skips the rest without a word. `A | None` counts as a plain field here."
+     },
+     {
+      "p": "A Pydantic developer [describes this fallback](https://github.com/pydantic/pydantic/issues/13327) in an issue that's still open today. They're \"generally not fond\" of it, think it would be hard to remove, and would rather plan a better design for V3. So don't wait for a patch."
+     },
+     {
+      "p": "`warnings=\"error\"` doesn't save you. It turns the warning into an exception, and the silent cases have no warning to turn. My `Reply` above still returned `{'usage': {}}`."
+     },
+     {
+      "h3": "The case that warns and loses"
+     },
+     {
+      "p": "Put `Reply` into a union, with the wrong object still inside:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "Envelope has the field reply: Reply | Error. The dump is {'reply': {'usage': {}}}",
+       "text": "PydanticSerializationUnexpectedValue(Expected `Usage` - serialized value may not be as expected [field_name='usage', input_value=Note(text='hello'), input_type=Note])\nPydanticSerializationUnexpectedValue(Expected `Error` - serialized value may not be as expected [field_name='reply', input_value=Reply(usage=Note(text='hello')), input_type=Reply])"
+      }
+     },
+     {
+      "p": "My reading of [the union code](https://github.com/pydantic/pydantic/blob/v2.14.4/pydantic-core/src/serializers/type_serializers/union.rs): it tries each member with checks on, that fails, and it falls back to dumping `Reply` normally. Normally means no checks, so the inner object is emptied."
+     },
+     {
+      "p": "One more that warns: an iterator in a `list` field. My first JSON dump had both items. The second had `[]`, because the first one used it up."
+     }
+    ]
+   },
+   {
+    "id": "read-your-warning",
+    "h": "Read your warning",
+    "blocks": [
+     {
+      "table": {
+       "caption": "What the wording tells you",
+       "head": [
+        "Wording",
+        "What happened",
+        "Is data missing?"
+       ],
+       "rows": [
+        [
+         "Expected `str`, input_type=dict (or any plain type)",
+         "The value has another type",
+         "Kept as it was"
+        ],
+        [
+         "Expected `SomeModel`, input_type=dict",
+         "Somebody put in a raw dict",
+         "Kept"
+        ],
+        [
+         "Expected `A`, then Expected `B`, same field_name",
+         "Wrong model in a union",
+         "Kept in my tests"
+        ],
+        [
+         "Expected `A` on an inner field, input_type is another model, then a line for the outer field",
+         "Wrong model inside a union member",
+         "**Check it, can be lost**"
+        ],
+        [
+         "Expected `literal['text']` on `type`, then a long list of classes",
+         "A block or item type your SDK doesn't know yet",
+         "Kept in my tests"
+        ],
+        [
+         "Expected 12 fields but got 5",
+         "Fields were deleted from the object",
+         "Only what was deleted before the dump"
+        ],
+        [
+         "Expected `none`, field_name='parsed'",
+         "A typed answer in a generic SDK class",
+         "Kept"
+        ],
+        [
+         "failed to get discriminator value",
+         "No union member has this tag",
+         "Kept"
+        ],
+        [
+         "Unexpected extra items present in tuple",
+         "Tuple longer than its type",
+         "Kept"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "\"Kept\" doesn't mean fine. An `int` field that holds a string still holds a string after the dump, and whoever reads your JSON gets it."
+     }
+    ]
+   },
+   {
+    "id": "what-the-real-sdks-do",
+    "h": "What the real SDKs do",
+    "blocks": [
+     {
+      "p": "Small models can lie, so I sent made-up replies from a fake provider on my laptop through three SDKs and dumped what came out. No real API was called."
+     },
+     {
+      "table": {
+       "caption": "anthropic 2.25.0, litellm 1.115.0, openai 3.76.1",
+       "head": [
+        "Reply",
+        "Warns",
+        "Data in the dump"
+       ],
+       "rows": [
+        [
+         "anthropic, normal message",
+         "No",
+         "Kept"
+        ],
+        [
+         "anthropic, content block of an unknown type",
+         "Yes",
+         "Kept"
+        ],
+        [
+         "anthropic `messages.parse`",
+         "No",
+         "**`parsed_output` left out**, raw JSON text kept"
+        ],
+        [
+         "litellm, normal, tool call, first stream chunk",
+         "No",
+         "Kept"
+        ],
+        [
+         "litellm, message replaced by my own model",
+         "No",
+         "**Lost**, `{}`"
+        ],
+        [
+         "openai chat, normal, or with an unknown extra field",
+         "No",
+         "Kept"
+        ],
+        [
+         "openai chat, list as content, string as token count, object as tool arguments",
+         "Yes",
+         "Kept"
+        ],
+        [
+         "openai chat, unknown tool type",
+         "Yes",
+         "Kept"
+        ],
+        [
+         "openai `chat.completions.parse`",
+         "Yes",
+         "Kept, parsed answer included"
+        ],
+        [
+         "openai `responses.create`, unknown output item",
+         "Yes",
+         "Kept"
+        ],
+        [
+         "openai `responses.parse`",
+         "No",
+         "Kept, parsed answer included"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Look at the two parse rows. OpenAI's chat one warns and keeps your parsed answer. Anthropic's is quiet and leaves it out, because [the class marks the field](https://github.com/anthropics/anthropic-sdk-python/blob/v2.25.0/src/anthropic/types/parsed_message.py) with `exclude=True`. That's on purpose, but if you store `response.model_dump()`, store `response.parsed_output.model_dump()` too."
+     },
+     {
+      "p": "The script is [sdk_response_dump_check.py](/notes/sdk_response_dump_check.py). It blocks outside traffic and checks the block first."
+     },
+     {
+      "h3": "The famous LiteLLM one"
+     },
+     {
+      "p": "\"Expected 9 fields but got 6: Expected `Message`\" is [LiteLLM issue 11759](https://github.com/BerriAI/litellm/issues/11759). LiteLLM deletes optional fields from its own `Message` when they're empty. In [version 1.72.6](https://github.com/BerriAI/litellm/blob/v1.72.6-stable/litellm/types/utils.py) the choices sat in a union, so Pydantic counted the fields and complained."
+     },
+     {
+      "p": "I put a `Choices` object from 1.115.0 back into that old annotation and got \"Expected 12 fields but got 5\", with the text still in the dump. LiteLLM deletes those seven only when no value came in for them. **So that warning is noise about empty fields.** In 1.115.0 the field is a plain `list[Choices]` and a normal reply is quiet. It's also unchecked now, which is why my replaced message vanished silently."
+     },
+     {
+      "table": {
+       "caption": "The issues, as of 25 December 2026",
+       "head": [
+        "Issue",
+        "State",
+        "Note"
+       ],
+       "rows": [
+        [
+         "[litellm 11759](https://github.com/BerriAI/litellm/issues/11759)",
+         "Closed as completed",
+         "A [fix](https://github.com/BerriAI/litellm/pull/18972) was merged in January 2026"
+        ],
+        [
+         "[litellm 17631](https://github.com/BerriAI/litellm/issues/17631)",
+         "Closed as not planned",
+         "Its script gave me no warning on 1.115.0"
+        ],
+        [
+         "[openai-agents 880](https://github.com/openai/openai-agents-python/issues/880)",
+         "Closed",
+         "The [linked fix](https://github.com/openai/openai-agents-python/pull/2443) turns the warning off for some dumps"
+        ],
+        [
+         "[openai-python 2872](https://github.com/openai/openai-python/issues/2872)",
+         "Closed",
+         "`responses.parse`, fixed in 3.16.2"
+        ],
+        [
+         "[openai-python 4287](https://github.com/openai/openai-python/issues/4287)",
+         "Open",
+         "`chat.completions.parse`, still warns for me on 3.76.1"
+        ]
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "id": "compare-the-object-with-its-dump",
+    "h": "Compare the object with its dump",
+    "blocks": [
+     {
+      "p": "[dump_loss_check.py](/notes/dump_loss_check.py) walks both and names what's missing. It needs only Pydantic."
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "in a test, or once per response type",
+       "text": "from dump_loss_check import check, compare\n\nfor line in check(response):            # dumps it for you\n    print(line)\nfor line in compare(response, row):     # row is the dict or JSON string you stored\n    print(line)"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output of the built-in demo",
+       "text": "dump: {'message': {}, 'either': {'text': 'hi'}, 'usage': {'tokens': 5}}\nLOST     message.body  str in a Note\nGONE     either.audio  deleted from the Message before the dump\nLOST     usage.cached  int in a DetailedUsage\nHIDDEN   raw  exclude=True in the class"
+      }
+     },
+     {
+      "p": "It prints paths and types, never values, so the output is safer to log. Dict keys are part of the path though, so look out if yours are emails or names. A missing `None` isn't reported, but with `exclude_unset=True` every skipped default counts as `LOST`. A normal LiteLLM reply gave me 10 `GONE` lines, one for each empty field LiteLLM had deleted. Custom serializers show up as `CHANGED`, because it can't know what you meant."
+     },
+     {
+      "p": "I tested it on 19 cases it should flag and 21 lookalikes it shouldn't, like aliases, enums, dates and `exclude_none`. Then on 3,000 random objects, each dumped as a dict and as JSON: no false alarm on the 6,000 intact dumps, and it noticed every time I removed one part. A `model_serializer` that renames keys will look like a loss, and it stops after 200,000 values and tells you."
+     }
+    ]
+   },
+   {
+    "id": "the-fix-for-each-cause",
+    "h": "The fix for each cause",
+    "blocks": [
+     {
+      "list": [
+       "**Wrong model in a field.** Fix the code that puts it there. `validate_assignment=True` on the parent catches `reply.usage = bad`. It doesn't catch `model_copy(update=...)` or `model_construct`. And `Reply.model_validate(reply)` won't notice either, because Pydantic [trusts existing instances](https://docs.pydantic.dev/latest/concepts/models/) by default. `Reply.model_validate(vars(reply))` did raise, but it only rechecks the top level. One model deeper, my wrong object got through again.",
+       "**Subclass with extra fields.** This is [documented](https://docs.pydantic.dev/latest/concepts/serialization/), and it protects you from leaking a `password` field. If you want the fields, set `polymorphic_serialization=True` in the base class config (2.13 or newer), or annotate with `SerializeAsAny[Usage]`. For a standard library dataclass that config did nothing in my test, `SerializeAsAny` worked. Polymorphic only helps with subclasses. My unrelated wrong model still came out as `{}`.",
+       "**New key in a TypedDict.** Add the key, or put `__pydantic_config__ = ConfigDict(extra=\"allow\")` in the TypedDict. Validation drops unknown keys too, so check there first.",
+       "**Deleted field.** Don't `del` it. Keep it and dump with `exclude_none=True`.",
+       "**Raw dict or wrong scalar.** Validate the input, or make the type honest: `str | list[Part]` if the provider really sends both.",
+       "**Appended to a default list.** Assign it: `m.items = [*m.items, x]`. Pydantic marks a field as set when you assign it, and an append isn't an assignment.",
+       "**NaN.** In JSON, `nan` and `inf` become `null` with no warning. `ser_json_inf_nan=\"strings\"` in the config keeps them."
+      ]
+     },
+     {
+      "p": "`serialize_as_any=True` on the dump brought the data back in every losing row except the append. I'd use it to find a loss, not leave it on: it applies to every value, and that includes the password field."
+     }
+    ]
+   },
+   {
+    "id": "when-silencing-is-fine",
+    "h": "When silencing is fine",
+    "blocks": [
+     {
+      "p": "It's fine when you've run the comparison on that response type, nothing is lost, and the odd type comes from a library you don't control. Then turn it off for that one call:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "only this dump",
+       "text": "data = response.model_dump(warnings=False)"
+      }
+     },
+     {
+      "p": "A global `warnings.filterwarnings(\"ignore\", category=UserWarning, module=\"pydantic\")` works, but it hides the next real mismatch as well. A filter on \"Expected 9 fields but got 5\", suggested in the LiteLLM thread, can't match, because the message starts with \"Pydantic serializer warnings\". I tried it with that kind of pattern and it still warned."
+     },
+     {
+      "p": "Silence hides a loss in the nested case, where the warning was the only hint you had. In all the quiet rows there's nothing to silence."
+     },
+     {
+      "p": "Also, one line in your log can be many dumps. With Python's default filter, five identical bad dumps gave me one warning."
+     }
+    ]
+   },
+   {
+    "id": "other-pydantic-versions",
+    "h": "Other Pydantic versions",
+    "blocks": [
+     {
+      "p": "I ran only 2.14.4. The rest I read in the source and the [changelog](https://github.com/pydantic/pydantic/blob/v2.14.4/HISTORY.md):"
+     },
+     {
+      "list": [
+       "**The silent fallback is old.** The same `__dict__` line is in the code behind [2.0](https://github.com/pydantic/pydantic-core/blob/v2.0.1/src/serializers/type_serializers/model.rs), 2.4, 2.5.3, 2.9.2, 2.11.7 and 2.12.5.",
+       "**2.9** added the value to the message. 2.9.2 fixed warnings for unions.",
+       "**2.12** added `field_name`. If yours has none, you're probably on an older version, or it's a kind of message that never has one.",
+       "**2.13** added `polymorphic_serialization`, warns about tuples that are too short, and stops trying every union member when the tag already picked one."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "One Pydantic version, 23 cases I chose, made-up replies. Your provider can send shapes I didn't think of.",
+       "LiteLLM 1.72.6 wasn't on my machine. I read its source and rebuilt the shape with today's classes.",
+       "I didn't test FastAPI, which dumps responses for you with its own settings."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "sources": [
+   [
+    "Pydantic docs: serialization",
+    "https://docs.pydantic.dev/latest/concepts/serialization/"
+   ],
+   [
+    "Pydantic docs: models",
+    "https://docs.pydantic.dev/latest/concepts/models/"
+   ],
+   [
+    "Pydantic 2.14.4: model serializer",
+    "https://github.com/pydantic/pydantic/blob/v2.14.4/pydantic-core/src/serializers/type_serializers/model.rs"
+   ],
+   [
+    "Pydantic 2.14.4: union serializer",
+    "https://github.com/pydantic/pydantic/blob/v2.14.4/pydantic-core/src/serializers/type_serializers/union.rs"
+   ],
+   [
+    "Pydantic changelog",
+    "https://github.com/pydantic/pydantic/blob/v2.14.4/HISTORY.md"
+   ],
+   [
+    "pydantic issue 13327",
+    "https://github.com/pydantic/pydantic/issues/13327"
+   ],
+   [
+    "LiteLLM issue 11759",
+    "https://github.com/BerriAI/litellm/issues/11759"
+   ],
+   [
+    "LiteLLM 1.72.6 types",
+    "https://github.com/BerriAI/litellm/blob/v1.72.6-stable/litellm/types/utils.py"
+   ],
+   [
+    "openai-python issue 4287",
+    "https://github.com/openai/openai-python/issues/4287"
+   ],
+   [
+    "anthropic-sdk-python 2.25.0: parsed message",
+    "https://github.com/anthropics/anthropic-sdk-python/blob/v2.25.0/src/anthropic/types/parsed_message.py"
+   ]
+  ],
+  "services": [
+   "llm-application-development"
+  ],
+  "related": [
+   "pydantic-dict-field-empty-structured-output",
+   "agent-tests-that-pass-without-testing",
+   "llm-failover-lost-tool-calls"
+  ]
+ },
+ {
+  "slug": "ai-agent-infinite-loop-default-step-limits",
+  "name": "The agent that never stops asking",
+  "kind": "Experiment",
+  "short": "I gave ten agent loops a fake model that asks for the same tool for ever. Some stopped after 5 model calls, one had no limit at all, and two voice agents handing over to each other never stopped.",
+  "metaTitle": "AI Agent Infinite Loop: Default Step Limits, Tested",
+  "metaDesc": "An endless loop run through 10 agent loops: how many model and tool calls each default allows, what you get back at the limit, and what it doesn't catch.",
+  "h1": "What stops an AI agent from looping forever? The default limits, tested",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 58,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "A step limit stops it, and the defaults are far apart. With a fake model that never stops asking for a tool, LiveKit ended after 5 model calls, LiteLLM's chat loop after 6, OpenAI Agents and Google after 10, OpenAI's Python runner after 20, Pydantic AI after 50, LangChain after 5,000. Anthropic's tool runner has no limit. By then the tools have already run, and in some of these you get no error at all.",
+  "sections": [
+   {
+    "id": "the-endless-loop-everywhere",
+    "h": "The endless loop, everywhere",
+    "blocks": [
+     {
+      "p": "The fake model runs on my laptop and answers every request with the same call, `check_order(17)`. The order is made up and always \"still processing\". Default settings, plus my own stop at 150 calls so nothing runs away."
+     },
+     {
+      "table": {
+       "caption": "One tool call per answer, default limits. Python unless it says Node. 25 December 2026.",
+       "head": [
+        "Loop",
+        "Default",
+        "Model calls",
+        "Tool runs",
+        "What you get at the limit",
+        "Results so far"
+       ],
+       "rows": [
+        [
+         "Anthropic SDK tool runner",
+         "[none](https://github.com/anthropics/anthropic-sdk-python/blob/v2.25.0/src/anthropic/lib/tools/_beta_runner.py#L957)",
+         "still going at 150",
+         "still going at 150",
+         "nothing, it goes on",
+         "only if you collect them"
+        ],
+        [
+         "Google Gen AI SDK",
+         "[10 model calls](https://github.com/googleapis/python-genai/blob/v3.12.0/google/genai/_extra_utils.py#L57)",
+         "10",
+         "9",
+         "**no error, `.text` is `None`**",
+         "in the chat history"
+        ],
+        [
+         "LangChain `create_agent`",
+         "[9,999 graph steps](https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/factory.py#L1935)",
+         "5,000",
+         "4,999",
+         "`GraphRecursionError`",
+         "only with a checkpointer"
+        ],
+        [
+         "LangGraph, model node and tool node",
+         "[10,007 graph steps](https://github.com/langchain-ai/langgraph/blob/1.3.6/libs/langgraph/langgraph/_internal/_config.py#L43)",
+         "5,004",
+         "5,003",
+         "`GraphRecursionError`",
+         "only with a checkpointer"
+        ],
+        [
+         "LiteLLM `Chat`",
+         "[5 tool rounds](https://github.com/BerriAI/litellm/blob/v1.115.0/litellm/chat/core.py#L129)",
+         "6",
+         "5",
+         "an error event: \"The chat turn failed.\"",
+         "**dropped from the saved chat**"
+        ],
+        [
+         "LiveKit Agents, Python and Node",
+         "[3 tool steps](https://github.com/livekit/agents/blob/livekit-agents%401.9.7/livekit-agents/livekit/agents/voice/agent_session.py#L437)",
+         "5",
+         "4",
+         "a spoken answer, warning in the log",
+         "in the session history"
+        ],
+        [
+         "OpenAI Agents SDK",
+         "[10 turns](https://github.com/openai/openai-agents-python/blob/v0.30.0/src/agents/run_config.py#L48)",
+         "10",
+         "10",
+         "`MaxTurnsExceeded`",
+         "on the exception, `.run_data`"
+        ],
+        [
+         "OpenAI Node SDK, `runTools`",
+         "[10 model calls](https://github.com/openai/openai-node/blob/v6.49.0/src/lib/AbstractChatCompletionRunner.ts#L38)",
+         "10",
+         "10",
+         "**no error, the answer is `null`**",
+         "in `runner.messages`"
+        ],
+        [
+         "OpenAI Python SDK, `ResponsesToolRunner`",
+         "[20 model calls](https://github.com/openai/openai-python/blob/v3.76.1/src/openai/lib/responses_tool_runner.py#L1241)",
+         "20",
+         "19",
+         "`ToolRunnerError`",
+         "only the ids of the calls"
+        ],
+        [
+         "Pydantic AI",
+         "[50 model calls](https://github.com/pydantic/pydantic-ai/blob/v2.84.0/pydantic_ai_slim/pydantic_ai/usage.py#L578)",
+         "50",
+         "50",
+         "`UsageLimitExceeded`, a warning before call 40",
+         "with `capture_run_messages()`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Versions: anthropic 2.25.0, google-genai 3.12.0, langchain 1.7.1, langgraph 1.3.6, litellm 1.115.0, livekit-agents 1.9.7, @livekit/agents 1.12.1, openai-agents 0.30.0, openai 3.76.1 (Python) and 6.49.0 (Node), pydantic-ai-slim 2.84.0. The two big LangChain numbers come from separate runs, all the way to the end."
+     },
+     {
+      "p": "[agent-loop-limit-test.py](/notes/agent-loop-limit-test.py) and [agent-loop-limit-test.mjs](/notes/agent-loop-limit-test.mjs) print this for the versions you have. No API key, a few seconds."
+     },
+     {
+      "p": "Two I didn't have here, so I only read about them: the Claude Agent SDK has [no turn limit by default](https://code.claude.com/docs/en/agent-sdk/agent-loop). CrewAI asks for a best answer at the limit, which is [20 in the docs](https://docs.crewai.com/en/concepts/agents) and [25 in the code of 1.15.54](https://github.com/crewAIInc/crewAI/blob/1.15.54/lib/crewai/src/crewai/agents/agent_builder/base_agent.py#L291)."
+     }
+    ]
+   },
+   {
+    "id": "a-10-isnt-always-a-10",
+    "h": "A 10 isn't always a 10",
+    "blocks": [
+     {
+      "p": "**They count different things.** LangChain and LangGraph count graph steps, and one round is two steps: the model, then the tools. So `recursion_limit=10` gave me 5 model calls. LiveKit counts tool rounds, lets one more through than the number says, then asks for an answer with tools off. That's how 3 becomes 4 tool runs and 5 model calls."
+     },
+     {
+      "p": "**Parallel calls are free.** I let the model ask for three tools at once. Every loop still counted that as one, so the limits stayed the same and the tool runs tripled: 30 in OpenAI Agents, 150 in Pydantic AI, 12 in LiveKit."
+     },
+     {
+      "p": "**The last tool often runs for nobody.** In OpenAI Agents, Pydantic AI and OpenAI's Node runner, the tool from the last allowed answer still runs, and the model never sees the result. Same for Anthropic's `max_iterations`, and for LangChain when your step limit is an even number. If that tool sends a refund, the refund is out and nobody told the user. Google [skips it on purpose](https://github.com/googleapis/python-genai/blob/v3.12.0/google/genai/models.py#L6230), and so do LiteLLM and OpenAI's Python runner. Before you run the whole thing again after a limit, read [what happens when a tool runs twice](/notes/langgraph-retry-policy-default-errors-tool-runs-twice)."
+     }
+    ]
+   },
+   {
+    "id": "a-sub-agent-multiplies-the-limit",
+    "h": "A sub-agent multiplies the limit",
+    "blocks": [
+     {
+      "p": "Now the tool is itself an agent, stuck in the same loop."
+     },
+     {
+      "table": {
+       "caption": "An agent inside a tool, both looping, default limits",
+       "head": [
+        "Loop",
+        "Model calls",
+        "Inner tool runs",
+        "Why"
+       ],
+       "rows": [
+        [
+         "Google Gen AI SDK",
+         "100",
+         "81",
+         "9 inner runs of 10, plus 10 outside"
+        ],
+        [
+         "OpenAI Agents SDK, `as_tool()`",
+         "110",
+         "100",
+         "10 inner runs of 10, plus 10 outside"
+        ],
+        [
+         "OpenAI Node SDK, `runTools`",
+         "110",
+         "100",
+         "the same"
+        ],
+        [
+         "OpenAI Python SDK, `ResponsesToolRunner`",
+         "21",
+         "19",
+         "the inner error ends the outer run"
+        ],
+        [
+         "Pydantic AI",
+         "51",
+         "50",
+         "the inner error ends the outer run"
+        ],
+        [
+         "Pydantic AI with `usage=ctx.usage`",
+         "50",
+         "49",
+         "both share one budget"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "With Anthropic and LangChain the inner agent was still going when I stopped it at 150. I didn't build this case for LiteLLM or LiveKit."
+     },
+     {
+      "p": "In OpenAI Agents the inner `MaxTurnsExceeded` becomes a normal tool error, so the outer agent just asks again. (Which frameworks do that is in [the note on tool errors](/notes/agent-tool-raises-exception-crash-or-message).) With `as_tool(..., max_turns=3)` and `max_turns=6` outside, 110 went down to 24."
+     },
+     {
+      "p": "A limit on the outer agent doesn't always reach the inner one. I put `recursion_limit=10` on a LangGraph graph with a `create_agent` inside a tool, and the inner agent was still going at 200 model calls, because it brings its own 9,999."
+     }
+    ]
+   },
+   {
+    "id": "loops-the-limit-doesnt-catch",
+    "h": "Loops the limit doesn't catch",
+    "blocks": [
+     {
+      "h3": "Two agents handing over to each other"
+     },
+     {
+      "p": "Sales hands over to billing, billing hands back to sales. OpenAI Agents counts that across agents and stopped after 10. LangGraph counts every handover as a graph step, so 10,007 is the end there too. (With a limit of 10 it stopped at 10. I didn't run the default to the end.)"
+     },
+     {
+      "p": "LiveKit never stopped, in Python or Node. I ended it myself, at 1,000 model calls in Python and 150 in Node. The counter belongs to [one reply](https://github.com/livekit/agents/blob/livekit-agents%401.9.7/livekit-agents/livekit/agents/voice/speech_handle.py#L62), and a new agent that calls `generate_reply()` in `on_enter` starts a new reply at 1. That's the pattern in [LiveKit's handoff docs](https://docs.livekit.io/agents/logic/agents-handoffs/), and I ran it their way too, with the same result. My agents are as stubborn as it gets. Real ones will probably stop and wait for the caller at some point, but I found no limit that makes them."
+     },
+     {
+      "h3": "The same question in other words"
+     },
+     {
+      "p": "`search(\"refund policy\")`, `search(\"refund policy 2026\")`, `search(\"refund rules\")`, no results every time. A step limit does count these. What misses them is the usual repeat detector, because it compares arguments and they're never equal. Compare the results instead."
+     },
+     {
+      "h3": "A tool limit that doesn't end the run"
+     },
+     {
+      "p": "LangChain has a `ToolCallLimitMiddleware`. Its default is [`continue`](https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/middleware/tool_call_limit.py#L208): block the tool and let the model decide when to end. With `run_limit=5` the tool ran 5 times and the model was still being called at 150. Use `ModelCallLimitMiddleware` for the loop itself. Its default ends the run politely, with this as the answer to your user: `Model call limits exceeded: run limit (6/6)`. So set `exit_behavior=\"error\"` and write that sentence yourself."
+     }
+    ]
+   },
+   {
+    "id": "the-fix-three-parts",
+    "h": "The fix: three parts",
+    "blocks": [
+     {
+      "h3": "1. Pick the limit yourself"
+     },
+     {
+      "p": "Count the model calls in your longest good conversation and add a few. All of these end at 6 model calls, I ran each one:"
+     },
+     {
+      "table": {
+       "caption": "How to say at most 6 model calls",
+       "head": [
+        "Loop",
+        "Setting",
+        "What to check for"
+       ],
+       "rows": [
+        [
+         "Anthropic SDK tool runner",
+         "`max_iterations=6`",
+         "`stop_reason == \"tool_use\"`"
+        ],
+        [
+         "Google Gen AI SDK",
+         "`maximum_remote_calls: 6`",
+         "`.text` is `None`"
+        ],
+        [
+         "LangChain `create_agent`",
+         "`ModelCallLimitMiddleware(run_limit=6, exit_behavior=\"error\")`",
+         "`ModelCallLimitExceededError`"
+        ],
+        [
+         "LangGraph, model node and tool node",
+         "`recursion_limit=12`",
+         "`GraphRecursionError`"
+        ],
+        [
+         "LiteLLM `Chat`",
+         "`max_tool_rounds=5`",
+         "an event of type `error`"
+        ],
+        [
+         "LiveKit Agents",
+         "`max_tool_steps=4`, Node `maxToolSteps: 4`",
+         "nothing, it answers"
+        ],
+        [
+         "OpenAI Agents SDK",
+         "`max_turns=6`",
+         "`MaxTurnsExceeded`"
+        ],
+        [
+         "OpenAI Node SDK, `runTools`",
+         "`maxChatCompletions: 6`",
+         "the answer is `null`"
+        ],
+        [
+         "OpenAI Python SDK, `ResponsesToolRunner`",
+         "`.run(..., max_steps=6)`",
+         "`ToolRunnerError`"
+        ],
+        [
+         "Pydantic AI",
+         "`UsageLimits(request_limit=6)`",
+         "`UsageLimitExceeded`"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Set it on every agent, the inner ones too. For LangGraph it has to be 12: with 11 I got the error even when the sixth call was a normal answer."
+     },
+     {
+      "h3": "2. Stop repeats before the limit"
+     },
+     {
+      "p": "[agent_loop_guard.py](/notes/agent_loop_guard.py) is one file, standard library only. It sits on your tools and refuses a call when:"
+     },
+     {
+      "list": [
+       "the same tool with the same arguments already gave the same result twice,",
+       "a search tool gave the same result four times in a row, whatever the arguments (you switch this on per tool, because five emails that all return \"ok\" are fine),",
+       "the budget for this message is used up, 12 tool calls by default, sub-agents included."
+      ]
+     },
+     {
+      "p": "Instead of a result, the model reads `NOT RUN: check_order was already called 2 times with these arguments and nothing changed. Don't repeat this call. Tell the user what you found and what is still open.` After the second refusal no guarded tool runs any more."
+     },
+     {
+      "h3": "3. Give the user a way out"
+     },
+     {
+      "p": "\"Max turns (10) exceeded\" is not an answer, and neither is silence. With OpenAI Agents:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "the whole thing",
+       "text": "from agents import Agent, MaxTurnsExceeded, Runner, function_tool\nfrom agent_loop_guard import guarded, run_guarded\n\n@function_tool\n@guarded\ndef check_order(order_id: int) -> str:\n    \"\"\"Look up one order.\"\"\"\n    return find_order(order_id)\n\nagent = Agent(name=\"shop\", model=model, tools=[check_order])\n\nasync def ask(message):\n    return (await Runner.run(agent, message, max_turns=8)).final_output\n\ndef way_out(guard):\n    return f\"I checked {len(guard.log)} times and couldn't finish this. Do you want me to pass it to a person?\"\n\nasync def answer(message):\n    text, guard = await run_guarded(lambda: ask(message), way_out=way_out,\n                                    limit_errors=(MaxTurnsExceeded,), max_calls=12)\n    if guard.stopped:\n        print(\"agent stopped:\", guard.stopped, guard.log)\n    return text"
+      }
+     },
+     {
+      "p": "Against the endless model this gave 8 model calls, 2 tool runs, and:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "what the user gets",
+       "text": "I checked 2 times and couldn't finish this. Do you want me to pass it to a person?"
+      }
+     },
+     {
+      "p": "`guard.log` has every finished call, so the work isn't lost when the framework drops it. Give it to the person who takes over. And only offer a person if there is one."
+     },
+     {
+      "p": "For a voice agent, make one guard per call, put `@guarded(guard=guard)` on the tools, handovers included, and call `guard.reset()` for every new user message. That ended the LiveKit handover loop after 4 handovers."
+     },
+     {
+      "p": "[The tests](/notes/agent-loop-guard-tests.py) run the guard in all the Python loops above. With one agent, the tool ran 2 times in each of them. A model that listens to the refusal was done after 4 model calls. A model that ignores it ran on to the step limit, which is why you need both."
+     }
+    ]
+   },
+   {
+    "id": "what-this-doesnt-cover",
+    "h": "What this doesn't cover",
+    "blocks": [
+     {
+      "list": [
+       "**Real models.** Mine never listens, or always does. How often a real model gets stuck, or obeys the refusal, I didn't measure. With a real one the context window will probably be full long before 5,000 calls, and then you get that error instead.",
+       "**Model calls inside a stubborn sub-agent.** The guard stops tools. With both agents looping, OpenAI Agents still made 110 model calls, but only 2 tool runs. Part 1 fixes that.",
+       "**Slow polling.** A job that says \"pending\" three times looks like a repeat. Do the waiting inside the tool, or raise `same_call`. If the result has a timestamp in it, tell the guard what to compare with `compare=`.",
+       "**Node.** The guard is Python only. In Node you have the two settings from the table.",
+       "**Other versions.** These numbers move. Older posts say LangGraph stops at 25. In Python that was the default [up to 1.0.5](https://github.com/langchain-ai/langgraph/blob/1.0.5/libs/langgraph/langgraph/_internal/_config.py#L31). LangGraph.js [still has 25](https://github.com/langchain-ai/langgraphjs/blob/%40langchain/langgraph%401.7.7/libs/langgraph-core/src/pregel/utils/config.ts#L45) in 1.7.7. I read that, I didn't run it."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does the step limit count tool calls?",
+    "a": "Usually not. Eight of these ten loops count model calls or graph steps, and LiteLLM and LiveKit count rounds. Three tool calls in one answer cost the same as one. Pydantic AI has a separate `tool_calls_limit`, off by default."
+   },
+   {
+    "q": "Is the work lost when an agent hits its limit?",
+    "a": "The side effects stay, the results often don't. OpenAI Agents puts them on the exception. LangGraph needs a checkpointer, Pydantic AI needs `capture_run_messages()`, and LiteLLM's `Chat` saves the turn without them. Keep your own log."
+   },
+   {
+    "q": "What's a good max number of steps for an AI agent?",
+    "a": "There's no number that fits everyone. Take the longest run that went well, count its model calls and add a few. Then log every run that hits the limit, because each one is either a bug or a limit that's too low."
+   }
+  ],
+  "sources": [
+   [
+    "OpenAI Agents SDK docs: running agents, max_turns",
+    "https://openai.github.io/openai-agents-python/running_agents/"
+   ],
+   [
+    "Pydantic AI docs: usage limits",
+    "https://pydantic.dev/docs/ai/core-concepts/agent/"
+   ],
+   [
+    "LiveKit docs: agents and handoffs",
+    "https://docs.livekit.io/agents/logic/agents-handoffs/"
+   ],
+   [
+    "LangChain 1.7.1 source: ToolCallLimitMiddleware",
+    "https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/middleware/tool_call_limit.py"
+   ],
+   [
+    "LangChain 1.7.1 source: ModelCallLimitMiddleware",
+    "https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/middleware/model_call_limit.py"
+   ],
+   [
+    "LiveKit Agents for Node 1.12.1 source: maxToolSteps",
+    "https://github.com/livekit/agents-js/blob/%40livekit/agents%401.12.1/agents/src/voice/agent_session.ts#L266"
+   ],
+   [
+    "Claude Agent SDK docs: how the agent loop works",
+    "https://code.claude.com/docs/en/agent-sdk/agent-loop"
+   ],
+   [
+    "CrewAI docs: agents",
+    "https://docs.crewai.com/en/concepts/agents"
+   ],
+   [
+    "CrewAI 1.15.54 source: max_iter",
+    "https://github.com/crewAIInc/crewAI/blob/1.15.54/lib/crewai/src/crewai/agents/agent_builder/base_agent.py#L291"
+   ],
+   [
+    "LangGraph 1.0.5 source: the old default of 25",
+    "https://github.com/langchain-ai/langgraph/blob/1.0.5/libs/langgraph/langgraph/_internal/_config.py#L31"
+   ],
+   [
+    "LangGraph.js 1.7.7 source: default of 25",
+    "https://github.com/langchain-ai/langgraphjs/blob/%40langchain/langgraph%401.7.7/libs/langgraph-core/src/pregel/utils/config.ts#L45"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "agent-tool-raises-exception-crash-or-message",
+   "langgraph-retry-policy-default-errors-tool-runs-twice",
+   "agent-tool-approval-unlisted-tools-run"
   ]
  }
 ]

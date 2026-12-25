@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 53
 group: Engineering
 services: ai-automation, architecture-review, voice-ai-agents
-related: how-many-eval-runs, what-counts-as-resolved-ai-agent-same-logs, ai-agent-test-cases
+related: how-many-eval-runs, what-counts-as-resolved-ai-agent-same-logs, ai-agent-test-cases, ai-agent-rollout-how-long-at-5-percent
 ---
 
 Write down two failure rates, one you'd accept and one you'd refuse, and put the pass mark between them. For 5% and 10%, test 298 different cases and allow 21 failures, which is 93%. Then a bad agent passes 4.9% of the time and a good one fails 4.6% of the time. "95 out of 100" passes an agent that really fails 8% of the time 18% of the time.

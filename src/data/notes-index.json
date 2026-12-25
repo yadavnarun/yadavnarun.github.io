@@ -824,5 +824,67 @@
    "llm-application-development",
    "ai-automation"
   ]
+ },
+ {
+  "slug": "ai-agent-rollout-how-long-at-5-percent",
+  "name": "How long to stay at 5% of traffic",
+  "kind": "Method",
+  "short": "Two weeks at 5% is 700 conversations for one company and 35 for another. How to turn days into conversations, with tables, a stop rule and a calculator.",
+  "h1": "How long should a new AI agent stay on 5% of your calls?",
+  "updated": "2026-12-25",
+  "minutes": 12,
+  "order": 55,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents",
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "mask-customer-data-before-llm-what-gets-through",
+  "name": "What your PII masker lets through",
+  "kind": "Experiment",
+  "short": "I put made-up customers through LangChain's and LiteLLM's maskers and read what the model received. Which places and formats got through, what masking breaks, and a leak checker for your own agent.",
+  "h1": "Can you hide customer data from the AI, and what still gets through?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 56,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "pydantic-serializer-warnings-unexpected-value-data-lost",
+  "name": "The Pydantic warning that isn't the data loss",
+  "kind": "Debugging",
+  "short": "What the Pydantic serializer warning means, whether your data is gone, and the dumps that lose data without any warning.",
+  "h1": "Pydantic serializer warnings: did you lose data?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 57,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
+ },
+ {
+  "slug": "ai-agent-infinite-loop-default-step-limits",
+  "name": "The agent that never stops asking",
+  "kind": "Experiment",
+  "short": "I gave ten agent loops a fake model that asks for the same tool for ever. Some stopped after 5 model calls, one had no limit at all, and two voice agents handing over to each other never stopped.",
+  "h1": "What stops an AI agent from looping forever? The default limits, tested",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 58,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation",
+   "architecture-review"
+  ]
  }
 ]

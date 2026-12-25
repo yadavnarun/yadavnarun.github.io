@@ -1,10 +1,10 @@
 {
-  "/": 4745,
+  "/": 5049,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 7337,
-  "/about": 3501,
+  "/notes": 7871,
+  "/about": 3781,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -69,5 +69,9 @@
   "/notes/how-many-human-agents-after-ai-takes-calls": 3939,
   "/notes/voice-agent-tts-text-filter-removes-words": 3568,
   "/notes/ai-agent-acceptance-criteria-pass-mark-contract": 3705,
-  "/notes/ai-agent-tool-call-long-id-last-digits-wrong": 3673
+  "/notes/ai-agent-tool-call-long-id-last-digits-wrong": 3673,
+  "/notes/ai-agent-rollout-how-long-at-5-percent": 4039,
+  "/notes/mask-customer-data-before-llm-what-gets-through": 4040,
+  "/notes/pydantic-serializer-warnings-unexpected-value-data-lost": 3939,
+  "/notes/ai-agent-infinite-loop-default-step-limits": 4096
 }

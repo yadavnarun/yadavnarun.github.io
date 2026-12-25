@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 3
 group: Engineering
 services: llm-application-development, ai-automation, voice-ai-agents
-related: how-many-eval-runs, ai-agent-test-cases, ticket-to-pr-agents, langgraph-retry-policy-default-errors-tool-runs-twice, ai-agent-traces-customer-data-default-settings
+related: how-many-eval-runs, ai-agent-test-cases, ticket-to-pr-agents, langgraph-retry-policy-default-errors-tool-runs-twice, ai-agent-traces-customer-data-default-settings, pydantic-serializer-warnings-unexpected-value-data-lost
 ---
 
 An agent test can pass because nothing happened. When the conversation ends early, when the agent goes silent, when a tool isn't mocked, there's nothing left to fail, so the run is green. The fix has three parts: write down what should have happened, check it in the database and not in the agent's words, and break the agent on purpose to see if the suite notices.

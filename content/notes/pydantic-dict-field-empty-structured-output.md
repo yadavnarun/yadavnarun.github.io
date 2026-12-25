@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 30
 group: Engineering
 services: llm-application-development
-related: extraction-accuracy-fresh-samples, llm-stream-cut-off-no-error, agent-tests-that-pass-without-testing, pydantic-field-constraints-structured-output-by-sdk
+related: extraction-accuracy-fresh-samples, llm-stream-cut-off-no-error, agent-tests-that-pass-without-testing, pydantic-field-constraints-structured-output-by-sdk, pydantic-serializer-warnings-unexpected-value-data-lost
 ---
 
 A `dict` field has no fixed keys, and strict structured output only allows keys your schema lists. Anthropic's Python helper sends it as an object with no properties and `additionalProperties: false`, so `{}` is the only legal answer. OpenAI's helper sends the open dict, which its docs say is rejected. Gemini depends on the parameter you use. The fix: ask for key/value pairs and turn them back into a dict.
