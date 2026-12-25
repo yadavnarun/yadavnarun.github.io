@@ -70,6 +70,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [The wrong customer's data](https://narun.in/notes/ai-agent-shows-wrong-customer-data): A fake model asked five agent setups for somebody else's orders. What the tools received, five routes that need no bad model, and five questions for your builder.
 - [Bookings at the wrong hour](https://narun.in/notes/ai-booking-agent-wrong-hour-timezone-clock-change): How far off the booking is tells you what broke. Nine payloads that cause it, how many bookings a clock change ruins, and a checker to run before launch.
 - [Event loop is closed, and the request was sent](https://narun.in/notes/event-loop-is-closed-asyncopenai-asyncanthropic-second-call): One async LLM client, several asyncio.run calls, and a server that counts. OpenAI fails every second call, Anthropic quietly sends almost every call twice.
+- [How long to keep AI call records](https://narun.in/notes/how-long-to-keep-ai-agent-call-recordings-transcripts-logs): One table of keep-at-least and keep-no-longer rules for AI agent calls, transcripts and logs, quoted from the official texts. Plus a script that lists what is overdue.
+- [A person approves every AI answer](https://narun.in/notes/human-checks-every-ai-answer-time-saved-mistakes-missed): Checking AI answers before they go out usually saves time on paper. The number to worry about is how many mistakes your checker waves through, and you can measure it.
+- [The user closed the chat](https://narun.in/notes/user-closes-chat-does-ai-agent-keep-running): I hung up on 13 kinds of endpoint and three agent SDKs in the middle of a refund. Some finished with nobody watching. Some paid the money and never wrote it down.
+- [The limit you never set](https://narun.in/notes/claude-reply-cut-off-default-max-tokens-by-framework): Claude needs a max_tokens on every request, so your framework picks one for you. I captured the number each library sends and what your code sees when Claude hits it.
 
 ## Profiles
 

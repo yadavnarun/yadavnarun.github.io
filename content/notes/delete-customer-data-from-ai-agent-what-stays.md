@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 63
 group: Engineering
 services: llm-application-development, architecture-review
-related: ai-agent-traces-customer-data-default-settings, zero-data-retention-features-that-still-store-data, mask-customer-data-before-llm-what-gets-through
+related: ai-agent-traces-customer-data-default-settings, zero-data-retention-features-that-still-store-data, mask-customer-data-before-llm-what-gets-through, how-long-to-keep-ai-agent-call-recordings-transcripts-logs
 ---
 
 Usually more than you'd think. Deleting the chat removes the chat. It can leave old snapshots of the conversation, summaries, long-term memory, the customer's other chats, logs, traces, backups and the model provider's copy. In my tests, removing messages in LangGraph left them in five older checkpoints, and clearing an OpenAI Agents SDK SQLite session left the text readable inside the database file. Each has a fix, below.

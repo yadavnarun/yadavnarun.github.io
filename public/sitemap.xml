@@ -82,5 +82,9 @@
   <url><loc>https://narun.in/notes/ai-agent-shows-wrong-customer-data</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/ai-booking-agent-wrong-hour-timezone-clock-change</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/notes/event-loop-is-closed-asyncopenai-asyncanthropic-second-call</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/how-long-to-keep-ai-agent-call-recordings-transcripts-logs</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/human-checks-every-ai-answer-time-saved-mistakes-missed</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/user-closes-chat-does-ai-agent-keep-running</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
+  <url><loc>https://narun.in/notes/claude-reply-cut-off-default-max-tokens-by-framework</loc><lastmod>2026-12-25</lastmod><priority>0.8</priority></url>
   <url><loc>https://narun.in/about</loc><lastmod>2026-12-23</lastmod><priority>0.7</priority></url>
 </urlset>

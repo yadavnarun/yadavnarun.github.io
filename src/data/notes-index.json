@@ -1006,5 +1006,64 @@
   "services": [
    "llm-application-development"
   ]
+ },
+ {
+  "slug": "how-long-to-keep-ai-agent-call-recordings-transcripts-logs",
+  "name": "How long to keep AI call records",
+  "kind": "Rules",
+  "short": "One table of keep-at-least and keep-no-longer rules for AI agent calls, transcripts and logs, quoted from the official texts. Plus a script that lists what is overdue.",
+  "h1": "How long do you have to keep AI agent call recordings, transcripts and logs?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 67,
+  "group": "Engineering",
+  "services": [
+   "architecture-review",
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "human-checks-every-ai-answer-time-saved-mistakes-missed",
+  "name": "A person approves every AI answer",
+  "kind": "Method",
+  "short": "Checking AI answers before they go out usually saves time on paper. The number to worry about is how many mistakes your checker waves through, and you can measure it.",
+  "h1": "If a person approves every AI answer, does it still save time, and how many mistakes get through?",
+  "updated": "2026-12-25",
+  "minutes": 12,
+  "order": 68,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ]
+ },
+ {
+  "slug": "user-closes-chat-does-ai-agent-keep-running",
+  "name": "The user closed the chat",
+  "kind": "Experiment",
+  "short": "I hung up on 13 kinds of endpoint and three agent SDKs in the middle of a refund. Some finished with nobody watching. Some paid the money and never wrote it down.",
+  "h1": "If a user closes the chat, does the AI agent keep running?",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 69,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "claude-reply-cut-off-default-max-tokens-by-framework",
+  "name": "The limit you never set",
+  "kind": "Debugging",
+  "short": "Claude needs a max_tokens on every request, so your framework picks one for you. I captured the number each library sends and what your code sees when Claude hits it.",
+  "h1": "Why Claude stops mid-sentence when you never set max_tokens",
+  "updated": "2026-12-25",
+  "minutes": 9,
+  "order": 70,
+  "group": "Engineering",
+  "services": [
+   "llm-application-development"
+  ]
  }
 ]

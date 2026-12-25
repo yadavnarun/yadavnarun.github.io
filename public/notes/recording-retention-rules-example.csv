@@ -1,0 +1,8 @@
+type,keep_at_least,keep_no_longer,clock,source
+us_collections_recording,3 years,,date,12 CFR 1006.100(b)
+us_collections_call_log,3 years,,last_collection_activity,12 CFR 1006.100(a)
+us_sales_call_details,5 years,,date,16 CFR 310.5(a)
+eu_high_risk_agent_log,6 months,,date,EU AI Act Article 26(6)
+eu_high_risk_agent_log,,90 days,date,our own clean-up job
+support_call,,90 days,date,our own policy
+card_code_in_audio,,0 days,date,PCI DSS 3.3.1

@@ -1,0 +1,13 @@
+id,type,date,last_collection_activity,hold
+call-001,us_collections_recording,2023-12-24,,
+call-002,us_collections_recording,2023-12-25,,
+call-003,us_collections_call_log,2022-03-01,2024-06-10,
+call-004,us_collections_call_log,2022-03-01,,
+call-005,us_sales_call_details,2024-11-02,,
+call-006,eu_high_risk_agent_log,2026-08-01,,
+call-007,support_call,2026-09-25,,
+call-008,support_call,2026-09-26,,
+call-009,support_call,2026-05-04,,yes
+call-010,support_call,03/04/2026,,
+call-011,card_code_in_audio,2026-12-25,,
+call-012,voicemail,2026-10-10,,

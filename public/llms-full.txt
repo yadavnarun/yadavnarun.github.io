@@ -997,4 +997,40 @@ Updated: 2026-12-25
 
 Full text: https://narun.in/notes/event-loop-is-closed-asyncopenai-asyncanthropic-second-call.md
 
+## Note: How long do you have to keep AI agent call recordings, transcripts and logs?
+
+URL: https://narun.in/notes/how-long-to-keep-ai-agent-call-recordings-transcripts-logs
+Updated: 2026-12-25
+
+It depends on what the call was for. US telemarketing records: at least 5 years. US debt collection recordings: at least 3 years after the call. Logs of high-risk AI in the EU: at least six months, starting December 2027. For an ordinary support call, none of the texts I read sets a minimum, and GDPR says to delete it once you no longer need it. Card security codes have to go once the payment is authorised.
+
+Full text: https://narun.in/notes/how-long-to-keep-ai-agent-call-recordings-transcripts-logs.md
+
+## Note: If a person approves every AI answer, does it still save time, and how many mistakes get through?
+
+URL: https://narun.in/notes/human-checks-every-ai-answer-time-saved-mistakes-missed
+Updated: 2026-12-25
+
+Usually yes, it saves time. Say writing an answer takes 4 minutes, 5% of AI drafts are wrong, and the checker stops 70% of those plus 5% of the good ones. If every stopped draft is rewritten from scratch, checking wins when it takes under about 3 minutes 40 seconds. But 15 wrong answers per 1,000 still go out. That 70% is my example. Measure yours with about 100 planted mistakes.
+
+Full text: https://narun.in/notes/human-checks-every-ai-answer-time-saved-mistakes-missed.md
+
+## Note: If a user closes the chat, does the AI agent keep running?
+
+URL: https://narun.in/notes/user-closes-chat-does-ai-agent-keep-running
+Updated: 2026-12-25
+
+It depends on how your server sends the answer. In my tests an async stream in Starlette stopped at once, even halfway through a refund. A JSON endpoint, a background task and a plain Node `res.write` loop all ran to the end with nobody watching. So decide it yourself: run the agent apart from the connection, let tools that write finish, and choose whether leaving means stop or carry on.
+
+Full text: https://narun.in/notes/user-closes-chat-does-ai-agent-keep-running.md
+
+## Note: Why Claude stops mid-sentence when you never set max_tokens
+
+URL: https://narun.in/notes/claude-reply-cut-off-default-max-tokens-by-framework
+Updated: 2026-12-25
+
+Your framework set a limit for you. Claude's API requires `max_tokens`, so libraries fill it in when you don't. For current Claude models LangChain, LiteLLM and Pydantic AI send the model's maximum, 128,000 on the newest. For a model name they don't know, LangChain sends 4,096, Pydantic AI 16,384 and LiteLLM 128,000. Instructor sends 4,096 for everything. When Claude hits the limit you usually get half an answer and no error. Set the number yourself and check the stop reason.
+
+Full text: https://narun.in/notes/claude-reply-cut-off-default-max-tokens-by-framework.md
+
 _Last updated 2026-12-23._
