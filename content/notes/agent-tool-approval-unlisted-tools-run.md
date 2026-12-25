@@ -5,8 +5,8 @@ short: Three agent SDKs, one fake shop server, and what happens to a tool you fo
 metaTitle: Human Approval for Agent Tools: What If One Isn't Listed?
 metaDesc: I tested approval lists in LangChain, OpenAI Agents and Pydantic AI. Unlisted, misspelled and later-added tools ran. The fix, and a startup guard.
 h1: Your agent's approval list, and the tools that aren't on it
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 40
 group: Engineering
 services: llm-application-development, ai-automation, architecture-review

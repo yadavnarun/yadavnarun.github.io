@@ -5,8 +5,8 @@ short: One async LLM client, several asyncio.run calls, and a server that counts
 metaTitle: Event Loop Is Closed on Every 2nd LLM Call: Was It Sent?
 metaDesc: AsyncOpenAI fails every second asyncio.run call, AsyncAnthropic sends it twice without an error. What the server received, per SDK, and four fixes tested.
 h1: Event loop is closed on every second LLM call, but the request was usually sent
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 66
 group: Engineering
 services: llm-application-development

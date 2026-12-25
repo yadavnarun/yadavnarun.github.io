@@ -5,8 +5,8 @@ short: Outbound AI calls in India have to be declared to your telecom operator f
 metaTitle: TRAI A2P Rule: Do AI Voice Calls Need a Declaration?
 metaDesc: Outbound AI voice calls in India must be declared to your operator first. TRAI's exact words, what's in force, who must act, and the Gazette date problem.
 h1: AI voice calls in India: what TRAI's A2P declaration rule actually says
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 23
 group: Reference
 services: voice-ai-agents, debt-collection-ai

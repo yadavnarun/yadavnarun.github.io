@@ -5,8 +5,8 @@ short: About 75 random conversations a week, plus the flagged ones. Why a percen
 metaTitle: How Many AI Agent Conversations to Review Each Week
 metaDesc: About 75 random ones a week, plus flagged ones. Exact counts by weekly volume and failure rate, a reviewer who misses things, a script and a weekly plan.
 h1: How many AI agent conversations should a person review each week?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 48
 group: Engineering
 services: ai-automation, voice-ai-agents, architecture-review

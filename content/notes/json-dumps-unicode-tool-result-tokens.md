@@ -5,8 +5,8 @@ short: Python's json.dumps turns non-English text into escape codes, and the mod
 metaTitle: ensure_ascii=False: Cut Tool Result Tokens up to 7x
 metaDesc: json.dumps escapes Hindi, Arabic or Russian text and your tool results grow 5x to 7x in tokens. 21 languages measured, plus which frameworks do it.
 h1: json.dumps makes non-English tool results up to 7x bigger
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 19
 group: Engineering
 services: llm-application-development, ai-automation

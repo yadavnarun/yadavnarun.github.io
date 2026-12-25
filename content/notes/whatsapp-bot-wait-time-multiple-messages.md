@@ -5,8 +5,8 @@ short: People send one thought in three messages. I measured what each second of
 metaTitle: How Long Should a WhatsApp Bot Wait Before Replying?
 metaDesc: Three public chat logs, waits from 1 to 60 seconds. 3 seconds caught 5 to 9% of follow-ups. A script for your own log and a tested debounce.
 h1: How long should your bot wait when people send five messages in a row?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 45
 group: Engineering
 services: whatsapp-telegram-bots, ai-automation

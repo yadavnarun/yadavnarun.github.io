@@ -5,8 +5,8 @@ short: The model sent a list, your tool got the text of a list. I sent the same 
 metaTitle: MCP "Input should be a valid list": Why, and the Fix
 metaDesc: The model sent a list but your tool got a JSON string. What nine Python and three Node setups do with it, which client bugs are fixed, and a safe repair.
 h1: "Input should be a valid list", but the model did send a list
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 61
 group: Engineering
 services: llm-application-development, ai-automation

@@ -1,7 +1,7 @@
 # A person took over the chat. Why did the bot still reply?
 
 URL: https://narun.in/notes/bot-still-replies-after-human-takes-over-chat
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Because the bot checked for a human when the customer's message came in, and the person took over while the model was still writing. Nobody checked again. With a 6 second reply and 30 seconds of silence between messages, that hits about 17% of takeovers at a random moment. Check again before every send and it's about 0.6%. To know when the bot is really quiet, put takeover and send behind the same lock.
 

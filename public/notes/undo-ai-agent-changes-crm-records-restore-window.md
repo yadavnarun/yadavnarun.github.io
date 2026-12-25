@@ -1,7 +1,7 @@
 # If your AI agent changes the wrong records, can you undo it?
 
 URL: https://narun.in/notes/undo-ai-agent-changes-crm-records-restore-window
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Deleted records, usually yes. Overwritten fields, often not. I read the official docs of 12 tools that agents write to. Nine keep deleted records for a stated time, from 7 to 90 days. Only two describe a way to put an old value back into the live record: HubSpot, for 14 days, and Google Sheets, by rolling back the whole file. So save the old value yourself before every write.
 

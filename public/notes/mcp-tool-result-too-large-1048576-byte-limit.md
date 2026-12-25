@@ -1,7 +1,7 @@
 # "Server-sent event exceeded the 1048576 byte limit" with a 600 KB MCP result
 
 URL: https://narun.in/notes/mcp-tool-result-too-large-1048576-byte-limit
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Your text is in that message twice. The MCP Python SDK 2.x puts a tool's string into `content` and again into `structuredContent`, and its client refuses any single SSE event over 1,048,576 bytes. So a default tool fails at 524,217 plain ASCII characters. Set `structured_output=False` on the tool and it gets to 1,048,467. You can also raise the cap in the client with `max_sse_event_size`, but a smaller result is usually the better fix.
 

@@ -1,7 +1,7 @@
 # If a user closes the chat, does the AI agent keep running?
 
 URL: https://narun.in/notes/user-closes-chat-does-ai-agent-keep-running
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 It depends on how your server sends the answer. In my tests an async stream in Starlette stopped at once, even halfway through a refund. A JSON endpoint, a background task and a plain Node `res.write` loop all ran to the end with nobody watching. So decide it yourself: run the agent apart from the connection, let tools that write finish, and choose whether leaving means stop or carry on.
 

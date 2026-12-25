@@ -5,8 +5,8 @@ short: How long each WebSocket client takes to notice that speech-to-text stoppe
 metaTitle: Voice Agent Stops Hearing the Caller Mid-Call, No Error
 metaDesc: Your voice agent goes deaf mid-call and logs nothing. I timed how long Python and Node WebSocket clients take to notice, and tested two checks.
 h1: Why your voice agent stops hearing the caller mid-call, with no error
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 41
 group: Engineering
 services: voice-ai-agents, architecture-review

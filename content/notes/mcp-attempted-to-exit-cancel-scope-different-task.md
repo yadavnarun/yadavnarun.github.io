@@ -5,8 +5,8 @@ short: Why closing an MCP client raises "Attempted to exit cancel scope in a dif
 metaTitle: MCP "exit cancel scope in a different task": the fix
 metaDesc: 19 ways to open and close an MCP client, run over stdio and HTTP. Which ones error, which hang silently, why, and an owner-task class that fixes them all.
 h1: MCP "Attempted to exit cancel scope in a different task": what causes it and what fixes it
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 62
 group: Engineering
 services: llm-application-development

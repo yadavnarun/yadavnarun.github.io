@@ -1,7 +1,7 @@
 # How to trim chat history without breaking tool calls
 
 URL: https://narun.in/notes/trim-chat-history-tool-use-without-tool-result
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Cut the history at a user message, never at a message count. A cut by count can keep a tool result and lose its call, and the provider answers with a 400. In LangChain that means `trim_messages(..., start_on="human")`. It has one trap: inside a long agent turn it can return an empty list. So when the newest turn doesn't fit, keep its question plus the last complete tool steps.
 

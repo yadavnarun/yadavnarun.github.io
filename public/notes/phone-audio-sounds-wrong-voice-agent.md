@@ -1,7 +1,7 @@
 # Your voice agent's phone audio sounds wrong. Which bug is it?
 
 URL: https://narun.in/notes/phone-audio-sounds-wrong-voice-agent
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Listen to the pauses. If they're as loud as the speech, the encoding is wrong, like PCM16 bytes played as mu-law. If the pauses are quiet but the voice is a chipmunk or a slow giant, the sample rate is wrong. Pops come from file headers or zero padding. Clicks and drift come from restarting the resampler on every chunk. Harsh "s" sounds point to downsampling without a filter, which is what `audioop.ratecv` does by default.
 

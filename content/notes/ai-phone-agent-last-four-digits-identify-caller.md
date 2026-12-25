@@ -5,8 +5,8 @@ short: How often two customers share the same last four digits or birth date, by
 metaTitle: Last 4 Digits of a Phone Number: Enough to Find a Caller?
 metaDesc: With 10,000 customers, 63% share their last four digits with someone. Clash table, a script for your own list, and what to do on two matches.
 h1: Are the last four digits enough for an AI phone agent to find the right customer?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 59
 group: Engineering
 services: voice-ai-agents, ai-automation

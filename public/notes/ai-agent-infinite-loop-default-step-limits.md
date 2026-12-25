@@ -1,7 +1,7 @@
 # What stops an AI agent from looping forever? The default limits, tested
 
 URL: https://narun.in/notes/ai-agent-infinite-loop-default-step-limits
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 A step limit stops it, and the defaults are far apart. With a fake model that never stops asking for a tool, LiveKit ended after 5 model calls, LiteLLM's chat loop after 6, OpenAI Agents and Google after 10, OpenAI's Python runner after 20, Pydantic AI after 50, LangChain after 5,000. Anthropic's tool runner has no limit. By then the tools have already run, and in some of these you get no error at all.
 

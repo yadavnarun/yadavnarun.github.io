@@ -1,7 +1,7 @@
 # 20 customer service AI statistics, traced to the original
 
 URL: https://narun.in/notes/customer-service-ai-statistics-checked
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Of 20 popular customer service AI numbers I traced, two were measured, five came from surveys and ten were forecasts. IBM's "80% of routine questions" is a line in a 2017 blog post, and I found no study behind it. Nine of the forecasts are due by the end of 2026: two missed, one probably held, and six can't be checked, including Gartner's $80 billion.
 

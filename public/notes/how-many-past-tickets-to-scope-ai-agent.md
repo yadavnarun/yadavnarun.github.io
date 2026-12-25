@@ -1,7 +1,7 @@
 # How many past tickets should you read before you scope an AI agent?
 
 URL: https://narun.in/notes/how-many-past-tickets-to-scope-ai-agent
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Read 300 to 500 past tickets, picked at random across a whole year. On two public datasets with 150 to 200 contact reasons each, 300 covered about 92% of the volume and 500 about 95%. Broad labels need around 100. Very fine ones need well over 1,000. Stop when no more than 7 in every 100 tickets you've read have a reason you saw only once. Don't read just one week. It can look finished when it isn't.
 

@@ -1,7 +1,7 @@
 # "Input should be a valid list", but the model did send a list
 
 URL: https://narun.in/notes/mcp-input-should-be-a-valid-list-json-string
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 The list arrived as text: `"[\"red\", \"blue\"]"` instead of `["red", "blue"]`. Look for `input_type=str` in the error (the MCP Python SDK hides it since 2.4.0). A common trigger is a parameter whose schema has no type, or lost it on the way to the model. So give every parameter a type and update the client: Claude Code repairs most of these since 2.1.246. If you can't, parse the text before validation, but only where the schema doesn't allow a string.
 

@@ -5,8 +5,8 @@ short: I fed 72 phone replies to the sentence splitters in LiveKit, OpenAI's voi
 metaTitle: Voice Agent Pauses Mid-Sentence: Sentence Splitter Test
 metaDesc: Pass/fail test of the sentence splitters in LiveKit, OpenAI Agents voice and Pipecat on prices, names, addresses, Hindi and Hinglish, plus a small patch.
 h1: Your voice agent pauses mid-sentence because of a full stop
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 29
 group: Engineering
 services: voice-ai-agents

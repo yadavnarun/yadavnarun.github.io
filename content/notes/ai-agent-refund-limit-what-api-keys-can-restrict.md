@@ -5,12 +5,12 @@ short: What payment keys can limit, from six official docs, and a small tested g
 metaTitle: AI Agent Refund Limit: What API Keys Can and Can't Cap
 metaDesc: Payment keys say who may refund, not how much. What six providers document, why a simple daily total leaks, and a small tested refund gate.
 h1: Can you cap how much money an AI agent can refund?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 73
 group: Engineering
 services: ai-automation, architecture-review
-related: agent-tool-approval-unlisted-tools-run, langgraph-retry-policy-default-errors-tool-runs-twice, ai-agent-shows-wrong-customer-data
+related: agent-tool-approval-unlisted-tools-run, langgraph-retry-policy-default-errors-tool-runs-twice, ai-agent-shows-wrong-customer-data, employee-leaves-ai-agent-automation-connections-stop-working
 ---
 
 Yes, but don't expect the API key to do it. In the official docs of six payment providers I found permissions that say whether a key may refund, and none that say how much. Stripe comes closest with approval rules, set next to the key. They can check the amount of one refund and the number of requests. None of the six shows a daily total in money. That part goes in your own code, and the simple version leaks.

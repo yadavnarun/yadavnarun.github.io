@@ -5,8 +5,8 @@ short: I put made-up customers through LangChain's and LiteLLM's maskers and rea
 metaTitle: Mask Customer Data Before the LLM: What Gets Through
 metaDesc: I read the exact requests behind LangChain and LiteLLM masking. Tool data, spoken emails, names and Indian numbers got through. Leak checker included.
 h1: Can you hide customer data from the AI, and what still gets through?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 56
 group: Engineering
 services: llm-application-development, ai-automation, architecture-review

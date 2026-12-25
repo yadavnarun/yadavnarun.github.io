@@ -5,8 +5,8 @@ short: I traced 20 popular chatbot and customer service AI numbers to their orig
 metaTitle: Chatbot Statistics Checked: IBM 80%, Gartner $80 Billion
 metaDesc: Where 20 popular customer service AI statistics come from, which were measured, which were forecasts, and what happened when the deadline passed.
 h1: 20 customer service AI statistics, traced to the original
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 33
 group: Reference
 services: ai-automation, voice-ai-agents, whatsapp-telegram-bots

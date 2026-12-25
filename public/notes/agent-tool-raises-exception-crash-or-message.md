@@ -1,7 +1,7 @@
 # Your agent's tool raised an error. Does the run die, and what does the model see?
 
 URL: https://narun.in/notes/agent-tool-raises-exception-crash-or-message
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 By default, an exception inside a tool ends the run in LangChain, LangGraph and Pydantic AI. OpenAI Agents (0.30.0), LiveKit and the MCP Python SDK (2.4.1) send the model a generic sentence. The Anthropic and Google SDK loops send it the full exception text, passwords included. An unknown tool name ends the run in OpenAI Agents and Google. Wrong arguments go back to the model everywhere, but OpenAI Agents doesn't say which one was wrong.
 

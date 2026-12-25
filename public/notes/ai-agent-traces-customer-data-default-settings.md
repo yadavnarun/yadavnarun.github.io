@@ -1,7 +1,7 @@
 # Do AI agent traces store customer conversations by default, and where do they go?
 
 URL: https://narun.in/notes/ai-agent-traces-customer-data-default-settings
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Often yes. Of the five agent libraries I tested, one traces from the first run: the OpenAI Agents SDK, which sends tool arguments and results to OpenAI. The other four send nothing until tracing is switched on, and then they include the whole conversation unless you say no. Each has a setting that removes the content. In two of them, customer text still got out through error messages.
 

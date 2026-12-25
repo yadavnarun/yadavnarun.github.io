@@ -5,12 +5,12 @@ short: Claude needs a max_tokens on every request, so your framework picks one f
 metaTitle: Claude Reply Cut Off? Default max_tokens by Framework
 metaDesc: LangChain sends 4096 for a Claude name it doesn't know, LiteLLM 128000, Instructor always 4096. Captured requests, and a check for cut-off replies.
 h1: Why Claude stops mid-sentence when you never set max_tokens
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 70
 group: Engineering
 services: llm-application-development
-related: llm-stream-cut-off-no-error, json-repair-truncated-output-wrong-values, llm-sdk-default-timeouts-retries
+related: llm-stream-cut-off-no-error, json-repair-truncated-output-wrong-values, llm-sdk-default-timeouts-retries, langchain-with-structured-output-returns-none-no-error
 ---
 
 Your framework set a limit for you. Claude's API requires `max_tokens`, so libraries fill it in when you don't. For current Claude models LangChain, LiteLLM and Pydantic AI send the model's maximum, 128,000 on the newest. For a model name they don't know, LangChain sends 4,096, Pydantic AI 16,384 and LiteLLM 128,000. Instructor sends 4,096 for everything. When Claude hits the limit you usually get half an answer and no error. Set the number yourself and check the stop reason.

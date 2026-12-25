@@ -5,8 +5,8 @@ short: I sent the same made-up Claude answer through the raw SDK and the big fra
 metaTitle: Does input_tokens Include Cached Tokens? By SDK
 metaDesc: Raw Anthropic SDK: no. LangChain, LiteLLM, OpenAI Agents, Pydantic AI: yes, for Claude too. Tested fields, streaming, tool runs, and a function to fix it.
 h1: Does input_tokens include cached tokens? Depends on who hands it to you
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 50
 group: Engineering
 services: llm-application-development, ai-automation

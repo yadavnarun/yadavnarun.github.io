@@ -1,7 +1,7 @@
 # Why your voice agent skips words or reads symbols aloud
 
 URL: https://narun.in/notes/voice-agent-tts-text-filter-removes-words
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 If your voice agent skips a word, check the text filter between the LLM and the TTS. It removes Markdown, and some of what it removes was content: a minus sign at the start of a line, the star key in a phone menu, a code in triple backticks. If the agent says "asterisk" or "pipe", the filter is off or missed that symbol. Log the text right before the TTS and you'll see which one you have.
 

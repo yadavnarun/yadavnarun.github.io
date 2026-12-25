@@ -5,12 +5,12 @@ short: Checking AI answers before they go out usually saves time on paper. The n
 metaTitle: Should a Human Approve Every AI Answer? Time vs Mistakes
 metaDesc: Break-even checking time, wrong answers that still get sent, what false alarms cost, and how many planted mistakes you need to measure your checker.
 h1: If a person approves every AI answer, does it still save time, and how many mistakes get through?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 68
 group: Engineering
 services: ai-automation, architecture-review
-related: how-many-ai-agent-conversations-to-review-each-week, agent-tool-approval-unlisted-tools-run, ai-agent-rollout-how-long-at-5-percent, ai-agent-draft-emails-but-not-send-permissions, bot-still-replies-after-human-takes-over-chat
+related: how-many-ai-agent-conversations-to-review-each-week, agent-tool-approval-unlisted-tools-run, ai-agent-rollout-how-long-at-5-percent, ai-agent-draft-emails-but-not-send-permissions, bot-still-replies-after-human-takes-over-chat, 98-percent-field-accuracy-how-many-documents-need-review
 ---
 
 Usually yes, it saves time. Say writing an answer takes 4 minutes, 5% of AI drafts are wrong, and the checker stops 70% of those plus 5% of the good ones. If every stopped draft is rewritten from scratch, checking wins when it takes under about 3 minutes 40 seconds. But 15 wrong answers per 1,000 still go out. That 70% is my example. Measure yours with about 100 planted mistakes.

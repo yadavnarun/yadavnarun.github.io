@@ -1,7 +1,7 @@
 # Pydantic serializer warnings: did you lose data?
 
 URL: https://narun.in/notes/pydantic-serializer-warnings-unexpected-value-data-lost
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Probably not. `PydanticSerializationUnexpectedValue` means a value didn't match its field's type, so Pydantic dumped it by its real type. On pydantic 2.14.4, 10 of my 11 cases that warned kept the data. The exception had a wrong model nested inside a union member. The silent dumps are worse: 10 of the 12 cases with no warning lost data. So compare the object with its dump, and don't trust the warning either way.
 

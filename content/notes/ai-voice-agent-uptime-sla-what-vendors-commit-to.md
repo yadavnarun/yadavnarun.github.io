@@ -5,8 +5,8 @@ short: What 23 LLM, speech, phone and agent platform services put in writing abo
 metaTitle: AI Voice Agent Uptime SLA: What Vendors Put in Writing
 metaDesc: Uptime numbers, downtime rules and credit caps for 23 LLM, speech, phone and agent platform services, quoted from their own pages. Plus a calculator.
 h1: AI voice agent uptime: what the vendors commit to in writing, and what you can promise
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 32
 group: Reference
 services: voice-ai-agents, architecture-review, ai-automation

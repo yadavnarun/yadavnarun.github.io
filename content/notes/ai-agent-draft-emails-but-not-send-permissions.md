@@ -5,12 +5,12 @@ short: Which Gmail and Outlook permissions let an AI agent write drafts, which o
 metaTitle: Let an AI Agent Draft Emails but Not Send Them
 metaDesc: Gmail now documents a drafts-only scope, and Outlook splits drafts from sending. What each permission also allows, plus a gateway with no send route.
 h1: Can I let an AI agent draft emails but make it impossible to send them?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 72
 group: Engineering
 services: ai-automation, architecture-review
-related: agent-tool-approval-unlisted-tools-run, human-checks-every-ai-answer-time-saved-mistakes-missed, ai-agent-shows-wrong-customer-data
+related: agent-tool-approval-unlisted-tools-run, human-checks-every-ai-answer-time-saved-mistakes-missed, ai-agent-shows-wrong-customer-data, employee-leaves-ai-agent-automation-connections-stop-working
 ---
 
 Yes, with the right permission. In Outlook, grant `Mail.ReadWrite` and leave out `Mail.Send`. In Gmail, the usual draft permission, `gmail.compose`, can also send. Google now documents a narrower one, `gmail.drafts.create`, that only creates drafts, but it's missing from Google's main scopes page and I haven't tested it on a real account. If you can't get it, put a small gateway in front that has no way to send.

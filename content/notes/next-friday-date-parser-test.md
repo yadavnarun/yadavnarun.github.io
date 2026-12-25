@@ -5,8 +5,8 @@ short: Six date parsers, 53 things callers say, every day of the week. Where the
 metaTitle: Next Friday in Date Parsers: 6 Libraries Tested
 metaDesc: What dateparser, chrono-node, parsedatetime, timefhuman, Sugar and compromise-dates do with next Friday, and which phrases need a read-back.
 h1: What date does "next Friday" become? I asked six date parsers
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 21
 group: Engineering
 services: voice-ai-agents, ai-automation

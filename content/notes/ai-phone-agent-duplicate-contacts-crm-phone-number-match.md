@@ -5,8 +5,8 @@ short: Why a phone agent keeps adding people you already have. What nine CRMs ch
 metaTitle: AI Phone Agent Duplicate Contacts in Your CRM: Why and Fix
 metaDesc: Callers give a number, several CRMs match on email. What nine CRMs check on create, a test of phone matching rules, and a script to find your duplicates.
 h1: Why does our AI phone agent keep creating duplicate contacts in the CRM?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 81
 group: Engineering
 services: voice-ai-agents, ai-automation

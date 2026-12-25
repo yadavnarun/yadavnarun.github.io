@@ -5,8 +5,8 @@ short: What each LLM SDK really does when the API hangs or fails. Some wait 30 m
 metaTitle: LLM SDK Default Timeouts and Retries, Measured
 metaDesc: Default timeout, retries, requests sent and worst-case wait for the OpenAI, Anthropic, Gemini, LangChain and LiteLLM SDKs, against a fake server.
 h1: Your LLM call can hang for 30 minutes, or forever, on default settings
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 15
 group: Engineering
 services: llm-application-development, architecture-review, voice-ai-agents

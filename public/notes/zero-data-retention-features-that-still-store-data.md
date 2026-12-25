@@ -1,7 +1,7 @@
 # Zero data retention: which AI agent features still store customer data?
 
 URL: https://narun.in/notes/zero-data-retention-features-that-still-store-data
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Uploaded files, batch jobs and hosted agents are the usual ones. Zero data retention (ZDR) covers a list of features, not everything your key can call. Depending on the provider, web search, code execution, remote MCP, stored conversations and voice sessions can keep data too. Anthropic and OpenAI both say ZDR doesn't stop you from using a feature that stores. The table shows which, and the script finds them in your code.
 

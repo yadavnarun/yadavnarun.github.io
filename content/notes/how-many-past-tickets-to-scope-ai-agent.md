@@ -5,8 +5,8 @@ short: 300 random tickets covered about 92% of the volume on two public datasets
 metaTitle: How Many Past Tickets to Read Before You Scope an AI Agent
 metaDesc: 300 random tickets covered about 92% of volume on two public datasets, 500 about 95%. When to stop reading, how one week can fool you, and a small script.
 h1: How many past tickets should you read before you scope an AI agent?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 44
 group: Engineering
 services: ai-automation, voice-ai-agents, architecture-review

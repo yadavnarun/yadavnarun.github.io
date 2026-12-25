@@ -1,7 +1,7 @@
 # Why your Pydantic dict field always comes back empty
 
 URL: https://narun.in/notes/pydantic-dict-field-empty-structured-output
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 A `dict` field has no fixed keys, and strict structured output only allows keys your schema lists. Anthropic's Python helper sends it as an object with no properties and `additionalProperties: false`, so `{}` is the only legal answer. OpenAI's helper sends the open dict, which its docs say is rejected. Gemini depends on the parameter you use. The fix: ask for key/value pairs and turn them back into a dict.
 

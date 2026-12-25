@@ -5,8 +5,8 @@ short: Three chunks from one correct document can score 2.13 out of 1. I put the
 metaTitle: Why RAG nDCG Is Above 1, or Differs Between Tools
 metaDesc: Repeated document ids push nDCG above 1. Two other mistakes move it quietly. The same rankings in eight formulas, plus a Python function that checks.
 h1: Why RAG nDCG goes above 1: chunks that repeat the document id
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 39
 group: Engineering
 services: llm-application-development, architecture-review

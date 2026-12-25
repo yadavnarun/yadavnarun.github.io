@@ -1,7 +1,7 @@
 # Why RAG nDCG goes above 1: chunks that repeat the document id
 
 URL: https://narun.in/notes/rag-ndcg-above-1-duplicate-chunks
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 nDCG goes above 1 when several chunks from one correct document each earn points, while the perfect ranking you divide by counts that document once. Three chunks from the only correct document score 2.13. Two other mistakes never pass 1 and are harder to spot: a perfect ranking that isn't cut at k scores too low, and one built only from what you retrieved scores too high.
 

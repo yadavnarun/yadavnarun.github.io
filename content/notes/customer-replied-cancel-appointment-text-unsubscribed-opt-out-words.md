@@ -5,8 +5,8 @@ short: Why a customer who replies CANCEL to an appointment text stops getting yo
 metaTitle: Customer Replied CANCEL and Got Unsubscribed From Texts
 metaDesc: CANCEL is an opt-out word on 13 of 15 SMS services I checked. The word list, 60 test replies, safer reminder wording and how customers opt back in.
 h1: A customer replied CANCEL to an appointment text and now gets nothing from you
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 79
 group: Engineering
 services: ai-automation

@@ -5,8 +5,8 @@ short: One Python file that reads "oh double seven" and "शून्य डब�
 metaTitle: Parse Spoken Phone Numbers: Double, Triple, Hindi (Python)
 metaDesc: Turn "oh double seven triple zero" or its Hindi version into a phone number. One stdlib Python parser, 96 test phrases and a read-back script.
 h1: Turning "oh double seven" into a phone number, in English and Hindi
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 28
 group: Engineering
 services: voice-ai-agents, ai-automation

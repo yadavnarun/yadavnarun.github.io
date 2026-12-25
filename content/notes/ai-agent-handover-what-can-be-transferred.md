@@ -5,12 +5,12 @@ short: Which accounts, numbers and workflows really move when you take over an A
 metaTitle: AI Agent Handover Checklist: What Actually Transfers
 metaDesc: Taking over an AI agent from an agency or freelancer? What moves on Twilio, WhatsApp, OpenAI, n8n, Retell and Vapi, what gets lost, and a sheet to fill in.
 h1: Taking over an AI agent from an agency or freelancer: what you can transfer and what you rebuild
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 26
 group: Reference
 services: ai-automation, voice-ai-agents, whatsapp-telegram-bots, mvp-development
-related: questions-to-ask-ai-consultant, voice-agent-rollback-calls-in-progress, ai-agent-test-cases, ai-voice-agent-uptime-sla-what-vendors-commit-to, zero-data-retention-features-that-still-store-data
+related: questions-to-ask-ai-consultant, voice-agent-rollback-calls-in-progress, ai-agent-test-cases, ai-voice-agent-uptime-sla-what-vendors-commit-to, zero-data-retention-features-that-still-store-data, employee-leaves-ai-agent-automation-connections-stop-working
 ---
 
 Code repos, Vercel and Supabase projects and Telegram bots change owner cleanly. Voice agents and workflows move as copies, usually without their saved logins. Twilio numbers go through support if the two accounts aren't related. A WhatsApp number can't move to another Meta business portfolio at all, and OpenAI files can't move between projects. So before anything else, find out whose Meta portfolio holds your WhatsApp number.

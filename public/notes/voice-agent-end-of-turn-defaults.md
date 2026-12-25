@@ -1,7 +1,7 @@
 # How long each voice stack waits before it decides you're done talking
 
 URL: https://narun.in/notes/voice-agent-end-of-turn-defaults
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 By default, OpenAI Realtime ends a turn after 500 ms of silence and Gemini Live after roughly 800 ms. LiveKit Agents 1.9.7 waits 0.3 seconds if its turn model says you're done and 2.5 if it doesn't. Pipecat 1.19.0 asks its model after 0.2 seconds and ends the turn anyway at about 3.2. Deepgram's famous 10 ms only closes a piece of transcript. ElevenLabs Agents and Retell don't document a number for their own turn decision.
 

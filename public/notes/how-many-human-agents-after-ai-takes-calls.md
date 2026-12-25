@@ -1,7 +1,7 @@
 # AI takes 60% of the calls. How many people do you still need?
 
 URL: https://narun.in/notes/how-many-human-agents-after-ai-takes-calls
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 More than the percentage suggests. At 30 calls an hour of 5 minutes each, an AI that finishes 60% of them takes you from 5 people on the phones to 3, or to 4 if the remaining calls run 50% longer. At 120 calls an hour it's 14 down to 7, or 9. The saving is gone when the remaining calls take a bit over twice as long.
 

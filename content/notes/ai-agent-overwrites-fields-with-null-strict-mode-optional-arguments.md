@@ -5,8 +5,8 @@ short: You asked for a new email and the phone number vanished. I ran one tool t
 metaTitle: AI Agent Overwrites Fields with Null: Why, and the Fix
 metaDesc: OpenAI strict mode makes every optional tool argument required, so models send null for fields nobody mentioned. Schemas from 8 libraries, tested fix.
 h1: Why your AI agent blanks out fields nobody asked it to change
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 74
 group: Engineering
 services: llm-application-development, ai-automation

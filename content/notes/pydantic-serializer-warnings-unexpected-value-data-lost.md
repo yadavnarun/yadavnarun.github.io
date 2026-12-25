@@ -5,8 +5,8 @@ short: What the Pydantic serializer warning means, whether your data is gone, an
 metaTitle: PydanticSerializationUnexpectedValue: Is Data Lost?
 metaDesc: Pydantic serializer warnings mean a value didn't match its type. Usually the data is still in the dump. The silent cases lose it. Tested on 2.14.4.
 h1: Pydantic serializer warnings: did you lose data?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 57
 group: Engineering
 services: llm-application-development

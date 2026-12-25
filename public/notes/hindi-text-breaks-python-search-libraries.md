@@ -1,7 +1,7 @@
 # Why Python search libraries break Hindi text, and one fix for each
 
 URL: https://narun.in/notes/hindi-text-breaks-python-search-libraries
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Python's `\w` doesn't match Hindi vowel signs, so any tokenizer built on it cuts words apart at every matra. With default settings, scikit-learn and bm25s kept 4 of 33 words whole in a Hindi paragraph, SQLite FTS5 kept 4, and rouge_score kept none. Gujarati, Kannada, Malayalam, Tamil and Telugu got zero. The fix is one setting per library: a token pattern that includes the vowel signs, or two extra categories in FTS5.
 

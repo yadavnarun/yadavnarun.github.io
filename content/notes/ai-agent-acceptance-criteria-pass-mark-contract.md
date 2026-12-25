@@ -5,12 +5,12 @@ short: A pass mark of 95 out of 100 lets an 8% failure agent through 18% of the 
 metaTitle: AI Agent Acceptance Criteria: Pass Mark and Test Size
 metaDesc: What pass mark to put in an AI agent contract, how often a bad agent passes anyway, and how often a good one fails. Exact tables, calculator and clause.
 h1: What pass mark should go in an AI agent contract?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 53
 group: Engineering
 services: ai-automation, architecture-review, voice-ai-agents
-related: how-many-eval-runs, what-counts-as-resolved-ai-agent-same-logs, ai-agent-test-cases, ai-agent-rollout-how-long-at-5-percent
+related: how-many-eval-runs, what-counts-as-resolved-ai-agent-same-logs, ai-agent-test-cases, ai-agent-rollout-how-long-at-5-percent, 98-percent-field-accuracy-how-many-documents-need-review
 ---
 
 Write down two failure rates, one you'd accept and one you'd refuse, and put the pass mark between them. For 5% and 10%, test 298 different cases and allow 21 failures, which is 93%. Then a bad agent passes 4.9% of the time and a good one fails 4.6% of the time. "95 out of 100" passes an agent that really fails 8% of the time 18% of the time.

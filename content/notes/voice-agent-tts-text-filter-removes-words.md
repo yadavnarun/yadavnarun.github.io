@@ -5,8 +5,8 @@ short: I ran 49 phone replies through the text filters that sit in front of the 
 metaTitle: Voice Agent Skips Words or Says "Asterisk": TTS Filters
 metaDesc: What LiveKit and Pipecat text filters delete before text to speech, which symbols they leave in, and a test set plus a small filter to fix it.
 h1: Why your voice agent skips words or reads symbols aloud
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 52
 group: Engineering
 services: voice-ai-agents, llm-application-development

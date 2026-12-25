@@ -1,7 +1,7 @@
 # Event loop is closed on every second LLM call, but the request was usually sent
 
 URL: https://narun.in/notes/event-loop-is-closed-asyncopenai-asyncanthropic-second-call
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 `asyncio.run()` closes its event loop, but your shared client keeps the connection it opened. The next run picks up that dead connection, writes your request to it, then crashes reading the answer. So the server usually got the request, and you lost the reply. In my test the OpenAI SDK raised the error on every second call. The Anthropic SDK hid it by retrying: 6 calls, no errors, 11 requests. Use one loop per process, or one client per run.
 

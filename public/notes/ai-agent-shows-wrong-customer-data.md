@@ -1,7 +1,7 @@
 # Can your AI agent show one customer another customer's data?
 
 URL: https://narun.in/notes/ai-agent-shows-wrong-customer-data
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Yes. The simplest way is to let the model fill in the customer ID. When I did that, the wrong ID reached the tool in every framework I tried. When the ID came from the login and the framework ran the tool, the wrong one didn't get through, except in one open LangGraph bug. That closes one door. Unchecked order numbers, reused chat IDs, shared variables, caches and search can still mix customers up, with a model that behaves perfectly.
 

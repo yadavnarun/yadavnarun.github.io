@@ -5,8 +5,8 @@ short: Two weeks at 5% is 700 conversations for one company and 35 for another. 
 metaTitle: AI Agent Rollout: How Long to Stay at 5% of Traffic
 metaDesc: Stay until 150 AI conversations have been read and a full week has passed. Days by call volume and share, a tested early-stop rule and a free script.
 h1: How long should a new AI agent stay on 5% of your calls?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 55
 group: Engineering
 services: voice-ai-agents, ai-automation, architecture-review

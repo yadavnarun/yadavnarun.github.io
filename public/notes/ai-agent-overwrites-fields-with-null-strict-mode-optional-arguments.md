@@ -1,7 +1,7 @@
 # Why your AI agent blanks out fields nobody asked it to change
 
 URL: https://narun.in/notes/ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Your update tool probably writes every argument it gets, where `None` means two things: "not mentioned" and "clear this". OpenAI's strict mode makes that worse. It marks every optional argument as required, so the model has to send something, often null or an empty string, for fields nobody talked about. Turning strict off isn't enough if your defaults are `None`. Ignore nulls and blanks, and let the model clear a field only by naming it in a separate `clear_fields` list.
 

@@ -1,7 +1,7 @@
 # How many calls at once should your AI phone agent handle? Average plus 20% isn't enough for a small line
 
 URL: https://narun.in/notes/ai-phone-agent-how-many-simultaneous-calls-buffer
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Multiply the calls in your busiest hour by their length in minutes and divide by 60. That's your average number of calls at once, and you need a lot more lines than that. An average of 5 needs 11 lines to turn away under 1% of callers. The popular "add 20%" gives you 6, and turns away 19%. The 20% rule only gets reliably under 1% from an average of about 78.
 

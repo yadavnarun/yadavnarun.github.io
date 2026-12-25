@@ -5,8 +5,8 @@ short: One tool, twelve ways to document it, eleven setups. I read the schema ou
 metaTitle: Does the LLM See Your Tool Docstring's Args Section?
 metaDesc: Where the Args text of a tool docstring lands in LangChain, MCP, OpenAI Agents, Pydantic AI and more, and which lines never reach the model. Tested.
 h1: Does the model see the Args section of your tool's docstring?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 78
 group: Engineering
 services: llm-application-development

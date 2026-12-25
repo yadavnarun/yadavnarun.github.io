@@ -5,8 +5,8 @@ short: What "Failed to detach context" means when you stream from an LLM, when y
 metaTitle: OpenTelemetry "Failed to detach context" in LLM Streaming
 metaDesc: The log line itself is harmless. The span it leaves active isn't. 13 ways a stream can end, tested sync and async, with the real parent of each span.
 h1: "Failed to detach context" when you stream from an LLM: harmless or not?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 37
 group: Engineering
 services: llm-application-development, architecture-review

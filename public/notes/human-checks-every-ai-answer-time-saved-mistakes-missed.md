@@ -1,7 +1,7 @@
 # If a person approves every AI answer, does it still save time, and how many mistakes get through?
 
 URL: https://narun.in/notes/human-checks-every-ai-answer-time-saved-mistakes-missed
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Usually yes, it saves time. Say writing an answer takes 4 minutes, 5% of AI drafts are wrong, and the checker stops 70% of those plus 5% of the good ones. If every stopped draft is rewritten from scratch, checking wins when it takes under about 3 minutes 40 seconds. But 15 wrong answers per 1,000 still go out. That 70% is my example. Measure yours with about 100 planted mistakes.
 

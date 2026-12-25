@@ -1,7 +1,7 @@
 # How long do you have to keep AI agent call recordings, transcripts and logs?
 
 URL: https://narun.in/notes/how-long-to-keep-ai-agent-call-recordings-transcripts-logs
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 It depends on what the call was for. US telemarketing records: at least 5 years. US debt collection recordings: at least 3 years after the call. Logs of high-risk AI in the EU: at least six months, starting December 2027. For an ordinary support call, none of the texts I read sets a minimum, and GDPR says to delete it once you no longer need it. Card security codes have to go once the payment is authorised.
 

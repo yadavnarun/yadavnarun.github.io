@@ -5,8 +5,8 @@ short: Documented sync times from nine vendors, the five places an old help arti
 metaTitle: AI Agent Still Giving Old Answers After an Article Update
 metaDesc: How long nine vendors say a changed help article takes to reach the AI agent, and five reasons the old answer stays. With a test and a sheet.
 h1: We updated our help article. Why is the AI agent still giving the old answer?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 77
 group: Engineering
 services: ai-automation, llm-application-development

@@ -5,8 +5,8 @@ short: I gave ten agent loops a fake model that asks for the same tool for ever.
 metaTitle: AI Agent Infinite Loop: Default Step Limits, Tested
 metaDesc: An endless loop run through 10 agent loops: how many model and tool calls each default allows, what you get back at the limit, and what it doesn't catch.
 h1: What stops an AI agent from looping forever? The default limits, tested
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 58
 group: Engineering
 services: llm-application-development, ai-automation, architecture-review

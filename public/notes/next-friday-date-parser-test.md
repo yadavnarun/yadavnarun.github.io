@@ -1,7 +1,7 @@
 # What date does "next Friday" become? I asked six date parsers
 
 URL: https://narun.in/notes/next-friday-date-parser-test
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Say "next Friday" on a Wednesday, and dateparser and timefhuman book you in two days. chrono-node, compromise-dates, parsedatetime and Sugar book you in nine. Both are fair readings, so your bot has to ask. Other answers are plain wrong: dateparser 1.5.1 turns "two weeks from today" into two weeks ago, even with its future setting on. Three of the six put "day after tomorrow" on tomorrow.
 

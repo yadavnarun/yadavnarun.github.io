@@ -1,7 +1,7 @@
 # Your agent's tool returns a screenshot: does the model see an image, base64 text or nothing?
 
 URL: https://narun.in/notes/agent-tool-returns-image-base64-text-or-omitted-by-framework
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 If your tool returns a base64 string or a data URL, the model gets text in every framework I tested. My 236 KB screenshot became about 213,000 tokens. To send a real image you need the framework's own image type, and even that isn't always enough: the OpenAI Agents SDK drops it on Chat Completions, LiveKit Agents refuses it, and google-genai's automatic function calling turns it back into text.
 

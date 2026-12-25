@@ -5,8 +5,8 @@ short: How long LiveKit, Pipecat, OpenAI Realtime, Deepgram, Vapi and others wai
 metaTitle: Voice Agent End-of-Turn Defaults: LiveKit, Pipecat, Vapi
 metaDesc: Default silence and end-of-turn settings for nine voice stacks, read from source and API docs. What starts each clock, what adds up, and a replay script.
 h1: How long each voice stack waits before it decides you're done talking
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 31
 group: Engineering
 services: voice-ai-agents

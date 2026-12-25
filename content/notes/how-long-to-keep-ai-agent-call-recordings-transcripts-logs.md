@@ -5,8 +5,8 @@ short: One table of keep-at-least and keep-no-longer rules for AI agent calls, t
 metaTitle: How Long to Keep AI Call Recordings, Transcripts and Logs
 metaDesc: Retention rules for AI agent calls, transcripts and logs, quoted from US, EU, French and Indian texts, with start dates, conflicts and a checking script.
 h1: How long do you have to keep AI agent call recordings, transcripts and logs?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 67
 group: Engineering
 services: architecture-review, voice-ai-agents

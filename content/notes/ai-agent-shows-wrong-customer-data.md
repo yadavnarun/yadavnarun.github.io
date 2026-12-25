@@ -5,8 +5,8 @@ short: A fake model asked five agent setups for somebody else's orders. What the
 metaTitle: Can an AI Agent Show One Customer Another's Data?
 metaDesc: Yes, if the model picks the customer ID. I tested LangChain, LangGraph, OpenAI Agents, Pydantic AI and MCP, plus five leaks that need no bad model.
 h1: Can your AI agent show one customer another customer's data?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 64
 group: Engineering
 services: architecture-review, llm-application-development, voice-ai-agents

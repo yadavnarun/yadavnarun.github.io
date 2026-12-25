@@ -5,8 +5,8 @@ short: Return a datetime, a Pydantic model, None or an empty list from an agent 
 metaTitle: Agent Tool Returns Python Repr, Not JSON: What the LLM Sees
 metaDesc: A datetime in your tool result can turn the whole thing into Python repr, and an empty list into no text. Captured from real requests in 4 frameworks.
 h1: What the model sees when your tool returns a datetime, None or an empty list
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 71
 group: Engineering
 services: llm-application-development

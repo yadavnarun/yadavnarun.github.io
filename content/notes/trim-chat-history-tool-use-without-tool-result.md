@@ -5,8 +5,8 @@ short: I ran every window size through eight history trimmers. Some send a tool 
 metaTitle: Trim Chat History Without Breaking Tool Calls (Tested)
 metaDesc: Every window size through LangChain, LiteLLM, OpenAI Agents, Pydantic AI and LiveKit trimmers. What breaks tool calls, plus a checker and a safe trimmer.
 h1: How to trim chat history without breaking tool calls
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 38
 group: Engineering
 services: llm-application-development, ai-automation

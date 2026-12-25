@@ -5,8 +5,8 @@ short: Which AI agent features keep customer data even with zero data retention,
 metaTitle: Zero Data Retention: AI Features That Still Store Data
 metaDesc: Files, batches, web search, code execution, MCP, voice: what five AI APIs keep under zero data retention, with quotes, settings and a code scanner.
 h1: Zero data retention: which AI agent features still store customer data?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 49
 group: Engineering
 services: llm-application-development, architecture-review, ai-automation

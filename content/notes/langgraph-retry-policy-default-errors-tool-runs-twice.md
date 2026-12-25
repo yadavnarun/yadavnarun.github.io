@@ -5,8 +5,8 @@ short: Which errors LangGraph's RetryPolicy retries depends on your HTTP client.
 metaTitle: LangGraph RetryPolicy: What It Retries by Default, Tested
 metaDesc: Real errors from requests, httpx, OpenAI and Anthropic run through LangGraph's default_retry_on, the double orders it causes, and a safe retry_on.
 h1: What LangGraph's RetryPolicy retries by default, and when your tool runs twice
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 35
 group: Engineering
 services: llm-application-development, ai-automation

@@ -5,8 +5,8 @@ short: If AI finishes 60% of the calls, how many people do the rest need? A grid
 metaTitle: How Many Human Agents Do You Need After AI Takes Calls?
 metaDesc: At 30 calls an hour, AI finishing 60% takes you from 5 people on the phones to 3, or 4 if calls run longer. Full grid, break-even, two free scripts.
 h1: AI takes 60% of the calls. How many people do you still need?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 51
 group: Engineering
 services: voice-ai-agents, ai-automation, architecture-review

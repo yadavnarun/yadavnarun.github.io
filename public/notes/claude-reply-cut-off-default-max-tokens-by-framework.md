@@ -1,7 +1,7 @@
 # Why Claude stops mid-sentence when you never set max_tokens
 
 URL: https://narun.in/notes/claude-reply-cut-off-default-max-tokens-by-framework
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Your framework set a limit for you. Claude's API requires `max_tokens`, so libraries fill it in when you don't. For current Claude models LangChain, LiteLLM and Pydantic AI send the model's maximum, 128,000 on the newest. For a model name they don't know, LangChain sends 4,096, Pydantic AI 16,384 and LiteLLM 128,000. Instructor sends 4,096 for everything. When Claude hits the limit you usually get half an answer and no error. Set the number yourself and check the stop reason.
 

@@ -1,7 +1,7 @@
 # Can I let an AI agent draft emails but make it impossible to send them?
 
 URL: https://narun.in/notes/ai-agent-draft-emails-but-not-send-permissions
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Yes, with the right permission. In Outlook, grant `Mail.ReadWrite` and leave out `Mail.Send`. In Gmail, the usual draft permission, `gmail.compose`, can also send. Google now documents a narrower one, `gmail.drafts.create`, that only creates drafts, but it's missing from Google's main scopes page and I haven't tested it on a real account. If you can't get it, put a small gateway in front that has no way to send.
 

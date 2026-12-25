@@ -1,7 +1,7 @@
 # What the model sees when your tool returns a datetime, None or an empty list
 
 URL: https://narun.in/notes/agent-tool-return-value-python-repr-instead-of-json
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 It depends on the framework. In LangChain, one `datetime` or `Decimal` inside a dict turns the whole result from JSON into Python repr, like `{'due': datetime.datetime(2026, 12, 25, 9, 30)}`. The OpenAI Agents SDK sends Python text even for a plain dict. Pydantic AI and the MCP Python SDK send JSON. An empty list reaches the model as no text at all in LangChain and Pydantic AI. The safe move is to return a JSON string yourself.
 

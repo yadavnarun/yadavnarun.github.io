@@ -1,7 +1,7 @@
 # AI voice calls in India: what TRAI's A2P declaration rule actually says
 
 URL: https://narun.in/notes/ai-voice-calls-india-trai-a2p-declaration
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Yes, if your software places the call. Since November 2026, regulation 4 of TRAI's commercial communications rules says every sender must tell its telecom operator in advance that it uses A2P (application-to-person) calls, and which numbers they come from. Undeclared calls are treated as spam. Having a live human on the line doesn't get you out of it. The 5 paise per minute charge that came with the rule is on hold.
 

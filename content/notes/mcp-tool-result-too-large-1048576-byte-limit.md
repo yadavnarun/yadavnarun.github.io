@@ -5,8 +5,8 @@ short: Why a 600 KB MCP tool result breaks a 1 MiB limit, why the same tool only
 metaTitle: MCP: Server-Sent Event Exceeded the 1048576 Byte Limit
 metaDesc: A 600 KB MCP tool result fails because the Python SDK sends it twice. Exact limits per transport, why it only fails sometimes, and the fixes.
 h1: "Server-sent event exceeded the 1048576 byte limit" with a 600 KB MCP result
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 36
 group: Engineering
 services: llm-application-development, architecture-review

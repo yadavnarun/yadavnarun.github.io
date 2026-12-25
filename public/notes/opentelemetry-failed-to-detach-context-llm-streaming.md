@@ -1,7 +1,7 @@
 # "Failed to detach context" when you stream from an LLM: harmless or not?
 
 URL: https://narun.in/notes/opentelemetry-failed-to-detach-context-llm-streaming
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 A generator made its span current, and somebody else had to clean up after it. The cleanup failed, so that span is still current where you started reading. If nothing else runs in that task, ignore the log line. If you leave an async stream early (a `break`, an error in your loop, a timeout) and your code goes on, the next spans land under it. Close the stream with `aclosing`, and never hold a span across a `yield`.
 

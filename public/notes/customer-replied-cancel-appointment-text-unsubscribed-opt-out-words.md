@@ -1,7 +1,7 @@
 # A customer replied CANCEL to an appointment text and now gets nothing from you
 
 URL: https://narun.in/notes/customer-replied-cancel-appointment-text-unsubscribed-opt-out-words
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 They meant the appointment. Your SMS service heard "stop texting me". CANCEL is an opt-out word on 13 of the 15 services I checked, usually next to STOP, END, QUIT and UNSUBSCRIBE, so your texts to that person are now blocked. Leave the block alone. Cancel the visit, call or email them, and if they want texts again, they send START to the same number. Then take CANCEL out of your reminder.
 

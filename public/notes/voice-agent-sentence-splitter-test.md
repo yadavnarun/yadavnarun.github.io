@@ -1,7 +1,7 @@
 # Your voice agent pauses mid-sentence because of a full stop
 
 URL: https://narun.in/notes/voice-agent-sentence-splitter-test
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 If your voice agent pauses inside a name, an address or an amount, look at the sentence splitter between the LLM and the TTS. It can take the full stop in "Shri." or "Opp." for the end of a sentence and send the two halves separately. All the framework splitters I tested do this on some Indian English and Hindi short forms. A small rule on top of the splitter removes most of those cuts.
 

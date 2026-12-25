@@ -1,7 +1,7 @@
 # What counts as "resolved"? Same conversations, eight different rates
 
 URL: https://narun.in/notes/what-counts-as-resolved-ai-agent-same-logs
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 There's no shared definition of "resolved", so ask for the rule before you trust the rate. I scored one log of 1,000 made-up conversations with six vendors' published rules and got anything from 37.5% to 68.8%. The bot had really solved 31.2%. What matters most is whether a customer who goes quiet counts as a yes. There's a definition to paste into your scope document below.
 

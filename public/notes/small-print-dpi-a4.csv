@@ -1,0 +1,325 @@
+rule,scan_dpi,parts,dpi_left,point_size,capital_px,x_height_px
+"Anthropic: models before Claude 4.7",150,1,112,6,6.7,4.8
+"Anthropic: models before Claude 4.7",150,1,112,8,8.9,6.4
+"Anthropic: models before Claude 4.7",150,1,112,10,11.1,8.1
+"Anthropic: models before Claude 4.7",150,2,149,6,8.9,6.4
+"Anthropic: models before Claude 4.7",150,2,149,8,11.9,8.6
+"Anthropic: models before Claude 4.7",150,2,149,10,14.8,10.7
+"Anthropic: models before Claude 4.7",150,4,150,6,9.0,6.5
+"Anthropic: models before Claude 4.7",150,4,150,8,11.9,8.6
+"Anthropic: models before Claude 4.7",150,4,150,10,14.9,10.8
+"Anthropic: models before Claude 4.7",200,1,112,6,6.7,4.8
+"Anthropic: models before Claude 4.7",200,1,112,8,8.9,6.4
+"Anthropic: models before Claude 4.7",200,1,112,10,11.1,8.1
+"Anthropic: models before Claude 4.7",200,2,149,6,8.9,6.4
+"Anthropic: models before Claude 4.7",200,2,149,8,11.9,8.6
+"Anthropic: models before Claude 4.7",200,2,149,10,14.8,10.7
+"Anthropic: models before Claude 4.7",200,4,200,6,11.9,8.6
+"Anthropic: models before Claude 4.7",200,4,200,8,15.9,11.5
+"Anthropic: models before Claude 4.7",200,4,200,10,19.9,14.4
+"Anthropic: models before Claude 4.7",300,1,112,6,6.7,4.8
+"Anthropic: models before Claude 4.7",300,1,112,8,8.9,6.4
+"Anthropic: models before Claude 4.7",300,1,112,10,11.1,8.1
+"Anthropic: models before Claude 4.7",300,2,149,6,8.9,6.4
+"Anthropic: models before Claude 4.7",300,2,149,8,11.9,8.6
+"Anthropic: models before Claude 4.7",300,2,149,10,14.8,10.7
+"Anthropic: models before Claude 4.7",300,4,203,6,12.1,8.8
+"Anthropic: models before Claude 4.7",300,4,203,8,16.2,11.7
+"Anthropic: models before Claude 4.7",300,4,203,10,20.2,14.6
+"Anthropic: models before Claude 4.7",600,1,112,6,6.7,4.8
+"Anthropic: models before Claude 4.7",600,1,112,8,8.9,6.4
+"Anthropic: models before Claude 4.7",600,1,112,10,11.1,8.1
+"Anthropic: models before Claude 4.7",600,2,149,6,8.9,6.4
+"Anthropic: models before Claude 4.7",600,2,149,8,11.9,8.6
+"Anthropic: models before Claude 4.7",600,2,149,10,14.8,10.7
+"Anthropic: models before Claude 4.7",600,4,203,6,12.1,8.8
+"Anthropic: models before Claude 4.7",600,4,203,8,16.2,11.7
+"Anthropic: models before Claude 4.7",600,4,203,10,20.2,14.6
+"Anthropic: Claude 4.7 and later",150,1,150,6,9.0,6.5
+"Anthropic: Claude 4.7 and later",150,1,150,8,11.9,8.6
+"Anthropic: Claude 4.7 and later",150,1,150,10,14.9,10.8
+"Anthropic: Claude 4.7 and later",150,2,150,6,9.0,6.5
+"Anthropic: Claude 4.7 and later",150,2,150,8,11.9,8.6
+"Anthropic: Claude 4.7 and later",150,2,150,10,14.9,10.8
+"Anthropic: Claude 4.7 and later",150,4,150,6,9.0,6.5
+"Anthropic: Claude 4.7 and later",150,4,150,8,11.9,8.6
+"Anthropic: Claude 4.7 and later",150,4,150,10,14.9,10.8
+"Anthropic: Claude 4.7 and later",200,1,196,6,11.7,8.5
+"Anthropic: Claude 4.7 and later",200,1,196,8,15.6,11.3
+"Anthropic: Claude 4.7 and later",200,1,196,10,19.5,14.1
+"Anthropic: Claude 4.7 and later",200,2,200,6,11.9,8.6
+"Anthropic: Claude 4.7 and later",200,2,200,8,15.9,11.5
+"Anthropic: Claude 4.7 and later",200,2,200,10,19.9,14.4
+"Anthropic: Claude 4.7 and later",200,4,200,6,11.9,8.6
+"Anthropic: Claude 4.7 and later",200,4,200,8,15.9,11.5
+"Anthropic: Claude 4.7 and later",200,4,200,10,19.9,14.4
+"Anthropic: Claude 4.7 and later",300,1,196,6,11.7,8.5
+"Anthropic: Claude 4.7 and later",300,1,196,8,15.6,11.3
+"Anthropic: Claude 4.7 and later",300,1,196,10,19.5,14.1
+"Anthropic: Claude 4.7 and later",300,2,264,6,15.8,11.4
+"Anthropic: Claude 4.7 and later",300,2,264,8,21.0,15.2
+"Anthropic: Claude 4.7 and later",300,2,264,10,26.3,19.0
+"Anthropic: Claude 4.7 and later",300,4,300,6,17.9,13.0
+"Anthropic: Claude 4.7 and later",300,4,300,8,23.9,17.3
+"Anthropic: Claude 4.7 and later",300,4,300,10,29.8,21.6
+"Anthropic: Claude 4.7 and later",600,1,196,6,11.7,8.5
+"Anthropic: Claude 4.7 and later",600,1,196,8,15.6,11.3
+"Anthropic: Claude 4.7 and later",600,1,196,10,19.5,14.1
+"Anthropic: Claude 4.7 and later",600,2,264,6,15.8,11.4
+"Anthropic: Claude 4.7 and later",600,2,264,8,21.0,15.2
+"Anthropic: Claude 4.7 and later",600,2,264,10,26.3,19.0
+"Anthropic: Claude 4.7 and later",600,4,357,6,21.3,15.4
+"Anthropic: Claude 4.7 and later",600,4,357,8,28.4,20.6
+"Anthropic: Claude 4.7 and later",600,4,357,10,35.5,25.7
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",150,1,93,6,5.5,4.0
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",150,1,93,8,7.4,5.4
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",150,1,93,10,9.2,6.7
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",150,2,119,6,7.1,5.2
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",150,2,119,8,9.5,6.9
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",150,2,119,10,11.9,8.6
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",150,4,150,6,9.0,6.5
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",150,4,150,8,11.9,8.6
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",150,4,150,10,14.9,10.8
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",200,1,93,6,5.5,4.0
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",200,1,93,8,7.4,5.4
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",200,1,93,10,9.2,6.7
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",200,2,119,6,7.1,5.2
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",200,2,119,8,9.5,6.9
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",200,2,119,10,11.9,8.6
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",200,4,169,6,10.1,7.3
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",200,4,169,8,13.4,9.7
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",200,4,169,10,16.8,12.2
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",300,1,93,6,5.5,4.0
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",300,1,93,8,7.4,5.4
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",300,1,93,10,9.2,6.7
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",300,2,119,6,7.1,5.2
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",300,2,119,8,9.5,6.9
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",300,2,119,10,11.9,8.6
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",300,4,169,6,10.1,7.3
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",300,4,169,8,13.4,9.7
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",300,4,169,10,16.8,12.2
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",600,1,93,6,5.5,4.0
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",600,1,93,8,7.4,5.4
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",600,1,93,10,9.2,6.7
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",600,2,119,6,7.1,5.2
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",600,2,119,8,9.5,6.9
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",600,2,119,10,11.9,8.6
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",600,4,169,6,10.1,7.3
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",600,4,169,8,13.4,9.7
+"OpenAI: gpt-4.1, 4o, 4o-mini, 5.1 (high, auto)",600,4,169,10,16.8,12.2
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",150,1,150,6,9.0,6.5
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",150,1,150,8,11.9,8.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",150,1,150,10,14.9,10.8
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",150,2,150,6,9.0,6.5
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",150,2,150,8,11.9,8.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",150,2,150,10,14.9,10.8
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",150,4,150,6,9.0,6.5
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",150,4,150,8,11.9,8.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",150,4,150,10,14.9,10.8
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",200,1,175,6,10.5,7.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",200,1,175,8,13.9,10.1
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",200,1,175,10,17.4,12.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",200,2,200,6,11.9,8.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",200,2,200,8,15.9,11.5
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",200,2,200,10,19.9,14.4
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",200,4,200,6,11.9,8.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",200,4,200,8,15.9,11.5
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",200,4,200,10,19.9,14.4
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",300,1,175,6,10.5,7.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",300,1,175,8,13.9,10.1
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",300,1,175,10,17.4,12.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",300,2,248,6,14.8,10.7
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",300,2,248,8,19.7,14.3
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",300,2,248,10,24.6,17.8
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",300,4,300,6,17.9,13.0
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",300,4,300,8,23.9,17.3
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",300,4,300,10,29.8,21.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",600,1,175,6,10.5,7.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",600,1,175,8,13.9,10.1
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",600,1,175,10,17.4,12.6
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",600,2,248,6,14.8,10.7
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",600,2,248,8,19.7,14.3
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",600,2,248,10,24.6,17.8
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",600,4,318,6,19.0,13.8
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",600,4,318,8,25.3,18.3
+"OpenAI: gpt-4.1-mini, 5.2 (all); 5.4 (low)",600,4,318,10,31.7,22.9
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",150,1,150,6,9.0,6.5
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",150,1,150,8,11.9,8.6
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",150,1,150,10,14.9,10.8
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",150,2,150,6,9.0,6.5
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",150,2,150,8,11.9,8.6
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",150,2,150,10,14.9,10.8
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",150,4,150,6,9.0,6.5
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",150,4,150,8,11.9,8.6
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",150,4,150,10,14.9,10.8
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",200,1,161,6,9.6,7.0
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",200,1,161,8,12.9,9.3
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",200,1,161,10,16.1,11.6
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",200,2,200,6,11.9,8.6
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",200,2,200,8,15.9,11.5
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",200,2,200,10,19.9,14.4
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",200,4,200,6,11.9,8.6
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",200,4,200,8,15.9,11.5
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",200,4,200,10,19.9,14.4
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",300,1,161,6,9.6,7.0
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",300,1,161,8,12.9,9.3
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",300,1,161,10,16.1,11.6
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",300,2,217,6,12.9,9.4
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",300,2,217,8,17.3,12.5
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",300,2,217,10,21.6,15.6
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",300,4,294,6,17.5,12.7
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",300,4,294,8,23.4,16.9
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",300,4,294,10,29.2,21.1
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",600,1,161,6,9.6,7.0
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",600,1,161,8,12.9,9.3
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",600,1,161,10,16.1,11.6
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",600,2,217,6,12.9,9.4
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",600,2,217,8,17.3,12.5
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",600,2,217,10,21.6,15.6
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",600,4,294,6,17.5,12.7
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",600,4,294,8,23.4,16.9
+"OpenAI: gpt-5.4 (high, auto); 5.5, 5.6 (high)",600,4,294,10,29.2,21.1
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",150,1,150,6,9.0,6.5
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",150,1,150,8,11.9,8.6
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",150,1,150,10,14.9,10.8
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",150,2,150,6,9.0,6.5
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",150,2,150,8,11.9,8.6
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",150,2,150,10,14.9,10.8
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",150,4,150,6,9.0,6.5
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",150,4,150,8,11.9,8.6
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",150,4,150,10,14.9,10.8
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",200,1,200,6,11.9,8.6
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",200,1,200,8,15.9,11.5
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",200,1,200,10,19.9,14.4
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",200,2,200,6,11.9,8.6
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",200,2,200,8,15.9,11.5
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",200,2,200,10,19.9,14.4
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",200,4,200,6,11.9,8.6
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",200,4,200,8,15.9,11.5
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",200,4,200,10,19.9,14.4
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",300,1,300,6,17.9,13.0
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",300,1,300,8,23.9,17.3
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",300,1,300,10,29.8,21.6
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",300,2,300,6,17.9,13.0
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",300,2,300,8,23.9,17.3
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",300,2,300,10,29.8,21.6
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",300,4,300,6,17.9,13.0
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",300,4,300,8,23.9,17.3
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",300,4,300,10,29.8,21.6
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",600,1,323,6,19.3,14.0
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",600,1,323,8,25.7,18.6
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",600,1,323,10,32.1,23.3
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",600,2,437,6,26.1,18.9
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",600,2,437,8,34.8,25.2
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",600,2,437,10,43.5,31.5
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",600,4,587,6,35.0,25.4
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",600,4,587,8,46.7,33.8
+"OpenAI: gpt-5.4 (original); 5.5 (original, auto)",600,4,587,10,58.4,42.3
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",150,1,44,6,2.6,1.9
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",150,1,44,8,3.5,2.5
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",150,1,44,10,4.4,3.2
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",150,2,62,6,3.7,2.7
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",150,2,62,8,4.9,3.6
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",150,2,62,10,6.2,4.5
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",150,4,80,6,4.8,3.4
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",150,4,80,8,6.3,4.6
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",150,4,80,10,7.9,5.7
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",200,1,44,6,2.6,1.9
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",200,1,44,8,3.5,2.5
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",200,1,44,10,4.4,3.2
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",200,2,62,6,3.7,2.7
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",200,2,62,8,4.9,3.6
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",200,2,62,10,6.2,4.5
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",200,4,80,6,4.8,3.4
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",200,4,80,8,6.3,4.6
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",200,4,80,10,7.9,5.7
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",300,1,44,6,2.6,1.9
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",300,1,44,8,3.5,2.5
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",300,1,44,10,4.4,3.2
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",300,2,62,6,3.7,2.7
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",300,2,62,8,4.9,3.6
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",300,2,62,10,6.2,4.5
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",300,4,80,6,4.8,3.4
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",300,4,80,8,6.3,4.6
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",300,4,80,10,7.9,5.7
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",600,1,44,6,2.6,1.9
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",600,1,44,8,3.5,2.5
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",600,1,44,10,4.4,3.2
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",600,2,62,6,3.7,2.7
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",600,2,62,8,4.9,3.6
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",600,2,62,10,6.2,4.5
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",600,4,80,6,4.8,3.4
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",600,4,80,8,6.3,4.6
+"OpenAI: gpt-5.5, 5.6, 6-astra (low)",600,4,80,10,7.9,5.7
+"OpenAI: gpt-5.6, 6-astra (original, auto)",150,1,150,6,9.0,6.5
+"OpenAI: gpt-5.6, 6-astra (original, auto)",150,1,150,8,11.9,8.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",150,1,150,10,14.9,10.8
+"OpenAI: gpt-5.6, 6-astra (original, auto)",150,2,150,6,9.0,6.5
+"OpenAI: gpt-5.6, 6-astra (original, auto)",150,2,150,8,11.9,8.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",150,2,150,10,14.9,10.8
+"OpenAI: gpt-5.6, 6-astra (original, auto)",150,4,150,6,9.0,6.5
+"OpenAI: gpt-5.6, 6-astra (original, auto)",150,4,150,8,11.9,8.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",150,4,150,10,14.9,10.8
+"OpenAI: gpt-5.6, 6-astra (original, auto)",200,1,200,6,11.9,8.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",200,1,200,8,15.9,11.5
+"OpenAI: gpt-5.6, 6-astra (original, auto)",200,1,200,10,19.9,14.4
+"OpenAI: gpt-5.6, 6-astra (original, auto)",200,2,200,6,11.9,8.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",200,2,200,8,15.9,11.5
+"OpenAI: gpt-5.6, 6-astra (original, auto)",200,2,200,10,19.9,14.4
+"OpenAI: gpt-5.6, 6-astra (original, auto)",200,4,200,6,11.9,8.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",200,4,200,8,15.9,11.5
+"OpenAI: gpt-5.6, 6-astra (original, auto)",200,4,200,10,19.9,14.4
+"OpenAI: gpt-5.6, 6-astra (original, auto)",300,1,300,6,17.9,13.0
+"OpenAI: gpt-5.6, 6-astra (original, auto)",300,1,300,8,23.9,17.3
+"OpenAI: gpt-5.6, 6-astra (original, auto)",300,1,300,10,29.8,21.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",300,2,300,6,17.9,13.0
+"OpenAI: gpt-5.6, 6-astra (original, auto)",300,2,300,8,23.9,17.3
+"OpenAI: gpt-5.6, 6-astra (original, auto)",300,2,300,10,29.8,21.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",300,4,300,6,17.9,13.0
+"OpenAI: gpt-5.6, 6-astra (original, auto)",300,4,300,8,23.9,17.3
+"OpenAI: gpt-5.6, 6-astra (original, auto)",300,4,300,10,29.8,21.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",600,1,rejected,6,,
+"OpenAI: gpt-5.6, 6-astra (original, auto)",600,1,rejected,8,,
+"OpenAI: gpt-5.6, 6-astra (original, auto)",600,1,rejected,10,,
+"OpenAI: gpt-5.6, 6-astra (original, auto)",600,2,600,6,35.8,25.9
+"OpenAI: gpt-5.6, 6-astra (original, auto)",600,2,600,8,47.8,34.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",600,2,600,10,59.7,43.2
+"OpenAI: gpt-5.6, 6-astra (original, auto)",600,4,600,6,35.8,25.9
+"OpenAI: gpt-5.6, 6-astra (original, auto)",600,4,600,8,47.8,34.6
+"OpenAI: gpt-5.6, 6-astra (original, auto)",600,4,600,10,59.7,43.2
+"OpenAI: gpt-6-astra (high)",150,1,150,6,9.0,6.5
+"OpenAI: gpt-6-astra (high)",150,1,150,8,11.9,8.6
+"OpenAI: gpt-6-astra (high)",150,1,150,10,14.9,10.8
+"OpenAI: gpt-6-astra (high)",150,2,150,6,9.0,6.5
+"OpenAI: gpt-6-astra (high)",150,2,150,8,11.9,8.6
+"OpenAI: gpt-6-astra (high)",150,2,150,10,14.9,10.8
+"OpenAI: gpt-6-astra (high)",150,4,150,6,9.0,6.5
+"OpenAI: gpt-6-astra (high)",150,4,150,8,11.9,8.6
+"OpenAI: gpt-6-astra (high)",150,4,150,10,14.9,10.8
+"OpenAI: gpt-6-astra (high)",200,1,161,6,9.6,7.0
+"OpenAI: gpt-6-astra (high)",200,1,161,8,12.9,9.3
+"OpenAI: gpt-6-astra (high)",200,1,161,10,16.1,11.6
+"OpenAI: gpt-6-astra (high)",200,2,200,6,11.9,8.6
+"OpenAI: gpt-6-astra (high)",200,2,200,8,15.9,11.5
+"OpenAI: gpt-6-astra (high)",200,2,200,10,19.9,14.4
+"OpenAI: gpt-6-astra (high)",200,4,200,6,11.9,8.6
+"OpenAI: gpt-6-astra (high)",200,4,200,8,15.9,11.5
+"OpenAI: gpt-6-astra (high)",200,4,200,10,19.9,14.4
+"OpenAI: gpt-6-astra (high)",300,1,161,6,9.6,7.0
+"OpenAI: gpt-6-astra (high)",300,1,161,8,12.9,9.3
+"OpenAI: gpt-6-astra (high)",300,1,161,10,16.1,11.6
+"OpenAI: gpt-6-astra (high)",300,2,217,6,12.9,9.4
+"OpenAI: gpt-6-astra (high)",300,2,217,8,17.3,12.5
+"OpenAI: gpt-6-astra (high)",300,2,217,10,21.6,15.6
+"OpenAI: gpt-6-astra (high)",300,4,294,6,17.5,12.7
+"OpenAI: gpt-6-astra (high)",300,4,294,8,23.4,16.9
+"OpenAI: gpt-6-astra (high)",300,4,294,10,29.2,21.1
+"OpenAI: gpt-6-astra (high)",600,1,161,6,9.6,7.0
+"OpenAI: gpt-6-astra (high)",600,1,161,8,12.9,9.3
+"OpenAI: gpt-6-astra (high)",600,1,161,10,16.1,11.6
+"OpenAI: gpt-6-astra (high)",600,2,217,6,12.9,9.4
+"OpenAI: gpt-6-astra (high)",600,2,217,8,17.3,12.5
+"OpenAI: gpt-6-astra (high)",600,2,217,10,21.6,15.6
+"OpenAI: gpt-6-astra (high)",600,4,294,6,17.5,12.7
+"OpenAI: gpt-6-astra (high)",600,4,294,8,23.4,16.9
+"OpenAI: gpt-6-astra (high)",600,4,294,10,29.2,21.1

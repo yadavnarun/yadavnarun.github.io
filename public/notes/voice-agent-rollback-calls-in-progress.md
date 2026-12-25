@@ -1,7 +1,7 @@
 # You rolled back the voice agent. Who is still talking to the bad one?
 
 URL: https://narun.in/notes/voice-agent-rollback-calls-in-progress
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Plan for calls already in progress to stay on the bad version until they end. Cartesia, Lyzr and Salesforce say so outright, Retell and Vapi say it about a closely related change, and LiveKit Cloud gives old instances up to an hour to finish. For Bland and ElevenLabs I found no statement either way. A rollback protects the next caller. People already on the line need a second move: transfer them, end the call, or block the harmful tool.
 

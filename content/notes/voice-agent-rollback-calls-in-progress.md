@@ -5,8 +5,8 @@ short: A rollback protects the next caller. The ones already on the line are a s
 metaTitle: Voice Agent Rollback: What Happens to Calls in Progress
 metaDesc: What eight voice AI platforms document about live calls during a rollback, what a rollback leaves behind, a drain simulation and a one-page runbook.
 h1: You rolled back the voice agent. Who is still talking to the bad one?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 25
 group: Engineering
 services: voice-ai-agents, architecture-review, ai-automation

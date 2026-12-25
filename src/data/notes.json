@@ -3621,7 +3621,9 @@
    "how-many-eval-runs",
    "pydantic-dict-field-empty-structured-output",
    "search-that-says-nothing",
-   "ai-agent-test-cases"
+   "ai-agent-test-cases",
+   "ai-misreads-small-print-scanned-invoice-dpi-after-resizing",
+   "98-percent-field-accuracy-how-many-documents-need-review"
   ]
  },
  {
@@ -4648,8 +4650,8 @@
   "metaTitle": "LLM SDK Default Timeouts and Retries, Measured",
   "metaDesc": "Default timeout, retries, requests sent and worst-case wait for the OpenAI, Anthropic, Gemini, LangChain and LiteLLM SDKs, against a fake server.",
   "h1": "Your LLM call can hang for 30 minutes, or forever, on default settings",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 15,
   "group": "Engineering",
   "minutes": 10,
@@ -5153,8 +5155,8 @@
   "metaTitle": "LLM Stream Cut Off With No Error: What Each SDK Does",
   "metaDesc": "Dropped sockets raise. Clean early ends often don't, and a cut tool call can still run. Tested on OpenAI, Anthropic, Gemini, LangChain and LiteLLM.",
   "h1": "Your LLM stream got cut off and nothing raised an error",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 16,
   "group": "Engineering",
   "minutes": 10,
@@ -5598,7 +5600,8 @@
    "agent-tests-that-pass-without-testing",
    "opentelemetry-failed-to-detach-context-llm-streaming",
    "input-tokens-include-cached-tokens-by-sdk",
-   "user-closes-chat-does-ai-agent-keep-running"
+   "user-closes-chat-does-ai-agent-keep-running",
+   "langchain-with-structured-output-returns-none-no-error"
   ]
  },
  {
@@ -5609,8 +5612,8 @@
   "metaTitle": "MCP Tool Timeout Defaults, and What Keeps Running After",
   "metaDesc": "Default MCP tool timeouts per client and SDK, from 5 seconds to 28 hours, whether progress resets them, and a test of what runs on after a timeout.",
   "h1": "MCP tool timeouts: the default per client, and what keeps running after",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 17,
   "group": "Engineering",
   "minutes": 9,
@@ -6041,8 +6044,8 @@
   "metaTitle": "Hindi Text Breaks BM25, TF-IDF and SQLite Search: the Fix",
   "metaDesc": "scikit-learn, bm25s and SQLite FTS5 split Hindi words at vowel signs, and rouge_score drops them. Tested fixes for each, plus a checker script.",
   "h1": "Why Python search libraries break Hindi text, and one fix for each",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 18,
   "group": "Engineering",
   "minutes": 8,
@@ -6468,8 +6471,8 @@
   "metaTitle": "ensure_ascii=False: Cut Tool Result Tokens up to 7x",
   "metaDesc": "json.dumps escapes Hindi, Arabic or Russian text and your tool results grow 5x to 7x in tokens. 21 languages measured, plus which frameworks do it.",
   "h1": "json.dumps makes non-English tool results up to 7x bigger",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 19,
   "group": "Engineering",
   "minutes": 9,
@@ -7038,8 +7041,8 @@
   "metaTitle": "Voice Agent Call Drops After 30, 32 or 60 Seconds: Why",
   "metaDesc": "Look up the second your voice agent's call died: 15, 30, 32, 60, 300, 600, 932 and more. Each timer has a primary source, plus a script to rank them.",
   "h1": "Voice agent call drops after exactly 15, 30, 32 or 60 seconds: find the timer",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 20,
   "group": "Engineering",
   "minutes": 9,
@@ -7507,8 +7510,8 @@
   "metaTitle": "Next Friday in Date Parsers: 6 Libraries Tested",
   "metaDesc": "What dateparser, chrono-node, parsedatetime, timefhuman, Sugar and compromise-dates do with next Friday, and which phrases need a read-back.",
   "h1": "What date does \"next Friday\" become? I asked six date parsers",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 21,
   "group": "Engineering",
   "minutes": 8,
@@ -7943,8 +7946,8 @@
   "metaTitle": "Voice Agent Phone Audio: Static, Chipmunk, Pops, Clicks",
   "metaDesc": "Match the sound to the bug: wrong encoding, wrong rate, zero padding, or audioop.ratecv. Measured numbers, a format guesser and a stateful converter.",
   "h1": "Your voice agent's phone audio sounds wrong. Which bug is it?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 22,
   "group": "Engineering",
   "minutes": 12,
@@ -8455,8 +8458,8 @@
   "metaTitle": "TRAI A2P Rule: Do AI Voice Calls Need a Declaration?",
   "metaDesc": "Outbound AI voice calls in India must be declared to your operator first. TRAI's exact words, what's in force, who must act, and the Gazette date problem.",
   "h1": "AI voice calls in India: what TRAI's A2P declaration rule actually says",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 23,
   "group": "Reference",
   "minutes": 9,
@@ -8827,8 +8830,8 @@
   "metaTitle": "The 200 ms Response Time in Voice AI: Where It Comes From",
   "metaDesc": "The 200 ms human response time is a mean of 208 ms for yes/no questions. The median was 100. Sources for the 200, 300, 500 and 800 ms claims.",
   "h1": "Do people really reply within 200 milliseconds? Where voice AI's latency numbers come from",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 24,
   "group": "Reference",
   "minutes": 10,
@@ -9212,8 +9215,8 @@
   "metaTitle": "Voice Agent Rollback: What Happens to Calls in Progress",
   "metaDesc": "What eight voice AI platforms document about live calls during a rollback, what a rollback leaves behind, a drain simulation and a one-page runbook.",
   "h1": "You rolled back the voice agent. Who is still talking to the bad one?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 25,
   "group": "Engineering",
   "minutes": 11,
@@ -9669,8 +9672,8 @@
   "metaTitle": "AI Agent Handover Checklist: What Actually Transfers",
   "metaDesc": "Taking over an AI agent from an agency or freelancer? What moves on Twilio, WhatsApp, OpenAI, n8n, Retell and Vapi, what gets lost, and a sheet to fill in.",
   "h1": "Taking over an AI agent from an agency or freelancer: what you can transfer and what you rebuild",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 26,
   "group": "Reference",
   "minutes": 11,
@@ -10102,7 +10105,8 @@
    "voice-agent-rollback-calls-in-progress",
    "ai-agent-test-cases",
    "ai-voice-agent-uptime-sla-what-vendors-commit-to",
-   "zero-data-retention-features-that-still-store-data"
+   "zero-data-retention-features-that-still-store-data",
+   "employee-leaves-ai-agent-automation-connections-stop-working"
   ]
  },
  {
@@ -10113,8 +10117,8 @@
   "metaTitle": "json_repair on Truncated LLM JSON: Valid but Wrong",
   "metaDesc": "I cut JSON at every character and tested json_repair, jsonrepair, jiter and partial-json. What comes back wrong, and a guard that doesn't guess.",
   "h1": "Repairing cut-off JSON gives you valid JSON with wrong values",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 27,
   "group": "Engineering",
   "minutes": 9,
@@ -10491,7 +10495,8 @@
    "pydantic-field-constraints-structured-output-by-sdk",
    "ai-agent-tool-call-long-id-last-digits-wrong",
    "mcp-input-should-be-a-valid-list-json-string",
-   "claude-reply-cut-off-default-max-tokens-by-framework"
+   "claude-reply-cut-off-default-max-tokens-by-framework",
+   "langchain-with-structured-output-returns-none-no-error"
   ]
  },
  {
@@ -10502,8 +10507,8 @@
   "metaTitle": "Parse Spoken Phone Numbers: Double, Triple, Hindi (Python)",
   "metaDesc": "Turn \"oh double seven triple zero\" or its Hindi version into a phone number. One stdlib Python parser, 96 test phrases and a read-back script.",
   "h1": "Turning \"oh double seven\" into a phone number, in English and Hindi",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 28,
   "group": "Engineering",
   "minutes": 9,
@@ -10933,8 +10938,8 @@
   "metaTitle": "Voice Agent Pauses Mid-Sentence: Sentence Splitter Test",
   "metaDesc": "Pass/fail test of the sentence splitters in LiveKit, OpenAI Agents voice and Pipecat on prices, names, addresses, Hindi and Hinglish, plus a small patch.",
   "h1": "Your voice agent pauses mid-sentence because of a full stop",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 29,
   "group": "Engineering",
   "minutes": 11,
@@ -11504,8 +11509,8 @@
   "metaTitle": "Pydantic dict Field Always Empty in LLM Structured Output",
   "metaDesc": "A dict field in LLM structured output can be sent as an object that only allows {}. The real schema from six Python libraries, and a tested fix.",
   "h1": "Why your Pydantic dict field always comes back empty",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 30,
   "group": "Engineering",
   "minutes": 8,
@@ -11902,8 +11907,8 @@
   "metaTitle": "Voice Agent End-of-Turn Defaults: LiveKit, Pipecat, Vapi",
   "metaDesc": "Default silence and end-of-turn settings for nine voice stacks, read from source and API docs. What starts each clock, what adds up, and a replay script.",
   "h1": "How long each voice stack waits before it decides you're done talking",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 31,
   "group": "Engineering",
   "minutes": 10,
@@ -12392,8 +12397,8 @@
   "metaTitle": "AI Voice Agent Uptime SLA: What Vendors Put in Writing",
   "metaDesc": "Uptime numbers, downtime rules and credit caps for 23 LLM, speech, phone and agent platform services, quoted from their own pages. Plus a calculator.",
   "h1": "AI voice agent uptime: what the vendors commit to in writing, and what you can promise",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 32,
   "group": "Reference",
   "minutes": 14,
@@ -13049,8 +13054,8 @@
   "metaTitle": "Chatbot Statistics Checked: IBM 80%, Gartner $80 Billion",
   "metaDesc": "Where 20 popular customer service AI statistics come from, which were measured, which were forecasts, and what happened when the deadline passed.",
   "h1": "20 customer service AI statistics, traced to the original",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 33,
   "group": "Reference",
   "minutes": 11,
@@ -13521,8 +13526,8 @@
   "metaTitle": "What Counts as Resolved for an AI Agent? 8 Rates, 1 Log",
   "metaDesc": "I scored 1,000 made-up conversations with six vendors' definitions of resolved. Rates ran from 37.5% to 68.8%. Script, log and a definition to copy.",
   "h1": "What counts as \"resolved\"? Same conversations, eight different rates",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 34,
   "group": "Engineering",
   "minutes": 10,
@@ -14046,8 +14051,8 @@
   "metaTitle": "LangGraph RetryPolicy: What It Retries by Default, Tested",
   "metaDesc": "Real errors from requests, httpx, OpenAI and Anthropic run through LangGraph's default_retry_on, the double orders it causes, and a safe retry_on.",
   "h1": "What LangGraph's RetryPolicy retries by default, and when your tool runs twice",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 35,
   "group": "Engineering",
   "minutes": 9,
@@ -14461,8 +14466,8 @@
   "metaTitle": "MCP: Server-Sent Event Exceeded the 1048576 Byte Limit",
   "metaDesc": "A 600 KB MCP tool result fails because the Python SDK sends it twice. Exact limits per transport, why it only fails sometimes, and the fixes.",
   "h1": "\"Server-sent event exceeded the 1048576 byte limit\" with a 600 KB MCP result",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 36,
   "group": "Engineering",
   "minutes": 11,
@@ -15039,8 +15044,8 @@
   "metaTitle": "OpenTelemetry \"Failed to detach context\" in LLM Streaming",
   "metaDesc": "The log line itself is harmless. The span it leaves active isn't. 13 ways a stream can end, tested sync and async, with the real parent of each span.",
   "h1": "\"Failed to detach context\" when you stream from an LLM: harmless or not?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 37,
   "group": "Engineering",
   "minutes": 10,
@@ -15525,8 +15530,8 @@
   "metaTitle": "Trim Chat History Without Breaking Tool Calls (Tested)",
   "metaDesc": "Every window size through LangChain, LiteLLM, OpenAI Agents, Pydantic AI and LiveKit trimmers. What breaks tool calls, plus a checker and a safe trimmer.",
   "h1": "How to trim chat history without breaking tool calls",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 38,
   "group": "Engineering",
   "minutes": 11,
@@ -15907,8 +15912,8 @@
   "metaTitle": "Why RAG nDCG Is Above 1, or Differs Between Tools",
   "metaDesc": "Repeated document ids push nDCG above 1. Two other mistakes move it quietly. The same rankings in eight formulas, plus a Python function that checks.",
   "h1": "Why RAG nDCG goes above 1: chunks that repeat the document id",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 39,
   "group": "Engineering",
   "minutes": 10,
@@ -16413,8 +16418,8 @@
   "metaTitle": "Human Approval for Agent Tools: What If One Isn't Listed?",
   "metaDesc": "I tested approval lists in LangChain, OpenAI Agents and Pydantic AI. Unlisted, misspelled and later-added tools ran. The fix, and a startup guard.",
   "h1": "Your agent's approval list, and the tools that aren't on it",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 40,
   "group": "Engineering",
   "minutes": 8,
@@ -16799,8 +16804,8 @@
   "metaTitle": "Voice Agent Stops Hearing the Caller Mid-Call, No Error",
   "metaDesc": "Your voice agent goes deaf mid-call and logs nothing. I timed how long Python and Node WebSocket clients take to notice, and tested two checks.",
   "h1": "Why your voice agent stops hearing the caller mid-call, with no error",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 41,
   "group": "Engineering",
   "minutes": 9,
@@ -17152,8 +17157,8 @@
   "metaTitle": "Do Pydantic gt, le and pattern Reach the LLM? By SDK",
   "metaDesc": "Which Python SDKs send Pydantic limits like gt, le, pattern and max_length to the LLM, which turn them into text or reject them. With a test script.",
   "h1": "Do Pydantic limits like gt, le and pattern reach the model?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 42,
   "group": "Engineering",
   "minutes": 10,
@@ -17789,8 +17794,8 @@
   "metaTitle": "Agent Tool Raises an Error: What Does the Model See?",
   "metaDesc": "Crash, unknown tool, bad arguments: does the run die, and what text does the model get? Tested in LangChain, OpenAI Agents, Pydantic AI, LiveKit and MCP.",
   "h1": "Your agent's tool raised an error. Does the run die, and what does the model see?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 43,
   "group": "Engineering",
   "minutes": 9,
@@ -18221,8 +18226,8 @@
   "metaTitle": "How Many Past Tickets to Read Before You Scope an AI Agent",
   "metaDesc": "300 random tickets covered about 92% of volume on two public datasets, 500 about 95%. When to stop reading, how one week can fool you, and a small script.",
   "h1": "How many past tickets should you read before you scope an AI agent?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 44,
   "group": "Engineering",
   "minutes": 10,
@@ -18607,8 +18612,8 @@
   "metaTitle": "How Long Should a WhatsApp Bot Wait Before Replying?",
   "metaDesc": "Three public chat logs, waits from 1 to 60 seconds. 3 seconds caught 5 to 9% of follow-ups. A script for your own log and a tested debounce.",
   "h1": "How long should your bot wait when people send five messages in a row?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 45,
   "group": "Engineering",
   "minutes": 9,
@@ -19070,8 +19075,8 @@
   "metaTitle": "Do AI Agent Traces Store Customer Data? Defaults by Tool",
   "metaDesc": "I caught what five agent libraries send in traces and read the docs of nine more. What's on by default, where it goes, and how to turn content off.",
   "h1": "Do AI agent traces store customer conversations by default, and where do they go?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 46,
   "group": "Engineering",
   "minutes": 10,
@@ -19533,8 +19538,8 @@
   "metaTitle": "Do Customers Have a Legal Right to a Human, Not a Bot?",
   "metaDesc": "California, Spain, Brazil, Peru and EU rules on reaching a person instead of an AI agent. Size limits first, start dates, and tests for your bot.",
   "h1": "Do you legally have to let customers reach a human instead of your AI agent?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 47,
   "group": "Engineering",
   "minutes": 14,
@@ -20040,8 +20045,8 @@
   "metaTitle": "How Many AI Agent Conversations to Review Each Week",
   "metaDesc": "About 75 random ones a week, plus flagged ones. Exact counts by weekly volume and failure rate, a reviewer who misses things, a script and a weekly plan.",
   "h1": "How many AI agent conversations should a person review each week?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 48,
   "group": "Engineering",
   "minutes": 14,
@@ -20688,8 +20693,8 @@
   "metaTitle": "Zero Data Retention: AI Features That Still Store Data",
   "metaDesc": "Files, batches, web search, code execution, MCP, voice: what five AI APIs keep under zero data retention, with quotes, settings and a code scanner.",
   "h1": "Zero data retention: which AI agent features still store customer data?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 49,
   "group": "Engineering",
   "minutes": 16,
@@ -21431,8 +21436,8 @@
   "metaTitle": "Does input_tokens Include Cached Tokens? By SDK",
   "metaDesc": "Raw Anthropic SDK: no. LangChain, LiteLLM, OpenAI Agents, Pydantic AI: yes, for Claude too. Tested fields, streaming, tool runs, and a function to fix it.",
   "h1": "Does input_tokens include cached tokens? Depends on who hands it to you",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 50,
   "group": "Engineering",
   "minutes": 9,
@@ -21958,8 +21963,8 @@
   "metaTitle": "How Many Human Agents Do You Need After AI Takes Calls?",
   "metaDesc": "At 30 calls an hour, AI finishing 60% takes you from 5 people on the phones to 3, or 4 if calls run longer. Full grid, break-even, two free scripts.",
   "h1": "AI takes 60% of the calls. How many people do you still need?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 51,
   "group": "Engineering",
   "minutes": 13,
@@ -22640,8 +22645,8 @@
   "metaTitle": "Voice Agent Skips Words or Says \"Asterisk\": TTS Filters",
   "metaDesc": "What LiveKit and Pipecat text filters delete before text to speech, which symbols they leave in, and a test set plus a small filter to fix it.",
   "h1": "Why your voice agent skips words or reads symbols aloud",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 52,
   "group": "Engineering",
   "minutes": 9,
@@ -23083,8 +23088,8 @@
   "metaTitle": "AI Agent Acceptance Criteria: Pass Mark and Test Size",
   "metaDesc": "What pass mark to put in an AI agent contract, how often a bad agent passes anyway, and how often a good one fails. Exact tables, calculator and clause.",
   "h1": "What pass mark should go in an AI agent contract?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 53,
   "group": "Engineering",
   "minutes": 9,
@@ -23549,7 +23554,8 @@
    "how-many-eval-runs",
    "what-counts-as-resolved-ai-agent-same-logs",
    "ai-agent-test-cases",
-   "ai-agent-rollout-how-long-at-5-percent"
+   "ai-agent-rollout-how-long-at-5-percent",
+   "98-percent-field-accuracy-how-many-documents-need-review"
   ]
  },
  {
@@ -23560,8 +23566,8 @@
   "metaTitle": "AI Agent Changes the Last Digits of a Long ID: Why and Fix",
   "metaDesc": "A 19-digit ID sent through Python and Node agent SDKs, MCP, protobuf and JSON repair. Which step rounds it, how to tell, and a scanner for your tools.",
   "h1": "Why your AI agent changes the last digits of a long ID",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 54,
   "group": "Engineering",
   "minutes": 9,
@@ -24038,8 +24044,8 @@
   "metaTitle": "AI Agent Rollout: How Long to Stay at 5% of Traffic",
   "metaDesc": "Stay until 150 AI conversations have been read and a full week has passed. Days by call volume and share, a tested early-stop rule and a free script.",
   "h1": "How long should a new AI agent stay on 5% of your calls?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 55,
   "group": "Engineering",
   "minutes": 12,
@@ -24790,8 +24796,8 @@
   "metaTitle": "Mask Customer Data Before the LLM: What Gets Through",
   "metaDesc": "I read the exact requests behind LangChain and LiteLLM masking. Tool data, spoken emails, names and Indian numbers got through. Leak checker included.",
   "h1": "Can you hide customer data from the AI, and what still gets through?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 56,
   "group": "Engineering",
   "minutes": 10,
@@ -25295,8 +25301,8 @@
   "metaTitle": "PydanticSerializationUnexpectedValue: Is Data Lost?",
   "metaDesc": "Pydantic serializer warnings mean a value didn't match its type. Usually the data is still in the dump. The silent cases lose it. Tested on 2.14.4.",
   "h1": "Pydantic serializer warnings: did you lose data?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 57,
   "group": "Engineering",
   "minutes": 10,
@@ -25826,8 +25832,8 @@
   "metaTitle": "AI Agent Infinite Loop: Default Step Limits, Tested",
   "metaDesc": "An endless loop run through 10 agent loops: how many model and tool calls each default allows, what you get back at the limit, and what it doesn't catch.",
   "h1": "What stops an AI agent from looping forever? The default limits, tested",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 58,
   "group": "Engineering",
   "minutes": 10,
@@ -26275,8 +26281,8 @@
   "metaTitle": "Last 4 Digits of a Phone Number: Enough to Find a Caller?",
   "metaDesc": "With 10,000 customers, 63% share their last four digits with someone. Clash table, a script for your own list, and what to do on two matches.",
   "h1": "Are the last four digits enough for an AI phone agent to find the right customer?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 59,
   "group": "Engineering",
   "minutes": 10,
@@ -26719,8 +26725,8 @@
   "metaTitle": "AI Phone Agent: How Many Simultaneous Calls Do You Need?",
   "metaDesc": "Average plus 20% turns away 19% of callers at 5 calls at once. You need 11 lines, not 6. Table by size, redials, bursts, outbound and a free script.",
   "h1": "How many calls at once should your AI phone agent handle? Average plus 20% isn't enough for a small line",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 60,
   "group": "Engineering",
   "minutes": 11,
@@ -27395,8 +27401,8 @@
   "metaTitle": "MCP \"Input should be a valid list\": Why, and the Fix",
   "metaDesc": "The model sent a list but your tool got a JSON string. What nine Python and three Node setups do with it, which client bugs are fixed, and a safe repair.",
   "h1": "\"Input should be a valid list\", but the model did send a list",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 61,
   "group": "Engineering",
   "minutes": 9,
@@ -27897,8 +27903,8 @@
   "metaTitle": "MCP \"exit cancel scope in a different task\": the fix",
   "metaDesc": "19 ways to open and close an MCP client, run over stdio and HTTP. Which ones error, which hang silently, why, and an owner-task class that fixes them all.",
   "h1": "MCP \"Attempted to exit cancel scope in a different task\": what causes it and what fixes it",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 62,
   "group": "Engineering",
   "minutes": 9,
@@ -28341,8 +28347,8 @@
   "metaTitle": "Delete Customer Data From an AI Agent: What Stays Behind",
   "metaDesc": "What LangGraph, OpenAI Agents SDK and Pydantic AI still keep after a delete, tested with a marker word. Plus a script and an erasure checklist.",
   "h1": "A customer asks you to delete their data. What does your AI agent still keep?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 63,
   "group": "Engineering",
   "minutes": 11,
@@ -28828,8 +28834,8 @@
   "metaTitle": "Can an AI Agent Show One Customer Another's Data?",
   "metaDesc": "Yes, if the model picks the customer ID. I tested LangChain, LangGraph, OpenAI Agents, Pydantic AI and MCP, plus five leaks that need no bad model.",
   "h1": "Can your AI agent show one customer another customer's data?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 64,
   "group": "Engineering",
   "minutes": 10,
@@ -29258,8 +29264,8 @@
   "metaTitle": "AI Booking Agent Saves the Wrong Time: Find the Cause",
   "metaDesc": "Off by your full UTC offset, off by one hour, or wrong only after the clocks change? The payload behind each one, exact counts and a free checker.",
   "h1": "Your AI agent books the wrong hour. The size of the error tells you why",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 65,
   "group": "Engineering",
   "minutes": 10,
@@ -29665,8 +29671,8 @@
   "metaTitle": "Event Loop Is Closed on Every 2nd LLM Call: Was It Sent?",
   "metaDesc": "AsyncOpenAI fails every second asyncio.run call, AsyncAnthropic sends it twice without an error. What the server received, per SDK, and four fixes tested.",
   "h1": "Event loop is closed on every second LLM call, but the request was usually sent",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 66,
   "group": "Engineering",
   "minutes": 9,
@@ -30189,8 +30195,8 @@
   "metaTitle": "How Long to Keep AI Call Recordings, Transcripts and Logs",
   "metaDesc": "Retention rules for AI agent calls, transcripts and logs, quoted from US, EU, French and Indian texts, with start dates, conflicts and a checking script.",
   "h1": "How long do you have to keep AI agent call recordings, transcripts and logs?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 67,
   "group": "Engineering",
   "minutes": 10,
@@ -30550,8 +30556,8 @@
   "metaTitle": "Should a Human Approve Every AI Answer? Time vs Mistakes",
   "metaDesc": "Break-even checking time, wrong answers that still get sent, what false alarms cost, and how many planted mistakes you need to measure your checker.",
   "h1": "If a person approves every AI answer, does it still save time, and how many mistakes get through?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 68,
   "group": "Engineering",
   "minutes": 12,
@@ -31103,7 +31109,8 @@
    "agent-tool-approval-unlisted-tools-run",
    "ai-agent-rollout-how-long-at-5-percent",
    "ai-agent-draft-emails-but-not-send-permissions",
-   "bot-still-replies-after-human-takes-over-chat"
+   "bot-still-replies-after-human-takes-over-chat",
+   "98-percent-field-accuracy-how-many-documents-need-review"
   ]
  },
  {
@@ -31114,8 +31121,8 @@
   "metaTitle": "User Closes the Chat: Does the AI Agent Keep Running?",
   "metaDesc": "It depends on the endpoint. I hung up on Starlette, Node, LangGraph, OpenAI Agents and Pydantic AI in the middle of a refund. Results and a fix.",
   "h1": "If a user closes the chat, does the AI agent keep running?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 69,
   "group": "Engineering",
   "minutes": 10,
@@ -31606,8 +31613,8 @@
   "metaTitle": "Claude Reply Cut Off? Default max_tokens by Framework",
   "metaDesc": "LangChain sends 4096 for a Claude name it doesn't know, LiteLLM 128000, Instructor always 4096. Captured requests, and a check for cut-off replies.",
   "h1": "Why Claude stops mid-sentence when you never set max_tokens",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 70,
   "group": "Engineering",
   "minutes": 9,
@@ -32077,7 +32084,8 @@
   "related": [
    "llm-stream-cut-off-no-error",
    "json-repair-truncated-output-wrong-values",
-   "llm-sdk-default-timeouts-retries"
+   "llm-sdk-default-timeouts-retries",
+   "langchain-with-structured-output-returns-none-no-error"
   ]
  },
  {
@@ -32088,8 +32096,8 @@
   "metaTitle": "Agent Tool Returns Python Repr, Not JSON: What the LLM Sees",
   "metaDesc": "A datetime in your tool result can turn the whole thing into Python repr, and an empty list into no text. Captured from real requests in 4 frameworks.",
   "h1": "What the model sees when your tool returns a datetime, None or an empty list",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 71,
   "group": "Engineering",
   "minutes": 10,
@@ -32580,8 +32588,8 @@
   "metaTitle": "Let an AI Agent Draft Emails but Not Send Them",
   "metaDesc": "Gmail now documents a drafts-only scope, and Outlook splits drafts from sending. What each permission also allows, plus a gateway with no send route.",
   "h1": "Can I let an AI agent draft emails but make it impossible to send them?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 72,
   "group": "Engineering",
   "minutes": 9,
@@ -32940,7 +32948,8 @@
   "related": [
    "agent-tool-approval-unlisted-tools-run",
    "human-checks-every-ai-answer-time-saved-mistakes-missed",
-   "ai-agent-shows-wrong-customer-data"
+   "ai-agent-shows-wrong-customer-data",
+   "employee-leaves-ai-agent-automation-connections-stop-working"
   ]
  },
  {
@@ -32951,8 +32960,8 @@
   "metaTitle": "AI Agent Refund Limit: What API Keys Can and Can't Cap",
   "metaDesc": "Payment keys say who may refund, not how much. What six providers document, why a simple daily total leaks, and a small tested refund gate.",
   "h1": "Can you cap how much money an AI agent can refund?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 73,
   "group": "Engineering",
   "minutes": 10,
@@ -33405,7 +33414,8 @@
   "related": [
    "agent-tool-approval-unlisted-tools-run",
    "langgraph-retry-policy-default-errors-tool-runs-twice",
-   "ai-agent-shows-wrong-customer-data"
+   "ai-agent-shows-wrong-customer-data",
+   "employee-leaves-ai-agent-automation-connections-stop-working"
   ]
  },
  {
@@ -33416,8 +33426,8 @@
   "metaTitle": "AI Agent Overwrites Fields with Null: Why, and the Fix",
   "metaDesc": "OpenAI strict mode makes every optional tool argument required, so models send null for fields nobody mentioned. Schemas from 8 libraries, tested fix.",
   "h1": "Why your AI agent blanks out fields nobody asked it to change",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 74,
   "group": "Engineering",
   "minutes": 10,
@@ -33900,8 +33910,8 @@
   "metaTitle": "Bot Still Replies After a Human Takes Over? Here's Why",
   "metaDesc": "The bot checked for a human before it started writing. The odds of a late reply, tested fixes, a send guard, and how six channels mark human messages.",
   "h1": "A person took over the chat. Why did the bot still reply?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 75,
   "group": "Engineering",
   "minutes": 11,
@@ -34339,8 +34349,8 @@
   "metaTitle": "AI Agent Got Worse: How Many Days Until You Notice?",
   "metaDesc": "At 50 chats a day, a fall from 80% to 70% shows within 3 days half the time. A lookup table, three alert rules with few false alarms, and a free script.",
   "h1": "If our AI agent gets worse overnight, how many days until the numbers show it?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 76,
   "group": "Engineering",
   "minutes": 13,
@@ -34907,8 +34917,8 @@
   "metaTitle": "AI Agent Still Giving Old Answers After an Article Update",
   "metaDesc": "How long nine vendors say a changed help article takes to reach the AI agent, and five reasons the old answer stays. With a test and a sheet.",
   "h1": "We updated our help article. Why is the AI agent still giving the old answer?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 77,
   "group": "Engineering",
   "minutes": 12,
@@ -35472,8 +35482,8 @@
   "metaTitle": "Does the LLM See Your Tool Docstring's Args Section?",
   "metaDesc": "Where the Args text of a tool docstring lands in LangChain, MCP, OpenAI Agents, Pydantic AI and more, and which lines never reach the model. Tested.",
   "h1": "Does the model see the Args section of your tool's docstring?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 78,
   "group": "Engineering",
   "minutes": 10,
@@ -36033,8 +36043,8 @@
   "metaTitle": "Customer Replied CANCEL and Got Unsubscribed From Texts",
   "metaDesc": "CANCEL is an opt-out word on 13 of 15 SMS services I checked. The word list, 60 test replies, safer reminder wording and how customers opt back in.",
   "h1": "A customer replied CANCEL to an appointment text and now gets nothing from you",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 79,
   "group": "Engineering",
   "minutes": 12,
@@ -36671,8 +36681,8 @@
   "metaTitle": "Can You Undo What an AI Agent Changed? 12 Tools Checked",
   "metaDesc": "Deleted records often come back for 7 to 90 days. Overwritten fields mostly don't. Restore rules for 12 tools, plus a tested undo journal.",
   "h1": "If your AI agent changes the wrong records, can you undo it?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 80,
   "group": "Engineering",
   "minutes": 11,
@@ -37121,8 +37131,8 @@
   "metaTitle": "AI Phone Agent Duplicate Contacts in Your CRM: Why and Fix",
   "metaDesc": "Callers give a number, several CRMs match on email. What nine CRMs check on create, a test of phone matching rules, and a script to find your duplicates.",
   "h1": "Why does our AI phone agent keep creating duplicate contacts in the CRM?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 81,
   "group": "Engineering",
   "minutes": 9,
@@ -37564,8 +37574,8 @@
   "metaTitle": "Tool Returns Image as Base64 Text: Fix by Agent Framework",
   "metaDesc": "Your agent's tool returns a screenshot. Six frameworks tested on the real request: which send an image, which send 213,000 tokens of text, which drop it.",
   "h1": "Your agent's tool returns a screenshot: does the model see an image, base64 text or nothing?",
-  "published": "2026-12-25",
-  "updated": "2026-12-25",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
   "order": 82,
   "group": "Engineering",
   "minutes": 10,
@@ -38073,7 +38083,2066 @@
   "related": [
    "agent-tool-return-value-python-repr-instead-of-json",
    "mcp-tool-result-too-large-1048576-byte-limit",
-   "tool-docstring-args-description-sent-to-model-by-framework"
+   "tool-docstring-args-description-sent-to-model-by-framework",
+   "ai-misreads-small-print-scanned-invoice-dpi-after-resizing"
+  ]
+ },
+ {
+  "slug": "employee-leaves-ai-agent-automation-connections-stop-working",
+  "name": "When the person who connected your agent leaves",
+  "kind": "Checklist",
+  "short": "What stops and what quietly keeps running when you turn off the account of whoever connected your AI agent, for 15 tools, with an order for the last week.",
+  "metaTitle": "Employee Leaving? What Happens to AI Agent Connections",
+  "metaDesc": "Turn off a leaver's account and some AI agent connections die while others keep running. What 15 tools' docs say, a sheet to fill in and a last-week plan.",
+  "h1": "The person who connected our AI agent is leaving. What stops working when we turn off their account?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 83,
+  "group": "Engineering",
+  "minutes": 11,
+  "answer": "Most things that sign in as that person stop: their Google and Microsoft logins, personal API keys, Zoho Flow connections. Things that sign in as themselves keep running: Slack bots and webhooks, service accounts, GitHub deploy keys, old Claude workspace keys. The second group is a security problem, because the leaver may still have the key. So move the first group before you turn the account off, and change the keys in the second group right after.",
+  "sections": [
+   {
+    "id": "what-the-docs-say-tool-by-tool",
+    "h": "What the docs say, tool by tool",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Every row is read, not tested. Official pages, opened on 25 December 2026. Alphabetical, no ranking. \"No statement\" means I found none on the pages I opened.",
+       "head": [
+        "Tool",
+        "Suspended or turned off",
+        "Deleted or removed",
+        "Role changed",
+        "Who reconnects"
+       ],
+       "rows": [
+        [
+         "Airtable",
+         "Automations that use an outside app [fail, synced tables stop updating](https://support.airtable.com/articles/4729571682-transferring-airtable-workspace-base-and-interface-ownership-before-leaving-a-company-or-organization). [Service accounts](https://support.airtable.com/docs/service-accounts-overview) keep working",
+         "Synced tables stop here too",
+         "A token can only do [what its owner can](https://support.airtable.com/docs/creating-personal-access-tokens)",
+         "A collaborator swaps in their own account"
+        ],
+        [
+         "Claude API",
+         "No statement",
+         "[Personal keys stop](https://platform.claude.com/docs/en/manage-claude/api-keys). Service account keys and old workspace keys keep working",
+         "A key tied to one workspace stops if its owner loses that workspace",
+         "An organization admin makes a service account key"
+        ],
+        [
+         "GitHub",
+         "No statement",
+         "[Personal tokens go inactive](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens) once the person loses access. [Deploy keys](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys) and [GitHub Apps](https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app) stay",
+         "Same rule: no access, no token",
+         "An organization owner installs an app, or someone with access makes a token"
+        ],
+        [
+         "Google Workspace",
+         "[Resets their OAuth tokens](https://knowledge.workspace.google.com/admin/support/troubleshooting/identify-and-secure-compromised-accounts), so apps signed in as them should stop. Service accounts [don't belong to an employee](https://docs.cloud.google.com/iam/docs/best-practices-service-accounts)",
+         "They [lose all services](https://support.google.com/a/answer/33314?hl=en). OAuth isn't named",
+         "No statement",
+         "Another user signs in and approves the app"
+        ],
+        [
+         "HubSpot",
+         "You [pick a new app owner](https://knowledge.hubspot.com/integrations/manage-your-connected-apps) first. No statement on whether the connection survives",
+         "Private apps: [some API calls fail](https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview). Service keys [keep working](https://developers.hubspot.com/changelog/service-keys)",
+         "No statement",
+         "A super admin rotates the private app's token"
+        ],
+        [
+         "Make",
+         "I found no suspend option",
+         "If they delete their own profile, they [choose whether their connections go too](https://help.make.com/delete-your-profile). Make's API has [the same switch](https://developers.make.com/api-documentation/api-reference/users/user-organization-roles) for removing a user. The [admin page](https://help.make.com/organizations) doesn't say",
+         "No statement",
+         "Any team member. A [locked connection](https://help.make.com/locked-connections) only by its owner"
+        ],
+        [
+         "Microsoft 365 and Entra",
+         "Delegated: no new tokens, and the current one lasts [about an hour](https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access). Power Automate connections [break for everyone sharing them](https://learn.microsoft.com/en-us/troubleshoot/power-platform/power-automate/connections/troubleshoot-broken-connections). Application permissions [need no user](https://learn.microsoft.com/en-us/entra/identity-platform/app-only-access-primer)",
+         "Power Automate: same. Delegated: no separate statement",
+         "Delegated: the app only reaches [what the person can reach](https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview)",
+         "Another user with access. An admin for application permissions"
+        ],
+        [
+         "n8n",
+         "By SCIM: the account is disabled and [the workflows stay](https://docs.n8n.io/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim). No statement on whether they still run",
+         "[Transfer or delete](https://docs.n8n.io/administer/manage-users-and-access/manage-users/add-and-remove-users), you pick. Then [publish again](https://docs.n8n.io/administer/manage-credentials/use-personal-credentials-in-projects)",
+         "Credentials held by the project keep working",
+         "An owner or admin transfers, someone republishes"
+        ],
+        [
+         "Notion",
+         "No statement",
+         "[Personal tokens lose access](https://developers.notion.com/guides/get-started/personal-access-tokens). [Internal connections](https://developers.notion.com/guides/get-started/internal-integrations) keep theirs",
+         "A personal token loses the pages its owner loses",
+         "Any workspace owner"
+        ],
+        [
+         "OpenAI API",
+         "No statement",
+         "Removing a member [\"may disrupt\"](https://help.openai.com/en/articles/4936812-managing-members-in-an-api-organization) whatever uses their keys. A person's key needs [an owner with a project role](https://developers.openai.com/api/docs/guides/rbac), so I'd expect it to stop. [Service accounts](https://developers.openai.com/api/docs/guides/api-keys) are separate from people",
+         "The key can't do more than its owner. Up to 15 minutes to apply",
+         "An organization or project owner makes a service account key"
+        ],
+        [
+         "Salesforce",
+         "The OAuth error list has [`inactive_user`](https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5), so I'd expect their connections to fail. Their paused flows [can't resume](https://help.salesforce.com/s/articleView?id=000387821&language=en_US&type=1)",
+         "No statement",
+         "No statement",
+         "Someone else signs in, ideally an integration user"
+        ],
+        [
+         "Shopify",
+         "[Staff pages](https://help.shopify.com/en/manual/your-account/users/manage-users) don't say what happens to apps. [Offline tokens](https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/offline-access-tokens) have no user behind them. Online ones end within 24 hours",
+         "Same",
+         "Online tokens follow the person's permissions",
+         "Someone with the App developer role"
+        ],
+        [
+         "Slack",
+         "[User tokens are revoked](https://slack.com/help/articles/360000446446-Manage-deactivated-members-apps-and-integrations) and some apps switch off. Bots, slash commands and webhooks stay on",
+         "Slack only describes deactivating",
+         "A user token has [the person's access](https://docs.slack.dev/authentication/tokens)",
+         "A workspace owner"
+        ],
+        [
+         "Zapier",
+         "By SCIM: [moved to the account owner](https://help.zapier.com/hc/en-us/articles/8496291497741-Provision-user-accounts-with-SCIM)",
+         "[Zaps and connections transfer](https://help.zapier.com/hc/en-us/articles/8496281082253-Remove-members-from-your-Team-or-Company-account). Next Gen Zaps switch off, webhook URLs change. Private connections last 30 days or until they expire, you pick",
+         "No statement",
+         "The new owner"
+        ],
+        [
+         "Zoho",
+         "Zoho Flow: live flows are [disabled](https://help.zoho.com/portal/en/kb/flow/user-guide/settings/settings-zoho-flow/articles/settings-flow-setup-connections) unless you transfer the connections first. Connections in [Deluge scripts](https://www.zoho.com/deluge/help/connections.html): no statement",
+         "Same",
+         "No statement",
+         "Its owner, the organization owner or an admin transfers. The new owner signs in again"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "[Download the sheet (CSV)](/notes/employee-leaving-connections-sheet.csv). It has all 39 connections with sources, plus empty columns for your own: whose login, what breaks, the new login, and the day the test passed. Don't put keys in it."
+     }
+    ]
+   },
+   {
+    "id": "every-connection-has-two-ends",
+    "h": "Every connection has two ends",
+    "blocks": [
+     {
+      "p": "This is where I'd expect most of the surprises. Your agent runs in one tool and signs in to another, and the leaver has an account in both."
+     },
+     {
+      "diagram": {
+       "caption": "Handing over one end doesn't move the other",
+       "text": " automation tool                      the other app\n +---------------------+   login     +----------------------+\n | owner: YOU          | ----------> | signed in as: LEAVER |\n | (transferred, fine) |             | (stops with them)    |\n +---------------------+             +----------------------+"
+      }
+     },
+     {
+      "p": "Zapier says so itself: a shared connection keeps working [as long as the user's app account exists](https://help.zapier.com/hc/en-us/articles/8496281082253-Remove-members-from-your-Team-or-Company-account). So you take over the Zap, everything looks done, then IT closes the leaver's Salesforce user and it breaks. \"Transferred\" only means you own the box. Check whose login is inside it."
+     }
+    ]
+   },
+   {
+    "id": "type-one-the-connection-dies",
+    "h": "Type one: the connection dies",
+    "blocks": [
+     {
+      "p": "At least somebody notices these. Four are sneakier than they look:"
+     },
+     {
+      "list": [
+       "**HubSpot fails in part.** The docs say \"some API calls\" fail after the private app's creator is removed. An agent that can still read contacts but can't write notes can look healthy for days.",
+       "**Zapier changes the webhook URL.** The Zap has a new owner, and your form still posts to the old address. Any Next Gen Zap that was on is switched off until the new owner publishes it.",
+       "**n8n acts as whoever published last.** A scheduled workflow runs as that person, so having a different owner isn't enough. After deleting them, someone has to republish. And if you delete a user through the API without `transferId`, their workflows and credentials are [gone for good](https://docs.n8n.io/administer/manage-users-and-access/manage-users/add-and-remove-users).",
+       "**Make's locked connections have one keyholder.** Not even an admin can edit or reauthorize one. Ask the leaver to unlock theirs, or replace them."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "type-two-it-keeps-working-for-someone-who-left",
+    "h": "Type two: it keeps working for someone who left",
+    "blocks": [
+     {
+      "p": "A bot that survives is good for the business. What's bad is that the key might also sit in the leaver's notes, laptop or password manager. Turning off their account doesn't touch it."
+     },
+     {
+      "p": "This doesn't mean you suspect them. A key nobody watches is a risk with the nicest person in the world, and changing it protects them too. The ones to change:"
+     },
+     {
+      "list": [
+       "**Slack incoming webhooks.** The [URL contains the secret](https://docs.slack.dev/messaging/sending-messages-using-incoming-webhooks), so anybody who has the URL can post.",
+       "**Google service account keys.** By default they [never expire](https://docs.cloud.google.com/iam/docs/keys-create-delete).",
+       "**GitHub deploy keys.** No expiry date, and not linked to who's in your organization.",
+       "**Old Claude workspace keys.** Anthropic's page says they keep working after the people who set them up have left.",
+       "**Shopify offline tokens.** The non-expiring kind works until the app is uninstalled or its secret is revoked.",
+       "**Microsoft app secrets.** Whoever registers an app [becomes its owner](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/overview-assign-app-owners). Name a new owner and replace the secret.",
+       "**Private Zapier connections.** You pick 30 days or \"until the connections expire\". The first can break a Zap a month later, the second has no fixed end date.",
+       "**Their own logins inside your tools.** If you keep a Make connection signed in to their personal account, you're now using a former employee's login. Replace it."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "the-last-week-in-order",
+    "h": "The last week, in order",
+    "blocks": [
+     {
+      "steps": [
+       "**List everything, with them in the room.** Fill in the sheet. Start from the tools, because nobody remembers it all: Zapier's [CSV export](https://help.zapier.com/hc/en-us/articles/8496281082253-Remove-members-from-your-Team-or-Company-account) (from the Members page, and only while they're still a member), \"My connections\" in Make on their screen, \"Installed by\" in HubSpot, all personal tokens in Notion's settings.",
+       "**Pick the new login for each row.** The tool's own identity first: a service account, a bot, an app. If there isn't one, use a company account two people can get into. Moving it to the next employee's login just books the same problem again.",
+       "**Do the things only they can do.** Unlock Make connections. Explain the odd ones.",
+       "**Switch one connection at a time** and run the test below. Begin with whatever customers would notice first.",
+       "**Rehearse.** Two days before the end, on a quiet morning, turn the account off while they're still around to ask. Suspend, don't delete. Then let your slowest daily job run. This isn't a free undo: a reactivated Slack bot [gets a new token](https://slack.com/help/articles/360000446446-Manage-deactivated-members-apps-and-integrations), and Google logins will probably need approving again. If Zapier is hooked up to SCIM, their Zaps move to the account owner, and Zoho Flow deletes connections no flow uses.",
+       "**Last day: turn it off for real,** then change every key in the type two list that they could have seen. New key in, test, old key out.",
+       "**Delete later.** Wait until your slowest job has run once, often the month-end one. Google lets you restore a deleted user for [20 days](https://support.google.com/a/answer/33314?hl=en), Microsoft for [30](https://learn.microsoft.com/en-us/entra/fundamentals/users-restore)."
+      ]
+     },
+     {
+      "p": "If they have to go today, start at step 6 and accept that some things will break. Suspend, change the keys, then fix what stops."
+     }
+    ]
+   },
+   {
+    "id": "the-test-after-each-switch",
+    "h": "The test after each switch",
+    "blocks": [
+     {
+      "p": "\"It says connected\" isn't a test. These are from the docs too, I haven't run them on real accounts."
+     },
+     {
+      "table": {
+       "caption": "What to do after each switch, and what counts as a pass",
+       "head": [
+        "You switched",
+        "Do this",
+        "It passes when"
+       ],
+       "rows": [
+        [
+         "Any connection",
+         "Send one made-up record through the whole thing",
+         "It arrives, and the other app's history shows the new login, not the leaver"
+        ],
+        [
+         "Any key",
+         "After revoking the old key, make one harmless read with it",
+         "It's refused. OpenAI says a change can take [up to 15 minutes](https://developers.openai.com/api/reference/overview)"
+        ],
+        [
+         "A Slack token",
+         "Call [`auth.test`](https://docs.slack.dev/reference/methods/auth.test)",
+         "It answers with the bot, not a person"
+        ],
+        [
+         "A Notion token",
+         "Call [`/v1/users/me`](https://developers.notion.com/reference/get-self)",
+         "The owner in the answer isn't the leaver"
+        ],
+        [
+         "A HubSpot private app",
+         "Ask for its [token info](https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview), then test one read and one write",
+         "Both work, and you know whose `userId` it is"
+        ],
+        [
+         "A webhook",
+         "Submit the real form",
+         "The run shows up on the new URL"
+        ],
+        [
+         "OpenAI, all of it",
+         "[List the project's keys](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/projects/subresources/api_keys/methods/list) with `owner_project_access=inactive`",
+         "No key you still use is on the list"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Set a reminder for a month later and look at the run history once more. Weekly and monthly jobs hide well."
+     }
+    ]
+   },
+   {
+    "id": "what-i-couldnt-settle",
+    "h": "What I couldn't settle",
+    "blocks": [
+     {
+      "list": [
+       "I read docs and turned off no real accounts. Six of the 39 have no clear statement, and eight more are my reading of the docs. The sheet marks which.",
+       "Make's admin page doesn't say what its Remove button does with connections. Look at the connection list right after you use it.",
+       "Salesforce's help site only partly loaded for me, so that row is thinner than the others.",
+       "Plans and settings change things. SCIM, single sign-on and enterprise policies can all behave differently from the button in the admin page.",
+       "If the answer matters and the docs are silent, make a test user, connect something harmless, and suspend it."
+      ]
+     },
+     {
+      "p": "If an outside agency is leaving, not an employee, use the [handover checklist](/notes/ai-agent-handover-what-can-be-transferred). That's about moving whole accounts."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Do Zaps stop when an employee leaves?",
+    "a": "Not by default. When you remove a member, Zapier moves their Zaps and connections to another user, and Classic Zaps stay on or off as they were. Next Gen Zaps are switched off until the new owner publishes them, webhook URLs change, and a connection still dies if the leaver's account in the connected app is closed."
+   },
+   {
+    "q": "Does suspending a Google Workspace user revoke their connected apps?",
+    "a": "Google says suspending a user resets their sign-in cookies and OAuth tokens. The same guide lists revoking OAuth tokens as its own step, so do both. Service accounts are separate and aren't covered by this."
+   },
+   {
+    "q": "Do Slack bots keep working after the person who installed them is deactivated?",
+    "a": "Yes, according to Slack. Bot users, slash commands and incoming webhooks stay active. That person's user tokens are revoked, and apps that need their personal permissions may be switched off. If every collaborator on an internal app is deactivated, the app may be too."
+   },
+   {
+    "q": "Should we delete the account or suspend it?",
+    "a": "Suspend first. It blocks the person right away and still lets you go back and look things up. Delete once every connection has moved and your slowest job has run."
+   }
+  ],
+  "sources": [
+   [
+    "Airtable: ownership before someone leaves",
+    "https://support.airtable.com/articles/4729571682-transferring-airtable-workspace-base-and-interface-ownership-before-leaving-a-company-or-organization"
+   ],
+   [
+    "Airtable: service accounts",
+    "https://support.airtable.com/docs/service-accounts-overview"
+   ],
+   [
+    "Claude: API key types",
+    "https://platform.claude.com/docs/en/manage-claude/api-keys"
+   ],
+   [
+    "GitHub: personal access tokens",
+    "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+   ],
+   [
+    "GitHub: deploy keys",
+    "https://docs.github.com/en/authentication/connecting-to-github-with-ssh/managing-deploy-keys"
+   ],
+   [
+    "GitHub: when to build a GitHub App",
+    "https://docs.github.com/en/apps/creating-github-apps/about-creating-github-apps/deciding-when-to-build-a-github-app"
+   ],
+   [
+    "Google Workspace: compromised accounts (17 December 2026)",
+    "https://knowledge.workspace.google.com/admin/support/troubleshooting/identify-and-secure-compromised-accounts"
+   ],
+   [
+    "Google Workspace: delete a user (17 December 2026)",
+    "https://support.google.com/a/answer/33314?hl=en"
+   ],
+   [
+    "Google Cloud: service account best practices (16 December 2026)",
+    "https://docs.cloud.google.com/iam/docs/best-practices-service-accounts"
+   ],
+   [
+    "Google Cloud: service account keys (16 December 2026)",
+    "https://docs.cloud.google.com/iam/docs/keys-create-delete"
+   ],
+   [
+    "HubSpot: connected apps (4 December 2026)",
+    "https://knowledge.hubspot.com/integrations/manage-your-connected-apps"
+   ],
+   [
+    "HubSpot: private apps",
+    "https://developers.hubspot.com/docs/apps/legacy-apps/private-apps/overview"
+   ],
+   [
+    "HubSpot: service keys, announced as a public beta in February 2026",
+    "https://developers.hubspot.com/changelog/service-keys"
+   ],
+   [
+    "Make: delete your profile",
+    "https://help.make.com/delete-your-profile"
+   ],
+   [
+    "Make: locked connections",
+    "https://help.make.com/locked-connections"
+   ],
+   [
+    "Make API: removing a user from an organization",
+    "https://developers.make.com/api-documentation/api-reference/users/user-organization-roles"
+   ],
+   [
+    "Microsoft: revoke user access (19 June 2026)",
+    "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access"
+   ],
+   [
+    "Microsoft: broken Power Automate connections (31 March 2026)",
+    "https://learn.microsoft.com/en-us/troubleshoot/power-platform/power-automate/connections/troubleshoot-broken-connections"
+   ],
+   [
+    "Microsoft: delegated and application permissions",
+    "https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview"
+   ],
+   [
+    "Microsoft: app-only access (21 May 2025)",
+    "https://learn.microsoft.com/en-us/entra/identity-platform/app-only-access-primer"
+   ],
+   [
+    "n8n: add and remove users",
+    "https://docs.n8n.io/administer/manage-users-and-access/manage-users/add-and-remove-users"
+   ],
+   [
+    "n8n: SCIM",
+    "https://docs.n8n.io/administer/manage-users-and-access/verify-user-identity/provision-users-with-scim"
+   ],
+   [
+    "n8n: who a workflow run acts as",
+    "https://docs.n8n.io/administer/manage-credentials/use-personal-credentials-in-projects"
+   ],
+   [
+    "Notion: internal connections",
+    "https://developers.notion.com/guides/get-started/internal-integrations"
+   ],
+   [
+    "Notion: personal access tokens",
+    "https://developers.notion.com/guides/get-started/personal-access-tokens"
+   ],
+   [
+    "OpenAI: API keys and service accounts",
+    "https://developers.openai.com/api/docs/guides/api-keys"
+   ],
+   [
+    "OpenAI: managing members",
+    "https://help.openai.com/en/articles/4936812-managing-members-in-an-api-organization"
+   ],
+   [
+    "OpenAI: permissions and roles",
+    "https://developers.openai.com/api/docs/guides/rbac"
+   ],
+   [
+    "Salesforce: OAuth errors",
+    "https://help.salesforce.com/s/articleView?id=sf.remoteaccess_oauth_flow_errors.htm&language=en_US&type=5"
+   ],
+   [
+    "Salesforce: flow interviews with an inactive owner (6 May 2026)",
+    "https://help.salesforce.com/s/articleView?id=000387821&language=en_US&type=1"
+   ],
+   [
+    "Shopify: access tokens",
+    "https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/offline-access-tokens"
+   ],
+   [
+    "Shopify: manage users",
+    "https://help.shopify.com/en/manual/your-account/users/manage-users"
+   ],
+   [
+    "Slack: deactivated members' apps",
+    "https://slack.com/help/articles/360000446446-Manage-deactivated-members-apps-and-integrations"
+   ],
+   [
+    "Slack: tokens",
+    "https://docs.slack.dev/authentication/tokens"
+   ],
+   [
+    "Zapier: remove members (25 November 2026)",
+    "https://help.zapier.com/hc/en-us/articles/8496281082253-Remove-members-from-your-Team-or-Company-account"
+   ],
+   [
+    "Zapier: SCIM (21 December 2026)",
+    "https://help.zapier.com/hc/en-us/articles/8496291497741-Provision-user-accounts-with-SCIM"
+   ],
+   [
+    "Zoho Deluge: connections",
+    "https://www.zoho.com/deluge/help/connections.html"
+   ],
+   [
+    "Zoho Flow: connections",
+    "https://help.zoho.com/portal/en/kb/flow/user-guide/settings/settings-zoho-flow/articles/settings-flow-setup-connections"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "architecture-review"
+  ],
+  "related": [
+   "ai-agent-handover-what-can-be-transferred",
+   "ai-agent-draft-emails-but-not-send-permissions",
+   "ai-agent-refund-limit-what-api-keys-can-restrict"
+  ]
+ },
+ {
+  "slug": "ai-misreads-small-print-scanned-invoice-dpi-after-resizing",
+  "name": "Your scan's DPI after the AI shrinks it",
+  "kind": "Method",
+  "short": "Most AI APIs shrink a page before the model reads it. How many DPI survive on A4 and Letter, how tall small print ends up, and when cutting the page helps.",
+  "metaTitle": "What DPI to Scan Invoices for AI (Claude, GPT, Gemini)",
+  "metaDesc": "AI APIs shrink your scan first. DPI left on A4 and Letter under each documented rule, pixel height of 6, 8 and 10 pt text, and when to cut the page.",
+  "h1": "Why AI misreads the small print on scanned invoices, and what scan DPI can fix",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 84,
+  "group": "Engineering",
+  "minutes": 13,
+  "answer": "One cause you can check is that the AI API shrinks your page before the model sees it. Send a whole A4 scan to a Claude model older than 4.7 and about 112 DPI is left, whether you scanned at 150, 300 or 600. Some older OpenAI models get about 93. Scanning higher can't fix that. Scan at 300 DPI, pick the most detailed image setting, and cut the page into overlapping parts when the small print matters.",
+  "sections": [
+   {
+    "id": "whats-left-of-an-a4-page",
+    "h": "What's left of an A4 page",
+    "blocks": [
+     {
+      "p": "I took the resize rules from the official docs on 25 December 2026, coded them, and ran page sizes through them."
+     },
+     {
+      "table": {
+       "caption": "A whole A4 page sent as one image: DPI that reaches the model. Calculated from the documented rules, no API was called.",
+       "head": [
+        "Documented rule",
+        "Scan at 150",
+        "Scan at 200",
+        "Scan at 300",
+        "Scan at 600"
+       ],
+       "rows": [
+        [
+         "Anthropic: models before Claude 4.7",
+         "112",
+         "112",
+         "112",
+         "112"
+        ],
+        [
+         "Anthropic: Claude 4.7 and later",
+         "150",
+         "196",
+         "196",
+         "196"
+        ],
+        [
+         "OpenAI: gpt-4.1, gpt-4o, gpt-4o-mini, gpt-5.1 at `high` or `auto`",
+         "93",
+         "93",
+         "93",
+         "93"
+        ],
+        [
+         "OpenAI: gpt-4.1-mini, gpt-5.2 at any detail; gpt-5.4 family at `low`",
+         "150",
+         "175",
+         "175",
+         "175"
+        ],
+        [
+         "OpenAI: gpt-5.4 family at `high` or `auto`; gpt-5.5, gpt-5.6 family, gpt-6-astra at `high`",
+         "150",
+         "161",
+         "161",
+         "161"
+        ],
+        [
+         "OpenAI: gpt-5.4 family at `original`; gpt-5.5 at `original` or `auto`",
+         "150",
+         "200",
+         "300",
+         "323"
+        ],
+        [
+         "OpenAI: gpt-5.5, gpt-5.6 family, gpt-6-astra at `low`",
+         "44",
+         "44",
+         "44",
+         "44"
+        ],
+        [
+         "OpenAI: gpt-5.6 family, gpt-6-astra at `original` or `auto`",
+         "150",
+         "200",
+         "300",
+         "rejected"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "**OpenAI's newest models have no row** because its sizing table doesn't list them. That's gpt-6.3-astra, gpt-6.2-sol, gpt-6.1-terra and gpt-6-luna, checked on 26 December. [One research team](https://arxiv.org/html/2611.22709) measured GPT-6 Luna and GPT-6.1 Sol: full size at `auto`, an error above 30,000 patches, and at most 2,500 patches at `high`. That's what the gpt-6-astra rows do. The 93 DPI row is on its way out too. OpenAI [shuts down](https://developers.openai.com/api/docs/deprecations) gpt-4o, gpt-4o-mini and gpt-4.1 on 14 January 2027, and gpt-5.1 on 1 April."
+     },
+     {
+      "p": "The last cell of the table is the odd one. A 600 DPI A4 scan needs 34,320 patches of 32 pixels, and OpenAI [rejects anything over 30,000](https://developers.openai.com/api/docs/guides/images-vision) instead of shrinking it. The limit sits at about 561 DPI for A4 and 572 for Letter. So the \"better\" scan gets you an error."
+     },
+     {
+      "p": "Anthropic has [two limits](https://platform.claude.com/docs/en/build-with-claude/vision), the long edge and a count of 28-pixel patches. On a page the patch count bites first, so scaling to \"1,568 pixels on the long side\" by hand gives you the wrong size."
+     },
+     {
+      "p": "Your own tool can shrink the page before the API does. In [a paperless-gpt report](https://github.com/icereed/paperless-gpt/issues/792), invoices a person could read came back as \"unreadable scan\" with gpt-4o-mini. The reporter says a direct GPT vision call read the same PDF fine, and suspects the tool's own PDF-to-image step. The issue is still open, so that's a suspicion. Check the size of the image you actually send."
+     },
+     {
+      "p": "**Google isn't in the table** because its docs give no pixel size. For Gemini 3 and 4 they give [a token budget per image](https://ai.google.dev/gemini-api/docs/media-resolution): 280, 560, 1,120 (the default) or 2,240. One research team [estimated](https://arxiv.org/html/2611.22709) from reading tests that Gemini 3.8 Flash keeps a long side of about 2,300 to 2,600 pixels at `high`. On A4 that would be 197 to 222 DPI. It's an estimate for one model, made on landscape images, and the authors say it may be too high. Google's image page also still describes 768-pixel tiles, but its [Cloud docs](https://docs.cloud.google.com/gemini/platform/models/capabilities/image-understanding) say Gemini 3 replaced the older tiling method."
+     }
+    ]
+   },
+   {
+    "id": "where-a-higher-scan-dpi-stops-helping",
+    "h": "Where a higher scan DPI stops helping",
+    "blocks": [
+     {
+      "p": "Up to the number below, more scan DPI gives the model more pixels. Above it, you get the same pixels and a bigger file. \"2 parts\" is top and bottom halves, \"4 parts\" is two by two. Neighbours share a strip a tenth of the page wide."
+     },
+     {
+      "table": {
+       "caption": "Scan DPI above which the model gets no more pixels, for the whole page / 2 parts / 4 parts",
+       "head": [
+        "Documented rule",
+        "A4",
+        "US Letter"
+       ],
+       "rows": [
+        [
+         "Anthropic: models before Claude 4.7",
+         "112 / 149 / 203",
+         "112 / 153 / 204"
+        ],
+        [
+         "Anthropic: Claude 4.7 and later",
+         "196 / 264 / 357",
+         "199 / 269 / 361"
+        ],
+        [
+         "OpenAI: gpt-4.1, gpt-4o, gpt-4o-mini, gpt-5.1 at `high` or `auto`",
+         "93 / 120 / 169",
+         "90 / 127 / 164"
+        ],
+        [
+         "OpenAI: gpt-4.1-mini, gpt-5.2 at any detail; gpt-5.4 family at `low`",
+         "175 / 248 / 318",
+         "186 / 241 / 339"
+        ],
+        [
+         "OpenAI: gpt-5.4 family at `high` or `auto`; gpt-5.5, gpt-5.6 family, gpt-6-astra at `high`",
+         "161 / 217 / 294",
+         "162 / 222 / 296"
+        ],
+        [
+         "OpenAI: gpt-5.4 family at `original`; gpt-5.5 at `original` or `auto`",
+         "325 / 437 / 591",
+         "328 / 444 / 597"
+        ],
+        [
+         "OpenAI: gpt-5.5, gpt-5.6 family, gpt-6-astra at `low`",
+         "44 / 62 / 80",
+         "47 / 60 / 85"
+        ],
+        [
+         "OpenAI: gpt-5.6 family, gpt-6-astra at `original` or `auto`",
+         "no ceiling, rejected above 561 / 758 / 1,020",
+         "no ceiling, rejected above 572 / 771 / 1,040"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Two halves help less than you'd hope, because half a page is still as wide as the page. Four parts give about 1.8 times the DPI under the strictest rules."
+     }
+    ]
+   },
+   {
+    "id": "how-tall-the-small-print-ends-up",
+    "h": "How tall the small print ends up",
+    "blocks": [
+     {
+      "p": "Point size measures the box a font is drawn in, and the letters are shorter than that. So I list what you actually read: the **capital height** (digits are about the same) and the **x-height**, the height of a small \"x\". The ratios come from the Arial font file: 0.716 and 0.519 of the point size."
+     },
+     {
+      "table": {
+       "caption": "Pixels tall after resizing, A4 scanned at 300 DPI, Arial. Capital height / x-height.",
+       "head": [
+        "Documented rule",
+        "6 pt, whole",
+        "6 pt, 4 parts",
+        "8 pt, whole",
+        "8 pt, 4 parts",
+        "10 pt, whole",
+        "10 pt, 4 parts"
+       ],
+       "rows": [
+        [
+         "Anthropic: models before Claude 4.7",
+         "6.7 / 4.8",
+         "12.1 / 8.8",
+         "8.9 / 6.4",
+         "16.2 / 11.7",
+         "11.1 / 8.1",
+         "20.2 / 14.6"
+        ],
+        [
+         "Anthropic: Claude 4.7 and later",
+         "11.7 / 8.5",
+         "17.9 / 13.0",
+         "15.6 / 11.3",
+         "23.9 / 17.3",
+         "19.5 / 14.1",
+         "29.8 / 21.6"
+        ],
+        [
+         "OpenAI: gpt-4.1, gpt-4o, gpt-4o-mini, gpt-5.1 at `high` or `auto`",
+         "5.5 / 4.0",
+         "10.1 / 7.3",
+         "7.4 / 5.4",
+         "13.4 / 9.7",
+         "9.2 / 6.7",
+         "16.8 / 12.2"
+        ],
+        [
+         "OpenAI: gpt-4.1-mini, gpt-5.2 at any detail; gpt-5.4 family at `low`",
+         "10.5 / 7.6",
+         "17.9 / 13.0",
+         "13.9 / 10.1",
+         "23.9 / 17.3",
+         "17.4 / 12.6",
+         "29.8 / 21.6"
+        ],
+        [
+         "OpenAI: gpt-5.4 family at `high` or `auto`; gpt-5.5, gpt-5.6 family, gpt-6-astra at `high`",
+         "9.6 / 7.0",
+         "17.5 / 12.7",
+         "12.9 / 9.3",
+         "23.4 / 16.9",
+         "16.1 / 11.6",
+         "29.2 / 21.1"
+        ],
+        [
+         "OpenAI: gpt-5.4 family at `original`; gpt-5.5 at `original` or `auto`",
+         "17.9 / 13.0",
+         "17.9 / 13.0",
+         "23.9 / 17.3",
+         "23.9 / 17.3",
+         "29.8 / 21.6",
+         "29.8 / 21.6"
+        ],
+        [
+         "OpenAI: gpt-5.5, gpt-5.6 family, gpt-6-astra at `low`",
+         "2.6 / 1.9",
+         "4.8 / 3.4",
+         "3.5 / 2.5",
+         "6.3 / 4.6",
+         "4.4 / 3.2",
+         "7.9 / 5.7"
+        ],
+        [
+         "OpenAI: gpt-5.6 family, gpt-6-astra at `original` or `auto`",
+         "17.9 / 13.0",
+         "17.9 / 13.0",
+         "23.9 / 17.3",
+         "23.9 / 17.3",
+         "29.8 / 21.6",
+         "29.8 / 21.6"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Letter comes out within about a pixel. The files for [A4](/notes/small-print-dpi-a4.csv) and [Letter](/notes/small-print-dpi-letter.csv) have every mix of scan DPI, parts and size. For another font or DPI: points ÷ 72 × DPI left × the font's ratio. Courier New capitals are only 0.571, so 6 point Courier at 112 DPI is about 5 pixels."
+     }
+    ]
+   },
+   {
+    "id": "how-small-is-too-small",
+    "h": "How small is too small?",
+    "blocks": [
+     {
+      "p": "Two studies measured it."
+     },
+     {
+      "p": "**A clean label.** [A November 2026 paper](https://arxiv.org/html/2611.22709) printed random five-character codes in black on a white label and asked seven models to read them. It left out look-alikes such as O and 0, so real invoice codes are harder. It measures text by capital height in pixels, so it fits my table. On the smallest canvas, 1024 by 768, the size each model got right half the time was 6 pixels or less."
+     },
+     {
+      "p": "**A full page.** [FICO](https://aclanthology.org/2026.findings-acl.1758.pdf), a 2026 benchmark, drew A4 pages packed with text in Noto Sans and counted wrong characters. The capital heights are my maths:"
+     },
+     {
+      "table": {
+       "caption": "Character error rate on packed A4 pages, from FICO table 3. GPT-5.2 at high detail, Gemini at medium resolution",
+       "head": [
+        "Page",
+        "Capitals, about",
+        "GPT-5.2",
+        "Gemini 3 Flash"
+       ],
+       "rows": [
+        [
+         "11 pt at 96 DPI",
+         "10.5 px",
+         "6.5%",
+         "2.3%"
+        ],
+        [
+         "7 pt at 96 DPI",
+         "6.7 px",
+         "37.9%",
+         "9.2%"
+        ],
+        [
+         "11 pt at 56 DPI",
+         "6.1 px",
+         "36.4%",
+         "2.1%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So 6 to 7 pixels is a risky place for a digit you're going to pay. 6 point text lands there or lower on the strictest rules. 8 point lands at 7 to 9. Pixel height isn't the whole story though: Gemini 3 Flash did fine at 6.1 pixels and much worse at 6.7, where the page held more text. Neither study used scanned invoices, and an invoice has less text than those pages, so don't read these as your error rate. If your small print arrives at 15 pixels and still comes back wrong, resizing probably isn't your problem."
+     }
+    ]
+   },
+   {
+    "id": "what-it-looks-like",
+    "h": "What it looks like",
+    "blocks": [
+     {
+      "p": "I made up an invoice, softened it, added noise and JPEG compression to fake a scan, then resized it to the sizes above. [Here are the crops](/notes/small-print-dpi-crops.png). What I saw:"
+     },
+     {
+      "list": [
+       "**93 DPI, 6 point:** in the made-up code `8365-3B8S-0O6`, the 3, B, 8 and S turn into similar grey blobs. I can read it because I know what it says.",
+       "**112 DPI, from 300 and 600 scans:** close to identical to my eye.",
+       "**112 DPI, from a 150 scan:** greyer and softer than from 300. The pixel count is the same, but my fake scanner's blur covers more of each letter at 150. So the ceiling counts pixels, and it's no reason to scan right at it.",
+       "**Four parts, 203 DPI:** close to the untouched scan."
+      ]
+     },
+     {
+      "p": "That's me looking at one fake page. No model read it, and the APIs may shrink with a different filter than I did."
+     }
+    ]
+   },
+   {
+    "id": "sending-the-pdf-is-a-different-path",
+    "h": "Sending the PDF is a different path",
+    "blocks": [
+     {
+      "table": {
+       "caption": "What the docs say happens to a PDF page, read 25 December 2026",
+       "head": [
+        "Provider",
+        "What the docs say",
+        "What I couldn't find"
+       ],
+       "rows": [
+        [
+         "Anthropic",
+         "Each page becomes an image, plus its extracted text. The page image uses [at most 1,568 visual tokens on every model](https://platform.claude.com/docs/en/build-with-claude/pdf-support)",
+         "The DPI it's drawn at"
+        ],
+        [
+         "Google",
+         "Pages are drawn as [\"2-megapixel images (288 DPI)\"](https://ai.google.dev/gemini-api/docs/document-processing). Default budget is 560 tokens a page, half the image default. Gemini Helium gets only the page image unless you ask for the text too",
+         "Which of those two numbers holds"
+        ],
+        [
+         "OpenAI",
+         "Page images plus extracted text. [`detail`](https://developers.openai.com/api/docs/guides/file-inputs) defaults to `high` from GPT-5.6 and `low` before. Chat Completions doesn't support it for files",
+         "The size of the page image"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The Anthropic row matters most. A newer Claude model keeps about 196 DPI when you send an A4 page as an image. Send the same page inside a PDF and the older limit applies, so 112 at most by my maths."
+     },
+     {
+      "p": "Google's two numbers can't both be true for A4. Two megapixels is about 144 DPI, and 288 DPI would be 8 megapixels. Google also says quality \"typically saturates at `medium`\" for PDFs, so test before paying for `high`."
+     },
+     {
+      "p": "A PDF made on a computer carries real text, and that text can save you. I found nothing on these pages about what gets extracted from a pure scan with no text layer. I'd assume nothing."
+     }
+    ]
+   },
+   {
+    "id": "what-else-helps-where-someone-measured-it",
+    "h": "What else helps, where someone measured it",
+    "blocks": [
+     {
+      "list": [
+       "**Cutting up the image.** In the November paper, sending an overview plus up to nine tiles added 11 to 14.5 points for the Claude and Gemini models on 601 questions about small details in photos. It helped even when Claude hadn't shrunk the photo. Photos, though, not invoices.",
+       "**Zooming in two steps.** Ask which region holds the answer, then send that region cut from the original. On those photos it came within 2.5 points of tiles or beat them, with about 40% of the image tokens.",
+       "**Enlarging a poor scan.** In FICO, stretching the 56 DPI pages back to 96 DPI size, with no new detail, took GPT-5.2 from 36.4% wrong characters to 7.1%. Gemini 3 Flash barely moved (2.1% to 1.7%).",
+       "**Skipping black-and-white mode and heavy JPEG.** Same benchmark, 96 DPI pages: GPT-5.2 went from 6.5% to 7.6% with pure black and white, and to 9.8% with JPEG at quality 10. Gemini 3 Flash didn't get worse.",
+       "**Asking two models.** OpenRouter [flagged the words where two models disagreed](https://openrouter.ai/blog/insights/best-ocr-model/). Its best pair caught 34 of 35 wrong ones, with 10 false alarms, on eight pages it made itself. It's a vendor's own blog, and a small test."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "what-id-do",
+    "h": "What I'd do",
+    "blocks": [
+     {
+      "steps": [
+       "Scan at 300 DPI in greyscale. In four parts, 6 point capitals then arrive at about 10 to 18 pixels under every rule except `low`. A 600 DPI page can get you rejected.",
+       "If the PDF has a real text layer, use it.",
+       "If it's a pure scan, turn pages into images yourself so you control the size.",
+       "Set the detail level on purpose. On the gpt-5.4 family, `auto` means `high`, and only `original` keeps a 300 DPI page whole.",
+       "If capitals land under about 10 pixels, send the whole page plus two or four parts. 10 is my own margin above the numbers here, so test it. The whole page keeps the context, and the overlap saves rows that sit on a cut. Remove lines that show up twice.",
+       "On Claude, add [`\"transformations\": {\"oversized_image\": \"error\"}`](https://platform.claude.com/docs/en/build-with-claude/vision-coordinates) to the image block. Then a shrink fails loudly and tells you the size that fits.",
+       "Score it on [documents you haven't tuned on](/notes/extraction-accuracy-fresh-samples)."
+      ]
+     },
+     {
+      "p": "Watch one more limit: with over 20 images in a request, Anthropic applies a stricter size cap and suggests staying under 3,000 pixels a side. A 300 DPI A4 page is 3,508 tall."
+     }
+    ]
+   },
+   {
+    "id": "the-calculator",
+    "h": "The calculator",
+    "blocks": [
+     {
+      "p": "[small-print-dpi.py](/notes/small-print-dpi.py) is one file with no dependencies, and it sends nothing anywhere."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "your page, your font size",
+       "text": "python small-print-dpi.py --page letter --points 6 8\npython small-print-dpi.py --page 4x9 --dpi 300\npython small-print-dpi.py --check"
+      }
+     },
+     {
+      "p": "`--check` runs 15 worked examples from the docs. I also ran it against Anthropic's reference code on 40,000 random sizes for both limits, with no mismatch. One oddity: Anthropic's table says a 2000x1500 image becomes 1269x952, and their own code returns 1270x952. I followed the code. OpenAI gives no worked size for its 768, 2,048 and 6,000 pixel rules, so those rest on my reading of the text."
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "This is maths on documented rules. I didn't call any model, and rules change without your code changing.",
+       "I only calculated models in OpenAI's sizing table. Older ones like gpt-5 and o3 aren't in it, and neither are its newest.",
+       "Handwriting, faded thermal paper and skew are separate problems."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is 300 DPI enough to scan invoices for AI?",
+    "a": "For a whole page, yes under these rules, except OpenAI's `original` setting. That can use about 325 DPI on gpt-5.4 and gpt-5.5, and up to about 561 on the gpt-5.6 family and gpt-6-astra before the page is rejected. The bigger question is what's left after resizing: from 44 to 300 DPI for the same 300 DPI A4 scan, depending on model and setting."
+   },
+   {
+    "q": "Should I send a scanned invoice as a PDF or as an image?",
+    "a": "For small print on a pure scan, I'd send images, because you control the size. On newer Claude models the docs give PDF pages the smaller, older limit. For PDFs with real text inside, the PDF route can also pass that text along. Gemini Helium only does it if you ask."
+   },
+   {
+    "q": "Does cropping help if the scan is low resolution?",
+    "a": "It stops further shrinking and can't bring back lost detail. Enlarging the crop may still help: in one benchmark it cut GPT-5.2's errors a lot and did little for Gemini 3 Flash."
+   }
+  ],
+  "sources": [
+   [
+    "Anthropic: vision, resolution and token cost",
+    "https://platform.claude.com/docs/en/build-with-claude/vision"
+   ],
+   [
+    "Anthropic: how Claude resizes and pads images",
+    "https://platform.claude.com/docs/en/build-with-claude/vision-coordinates"
+   ],
+   [
+    "Anthropic: PDF support",
+    "https://platform.claude.com/docs/en/build-with-claude/pdf-support"
+   ],
+   [
+    "Google: media resolution",
+    "https://ai.google.dev/gemini-api/docs/media-resolution"
+   ],
+   [
+    "Google Cloud: image understanding",
+    "https://docs.cloud.google.com/gemini/platform/models/capabilities/image-understanding"
+   ],
+   [
+    "Google: document understanding",
+    "https://ai.google.dev/gemini-api/docs/document-processing"
+   ],
+   [
+    "OpenAI: images and vision",
+    "https://developers.openai.com/api/docs/guides/images-vision"
+   ],
+   [
+    "OpenAI: file inputs",
+    "https://developers.openai.com/api/docs/guides/file-inputs"
+   ],
+   [
+    "OpenAI: deprecations",
+    "https://developers.openai.com/api/docs/deprecations"
+   ],
+   [
+    "Vohra and Xu, Know When to Zoom, November 2026",
+    "https://arxiv.org/abs/2611.22709"
+   ],
+   [
+    "Tu et al., FICO, Findings of ACL 2026",
+    "https://aclanthology.org/2026.findings-acl.1758.pdf"
+   ],
+   [
+    "OpenRouter: OCR models measured on eight made-up scans, 2026",
+    "https://openrouter.ai/blog/insights/best-ocr-model/"
+   ]
+  ],
+  "services": [
+   "llm-application-development",
+   "ai-automation"
+  ],
+  "related": [
+   "extraction-accuracy-fresh-samples",
+   "agent-tool-returns-image-base64-text-or-omitted-by-framework",
+   "human-checks-every-ai-answer-time-saved-mistakes-missed"
+  ]
+ },
+ {
+  "slug": "98-percent-field-accuracy-how-many-documents-need-review",
+  "name": "What 98% extraction accuracy means per document",
+  "kind": "Method",
+  "short": "With 20 fields at 98%, anywhere from 2 to 40 of every 100 documents contain a mistake. The exact range, seven measured systems, and the number to ask for instead.",
+  "metaTitle": "98% Extraction Accuracy: How Many Documents Need Review?",
+  "metaDesc": "Between 2 and 40 in every 100 have a mistake, at 20 fields each. The exact range, seven measured systems, what to ask and how many documents to check.",
+  "h1": "The vendor says 98% extraction accuracy. How many documents still need a person?",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 85,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "At 98% per field and 20 fields per document, between 2 and 40 of every 100 documents have at least one wrong field. That one number can't narrow it down. The usual formula says 33. And those are only the documents that are wrong: if the system can't point at them, a person has to open all 100. Ask for the share of documents with zero errors instead.",
+  "sections": [
+   {
+    "id": "find-your-row",
+    "h": "Find your row",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Documents with at least one wrong field, per 100. Lowest possible to highest possible, with the usual formula in brackets",
+       "head": [
+        "Fields per document",
+        "95% per field",
+        "97%",
+        "98%",
+        "99%",
+        "99.5%"
+       ],
+       "rows": [
+        [
+         "5",
+         "5 to 25 (23)",
+         "3 to 15 (14)",
+         "2 to 10 (10)",
+         "1 to 5 (5)",
+         "0.5 to 2.5 (2)"
+        ],
+        [
+         "10",
+         "5 to 50 (40)",
+         "3 to 30 (26)",
+         "2 to 20 (18)",
+         "1 to 10 (10)",
+         "0.5 to 5 (5)"
+        ],
+        [
+         "20",
+         "5 to 100 (64)",
+         "3 to 60 (46)",
+         "**2 to 40 (33)**",
+         "1 to 20 (18)",
+         "0.5 to 10 (10)"
+        ],
+        [
+         "30",
+         "5 to 100 (79)",
+         "3 to 90 (60)",
+         "2 to 60 (45)",
+         "1 to 30 (26)",
+         "0.5 to 15 (14)"
+        ],
+        [
+         "50",
+         "5 to 100 (92)",
+         "3 to 100 (78)",
+         "2 to 100 (64)",
+         "1 to 50 (39)",
+         "0.5 to 25 (22)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "**Why it's a range.** Take 100 documents with 20 fields: at 98%, 40 of the 2,000 values are wrong. A bad document holds at least 1 wrong value and at most 20, so those 40 fill at most 40 documents and at least 2."
+     },
+     {
+      "p": "With `n` fields and accuracy `a`, the share of fully correct documents is between `max(0, 1 - n(1 - a))` and `a`. I checked that with linear programming over every right/wrong pattern up to 8 fields, and by listing every way to spread the errors over up to 6 small documents. Both ends can really happen."
+     },
+     {
+      "p": "The formula in brackets is `1 - a^n`. It assumes errors land independently, like coin flips, and then few documents get two. So it sits near the bad end while `n(1 - a)` is small. At 50 fields and 98% it doesn't, because the bad end is all of them."
+     }
+    ]
+   },
+   {
+    "id": "where-real-systems-land",
+    "h": "Where real systems land",
+    "blocks": [
+     {
+      "p": "I wanted to know which end reality prefers. [VAREX](https://arxiv.org/abs/2603.15118) is a 2026 benchmark of 1,777 one-page US government forms with about 12 scored fields each, and it publishes both numbers. I read [its scoring code](https://github.com/udibarzi/varex-bench/blob/main/evaluation/score.py) to make sure they come from the same fields. The accuracy and perfect-document columns are theirs, the rest is my arithmetic."
+     },
+     {
+      "table": {
+       "caption": "Every VAREX model above 94% in the paper, reading images. Documents with a wrong field, per 100. Alphabetical",
+       "head": [
+        "Model",
+        "Field accuracy",
+        "Possible range",
+        "Formula",
+        "Measured",
+        "Wrong fields per bad document"
+       ],
+       "rows": [
+        [
+         "Gemini 2.5 Flash",
+         "97.3%",
+         "3 to 32",
+         "28",
+         "**19**",
+         "1.7"
+        ],
+        [
+         "Gemini 2.5 Pro",
+         "98.0%",
+         "2 to 24",
+         "21",
+         "**17**",
+         "1.4"
+        ],
+        [
+         "GPT-4o",
+         "94.8%",
+         "5 to 62",
+         "47",
+         "**36**",
+         "1.7"
+        ],
+        [
+         "Llama 4 Maverick",
+         "95.6%",
+         "4 to 52",
+         "41",
+         "**31**",
+         "1.7"
+        ],
+        [
+         "Llama 4 Scout",
+         "94.3%",
+         "6 to 68",
+         "50",
+         "**37**",
+         "1.8"
+        ],
+        [
+         "Ministral 14B",
+         "94.8%",
+         "5 to 62",
+         "47",
+         "**34**",
+         "1.8"
+        ],
+        [
+         "Qwen3-VL 8B",
+         "96.6%",
+         "3 to 40",
+         "34",
+         "**22**",
+         "1.9"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "All seven beat the formula. They had 65% to 81% of the bad documents it predicts, so errors do bunch up, just not that much: fewer than two wrong fields per bad document."
+     },
+     {
+      "p": "The last column gives you the shortcut I'd remember:"
+     },
+     {
+      "p": "**bad documents per 100 = wrong fields per 100 documents ÷ wrong fields per bad document**"
+     },
+     {
+      "p": "At 20 fields and 98%, that's 40 divided by something. If 1.4 to 1.9 held for you, it'd be about 21 to 29. That's a guess borrowed from clean typed forms with fewer fields, so use it to plan a test and not a team."
+     },
+     {
+      "p": "Two warnings about this table. The authors think about 1.5% of the fields in their answer key are off, so some \"mistakes\" aren't the model's. And the forms differ in length, which makes the low end of the range approximate and the formula look somewhat too gloomy even without bunching. I tried three made-up length mixes, and all seven systems still came in below it."
+     }
+    ]
+   },
+   {
+    "id": "one-more-number-settles-it",
+    "h": "One more number settles it",
+    "blocks": [
+     {
+      "p": "Ask: **what share of documents had zero wrong fields, in the same test that gave you 98%?**"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "run it",
+       "text": "python3 document-accuracy-range.py range --fields 20 --accuracy 98 --perfect 80"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output",
+       "text": "20 fields per document, 98.0% of fields right\n  wrong fields per 100 documents     40.0\n  documents with a wrong field       2.0% to 40.0%\n  if errors were independent         33.2%\n  documents with a wrong field, from --perfect   20.0%\n  wrong fields in each of those, on average      2.00"
+      }
+     },
+     {
+      "p": "Now you know that 20 in 100 are bad and that each needs about two fixes. If the vendor says 40% were perfect, the script tells you the two numbers can't come from one test. Close calls can be rounding: 97.5% rounds to 98% too, and it allows 50 bad documents in 100."
+     },
+     {
+      "p": "[document-accuracy-range.py](/notes/document-accuracy-range.py) is one file, plain Python, and sends nothing anywhere."
+     },
+     {
+      "h3": "What blank and easy fields do to the average"
+     },
+     {
+      "p": "Say 20 fields are scored, and on a typical document some are blank and correctly left blank. If the scorer counts those as right, they lift the average."
+     },
+     {
+      "table": {
+       "caption": "The same 40 wrong fields per 100 documents, 98% reported every time",
+       "head": [
+        "Blank fields per document",
+        "Accuracy on fields that had something in them"
+       ],
+       "rows": [
+        [
+         "0",
+         "98.0%"
+        ],
+        [
+         "5",
+         "97.3%"
+        ],
+        [
+         "10",
+         "96.0%"
+        ],
+        [
+         "15",
+         "92.0%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Easy fields do the same thing. Nineteen fields at 98.7% and one at 85% average out to 98%. But no more than 85 documents in 100 can be fully right, because every perfect document needs that one field too. So ask for accuracy per field and look at the worst one you need."
+     },
+     {
+      "p": "Scorers can go the other way as well. VAREX skips fields that are blank in the answer key, so a value the model invents there doesn't count against it."
+     },
+     {
+      "p": "My favourite fix is to ask for **wrong fields per 100 documents**, on the fields you'll use, with invented values counted as wrong. Padding the form with blanks can't improve that one."
+     }
+    ]
+   },
+   {
+    "id": "how-many-documents-to-check-yourself",
+    "h": "How many documents to check yourself",
+    "blocks": [
+     {
+      "p": "One document is one trial: perfect or not. Pick them at random from your own recent pile and use the exact binomial range."
+     },
+     {
+      "table": {
+       "caption": "Where the real share of perfect documents could be, 95% exact range (Clopper-Pearson)",
+       "head": [
+        "Documents checked",
+        "You see 70% perfect",
+        "80% perfect",
+        "90% perfect"
+       ],
+       "rows": [
+        [
+         "50",
+         "55% to 82%",
+         "66% to 90%",
+         "78% to 97%"
+        ],
+        [
+         "100",
+         "60% to 79%",
+         "71% to 87%",
+         "82% to 95%"
+        ],
+        [
+         "200",
+         "63% to 76%",
+         "74% to 85%",
+         "85% to 94%"
+        ],
+        [
+         "400",
+         "65% to 74%",
+         "76% to 84%",
+         "87% to 93%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "I'd start with 200. For a yes or no on the vendor's claim, decide what you'd refuse and let the script pick:"
+     },
+     {
+      "table": {
+       "caption": "Smallest check where a truthful vendor fails at most 5% of the time and a bad one passes at most 5%",
+       "head": [
+        "Vendor claims",
+        "You'd refuse",
+        "Check",
+        "Accept if at most"
+       ],
+       "rows": [
+        [
+         "70% perfect",
+         "60%",
+         "248 documents",
+         "86 have an error"
+        ],
+        [
+         "80%",
+         "70%",
+         "204",
+         "50"
+        ],
+        [
+         "90%",
+         "80%",
+         "135",
+         "19"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The reasoning behind pass marks like these is in [the pass mark note](/notes/ai-agent-acceptance-criteria-pass-mark-contract)."
+     },
+     {
+      "p": "**Don't count fields as your sample size.** 200 documents with 20 fields look like 4,000 checks, and they aren't, because mistakes on one bad scan come together. I simulated 20,000 made-up tests per row, all at 98%:"
+     },
+     {
+      "table": {
+       "caption": "How often a 95% range really contained the truth. Made-up data, 200 documents, 20 fields",
+       "head": [
+        "Wrong fields per bad document",
+        "Range from 4,000 fields",
+        "Range from 200 documents"
+       ],
+       "rows": [
+        [
+         "1.2, no bunching",
+         "95.9%",
+         "95.6%"
+        ],
+        [
+         "1.5",
+         "88.4%",
+         "95.4%"
+        ],
+        [
+         "2.1",
+         "71.2%",
+         "96.4%"
+        ],
+        [
+         "2.4",
+         "53.1%",
+         "95.2%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "If you tune anything after looking at these documents, [take fresh ones](/notes/extraction-accuracy-fresh-samples) for the next score."
+     }
+    ]
+   },
+   {
+    "id": "what-a-confidence-cut-changes",
+    "h": "What a confidence cut changes",
+    "blocks": [
+     {
+      "p": "Everything so far counts documents that are wrong. Nobody knows which ones until something flags them. Many tools give each field a confidence score. The usual setup is to send a document to a person when any of its fields is under your cut."
+     },
+     {
+      "p": "Here's that on **made-up data**: 1,000 documents, 20 fields, 97.9% of fields right, 277 documents with a mistake. I invented how well the scores separate right from wrong, so copy the shape and not the counts."
+     },
+     {
+      "table": {
+       "caption": "Made-up data. A document goes to a person if any field scores under the cut",
+       "head": [
+        "Cut",
+        "Sent to a person",
+        "Of those, nothing wrong",
+        "Wrong and not sent"
+       ],
+       "rows": [
+        [
+         "0.5",
+         "48",
+         "0",
+         "229"
+        ],
+        [
+         "0.7",
+         "141",
+         "0",
+         "136"
+        ],
+        [
+         "0.8",
+         "202",
+         "3",
+         "78"
+        ],
+        [
+         "0.9",
+         "520",
+         "262",
+         "19"
+        ],
+        [
+         "0.95",
+         "981",
+         "704",
+         "0"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Going from 0.8 to 0.9 stops 59 more bad documents and sends 259 good ones along with them. **False alarms pile up per document exactly like errors do.** At 0.9 only 2.1% of the right fields score too low, but each document has 20 chances to trip. That's 36% of the good documents in the queue."
+     },
+     {
+      "p": "So \"how many need a person\" is a pair of numbers: documents sent, and wrong documents that went through. One without the other means nothing."
+     },
+     {
+      "p": "There's a second leak. At 0.8, 49 of the documents that were sent also had a wrong field *above* the cut. A reviewer who only looks at the highlighted fields misses those. People miss things anyway, and [how to measure that](/notes/human-checks-every-ai-answer-time-saved-mistakes-missed) is its own note."
+     },
+     {
+      "p": "To get this table for your vendor, put your checked sample in a CSV with `document, field, right, confidence`:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "try it on the made-up file first",
+       "text": "python3 document-accuracy-range.py demo > made-up.csv\npython3 document-accuracy-range.py sheet made-up.csv"
+      }
+     },
+     {
+      "p": "Pick the cut on one sample, then score it on another. Even if you check 200 documents that weren't sent and find nothing wrong, up to 1.5% of everything that wasn't sent could still be bad (exact, 95% sure)."
+     }
+    ]
+   },
+   {
+    "id": "a-sentence-for-the-contract",
+    "h": "A sentence for the contract",
+    "blocks": [
+     {
+      "p": "An engineer's draft, **not legal advice**. Change the brackets."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "document-accuracy-clause.txt",
+       "text": "On [204] documents picked at random by the Buyer from those received between\n[dates], and not shown to the Vendor beforehand, at most [50] may contain an\nerror, where a document contains an error if any field in Schedule A is wrong,\nmissing, or filled in when the document leaves it blank; documents the system\nfails to process count as containing an error; the Buyer marks the results\nagainst the original documents; and the Vendor also reports, for the same\ndocuments and at the confidence cut used in production, how many were sent to\na person and how many with an error were not."
+      }
+     },
+     {
+      "p": "The brackets fit \"claims 80%, refuse 70%\". Schedule A should list your fields and what counts as a match, like whether \"Ltd\" and \"Limited\" are the same."
+     }
+    ]
+   },
+   {
+    "id": "who-covers-part-of-this-already",
+    "h": "Who covers part of this already",
+    "blocks": [
+     {
+      "p": "The best page I found is [LlamaIndex's](https://www.llamaindex.ai/blog/ocr-document-processing-review-queues), from September 2026. It does the independent formula, says real results are \"somewhat kinder\", and explains well why flagging errors matters more than accuracy. [AppZen](https://www.appzen.com/learn/automated-invoice-capture-how-to-read-accuracy-claims) also says bunching makes the real share higher, and tells buyers to ask for the document-level number and to test on 300 to 500 of their own invoices. [FurtherAI](https://www.furtherai.com/blog/underwriting-summary-accuracy-evaluation) has the formula, the bunching and a table of sample sizes, but tells you to treat the formula as \"the pessimistic bound\". It isn't one: at 20 fields and 98% it says 33, and 40 can happen. All three sell software for this."
+     },
+     {
+      "p": "What I added: the exact range, the check against seven measured systems, the pass or fail sample sizes, and the calculator. The maths is old: the high end is [Boole's inequality](https://en.wikipedia.org/wiki/Boole%27s_inequality). I didn't see it applied to this question in the pages I opened."
+     }
+    ]
+   },
+   {
+    "id": "where-this-is-weak",
+    "h": "Where this is weak",
+    "blocks": [
+     {
+      "list": [
+       "The range assumes 98% is the average over the same fields you count, on documents like yours. The vendor's test files may be cleaner.",
+       "If your documents differ a lot in length, use the average number of fields. The high end still holds. The low end can go lower: 38 wrong fields can all sit in one 100-line invoice.",
+       "VAREX is typed, single-page, English and synthetic values. Scans and handwriting may bunch differently.",
+       "It treats every field as equal. A wrong bank account and a wrong fax number aren't, so you may want a separate count for the fields that move money."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is 98% extraction accuracy good?",
+    "a": "You can't tell from that number alone. With 20 fields per document it allows anything from 60% to 98% of documents being fully correct. Ask for the share of documents with zero errors, on documents like yours."
+   },
+   {
+    "q": "Does 98% accuracy mean 2% of documents need review?",
+    "a": "Only in the best case, where every error sits in documents that are completely wrong. With 10 fields it can be up to 20%, and with 20 fields up to 40%. If nothing flags the wrong ones, you'd have to check all of them to find them."
+   },
+   {
+    "q": "How many documents should I test before I trust the vendor's number?",
+    "a": "About 200 random ones from your own pile. If 160 of 200 are perfect, the real share is between 74% and 85%. With 50 documents and the same 80%, it's between 66% and 90%."
+   }
+  ],
+  "sources": [
+   [
+    "VAREX: A Benchmark for Multi-Modal Structured Extraction from Documents, version 2, April 2026",
+    "https://arxiv.org/abs/2603.15118"
+   ],
+   [
+    "VAREX scoring code, read on 25 December 2026",
+    "https://github.com/udibarzi/varex-bench/blob/main/evaluation/score.py"
+   ],
+   [
+    "LlamaIndex: why a better extractor doesn't shrink your review queue, 16 September 2026",
+    "https://www.llamaindex.ai/blog/ocr-document-processing-review-queues"
+   ],
+   [
+    "AppZen: automated invoice capture and how to read an accuracy claim, updated 10 December 2026",
+    "https://www.appzen.com/learn/automated-invoice-capture-how-to-read-accuracy-claims"
+   ],
+   [
+    "FurtherAI: how to measure underwriting summary accuracy, 9 September 2026",
+    "https://www.furtherai.com/blog/underwriting-summary-accuracy-evaluation"
+   ],
+   [
+    "Boole's inequality, Wikipedia",
+    "https://en.wikipedia.org/wiki/Boole%27s_inequality"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "llm-application-development"
+  ],
+  "related": [
+   "extraction-accuracy-fresh-samples",
+   "human-checks-every-ai-answer-time-saved-mistakes-missed",
+   "ai-agent-acceptance-criteria-pass-mark-contract"
+  ]
+ },
+ {
+  "slug": "langchain-with-structured-output-returns-none-no-error",
+  "name": "None, and no reason why",
+  "kind": "Debugging",
+  "short": "LangChain's with_structured_output can hand you None and never say why. I sent eleven kinds of bad reply through nine setups to see which ones go quiet.",
+  "metaTitle": "LangChain with_structured_output Returns None: Why, Fix",
+  "metaDesc": "Which bad replies make with_structured_output return None, which give a wrong object, and which raise. Tested with fake OpenAI and Claude replies.",
+  "h1": "Why LangChain's with_structured_output returns None with no error",
+  "published": "2026-12-26",
+  "updated": "2026-12-26",
+  "order": 86,
+  "group": "Engineering",
+  "minutes": 9,
+  "answer": "You're most likely on `method=\"function_calling\"`, and the reply had no usable tool call in it. The model answered in plain text, said nothing, hit the token limit, or wrote broken JSON. LangChain's parser treats all of those as \"no tool call\" and returns `None`. With a dict or `TypedDict` schema, a wrong tool name does it too. Pass `include_raw=True` and look at `finish_reason`, `tool_calls` and `invalid_tool_calls` to see which one you have.",
+  "sections": [
+   {
+    "id": "every-bad-reply-with-function-calling",
+    "h": "Every bad reply, with function_calling",
+    "blocks": [
+     {
+      "p": "I put a fake OpenAI and Claude server on my laptop and had it send one bad reply at a time. The replies are made up. The correct answer is always `{\"customer\": \"Ada\", \"total\": 12500}`."
+     },
+     {
+      "table": {
+       "caption": "What invoke() returns with method function_calling. OpenAI gave the same results on Chat Completions and Responses. Claude is a model that accepts a forced tool call",
+       "head": [
+        "Reply",
+        "OpenAI, Pydantic",
+        "OpenAI, dict or TypedDict",
+        "Claude, Pydantic",
+        "Claude, dict or TypedDict"
+       ],
+       "rows": [
+        [
+         "Plain text answer",
+         "**None**",
+         "**None**",
+         "**None**",
+         "**None**"
+        ],
+        [
+         "Empty answer",
+         "**None**",
+         "**None**",
+         "**None**",
+         "**None**"
+        ],
+        [
+         "Refusal",
+         "raises",
+         "raises",
+         "raises",
+         "raises"
+        ],
+        [
+         "Token limit before the call",
+         "**None**",
+         "**None**",
+         "**None**",
+         "**None**"
+        ],
+        [
+         "Token limit inside `12500`",
+         "**None**",
+         "**None**",
+         "raises",
+         "**`total` missing**"
+        ],
+        [
+         "Broken JSON",
+         "**None**",
+         "**None**",
+         "can't arrive",
+         "can't arrive"
+        ],
+        [
+         "Wrong tool name",
+         "raises",
+         "**None**",
+         "raises",
+         "**None**"
+        ],
+        [
+         "Wrong type, `\"a lot\"`",
+         "raises",
+         "**`\"a lot\"`**",
+         "raises",
+         "**`\"a lot\"`**"
+        ],
+        [
+         "Missing field",
+         "raises",
+         "**`total` missing**",
+         "raises",
+         "**`total` missing**"
+        ],
+        [
+         "Two tool calls",
+         "**first one only**",
+         "**first one only**",
+         "**first one only**",
+         "**first one only**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "\"Can't arrive\" is because Claude's API sends tool input as an object, so there's no text to break. For the cut-off call I had to guess what that object looks like. I sent only the finished field."
+     },
+     {
+      "p": "A refusal raises `ModelRefusalError` (on OpenAI its subclass `OpenAIRefusalError`), a wrong tool name `OutputParserException`, and bad fields a Pydantic `ValidationError`."
+     },
+     {
+      "p": "Dict and `TypedDict` gave the same result every time, so they share a column. Nothing checks their fields: the docs say both [\"require manual validation\"](https://docs.langchain.com/oss/python/langchain/models)."
+     },
+     {
+      "p": "The last row bothers me most. Two invoices in, one invoice out, no warning. On OpenAI, LangChain sends `parallel_tool_calls: false`, so it takes a model or proxy that ignores that. On Claude it sends nothing of the kind. I checked the request, and Anthropic says [parallel tool use is on by default](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use). If your text can hold several invoices, make the schema a list of them."
+     },
+     {
+      "h3": "Newer Claude models raise instead"
+     },
+     {
+      "p": "Some models, Opus 5.6 and Sonnet 5.6 among them, don't accept a forced tool call. For those, and whenever thinking is on, LangChain [adds a check](https://github.com/langchain-ai/langchain/blob/langchain-anthropic%3D%3D1.9.3/libs/partners/anthropic/langchain_anthropic/chat_models.py#L3041-L3052) that raises `OutputParserException` when there's no tool call. So the first two rows and \"token limit before the call\" raise. The wrong tool name with a dict schema is still `None`."
+     },
+     {
+      "p": "The message always blames unforced tool calling, even when the real cause was `max_tokens`."
+     }
+    ]
+   },
+   {
+    "id": "json-schema-and-json-mode",
+    "h": "json_schema and json_mode",
+    "blocks": [
+     {
+      "p": "These read the answer from the text, so \"no tool call\" isn't a thing. Most bad replies raise. These are the ones that don't:"
+     },
+     {
+      "table": {
+       "caption": "invoke() with json_schema and json_mode, OpenAI and Claude. Plain text, empty, refusal, a limit hit before the answer and an unquoted twelve all raise everywhere",
+       "head": [
+        "Reply",
+        "Pydantic",
+        "dict or TypedDict"
+       ],
+       "rows": [
+        [
+         "Limit inside `12500`, OpenAI Chat Completions",
+         "raises",
+         "raises"
+        ],
+        [
+         "Limit inside `12500`, OpenAI Responses",
+         "**`total: 125`** in json_mode, raises in json_schema",
+         "**`total: 125`**"
+        ],
+        [
+         "Limit inside `12500`, Claude json_schema",
+         "**`total: 125`**",
+         "**`total: 125`**"
+        ],
+        [
+         "Closed with `]` instead of `}`",
+         "raises",
+         "**None**"
+        ],
+        [
+         "Wrong type, `\"a lot\"`",
+         "raises",
+         "**`\"a lot\"`**"
+        ],
+        [
+         "Missing field",
+         "raises",
+         "**`total` missing**"
+        ],
+        [
+         "Two JSON objects in the text",
+         "raises in OpenAI json_schema, else **first one only**",
+         "**first one only**"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "What raises is mostly `OutputParserException`. OpenAI's json_schema with a Pydantic class gives you `ValidationError` or a plain `ValueError`, and a token limit on Chat Completions is `LengthFinishReasonError`. On Claude, `json_mode` gives you a warning and json_schema."
+     },
+     {
+      "p": "Read the third row again if you use Claude. You have a Pydantic class, the reply is cut off, and you get a valid `Invoice` with 125 in it. LangChain [closes unfinished JSON](https://github.com/langchain-ai/langchain/blob/langchain-core%3D%3D1.9.6/libs/core/langchain_core/utils/json.py#L128-L145) before Pydantic sees it. [Repaired JSON with wrong values](/notes/json-repair-truncated-output-wrong-values) has its own note."
+     },
+     {
+      "p": "In json_schema mode the provider can enforce the schema on its side, so a wrong type should be rare there. For OpenAI with a dict or `TypedDict`, [that's off](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI/with_structured_output) unless you pass `strict=True`."
+     }
+    ]
+   },
+   {
+    "id": "where-the-none-comes-from",
+    "h": "Where the None comes from",
+    "blocks": [
+     {
+      "diagram": {
+       "caption": "The path of a broken tool call",
+       "text": " reply with arguments '{\"customer\": \"Ada\", \"total\": 125'\n        │\n        ▼\n json.loads fails ──► call goes into message.invalid_tool_calls\n        │\n        ▼\n message.tool_calls is []\n        │\n        ▼\n parser: \"no tool calls\" ──► return None\n        │\n        ▼\n nobody looks at invalid_tool_calls or finish_reason"
+      }
+     },
+     {
+      "p": "In langchain-core 1.9.6 and langchain-openai 1.8.11:"
+     },
+     {
+      "list": [
+       "**The broken call is set aside**, not raised: [`base.py` lines 254 to 261](https://github.com/langchain-ai/langchain/blob/langchain-openai%3D%3D1.8.11/libs/partners/openai/langchain_openai/chat_models/base.py#L254-L261).",
+       "**Pydantic schema:** `if not json_results: return None`, [`openai_tools.py` lines 339 to 341](https://github.com/langchain-ai/langchain/blob/langchain-core%3D%3D1.9.6/libs/core/langchain_core/output_parsers/openai_tools.py#L339-L341).",
+       "**Dict schema:** [lines 279 to 292](https://github.com/langchain-ai/langchain/blob/langchain-core%3D%3D1.9.6/libs/core/langchain_core/output_parsers/openai_tools.py#L279-L292) keep the calls with the right name and return `None` if nothing is left. The Pydantic parser raises \"Unknown tool type\" there.",
+       "**The wrong bracket:** the JSON repair gives up with `return None` on [line 108 of `utils/json.py`](https://github.com/langchain-ai/langchain/blob/langchain-core%3D%3D1.9.6/libs/core/langchain_core/utils/json.py#L103-L108), and with a dict schema nothing checks that."
+      ]
+     },
+     {
+      "p": "So the parser does what its docstring says. The trouble is that `with_structured_output` promises that a parsing error \"will be raised\", and as far as this parser is concerned, there wasn't one."
+     },
+     {
+      "h3": "Am I on function_calling?"
+     },
+     {
+      "p": "`ChatOpenAI` uses json_schema by default [since 0.3.0](https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI/with_structured_output). You still land on function_calling if you ask for it, or if the model name starts with `gpt-3` or `gpt-4-`, or is exactly `gpt-4`. The switch by name comes with a warning. `ChatAnthropic` uses function_calling by default. So do LangChain's DeepSeek, Fireworks, Groq, Mistral, OpenRouter and xAI packages, going by their source on master. I didn't run those."
+     },
+     {
+      "p": "There's one `None` left on the OpenAI default. If you pass `tools=` and the model calls one of them, a Pydantic schema gives you `None`. The docs do tell you to use `include_raw=True` there."
+     }
+    ]
+   },
+   {
+    "id": "what-include-raw-true-shows-you",
+    "h": "What include_raw=True shows you",
+    "blocks": [
+     {
+      "p": "You'd expect `parsing_error` to explain it. For most of these it's `None` as well:"
+     },
+     {
+      "table": {
+       "caption": "The dict you get with include_raw=True and function_calling on OpenAI",
+       "head": [
+        "What happened",
+        "parsed",
+        "parsing_error",
+        "What gives it away"
+       ],
+       "rows": [
+        [
+         "Plain text answer",
+         "None",
+         "**None**",
+         "`raw.tool_calls` is empty, `raw.text` isn't"
+        ],
+        [
+         "Empty answer",
+         "None",
+         "**None**",
+         "Both empty, normal finish reason"
+        ],
+        [
+         "Token limit",
+         "None",
+         "**None**",
+         "The finish reason"
+        ],
+        [
+         "Broken JSON",
+         "None",
+         "**None**",
+         "`raw.invalid_tool_calls` has the call"
+        ],
+        [
+         "Wrong tool name, dict schema",
+         "None",
+         "**None**",
+         "`raw.tool_calls` has another name"
+        ],
+        [
+         "Two tool calls",
+         "the first",
+         "**None**",
+         "`len(raw.tool_calls)` is 2"
+        ],
+        [
+         "Wrong type or missing field, Pydantic",
+         "None",
+         "`ValidationError`",
+         "The error itself"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The finish reason has three spellings in `raw.response_metadata`: `finish_reason: \"length\"` on Chat Completions, `incomplete_details: {\"reason\": \"max_output_tokens\"}` on Responses, `stop_reason: \"max_tokens\"` on Claude."
+     },
+     {
+      "p": "`include_raw=True` doesn't catch everything. With OpenAI's json_schema and a Pydantic class, the OpenAI SDK parses first, and if that fails it raises before LangChain has a message to give you. That's an [open issue](https://github.com/langchain-ai/langchain/issues/41688) for Responses. The check for newer Claude models raises early too."
+     }
+    ]
+   },
+   {
+    "id": "a-wrapper-that-raises-with-the-reason",
+    "h": "A wrapper that raises with the reason",
+    "blocks": [
+     {
+      "code": {
+       "lang": "python",
+       "title": "the core of structured_or_raise.py",
+       "text": "if stops & CUT:\n    fail(\"cut_off\", \"the reply hit the token limit, so any value in it is suspect\")\nif broken:                                        # raw.invalid_tool_calls\n    fail(\"broken_json\", f\"{broken[0]['name']} arguments: {str(broken[0]['args'])[:200]}\")\nif calls and parsed is None and not isinstance(error, ValidationError):\n    fail(\"other_tool\", f\"the model called {calls}\")\nif parsed is None:\n    fail(\"no_answer\", f\"stopped with {sorted(stops)}, no tool call, the model said: {text[:200]!r}\")\nif len(calls) > 1:\n    fail(\"extra_answers\", f\"{len(calls)} tool calls, LangChain keeps only one\")\nif not calls and not is_json(raw, text):\n    fail(\"repaired_json\", f\"LangChain closed or cut this JSON to make it parse: {text[-200:]!r}\")"
+      }
+     },
+     {
+      "p": "That's shortened. [The file](/notes/structured_or_raise.py) also handles refusals and bad fields. You use it like this:"
+     },
+     {
+      "code": {
+       "lang": "python",
+       "title": "instead of llm.with_structured_output(Invoice).invoke(text)",
+       "text": "from structured_or_raise import structured_or_raise, check\n\ninvoice = structured_or_raise(llm, Invoice, text)\n\n# async, or your own chain\nchain = llm.with_structured_output(Invoice, include_raw=True)\ninvoice = check(await chain.ainvoke(text))"
+      }
+     },
+     {
+      "p": "The same bad replies now say what's wrong:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "real output",
+       "text": "no_answer: stopped with ['stop'], no tool call, the model said: 'I could not find an invoice in this text.'\ncut_off: the reply hit the token limit, so any value in it is suspect\nbroken_json: Invoice arguments: {\"customer\": \"Ada\", \"total\": twelve}\nother_tool: the model called ['InvoiceData']\nextra_answers: 2 tool calls, LangChain keeps only one"
+      }
+     },
+     {
+      "p": "With the Pydantic class, every bad reply in both tables raised. I also cut the JSON after each of its first 34 characters, once with an honest finish reason and once with one that claims everything is fine. No cut reply came back as a value. Good replies in a code fence, with text around the fence, or with emoji still passed."
+     },
+     {
+      "p": "It doesn't check fields for a dict or `TypedDict`, so use a Pydantic class. And don't retry on `cut_off` with the same limit, because it'll most likely get cut again. [Check what your limit is](/notes/claude-reply-cut-off-default-max-tokens-by-framework) first."
+     }
+    ]
+   },
+   {
+    "id": "streaming-is-quieter",
+    "h": "Streaming is quieter",
+    "blocks": [
+     {
+      "p": "With `.stream()` you don't get `None`. Usually your loop just never runs. That includes a case where `invoke()` raises: a wrong type or missing field with a Pydantic class yields nothing and no error, in every setup except OpenAI's json_schema. The streaming code [always parses in partial mode](https://github.com/langchain-ai/langchain/blob/langchain-core%3D%3D1.9.6/libs/core/langchain_core/output_parsers/transform.py#L142), and partial mode [skips validation errors](https://github.com/langchain-ai/langchain/blob/langchain-core%3D%3D1.9.6/libs/core/langchain_core/output_parsers/openai_tools.py#L373-L377). There's no strict pass at the end."
+     },
+     {
+      "p": "The cut-off gets worse too. With function_calling, the last streamed object was a valid `Invoice` with `total: 125`, on OpenAI and Claude. On Chat Completions, a refusal streamed that way was silent as well. If you're going to act on the object, use `invoke()`. There's more in [streams that end early](/notes/llm-stream-cut-off-no-error)."
+     }
+    ]
+   },
+   {
+    "id": "does-create-agent-do-better",
+    "h": "Does create_agent do better?",
+    "blocks": [
+     {
+      "p": "Mostly. `create_agent(response_format=...)` has two strategies, and I ran both on langchain 1.7.1:"
+     },
+     {
+      "table": {
+       "caption": "create_agent with a Pydantic response_format",
+       "head": [
+        "Reply",
+        "ProviderStrategy",
+        "ToolStrategy, agent has no tools",
+        "ToolStrategy, agent has a tool"
+       ],
+       "rows": [
+        [
+         "Plain text, empty, or refusal",
+         "raises",
+         "asks the model again",
+         "**None**"
+        ],
+        [
+         "Token limit before the call",
+         "raises",
+         "asks again",
+         "**None**"
+        ],
+        [
+         "Broken JSON, OpenAI",
+         "raises",
+         "asks again",
+         "**None**"
+        ],
+        [
+         "Wrong type or missing field",
+         "raises",
+         "asks again",
+         "asks again"
+        ],
+        [
+         "Two answers",
+         "raises",
+         "asks again",
+         "asks again"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The `None` sits in `result[\"structured_response\"]`. [No tool calls means the agent is done](https://github.com/langchain-ai/langchain/blob/langchain%3D%3D1.7.1/libs/langchain_v1/langchain/agents/factory.py#L2168-L2171), so it stops. The docs [mention this for refusals](https://docs.langchain.com/oss/python/langchain/structured-output). Check that key before you use it."
+     },
+     {
+      "p": "\"Asks again\" has no small limit. When my fake model kept answering in text, the agent kept asking until it hit the recursion limit I'd set. [The default is 9,999](/notes/ai-agent-infinite-loop-default-step-limits)."
+     }
+    ]
+   },
+   {
+    "id": "is-langchain-fixing-it",
+    "h": "Is LangChain fixing it?",
+    "blocks": [
+     {
+      "p": "Not that I can see. On 26 December 2026 I found:"
+     },
+     {
+      "list": [
+       "[Issue 41605](https://github.com/langchain-ai/langchain/issues/41605), the wrong tool name with a dict schema: open since October. A [pull request](https://github.com/langchain-ai/langchain/pull/41676) that raises instead was closed by a bot within a minute, because its author wasn't assigned to the issue.",
+       "[Issue 42136](https://github.com/langchain-ai/langchain/issues/42136), the cut-off reply: closed by a bot after 12 seconds because it looked automated. It still happens.",
+       "[Pull request 42537](https://github.com/langchain-ai/langchain/pull/42537), a draft: marks a streamed tool call that was cut off as invalid once the stream ends. I tried its parsing change on a copy of 1.9.6. `.stream()` still ended on 125, with no error."
+      ]
+     },
+     {
+      "p": "For Gemini I only read code, because I didn't have the package. In [langchain-google-genai 4.6.1](https://github.com/langchain-ai/langchain-google/blob/libs/genai/v4.6.1/libs/genai/langchain_google_genai/chat_models.py#L6651-L6684), function_calling uses the same two parsers from langchain-core, so I'd expect the same `None`. An [older issue](https://github.com/langchain-ai/langchain-google/issues/1207), since closed, reported exactly that with `MALFORMED_FUNCTION_CALL` as the finish reason. The default there is json_schema now."
+     }
+    ]
+   },
+   {
+    "id": "what-id-do",
+    "h": "What I'd do",
+    "blocks": [
+     {
+      "steps": [
+       "**OpenAI:** stay on the default json_schema with a Pydantic class. Apart from `tools=`, I couldn't get a `None` or a wrong object out of `invoke()`.",
+       "**Claude:** pass `method=\"json_schema\"` with a Pydantic class, and use the wrapper, because of the 125.",
+       "**Stuck on function_calling:** use `include_raw=True` with the wrapper.",
+       "**Don't write `if result:` and move on.** That turns a token limit into a missing record."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "limits",
+    "h": "Limits",
+    "blocks": [
+     {
+      "list": [
+       "One version of each: langchain 1.7.1, langchain-core 1.9.6, langchain-openai 1.8.11, langchain-anthropic 1.9.3, on Python 3.12. They were the newest on PyPI when I checked.",
+       "A fake server shows what LangChain does with a bad reply. It says nothing about how often a real model sends one."
+      ]
+     },
+     {
+      "p": "[structured_output_none_table.py](/notes/structured_output_none_table.py) prints these tables for your versions, with no API key: `python structured_output_none_table.py`. Add `--raw`, `--stream`, `--agent` or `--wrapper` for the rest."
+     }
+    ]
+   }
+  ],
+  "faqs": [],
+  "sources": [
+   [
+    "LangChain docs: models, structured output",
+    "https://docs.langchain.com/oss/python/langchain/models"
+   ],
+   [
+    "LangChain docs: structured output in agents",
+    "https://docs.langchain.com/oss/python/langchain/structured-output"
+   ],
+   [
+    "LangChain reference: ChatOpenAI.with_structured_output",
+    "https://reference.langchain.com/python/langchain-openai/chat_models/base/ChatOpenAI/with_structured_output"
+   ],
+   [
+    "langchain-core 1.9.6: tool call parsers",
+    "https://github.com/langchain-ai/langchain/blob/langchain-core%3D%3D1.9.6/libs/core/langchain_core/output_parsers/openai_tools.py"
+   ],
+   [
+    "langchain-core 1.9.6: partial JSON parser",
+    "https://github.com/langchain-ai/langchain/blob/langchain-core%3D%3D1.9.6/libs/core/langchain_core/utils/json.py"
+   ],
+   [
+    "langchain issue 41605: wrong tool name gives None",
+    "https://github.com/langchain-ai/langchain/issues/41605"
+   ],
+   [
+    "langchain issue 42136: cut-off reply gives None",
+    "https://github.com/langchain-ai/langchain/issues/42136"
+   ],
+   [
+    "langchain issue 41688: include_raw loses incomplete replies on Responses",
+    "https://github.com/langchain-ai/langchain/issues/41688"
+   ],
+   [
+    "langchain-google issue 1207: None on MALFORMED_FUNCTION_CALL",
+    "https://github.com/langchain-ai/langchain-google/issues/1207"
+   ]
+  ],
+  "services": [
+   "llm-application-development"
+  ],
+  "related": [
+   "json-repair-truncated-output-wrong-values",
+   "llm-stream-cut-off-no-error",
+   "claude-reply-cut-off-default-max-tokens-by-framework"
   ]
  }
 ]

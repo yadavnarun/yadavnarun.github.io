@@ -1,7 +1,7 @@
 # Does input_tokens include cached tokens? Depends on who hands it to you
 
 URL: https://narun.in/notes/input-tokens-include-cached-tokens-by-sdk
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 In the raw Anthropic SDK, no: `input_tokens` is only the new part, and you add cache reads and writes yourself. In the OpenAI and Google SDKs, yes. LangChain, LiteLLM's `completion()`, OpenAI Agents and Pydantic AI say yes for Claude too, because they've already added the cache. So the formula from Anthropic's docs is right on the SDK and counts the cache twice on a framework.
 

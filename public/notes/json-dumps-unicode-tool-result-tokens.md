@@ -1,7 +1,7 @@
 # json.dumps makes non-English tool results up to 7x bigger
 
 URL: https://narun.in/notes/json-dumps-unicode-tool-result-tokens
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 If your tool returns `json.dumps(result)`, every non-ASCII character (Hindi, Cyrillic, é, emoji) reaches the model as an escape code like `\u0915`. In OpenAI's `o200k_base` tokenizer, the same search result cost 5.8x more tokens in Hindi, 6.9x in Russian, 4.8x in Arabic and 2.8x in Chinese. English barely moved. The fix is `json.dumps(result, ensure_ascii=False)`. Some agent frameworks also escape for you, so check those paths too.
 

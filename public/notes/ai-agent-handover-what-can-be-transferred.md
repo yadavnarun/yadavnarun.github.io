@@ -1,7 +1,7 @@
 # Taking over an AI agent from an agency or freelancer: what you can transfer and what you rebuild
 
 URL: https://narun.in/notes/ai-agent-handover-what-can-be-transferred
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Code repos, Vercel and Supabase projects and Telegram bots change owner cleanly. Voice agents and workflows move as copies, usually without their saved logins. Twilio numbers go through support if the two accounts aren't related. A WhatsApp number can't move to another Meta business portfolio at all, and OpenAI files can't move between projects. So before anything else, find out whose Meta portfolio holds your WhatsApp number.
 

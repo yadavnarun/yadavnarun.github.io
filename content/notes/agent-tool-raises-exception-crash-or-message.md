@@ -5,8 +5,8 @@ short: I broke one tool call in six ways across eight agent setups and saved the
 metaTitle: Agent Tool Raises an Error: What Does the Model See?
 metaDesc: Crash, unknown tool, bad arguments: does the run die, and what text does the model get? Tested in LangChain, OpenAI Agents, Pydantic AI, LiveKit and MCP.
 h1: Your agent's tool raised an error. Does the run die, and what does the model see?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 43
 group: Engineering
 services: llm-application-development, ai-automation

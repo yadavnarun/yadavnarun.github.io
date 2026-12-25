@@ -5,12 +5,12 @@ short: I cut JSON after every character and gave the pieces to five repair and p
 metaTitle: json_repair on Truncated LLM JSON: Valid but Wrong
 metaDesc: I cut JSON at every character and tested json_repair, jsonrepair, jiter and partial-json. What comes back wrong, and a guard that doesn't guess.
 h1: Repairing cut-off JSON gives you valid JSON with wrong values
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 27
 group: Engineering
 services: llm-application-development, ai-automation
-related: llm-stream-cut-off-no-error, extraction-accuracy-fresh-samples, llm-failover-lost-tool-calls, trim-chat-history-tool-use-without-tool-result, pydantic-field-constraints-structured-output-by-sdk, ai-agent-tool-call-long-id-last-digits-wrong, mcp-input-should-be-a-valid-list-json-string, claude-reply-cut-off-default-max-tokens-by-framework
+related: llm-stream-cut-off-no-error, extraction-accuracy-fresh-samples, llm-failover-lost-tool-calls, trim-chat-history-tool-use-without-tool-result, pydantic-field-constraints-structured-output-by-sdk, ai-agent-tool-call-long-id-last-digits-wrong, mcp-input-should-be-a-valid-list-json-string, claude-reply-cut-off-default-max-tokens-by-framework, langchain-with-structured-output-returns-none-no-error
 ---
 
 Don't run a tool on JSON that was cut off and then repaired. If the model was halfway through writing `12500`, `json_repair`, `jsonrepair`, `partial-json`, `partial_json_parser` and `jiter` in partial mode all hand you a normal-looking `125`. When I cut sample JSON inside its numbers, they returned a wrong number 80% to 100% of the time. Check the finish signal first. If you have to use a cut document, keep only the fields whose end arrived.

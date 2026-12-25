@@ -1,7 +1,7 @@
 # Why your AI agent changes the last digits of a long ID
 
 URL: https://narun.in/notes/ai-agent-tool-call-long-id-last-digits-wrong
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 If the last digits of a long ID turn into zeros, a parser probably did it. JavaScript and protobuf's `Struct` store JSON numbers as doubles, which are only exact up to 9,007,199,254,740,991 (2^53 - 1). Above that, `1915883588174806058` quietly becomes `1915883588174806000`. Every Python SDK I tested kept it exact. The fix is to make IDs strings, in the tool's schema and in its results.
 

@@ -1,7 +1,7 @@
 # MCP tool timeouts: the default per client, and what keeps running after
 
 URL: https://narun.in/notes/mcp-tool-timeout
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 There is no standard MCP tool timeout. The TypeScript SDK gives up after 60 seconds, the OpenAI Agents SDK after 5, Codex after 300, Gemini CLI after 10 minutes. Progress messages usually don't extend it. And the tool can keep running after the client has left: in my tests with the Python SDK, sync tools finished their work as long as the server stayed up, and async tools stopped halfway whenever the cancel reached them.
 

@@ -1,7 +1,7 @@
 # Can you hide customer data from the AI, and what still gets through?
 
 URL: https://narun.in/notes/mask-customer-data-before-llm-what-gets-through
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Partly. Maskers catch a normally typed email or 16-digit card. In LangChain, the default settings only check user messages, so an email that comes back from a tool reaches the model untouched. With every switch on, tool-call arguments, the system prompt, older replies and older tool data still got through. So did names, addresses and spoken emails. Mask the whole request right before it's sent, and test it with planted values.
 

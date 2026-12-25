@@ -5,8 +5,8 @@ short: Which laws say a customer must be able to reach a person instead of your 
 metaTitle: Do Customers Have a Legal Right to a Human, Not a Bot?
 metaDesc: California, Spain, Brazil, Peru and EU rules on reaching a person instead of an AI agent. Size limits first, start dates, and tests for your bot.
 h1: Do you legally have to let customers reach a human instead of your AI agent?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 47
 group: Engineering
 services: voice-ai-agents, ai-automation, architecture-review

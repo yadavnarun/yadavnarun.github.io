@@ -1,7 +1,7 @@
 # A customer asks you to delete their data. What does your AI agent still keep?
 
 URL: https://narun.in/notes/delete-customer-data-from-ai-agent-what-stays
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Usually more than you'd think. Deleting the chat removes the chat. It can leave old snapshots of the conversation, summaries, long-term memory, the customer's other chats, logs, traces, backups and the model provider's copy. In my tests, removing messages in LangGraph left them in five older checkpoints, and clearing an OpenAI Agents SDK SQLite session left the text readable inside the database file. Each has a fix, below.
 

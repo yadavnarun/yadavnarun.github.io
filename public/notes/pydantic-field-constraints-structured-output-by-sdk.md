@@ -1,7 +1,7 @@
 # Do Pydantic limits like gt, le and pattern reach the model?
 
 URL: https://narun.in/notes/pydantic-field-constraints-structured-output-by-sdk
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 It depends on the library. OpenAI's Python helper sends every limit I tried. Anthropic's helper moves number, length and `pattern` limits into the field's description, where they're only a hint. google-genai's `response_schema` accepts `ge` and `le` but raises an error for `gt`, `lt` and `multiple_of`. pydantic-ai drops `gt` and `lt` for Gemini without telling you. So keep the limits in your model, and check every answer against them yourself.
 

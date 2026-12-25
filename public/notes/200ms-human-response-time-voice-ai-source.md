@@ -1,7 +1,7 @@
 # Do people really reply within 200 milliseconds? Where voice AI's latency numbers come from
 
 URL: https://narun.in/notes/200ms-human-response-time-voice-ai-source
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 The 200 ms figure comes from Stivers et al., PNAS 2009. It's a mean of 208 ms for how fast people responded to yes/no questions in informal chat, across ten languages. The median was 100 ms. Nobody in it talked to a machine. Nothing I could read backs 300 or 500 ms as a limit for voice agents. 800 ms has a real experiment near it, about people judging people.
 

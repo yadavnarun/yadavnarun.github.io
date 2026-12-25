@@ -5,8 +5,8 @@ short: A lookup table from the second a voice call dropped to the timer that pro
 metaTitle: Voice Agent Call Drops After 30, 32 or 60 Seconds: Why
 metaDesc: Look up the second your voice agent's call died: 15, 30, 32, 60, 300, 600, 932 and more. Each timer has a primary source, plus a script to rank them.
 h1: Voice agent call drops after exactly 15, 30, 32 or 60 seconds: find the timer
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 20
 group: Engineering
 services: voice-ai-agents, architecture-review

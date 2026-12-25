@@ -5,8 +5,8 @@ short: I hung up on 13 kinds of endpoint and three agent SDKs in the middle of a
 metaTitle: User Closes the Chat: Does the AI Agent Keep Running?
 metaDesc: It depends on the endpoint. I hung up on Starlette, Node, LangGraph, OpenAI Agents and Pydantic AI in the middle of a refund. Results and a fix.
 h1: If a user closes the chat, does the AI agent keep running?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 69
 group: Engineering
 services: llm-application-development, ai-automation

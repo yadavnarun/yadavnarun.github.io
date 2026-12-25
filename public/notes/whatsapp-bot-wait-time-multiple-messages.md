@@ -1,7 +1,7 @@
 # How long should your bot wait when people send five messages in a row?
 
 URL: https://narun.in/notes/whatsapp-bot-wait-time-multiple-messages
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 I'd start at 5 seconds, restart the wait on every message, cap it at 30, and throw the reply away if another message lands while it's being written. No short wait catches most of them, though. In three public chat logs, none from WhatsApp, 3 seconds caught 5 to 9% of follow-up messages, 5 seconds 11 to 18%, and 15 seconds about half. 65 to 81% of turns were a single message, which waits for nothing. Measure your own log.
 

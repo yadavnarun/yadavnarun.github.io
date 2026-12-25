@@ -5,8 +5,8 @@ short: What 12 tools let you restore after a bad agent run, for how long, and a 
 metaTitle: Can You Undo What an AI Agent Changed? 12 Tools Checked
 metaDesc: Deleted records often come back for 7 to 90 days. Overwritten fields mostly don't. Restore rules for 12 tools, plus a tested undo journal.
 h1: If your AI agent changes the wrong records, can you undo it?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 80
 group: Engineering
 services: ai-automation, architecture-review

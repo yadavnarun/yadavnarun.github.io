@@ -5,8 +5,8 @@ short: One Pydantic model, six Python libraries, and the schema each one really 
 metaTitle: Pydantic dict Field Always Empty in LLM Structured Output
 metaDesc: A dict field in LLM structured output can be sent as an object that only allows {}. The real schema from six Python libraries, and a tested fix.
 h1: Why your Pydantic dict field always comes back empty
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 30
 group: Engineering
 services: llm-application-development

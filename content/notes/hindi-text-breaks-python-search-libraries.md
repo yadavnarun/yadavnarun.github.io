@@ -5,8 +5,8 @@ short: Default tokenizers in scikit-learn, bm25s, SQLite and rouge_score cut Hin
 metaTitle: Hindi Text Breaks BM25, TF-IDF and SQLite Search: the Fix
 metaDesc: scikit-learn, bm25s and SQLite FTS5 split Hindi words at vowel signs, and rouge_score drops them. Tested fixes for each, plus a checker script.
 h1: Why Python search libraries break Hindi text, and one fix for each
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 18
 group: Engineering
 services: llm-application-development, ai-automation

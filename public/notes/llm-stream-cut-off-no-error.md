@@ -1,7 +1,7 @@
 # Your LLM stream got cut off and nothing raised an error
 
 URL: https://narun.in/notes/llm-stream-cut-off-no-error
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 It depends on how the stream dies. When the connection broke in the middle of a chunked response, every SDK call I tested raised an error. When the HTTP response ended cleanly but too early, most stayed quiet and handed me half an answer. With a tool call in flight that's dangerous: a streamed LangChain agent ran `refund(amount=12)` when the model was still writing `1250`. Before you run a tool, check for the finish signal and parse the arguments strictly.
 

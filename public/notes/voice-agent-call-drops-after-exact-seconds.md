@@ -1,7 +1,7 @@
 # Voice agent call drops after exactly 15, 30, 32 or 60 seconds: find the timer
 
 URL: https://narun.in/notes/voice-agent-call-drops-after-exact-seconds
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 A call that dies 32 seconds after the answer usually means the side that picked up never got the SIP ACK. 30 seconds with no audio is LiveKit's media timeout, or 15 once audio has flowed. 60 seconds without audio matches the timeout at Plivo or Twilio. Exactly 10 minutes is the default maximum on Vapi and ElevenLabs. Some clocks start at the answer and others at the last packet, so check that first.
 

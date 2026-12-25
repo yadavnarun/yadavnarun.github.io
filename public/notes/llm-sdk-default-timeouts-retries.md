@@ -1,7 +1,7 @@
 # Your LLM call can hang for 30 minutes, or forever, on default settings
 
 URL: https://narun.in/notes/llm-sdk-default-timeouts-retries
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 The OpenAI and Anthropic Python SDKs default to a 600 second read timeout and 2 retries, so a server that never answers holds your call for about 30 minutes. LangChain's wrappers for both switch that timeout off, and Google's `google-genai` never sets one, so those can wait forever. And that 600 seconds only limits the silence between bytes. A server that keeps sending pings never triggers it.
 

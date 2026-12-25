@@ -5,8 +5,8 @@ short: gt, le, pattern, max_length and friends through eight Python libraries. S
 metaTitle: Do Pydantic gt, le and pattern Reach the LLM? By SDK
 metaDesc: Which Python SDKs send Pydantic limits like gt, le, pattern and max_length to the LLM, which turn them into text or reject them. With a test script.
 h1: Do Pydantic limits like gt, le and pattern reach the model?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 42
 group: Engineering
 services: llm-application-development, ai-automation

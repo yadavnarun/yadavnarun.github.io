@@ -1,7 +1,7 @@
 # Does the model see the Args section of your tool's docstring?
 
 URL: https://narun.in/notes/tool-docstring-args-description-sent-to-model-by-framework
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Yes, in all 11 setups I tested, if it's a clean Google-style docstring. What changes is where it lands. OpenAI Agents, Pydantic AI, LiveKit and Anthropic's helper put each line on its parameter. MCP, google-genai and LangChain's `@tool` leave it inside the tool description. The text you should worry about is whatever comes after `Args`: in 5 of the 11 setups, a rule written down there never reached the model.
 

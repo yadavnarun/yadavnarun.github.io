@@ -1,7 +1,7 @@
 # Why does our AI phone agent keep creating duplicate contacts in the CRM?
 
 URL: https://narun.in/notes/ai-phone-agent-duplicate-contacts-crm-phone-number-match
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Because the caller gives you a phone number and no email, and several CRMs only spot duplicates by email. So the agent has to search by phone first, and that search misses when the number is stored in another format, or when the contact was created seconds ago. Put every number in one format, let one call at a time decide per number, and compare names before you attach or create anything.
 

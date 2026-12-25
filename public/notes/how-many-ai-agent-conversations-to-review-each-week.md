@@ -1,7 +1,7 @@
 # How many AI agent conversations should a person review each week?
 
 URL: https://narun.in/notes/how-many-ai-agent-conversations-to-review-each-week
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Read about 75 random conversations a week, plus the flagged ones. If your reviewer spots 4 out of 5 failures, 75 gives a 95% chance of catching a problem that hits 1 conversation in 20, at any weekly volume. A 1 in 100 problem needs up to 373 reads, so five weeks of 75. Keep the two piles apart: flagged ones find problems but can't tell you how often they happen.
 

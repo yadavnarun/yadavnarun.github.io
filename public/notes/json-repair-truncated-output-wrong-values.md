@@ -1,7 +1,7 @@
 # Repairing cut-off JSON gives you valid JSON with wrong values
 
 URL: https://narun.in/notes/json-repair-truncated-output-wrong-values
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Don't run a tool on JSON that was cut off and then repaired. If the model was halfway through writing `12500`, `json_repair`, `jsonrepair`, `partial-json`, `partial_json_parser` and `jiter` in partial mode all hand you a normal-looking `125`. When I cut sample JSON inside its numbers, they returned a wrong number 80% to 100% of the time. Check the finish signal first. If you have to use a cut document, keep only the fields whose end arrived.
 

@@ -1,7 +1,7 @@
 # Why your voice agent stops hearing the caller mid-call, with no error
 
 URL: https://narun.in/notes/voice-agent-stops-hearing-caller-silent-websocket
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Your speech-to-text WebSocket went quiet without closing, and most clients don't treat that as an error. Either the connection is dead, or it's alive and the provider stopped transcribing. Dead: plain aiohttp and Node never noticed in my 90 second tests, and Python `websockets` took 31 to 48 seconds or never. Alive but stuck: nothing I tested noticed. You need a short ping deadline and a "speech heard, no transcript" timer.
 

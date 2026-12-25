@@ -5,8 +5,8 @@ short: I sent a 19-digit ID through eleven Python and Node agent SDKs and a pile
 metaTitle: AI Agent Changes the Last Digits of a Long ID: Why and Fix
 metaDesc: A 19-digit ID sent through Python and Node agent SDKs, MCP, protobuf and JSON repair. Which step rounds it, how to tell, and a scanner for your tools.
 h1: Why your AI agent changes the last digits of a long ID
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 54
 group: Engineering
 services: llm-application-development, ai-automation

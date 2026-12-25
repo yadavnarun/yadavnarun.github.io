@@ -5,12 +5,12 @@ short: Return a screenshot from an agent tool and the model may get an image, 21
 metaTitle: Tool Returns Image as Base64 Text: Fix by Agent Framework
 metaDesc: Your agent's tool returns a screenshot. Six frameworks tested on the real request: which send an image, which send 213,000 tokens of text, which drop it.
 h1: Your agent's tool returns a screenshot: does the model see an image, base64 text or nothing?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 82
 group: Engineering
 services: llm-application-development
-related: agent-tool-return-value-python-repr-instead-of-json, mcp-tool-result-too-large-1048576-byte-limit, tool-docstring-args-description-sent-to-model-by-framework
+related: agent-tool-return-value-python-repr-instead-of-json, mcp-tool-result-too-large-1048576-byte-limit, tool-docstring-args-description-sent-to-model-by-framework, ai-misreads-small-print-scanned-invoice-dpi-after-resizing
 ---
 
 If your tool returns a base64 string or a data URL, the model gets text in every framework I tested. My 236 KB screenshot became about 213,000 tokens. To send a real image you need the framework's own image type, and even that isn't always enough: the OpenAI Agents SDK drops it on Chat Completions, LiveKit Agents refuses it, and google-genai's automatic function calling turns it back into text.

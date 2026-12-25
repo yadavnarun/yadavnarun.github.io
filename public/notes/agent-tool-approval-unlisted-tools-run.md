@@ -1,7 +1,7 @@
 # Your agent's approval list, and the tools that aren't on it
 
 URL: https://narun.in/notes/agent-tool-approval-unlisted-tools-run
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 If you list the tools that need human approval, a tool that isn't on the list runs without asking. I tested LangChain, the OpenAI Agents SDK and Pydantic AI, and it was the same for a forgotten tool, a misspelled name and a tool the MCP server added later. No error, no warning. The fix is to turn the list around: name the tools that may run alone, and let everything else ask.
 

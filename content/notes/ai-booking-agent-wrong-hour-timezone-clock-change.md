@@ -5,8 +5,8 @@ short: How far off the booking is tells you what broke. Nine payloads that cause
 metaTitle: AI Booking Agent Saves the Wrong Time: Find the Cause
 metaDesc: Off by your full UTC offset, off by one hour, or wrong only after the clocks change? The payload behind each one, exact counts and a free checker.
 h1: Your AI agent books the wrong hour. The size of the error tells you why
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 65
 group: Engineering
 services: voice-ai-agents, ai-automation

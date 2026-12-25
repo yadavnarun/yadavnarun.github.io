@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 10
 group: Engineering
 services: llm-application-development, ai-automation
-related: how-many-eval-runs, pydantic-dict-field-empty-structured-output, search-that-says-nothing, ai-agent-test-cases
+related: how-many-eval-runs, pydantic-dict-field-empty-structured-output, search-that-says-nothing, ai-agent-test-cases, ai-misreads-small-print-scanned-invoice-dpi-after-resizing, 98-percent-field-accuracy-how-many-documents-need-review
 ---
 
 A test set is used up the moment you fix an error you saw in it. After that it measures how well you fixed those files. My extractor found about 90% of the values in the files I built it on and about half in files it had never seen. Keep a second set you haven't opened, score it once, and expect the lower number.

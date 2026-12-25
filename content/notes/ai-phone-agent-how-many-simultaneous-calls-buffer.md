@@ -5,8 +5,8 @@ short: Common advice is your average plus 20%. At 5 calls at once that turns awa
 metaTitle: AI Phone Agent: How Many Simultaneous Calls Do You Need?
 metaDesc: Average plus 20% turns away 19% of callers at 5 calls at once. You need 11 lines, not 6. Table by size, redials, bursts, outbound and a free script.
 h1: How many calls at once should your AI phone agent handle? Average plus 20% isn't enough for a small line
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 60
 group: Engineering
 services: voice-ai-agents, architecture-review, ai-automation

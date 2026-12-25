@@ -1,7 +1,7 @@
 # How long should a new AI agent stay on 5% of your calls?
 
 URL: https://narun.in/notes/ai-agent-rollout-how-long-at-5-percent
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Keep it on a small share until it has handled about 150 conversations that somebody read, and at least one full week has passed. 150 gives you a 95% chance of meeting a fault that hits 1 conversation in 50. At 200 calls a day, 5% gets you there in 15 days. At 50 calls a day it takes 60, so give the agent 22% for two weeks instead.
 

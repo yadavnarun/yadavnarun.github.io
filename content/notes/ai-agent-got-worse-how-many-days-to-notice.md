@@ -5,8 +5,8 @@ short: Chats per day against size of the drop gives you days to an alert. Three 
 metaTitle: AI Agent Got Worse: How Many Days Until You Notice?
 metaDesc: At 50 chats a day, a fall from 80% to 70% shows within 3 days half the time. A lookup table, three alert rules with few false alarms, and a free script.
 h1: If our AI agent gets worse overnight, how many days until the numbers show it?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 76
 group: Engineering
 services: ai-automation, architecture-review

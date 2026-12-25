@@ -1,7 +1,7 @@
 # If our AI agent gets worse overnight, how many days until the numbers show it?
 
 URL: https://narun.in/notes/ai-agent-got-worse-how-many-days-to-notice
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Say 80% of chats normally go well and that drops to 70% overnight. At 50 labelled chats a day, an alert tuned for one false alarm a year fires within 3 days half the time and within 6 days in 9 cases out of 10. At 20 a day it's 6 and 14 days. At 200 it's 1 and 2. A small drop, 80% to 77%, takes weeks unless you have hundreds of chats a day.
 

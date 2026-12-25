@@ -86,6 +86,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [Undoing what the agent did](https://narun.in/notes/undo-ai-agent-changes-crm-records-restore-window): What 12 tools let you restore after a bad agent run, for how long, and a small tested undo journal for the changes they don't cover.
 - [Duplicate contacts from phone calls](https://narun.in/notes/ai-phone-agent-duplicate-contacts-crm-phone-number-match): Why a phone agent keeps adding people you already have. What nine CRMs check on create, 2,000 test lookups across ten number formats, and a script that lists the duplicates in your export.
 - [What the model sees when a tool returns a screenshot](https://narun.in/notes/agent-tool-returns-image-base64-text-or-omitted-by-framework): Return a screenshot from an agent tool and the model may get an image, 213,000 tokens of base64, or a line saying the output was omitted. I read the outgoing request in six frameworks.
+- [When the person who connected your agent leaves](https://narun.in/notes/employee-leaves-ai-agent-automation-connections-stop-working): What stops and what quietly keeps running when you turn off the account of whoever connected your AI agent, for 15 tools, with an order for the last week.
+- [Your scan's DPI after the AI shrinks it](https://narun.in/notes/ai-misreads-small-print-scanned-invoice-dpi-after-resizing): Most AI APIs shrink a page before the model reads it. How many DPI survive on A4 and Letter, how tall small print ends up, and when cutting the page helps.
+- [What 98% extraction accuracy means per document](https://narun.in/notes/98-percent-field-accuracy-how-many-documents-need-review): With 20 fields at 98%, anywhere from 2 to 40 of every 100 documents contain a mistake. The exact range, seven measured systems, and the number to ask for instead.
+- [None, and no reason why](https://narun.in/notes/langchain-with-structured-output-returns-none-no-error): LangChain's with_structured_output can hand you None and never say why. I sent eleven kinds of bad reply through nine setups to see which ones go quiet.
 
 ## Profiles
 

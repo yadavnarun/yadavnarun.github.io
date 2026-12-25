@@ -1,7 +1,7 @@
 # Do you legally have to let customers reach a human instead of your AI agent?
 
 URL: https://narun.in/notes/legal-right-to-human-instead-of-ai-agent
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Sometimes. California's new rule starts on 1 January 2027 and only covers businesses above $500 million in yearly US revenue. Spain's three-minute rule covers utilities, transport, post, telecoms and finance, plus consumer companies with 250 staff, over €50 million turnover or a balance sheet over €43 million. Smaller companies can still be caught: Peru, Spain's general consumer law, California's food delivery law and the EU rule for online financial services set no size limit.
 

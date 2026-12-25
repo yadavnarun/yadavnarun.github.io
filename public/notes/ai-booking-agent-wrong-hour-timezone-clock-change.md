@@ -1,7 +1,7 @@
 # Your AI agent books the wrong hour. The size of the error tells you why
 
 URL: https://narun.in/notes/ai-booking-agent-wrong-hour-timezone-clock-change
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Measure how far off the booking is. Off by your full UTC offset means local time and UTC got mixed up. Off by one hour usually means an offset from the wrong side of a clock change, or old time zone data. The fix: the model passes a local date, a local time and nothing else, and your code adds the zone from up-to-date data. Then compare what the calendar saved with what the caller said.
 

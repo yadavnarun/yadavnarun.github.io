@@ -5,8 +5,8 @@ short: A person took over the chat and the bot answered anyway. How often that h
 metaTitle: Bot Still Replies After a Human Takes Over? Here's Why
 metaDesc: The bot checked for a human before it started writing. The odds of a late reply, tested fixes, a send guard, and how six channels mark human messages.
 h1: A person took over the chat. Why did the bot still reply?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 75
 group: Engineering
 services: ai-automation, architecture-review

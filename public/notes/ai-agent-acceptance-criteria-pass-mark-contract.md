@@ -1,7 +1,7 @@
 # What pass mark should go in an AI agent contract?
 
 URL: https://narun.in/notes/ai-agent-acceptance-criteria-pass-mark-contract
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Write down two failure rates, one you'd accept and one you'd refuse, and put the pass mark between them. For 5% and 10%, test 298 different cases and allow 21 failures, which is 93%. Then a bad agent passes 4.9% of the time and a good one fails 4.6% of the time. "95 out of 100" passes an agent that really fails 8% of the time 18% of the time.
 

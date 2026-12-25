@@ -5,8 +5,8 @@ short: The 200, 300, 500 and 800 ms claims in voice AI, traced to the paper, the
 metaTitle: The 200 ms Response Time in Voice AI: Where It Comes From
 metaDesc: The 200 ms human response time is a mean of 208 ms for yes/no questions. The median was 100. Sources for the 200, 300, 500 and 800 ms claims.
 h1: Do people really reply within 200 milliseconds? Where voice AI's latency numbers come from
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 24
 group: Reference
 services: voice-ai-agents

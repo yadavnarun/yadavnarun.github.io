@@ -1,7 +1,7 @@
 # Are the last four digits enough for an AI phone agent to find the right customer?
 
 URL: https://narun.in/notes/ai-phone-agent-last-four-digits-identify-caller
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 No, unless your customer list is tiny. If phone endings are evenly spread, about 18% of 2,000 customers share their last four digits with someone else on the list. With 10,000 it's 63%. Birth date alone isn't enough either. Birth date plus last four almost always finds one record, even at 50,000 customers. But that only finds the record. It doesn't prove the caller is that person, so check that separately before sharing anything private.
 

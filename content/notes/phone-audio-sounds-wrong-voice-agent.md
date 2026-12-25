@@ -5,8 +5,8 @@ short: Static, pops, chipmunk, slow, clicks, drift, harsh. What each one says ab
 metaTitle: Voice Agent Phone Audio: Static, Chipmunk, Pops, Clicks
 metaDesc: Match the sound to the bug: wrong encoding, wrong rate, zero padding, or audioop.ratecv. Measured numbers, a format guesser and a stateful converter.
 h1: Your voice agent's phone audio sounds wrong. Which bug is it?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 22
 group: Engineering
 services: voice-ai-agents

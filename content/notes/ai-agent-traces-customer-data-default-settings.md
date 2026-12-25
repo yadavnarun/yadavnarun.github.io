@@ -5,8 +5,8 @@ short: Which agent libraries send customer messages and tool data out in their t
 metaTitle: Do AI Agent Traces Store Customer Data? Defaults by Tool
 metaDesc: I caught what five agent libraries send in traces and read the docs of nine more. What's on by default, where it goes, and how to turn content off.
 h1: Do AI agent traces store customer conversations by default, and where do they go?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 46
 group: Engineering
 services: llm-application-development, architecture-review, ai-automation

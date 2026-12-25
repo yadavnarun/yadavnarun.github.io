@@ -1,7 +1,7 @@
 # We updated our help article. Why is the AI agent still giving the old answer?
 
 URL: https://narun.in/notes/ai-agent-still-gives-old-answer-after-help-article-update
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Most agents answer from a copy of your article, and the copy updates on its own schedule. Depending on the platform and the source, the docs say anything from immediately to every 14 days, or monthly if somebody picked that, and some sources wait until you do it by hand. If that time has passed, look for a second copy of the old text, an old chat, a saved answer, or a cached page, in that order.
 

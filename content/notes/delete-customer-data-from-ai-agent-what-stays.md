@@ -5,8 +5,8 @@ short: I hid a marker word in a chat, deleted the chat with each library's own m
 metaTitle: Delete Customer Data From an AI Agent: What Stays Behind
 metaDesc: What LangGraph, OpenAI Agents SDK and Pydantic AI still keep after a delete, tested with a marker word. Plus a script and an erasure checklist.
 h1: A customer asks you to delete their data. What does your AI agent still keep?
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 63
 group: Engineering
 services: llm-application-development, architecture-review

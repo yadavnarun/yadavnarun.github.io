@@ -1,7 +1,7 @@
 # Turning "oh double seven" into a phone number, in English and Hindi
 
 URL: https://narun.in/notes/parse-spoken-phone-number-double-triple-hindi
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Work out every number the words could mean, keep the ones that match a real phone number pattern, and accept only if exactly one is left. Otherwise ask again. [spoken_phone_number.py](https://narun.in/notes/spoken_phone_number.py) does that for English and Hindi, in Devanagari or Latin script, with only the standard library. On 48 phrases I held back while building it, it read 35 of 37 numbers and asked again on the other two. Even then, read the number back.
 

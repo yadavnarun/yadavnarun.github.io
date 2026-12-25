@@ -5,8 +5,8 @@ short: The default tool-call timeout in each MCP client and SDK, what progress d
 metaTitle: MCP Tool Timeout Defaults, and What Keeps Running After
 metaDesc: Default MCP tool timeouts per client and SDK, from 5 seconds to 28 hours, whether progress resets them, and a test of what runs on after a timeout.
 h1: MCP tool timeouts: the default per client, and what keeps running after
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 17
 group: Engineering
 services: llm-application-development, ai-automation

@@ -1,7 +1,7 @@
 # AI voice agent uptime: what the vendors commit to in writing, and what you can promise
 
 URL: https://narun.in/notes/ai-voice-agent-uptime-sla-what-vendors-commit-to
-By Narun Yadav. Published 2026-12-25, updated 2026-12-25.
+By Narun Yadav. Published 2026-12-26, updated 2026-12-26.
 
 Chain five layers that each keep a typical written number and the whole call comes out at 99.15% to 99.5% a month. That's roughly 3.6 to 6 hours of allowed downtime. A perfect LLM backup gets my example to 99.65%. Plenty of vendors publish less than you'd think: of 23 services I checked on 25 December 2026, I found both an uptime number and a credit percentage for 11. None of those 11 is an agent platform.
 

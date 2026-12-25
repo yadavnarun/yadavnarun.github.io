@@ -5,8 +5,8 @@ short: One made-up log of 1,000 conversations, scored with six vendors' publishe
 metaTitle: What Counts as Resolved for an AI Agent? 8 Rates, 1 Log
 metaDesc: I scored 1,000 made-up conversations with six vendors' definitions of resolved. Rates ran from 37.5% to 68.8%. Script, log and a definition to copy.
 h1: What counts as "resolved"? Same conversations, eight different rates
-published: 2026-12-25
-updated: 2026-12-25
+published: 2026-12-26
+updated: 2026-12-26
 order: 34
 group: Engineering
 services: ai-automation, voice-ai-agents, architecture-review

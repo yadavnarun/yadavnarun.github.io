@@ -532,7 +532,7 @@ Full text: https://narun.in/notes/questions-to-ask-ai-consultant.md
 ## Note: Your LLM call can hang for 30 minutes, or forever, on default settings
 
 URL: https://narun.in/notes/llm-sdk-default-timeouts-retries
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 The OpenAI and Anthropic Python SDKs default to a 600 second read timeout and 2 retries, so a server that never answers holds your call for about 30 minutes. LangChain's wrappers for both switch that timeout off, and Google's `google-genai` never sets one, so those can wait forever. And that 600 seconds only limits the silence between bytes. A server that keeps sending pings never triggers it.
 
@@ -541,7 +541,7 @@ Full text: https://narun.in/notes/llm-sdk-default-timeouts-retries.md
 ## Note: Your LLM stream got cut off and nothing raised an error
 
 URL: https://narun.in/notes/llm-stream-cut-off-no-error
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 It depends on how the stream dies. When the connection broke in the middle of a chunked response, every SDK call I tested raised an error. When the HTTP response ended cleanly but too early, most stayed quiet and handed me half an answer. With a tool call in flight that's dangerous: a streamed LangChain agent ran `refund(amount=12)` when the model was still writing `1250`. Before you run a tool, check for the finish signal and parse the arguments strictly.
 
@@ -550,7 +550,7 @@ Full text: https://narun.in/notes/llm-stream-cut-off-no-error.md
 ## Note: MCP tool timeouts: the default per client, and what keeps running after
 
 URL: https://narun.in/notes/mcp-tool-timeout
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 There is no standard MCP tool timeout. The TypeScript SDK gives up after 60 seconds, the OpenAI Agents SDK after 5, Codex after 300, Gemini CLI after 10 minutes. Progress messages usually don't extend it. And the tool can keep running after the client has left: in my tests with the Python SDK, sync tools finished their work as long as the server stayed up, and async tools stopped halfway whenever the cancel reached them.
 
@@ -559,7 +559,7 @@ Full text: https://narun.in/notes/mcp-tool-timeout.md
 ## Note: Why Python search libraries break Hindi text, and one fix for each
 
 URL: https://narun.in/notes/hindi-text-breaks-python-search-libraries
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Python's `\w` doesn't match Hindi vowel signs, so any tokenizer built on it cuts words apart at every matra. With default settings, scikit-learn and bm25s kept 4 of 33 words whole in a Hindi paragraph, SQLite FTS5 kept 4, and rouge_score kept none. Gujarati, Kannada, Malayalam, Tamil and Telugu got zero. The fix is one setting per library: a token pattern that includes the vowel signs, or two extra categories in FTS5.
 
@@ -568,7 +568,7 @@ Full text: https://narun.in/notes/hindi-text-breaks-python-search-libraries.md
 ## Note: json.dumps makes non-English tool results up to 7x bigger
 
 URL: https://narun.in/notes/json-dumps-unicode-tool-result-tokens
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 If your tool returns `json.dumps(result)`, every non-ASCII character (Hindi, Cyrillic, é, emoji) reaches the model as an escape code like `\u0915`. In OpenAI's `o200k_base` tokenizer, the same search result cost 5.8x more tokens in Hindi, 6.9x in Russian, 4.8x in Arabic and 2.8x in Chinese. English barely moved. The fix is `json.dumps(result, ensure_ascii=False)`. Some agent frameworks also escape for you, so check those paths too.
 
@@ -577,7 +577,7 @@ Full text: https://narun.in/notes/json-dumps-unicode-tool-result-tokens.md
 ## Note: Voice agent call drops after exactly 15, 30, 32 or 60 seconds: find the timer
 
 URL: https://narun.in/notes/voice-agent-call-drops-after-exact-seconds
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 A call that dies 32 seconds after the answer usually means the side that picked up never got the SIP ACK. 30 seconds with no audio is LiveKit's media timeout, or 15 once audio has flowed. 60 seconds without audio matches the timeout at Plivo or Twilio. Exactly 10 minutes is the default maximum on Vapi and ElevenLabs. Some clocks start at the answer and others at the last packet, so check that first.
 
@@ -586,7 +586,7 @@ Full text: https://narun.in/notes/voice-agent-call-drops-after-exact-seconds.md
 ## Note: What date does "next Friday" become? I asked six date parsers
 
 URL: https://narun.in/notes/next-friday-date-parser-test
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Say "next Friday" on a Wednesday, and dateparser and timefhuman book you in two days. chrono-node, compromise-dates, parsedatetime and Sugar book you in nine. Both are fair readings, so your bot has to ask. Other answers are plain wrong: dateparser 1.5.1 turns "two weeks from today" into two weeks ago, even with its future setting on. Three of the six put "day after tomorrow" on tomorrow.
 
@@ -595,7 +595,7 @@ Full text: https://narun.in/notes/next-friday-date-parser-test.md
 ## Note: Your voice agent's phone audio sounds wrong. Which bug is it?
 
 URL: https://narun.in/notes/phone-audio-sounds-wrong-voice-agent
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Listen to the pauses. If they're as loud as the speech, the encoding is wrong, like PCM16 bytes played as mu-law. If the pauses are quiet but the voice is a chipmunk or a slow giant, the sample rate is wrong. Pops come from file headers or zero padding. Clicks and drift come from restarting the resampler on every chunk. Harsh "s" sounds point to downsampling without a filter, which is what `audioop.ratecv` does by default.
 
@@ -604,7 +604,7 @@ Full text: https://narun.in/notes/phone-audio-sounds-wrong-voice-agent.md
 ## Note: AI voice calls in India: what TRAI's A2P declaration rule actually says
 
 URL: https://narun.in/notes/ai-voice-calls-india-trai-a2p-declaration
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Yes, if your software places the call. Since November 2026, regulation 4 of TRAI's commercial communications rules says every sender must tell its telecom operator in advance that it uses A2P (application-to-person) calls, and which numbers they come from. Undeclared calls are treated as spam. Having a live human on the line doesn't get you out of it. The 5 paise per minute charge that came with the rule is on hold.
 
@@ -613,7 +613,7 @@ Full text: https://narun.in/notes/ai-voice-calls-india-trai-a2p-declaration.md
 ## Note: Do people really reply within 200 milliseconds? Where voice AI's latency numbers come from
 
 URL: https://narun.in/notes/200ms-human-response-time-voice-ai-source
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 The 200 ms figure comes from Stivers et al., PNAS 2009. It's a mean of 208 ms for how fast people responded to yes/no questions in informal chat, across ten languages. The median was 100 ms. Nobody in it talked to a machine. Nothing I could read backs 300 or 500 ms as a limit for voice agents. 800 ms has a real experiment near it, about people judging people.
 
@@ -622,7 +622,7 @@ Full text: https://narun.in/notes/200ms-human-response-time-voice-ai-source.md
 ## Note: You rolled back the voice agent. Who is still talking to the bad one?
 
 URL: https://narun.in/notes/voice-agent-rollback-calls-in-progress
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Plan for calls already in progress to stay on the bad version until they end. Cartesia, Lyzr and Salesforce say so outright, Retell and Vapi say it about a closely related change, and LiveKit Cloud gives old instances up to an hour to finish. For Bland and ElevenLabs I found no statement either way. A rollback protects the next caller. People already on the line need a second move: transfer them, end the call, or block the harmful tool.
 
@@ -631,7 +631,7 @@ Full text: https://narun.in/notes/voice-agent-rollback-calls-in-progress.md
 ## Note: Taking over an AI agent from an agency or freelancer: what you can transfer and what you rebuild
 
 URL: https://narun.in/notes/ai-agent-handover-what-can-be-transferred
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Code repos, Vercel and Supabase projects and Telegram bots change owner cleanly. Voice agents and workflows move as copies, usually without their saved logins. Twilio numbers go through support if the two accounts aren't related. A WhatsApp number can't move to another Meta business portfolio at all, and OpenAI files can't move between projects. So before anything else, find out whose Meta portfolio holds your WhatsApp number.
 
@@ -640,7 +640,7 @@ Full text: https://narun.in/notes/ai-agent-handover-what-can-be-transferred.md
 ## Note: Repairing cut-off JSON gives you valid JSON with wrong values
 
 URL: https://narun.in/notes/json-repair-truncated-output-wrong-values
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Don't run a tool on JSON that was cut off and then repaired. If the model was halfway through writing `12500`, `json_repair`, `jsonrepair`, `partial-json`, `partial_json_parser` and `jiter` in partial mode all hand you a normal-looking `125`. When I cut sample JSON inside its numbers, they returned a wrong number 80% to 100% of the time. Check the finish signal first. If you have to use a cut document, keep only the fields whose end arrived.
 
@@ -649,7 +649,7 @@ Full text: https://narun.in/notes/json-repair-truncated-output-wrong-values.md
 ## Note: Turning "oh double seven" into a phone number, in English and Hindi
 
 URL: https://narun.in/notes/parse-spoken-phone-number-double-triple-hindi
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Work out every number the words could mean, keep the ones that match a real phone number pattern, and accept only if exactly one is left. Otherwise ask again. [spoken_phone_number.py](https://narun.in/notes/spoken_phone_number.py) does that for English and Hindi, in Devanagari or Latin script, with only the standard library. On 48 phrases I held back while building it, it read 35 of 37 numbers and asked again on the other two. Even then, read the number back.
 
@@ -658,7 +658,7 @@ Full text: https://narun.in/notes/parse-spoken-phone-number-double-triple-hindi.
 ## Note: Your voice agent pauses mid-sentence because of a full stop
 
 URL: https://narun.in/notes/voice-agent-sentence-splitter-test
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 If your voice agent pauses inside a name, an address or an amount, look at the sentence splitter between the LLM and the TTS. It can take the full stop in "Shri." or "Opp." for the end of a sentence and send the two halves separately. All the framework splitters I tested do this on some Indian English and Hindi short forms. A small rule on top of the splitter removes most of those cuts.
 
@@ -667,7 +667,7 @@ Full text: https://narun.in/notes/voice-agent-sentence-splitter-test.md
 ## Note: Why your Pydantic dict field always comes back empty
 
 URL: https://narun.in/notes/pydantic-dict-field-empty-structured-output
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 A `dict` field has no fixed keys, and strict structured output only allows keys your schema lists. Anthropic's Python helper sends it as an object with no properties and `additionalProperties: false`, so `{}` is the only legal answer. OpenAI's helper sends the open dict, which its docs say is rejected. Gemini depends on the parameter you use. The fix: ask for key/value pairs and turn them back into a dict.
 
@@ -676,7 +676,7 @@ Full text: https://narun.in/notes/pydantic-dict-field-empty-structured-output.md
 ## Note: How long each voice stack waits before it decides you're done talking
 
 URL: https://narun.in/notes/voice-agent-end-of-turn-defaults
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 By default, OpenAI Realtime ends a turn after 500 ms of silence and Gemini Live after roughly 800 ms. LiveKit Agents 1.9.7 waits 0.3 seconds if its turn model says you're done and 2.5 if it doesn't. Pipecat 1.19.0 asks its model after 0.2 seconds and ends the turn anyway at about 3.2. Deepgram's famous 10 ms only closes a piece of transcript. ElevenLabs Agents and Retell don't document a number for their own turn decision.
 
@@ -685,7 +685,7 @@ Full text: https://narun.in/notes/voice-agent-end-of-turn-defaults.md
 ## Note: AI voice agent uptime: what the vendors commit to in writing, and what you can promise
 
 URL: https://narun.in/notes/ai-voice-agent-uptime-sla-what-vendors-commit-to
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Chain five layers that each keep a typical written number and the whole call comes out at 99.15% to 99.5% a month. That's roughly 3.6 to 6 hours of allowed downtime. A perfect LLM backup gets my example to 99.65%. Plenty of vendors publish less than you'd think: of 23 services I checked on 25 December 2026, I found both an uptime number and a credit percentage for 11. None of those 11 is an agent platform.
 
@@ -694,7 +694,7 @@ Full text: https://narun.in/notes/ai-voice-agent-uptime-sla-what-vendors-commit-
 ## Note: 20 customer service AI statistics, traced to the original
 
 URL: https://narun.in/notes/customer-service-ai-statistics-checked
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Of 20 popular customer service AI numbers I traced, two were measured, five came from surveys and ten were forecasts. IBM's "80% of routine questions" is a line in a 2017 blog post, and I found no study behind it. Nine of the forecasts are due by the end of 2026: two missed, one probably held, and six can't be checked, including Gartner's $80 billion.
 
@@ -703,7 +703,7 @@ Full text: https://narun.in/notes/customer-service-ai-statistics-checked.md
 ## Note: What counts as "resolved"? Same conversations, eight different rates
 
 URL: https://narun.in/notes/what-counts-as-resolved-ai-agent-same-logs
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 There's no shared definition of "resolved", so ask for the rule before you trust the rate. I scored one log of 1,000 made-up conversations with six vendors' published rules and got anything from 37.5% to 68.8%. The bot had really solved 31.2%. What matters most is whether a customer who goes quiet counts as a yes. There's a definition to paste into your scope document below.
 
@@ -712,7 +712,7 @@ Full text: https://narun.in/notes/what-counts-as-resolved-ai-agent-same-logs.md
 ## Note: What LangGraph's RetryPolicy retries by default, and when your tool runs twice
 
 URL: https://narun.in/notes/langgraph-retry-policy-default-errors-tool-runs-twice
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 LangGraph's default `RetryPolicy()` retries every error it has no rule against, so the answer depends on your HTTP client. In 1.3.6 a read timeout is retried with `httpx` and not with `requests`. A 400 is retried with `requests` and not with `httpx`. And yes, it can run your tool twice: if the server commits and the reply gets lost, the retry places a second order. Nodes without a retry policy don't retry.
 
@@ -721,7 +721,7 @@ Full text: https://narun.in/notes/langgraph-retry-policy-default-errors-tool-run
 ## Note: "Server-sent event exceeded the 1048576 byte limit" with a 600 KB MCP result
 
 URL: https://narun.in/notes/mcp-tool-result-too-large-1048576-byte-limit
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Your text is in that message twice. The MCP Python SDK 2.x puts a tool's string into `content` and again into `structuredContent`, and its client refuses any single SSE event over 1,048,576 bytes. So a default tool fails at 524,217 plain ASCII characters. Set `structured_output=False` on the tool and it gets to 1,048,467. You can also raise the cap in the client with `max_sse_event_size`, but a smaller result is usually the better fix.
 
@@ -730,7 +730,7 @@ Full text: https://narun.in/notes/mcp-tool-result-too-large-1048576-byte-limit.m
 ## Note: "Failed to detach context" when you stream from an LLM: harmless or not?
 
 URL: https://narun.in/notes/opentelemetry-failed-to-detach-context-llm-streaming
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 A generator made its span current, and somebody else had to clean up after it. The cleanup failed, so that span is still current where you started reading. If nothing else runs in that task, ignore the log line. If you leave an async stream early (a `break`, an error in your loop, a timeout) and your code goes on, the next spans land under it. Close the stream with `aclosing`, and never hold a span across a `yield`.
 
@@ -739,7 +739,7 @@ Full text: https://narun.in/notes/opentelemetry-failed-to-detach-context-llm-str
 ## Note: How to trim chat history without breaking tool calls
 
 URL: https://narun.in/notes/trim-chat-history-tool-use-without-tool-result
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Cut the history at a user message, never at a message count. A cut by count can keep a tool result and lose its call, and the provider answers with a 400. In LangChain that means `trim_messages(..., start_on="human")`. It has one trap: inside a long agent turn it can return an empty list. So when the newest turn doesn't fit, keep its question plus the last complete tool steps.
 
@@ -748,7 +748,7 @@ Full text: https://narun.in/notes/trim-chat-history-tool-use-without-tool-result
 ## Note: Why RAG nDCG goes above 1: chunks that repeat the document id
 
 URL: https://narun.in/notes/rag-ndcg-above-1-duplicate-chunks
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 nDCG goes above 1 when several chunks from one correct document each earn points, while the perfect ranking you divide by counts that document once. Three chunks from the only correct document score 2.13. Two other mistakes never pass 1 and are harder to spot: a perfect ranking that isn't cut at k scores too low, and one built only from what you retrieved scores too high.
 
@@ -757,7 +757,7 @@ Full text: https://narun.in/notes/rag-ndcg-above-1-duplicate-chunks.md
 ## Note: Your agent's approval list, and the tools that aren't on it
 
 URL: https://narun.in/notes/agent-tool-approval-unlisted-tools-run
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 If you list the tools that need human approval, a tool that isn't on the list runs without asking. I tested LangChain, the OpenAI Agents SDK and Pydantic AI, and it was the same for a forgotten tool, a misspelled name and a tool the MCP server added later. No error, no warning. The fix is to turn the list around: name the tools that may run alone, and let everything else ask.
 
@@ -766,7 +766,7 @@ Full text: https://narun.in/notes/agent-tool-approval-unlisted-tools-run.md
 ## Note: Why your voice agent stops hearing the caller mid-call, with no error
 
 URL: https://narun.in/notes/voice-agent-stops-hearing-caller-silent-websocket
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Your speech-to-text WebSocket went quiet without closing, and most clients don't treat that as an error. Either the connection is dead, or it's alive and the provider stopped transcribing. Dead: plain aiohttp and Node never noticed in my 90 second tests, and Python `websockets` took 31 to 48 seconds or never. Alive but stuck: nothing I tested noticed. You need a short ping deadline and a "speech heard, no transcript" timer.
 
@@ -775,7 +775,7 @@ Full text: https://narun.in/notes/voice-agent-stops-hearing-caller-silent-websoc
 ## Note: Do Pydantic limits like gt, le and pattern reach the model?
 
 URL: https://narun.in/notes/pydantic-field-constraints-structured-output-by-sdk
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 It depends on the library. OpenAI's Python helper sends every limit I tried. Anthropic's helper moves number, length and `pattern` limits into the field's description, where they're only a hint. google-genai's `response_schema` accepts `ge` and `le` but raises an error for `gt`, `lt` and `multiple_of`. pydantic-ai drops `gt` and `lt` for Gemini without telling you. So keep the limits in your model, and check every answer against them yourself.
 
@@ -784,7 +784,7 @@ Full text: https://narun.in/notes/pydantic-field-constraints-structured-output-b
 ## Note: Your agent's tool raised an error. Does the run die, and what does the model see?
 
 URL: https://narun.in/notes/agent-tool-raises-exception-crash-or-message
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 By default, an exception inside a tool ends the run in LangChain, LangGraph and Pydantic AI. OpenAI Agents (0.30.0), LiveKit and the MCP Python SDK (2.4.1) send the model a generic sentence. The Anthropic and Google SDK loops send it the full exception text, passwords included. An unknown tool name ends the run in OpenAI Agents and Google. Wrong arguments go back to the model everywhere, but OpenAI Agents doesn't say which one was wrong.
 
@@ -793,7 +793,7 @@ Full text: https://narun.in/notes/agent-tool-raises-exception-crash-or-message.m
 ## Note: How many past tickets should you read before you scope an AI agent?
 
 URL: https://narun.in/notes/how-many-past-tickets-to-scope-ai-agent
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Read 300 to 500 past tickets, picked at random across a whole year. On two public datasets with 150 to 200 contact reasons each, 300 covered about 92% of the volume and 500 about 95%. Broad labels need around 100. Very fine ones need well over 1,000. Stop when no more than 7 in every 100 tickets you've read have a reason you saw only once. Don't read just one week. It can look finished when it isn't.
 
@@ -802,7 +802,7 @@ Full text: https://narun.in/notes/how-many-past-tickets-to-scope-ai-agent.md
 ## Note: How long should your bot wait when people send five messages in a row?
 
 URL: https://narun.in/notes/whatsapp-bot-wait-time-multiple-messages
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 I'd start at 5 seconds, restart the wait on every message, cap it at 30, and throw the reply away if another message lands while it's being written. No short wait catches most of them, though. In three public chat logs, none from WhatsApp, 3 seconds caught 5 to 9% of follow-up messages, 5 seconds 11 to 18%, and 15 seconds about half. 65 to 81% of turns were a single message, which waits for nothing. Measure your own log.
 
@@ -811,7 +811,7 @@ Full text: https://narun.in/notes/whatsapp-bot-wait-time-multiple-messages.md
 ## Note: Do AI agent traces store customer conversations by default, and where do they go?
 
 URL: https://narun.in/notes/ai-agent-traces-customer-data-default-settings
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Often yes. Of the five agent libraries I tested, one traces from the first run: the OpenAI Agents SDK, which sends tool arguments and results to OpenAI. The other four send nothing until tracing is switched on, and then they include the whole conversation unless you say no. Each has a setting that removes the content. In two of them, customer text still got out through error messages.
 
@@ -820,7 +820,7 @@ Full text: https://narun.in/notes/ai-agent-traces-customer-data-default-settings
 ## Note: Do you legally have to let customers reach a human instead of your AI agent?
 
 URL: https://narun.in/notes/legal-right-to-human-instead-of-ai-agent
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Sometimes. California's new rule starts on 1 January 2027 and only covers businesses above $500 million in yearly US revenue. Spain's three-minute rule covers utilities, transport, post, telecoms and finance, plus consumer companies with 250 staff, over €50 million turnover or a balance sheet over €43 million. Smaller companies can still be caught: Peru, Spain's general consumer law, California's food delivery law and the EU rule for online financial services set no size limit.
 
@@ -829,7 +829,7 @@ Full text: https://narun.in/notes/legal-right-to-human-instead-of-ai-agent.md
 ## Note: How many AI agent conversations should a person review each week?
 
 URL: https://narun.in/notes/how-many-ai-agent-conversations-to-review-each-week
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Read about 75 random conversations a week, plus the flagged ones. If your reviewer spots 4 out of 5 failures, 75 gives a 95% chance of catching a problem that hits 1 conversation in 20, at any weekly volume. A 1 in 100 problem needs up to 373 reads, so five weeks of 75. Keep the two piles apart: flagged ones find problems but can't tell you how often they happen.
 
@@ -838,7 +838,7 @@ Full text: https://narun.in/notes/how-many-ai-agent-conversations-to-review-each
 ## Note: Zero data retention: which AI agent features still store customer data?
 
 URL: https://narun.in/notes/zero-data-retention-features-that-still-store-data
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Uploaded files, batch jobs and hosted agents are the usual ones. Zero data retention (ZDR) covers a list of features, not everything your key can call. Depending on the provider, web search, code execution, remote MCP, stored conversations and voice sessions can keep data too. Anthropic and OpenAI both say ZDR doesn't stop you from using a feature that stores. The table shows which, and the script finds them in your code.
 
@@ -847,7 +847,7 @@ Full text: https://narun.in/notes/zero-data-retention-features-that-still-store-
 ## Note: Does input_tokens include cached tokens? Depends on who hands it to you
 
 URL: https://narun.in/notes/input-tokens-include-cached-tokens-by-sdk
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 In the raw Anthropic SDK, no: `input_tokens` is only the new part, and you add cache reads and writes yourself. In the OpenAI and Google SDKs, yes. LangChain, LiteLLM's `completion()`, OpenAI Agents and Pydantic AI say yes for Claude too, because they've already added the cache. So the formula from Anthropic's docs is right on the SDK and counts the cache twice on a framework.
 
@@ -856,7 +856,7 @@ Full text: https://narun.in/notes/input-tokens-include-cached-tokens-by-sdk.md
 ## Note: AI takes 60% of the calls. How many people do you still need?
 
 URL: https://narun.in/notes/how-many-human-agents-after-ai-takes-calls
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 More than the percentage suggests. At 30 calls an hour of 5 minutes each, an AI that finishes 60% of them takes you from 5 people on the phones to 3, or to 4 if the remaining calls run 50% longer. At 120 calls an hour it's 14 down to 7, or 9. The saving is gone when the remaining calls take a bit over twice as long.
 
@@ -865,7 +865,7 @@ Full text: https://narun.in/notes/how-many-human-agents-after-ai-takes-calls.md
 ## Note: Why your voice agent skips words or reads symbols aloud
 
 URL: https://narun.in/notes/voice-agent-tts-text-filter-removes-words
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 If your voice agent skips a word, check the text filter between the LLM and the TTS. It removes Markdown, and some of what it removes was content: a minus sign at the start of a line, the star key in a phone menu, a code in triple backticks. If the agent says "asterisk" or "pipe", the filter is off or missed that symbol. Log the text right before the TTS and you'll see which one you have.
 
@@ -874,7 +874,7 @@ Full text: https://narun.in/notes/voice-agent-tts-text-filter-removes-words.md
 ## Note: What pass mark should go in an AI agent contract?
 
 URL: https://narun.in/notes/ai-agent-acceptance-criteria-pass-mark-contract
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Write down two failure rates, one you'd accept and one you'd refuse, and put the pass mark between them. For 5% and 10%, test 298 different cases and allow 21 failures, which is 93%. Then a bad agent passes 4.9% of the time and a good one fails 4.6% of the time. "95 out of 100" passes an agent that really fails 8% of the time 18% of the time.
 
@@ -883,7 +883,7 @@ Full text: https://narun.in/notes/ai-agent-acceptance-criteria-pass-mark-contrac
 ## Note: Why your AI agent changes the last digits of a long ID
 
 URL: https://narun.in/notes/ai-agent-tool-call-long-id-last-digits-wrong
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 If the last digits of a long ID turn into zeros, a parser probably did it. JavaScript and protobuf's `Struct` store JSON numbers as doubles, which are only exact up to 9,007,199,254,740,991 (2^53 - 1). Above that, `1915883588174806058` quietly becomes `1915883588174806000`. Every Python SDK I tested kept it exact. The fix is to make IDs strings, in the tool's schema and in its results.
 
@@ -892,7 +892,7 @@ Full text: https://narun.in/notes/ai-agent-tool-call-long-id-last-digits-wrong.m
 ## Note: How long should a new AI agent stay on 5% of your calls?
 
 URL: https://narun.in/notes/ai-agent-rollout-how-long-at-5-percent
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Keep it on a small share until it has handled about 150 conversations that somebody read, and at least one full week has passed. 150 gives you a 95% chance of meeting a fault that hits 1 conversation in 50. At 200 calls a day, 5% gets you there in 15 days. At 50 calls a day it takes 60, so give the agent 22% for two weeks instead.
 
@@ -901,7 +901,7 @@ Full text: https://narun.in/notes/ai-agent-rollout-how-long-at-5-percent.md
 ## Note: Can you hide customer data from the AI, and what still gets through?
 
 URL: https://narun.in/notes/mask-customer-data-before-llm-what-gets-through
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Partly. Maskers catch a normally typed email or 16-digit card. In LangChain, the default settings only check user messages, so an email that comes back from a tool reaches the model untouched. With every switch on, tool-call arguments, the system prompt, older replies and older tool data still got through. So did names, addresses and spoken emails. Mask the whole request right before it's sent, and test it with planted values.
 
@@ -910,7 +910,7 @@ Full text: https://narun.in/notes/mask-customer-data-before-llm-what-gets-throug
 ## Note: Pydantic serializer warnings: did you lose data?
 
 URL: https://narun.in/notes/pydantic-serializer-warnings-unexpected-value-data-lost
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Probably not. `PydanticSerializationUnexpectedValue` means a value didn't match its field's type, so Pydantic dumped it by its real type. On pydantic 2.14.4, 10 of my 11 cases that warned kept the data. The exception had a wrong model nested inside a union member. The silent dumps are worse: 10 of the 12 cases with no warning lost data. So compare the object with its dump, and don't trust the warning either way.
 
@@ -919,7 +919,7 @@ Full text: https://narun.in/notes/pydantic-serializer-warnings-unexpected-value-
 ## Note: What stops an AI agent from looping forever? The default limits, tested
 
 URL: https://narun.in/notes/ai-agent-infinite-loop-default-step-limits
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 A step limit stops it, and the defaults are far apart. With a fake model that never stops asking for a tool, LiveKit ended after 5 model calls, LiteLLM's chat loop after 6, OpenAI Agents and Google after 10, OpenAI's Python runner after 20, Pydantic AI after 50, LangChain after 5,000. Anthropic's tool runner has no limit. By then the tools have already run, and in some of these you get no error at all.
 
@@ -928,7 +928,7 @@ Full text: https://narun.in/notes/ai-agent-infinite-loop-default-step-limits.md
 ## Note: Are the last four digits enough for an AI phone agent to find the right customer?
 
 URL: https://narun.in/notes/ai-phone-agent-last-four-digits-identify-caller
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 No, unless your customer list is tiny. If phone endings are evenly spread, about 18% of 2,000 customers share their last four digits with someone else on the list. With 10,000 it's 63%. Birth date alone isn't enough either. Birth date plus last four almost always finds one record, even at 50,000 customers. But that only finds the record. It doesn't prove the caller is that person, so check that separately before sharing anything private.
 
@@ -937,7 +937,7 @@ Full text: https://narun.in/notes/ai-phone-agent-last-four-digits-identify-calle
 ## Note: How many calls at once should your AI phone agent handle? Average plus 20% isn't enough for a small line
 
 URL: https://narun.in/notes/ai-phone-agent-how-many-simultaneous-calls-buffer
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Multiply the calls in your busiest hour by their length in minutes and divide by 60. That's your average number of calls at once, and you need a lot more lines than that. An average of 5 needs 11 lines to turn away under 1% of callers. The popular "add 20%" gives you 6, and turns away 19%. The 20% rule only gets reliably under 1% from an average of about 78.
 
@@ -946,7 +946,7 @@ Full text: https://narun.in/notes/ai-phone-agent-how-many-simultaneous-calls-buf
 ## Note: "Input should be a valid list", but the model did send a list
 
 URL: https://narun.in/notes/mcp-input-should-be-a-valid-list-json-string
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 The list arrived as text: `"[\"red\", \"blue\"]"` instead of `["red", "blue"]`. Look for `input_type=str` in the error (the MCP Python SDK hides it since 2.4.0). A common trigger is a parameter whose schema has no type, or lost it on the way to the model. So give every parameter a type and update the client: Claude Code repairs most of these since 2.1.246. If you can't, parse the text before validation, but only where the schema doesn't allow a string.
 
@@ -955,7 +955,7 @@ Full text: https://narun.in/notes/mcp-input-should-be-a-valid-list-json-string.m
 ## Note: MCP "Attempted to exit cancel scope in a different task": what causes it and what fixes it
 
 URL: https://narun.in/notes/mcp-attempted-to-exit-cancel-scope-different-task
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 You get this error when one asyncio task opens an MCP client and another task closes it. The fix is to open and close each client in the same task: `async with` around the code that uses it, the lifespan function in a web app, or one small task per client that opens it, waits, and closes it. Don't catch the error and move on. And over stdio, the same mistake can hang your program with no error at all.
 
@@ -964,7 +964,7 @@ Full text: https://narun.in/notes/mcp-attempted-to-exit-cancel-scope-different-t
 ## Note: A customer asks you to delete their data. What does your AI agent still keep?
 
 URL: https://narun.in/notes/delete-customer-data-from-ai-agent-what-stays
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Usually more than you'd think. Deleting the chat removes the chat. It can leave old snapshots of the conversation, summaries, long-term memory, the customer's other chats, logs, traces, backups and the model provider's copy. In my tests, removing messages in LangGraph left them in five older checkpoints, and clearing an OpenAI Agents SDK SQLite session left the text readable inside the database file. Each has a fix, below.
 
@@ -973,7 +973,7 @@ Full text: https://narun.in/notes/delete-customer-data-from-ai-agent-what-stays.
 ## Note: Can your AI agent show one customer another customer's data?
 
 URL: https://narun.in/notes/ai-agent-shows-wrong-customer-data
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Yes. The simplest way is to let the model fill in the customer ID. When I did that, the wrong ID reached the tool in every framework I tried. When the ID came from the login and the framework ran the tool, the wrong one didn't get through, except in one open LangGraph bug. That closes one door. Unchecked order numbers, reused chat IDs, shared variables, caches and search can still mix customers up, with a model that behaves perfectly.
 
@@ -982,7 +982,7 @@ Full text: https://narun.in/notes/ai-agent-shows-wrong-customer-data.md
 ## Note: Your AI agent books the wrong hour. The size of the error tells you why
 
 URL: https://narun.in/notes/ai-booking-agent-wrong-hour-timezone-clock-change
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Measure how far off the booking is. Off by your full UTC offset means local time and UTC got mixed up. Off by one hour usually means an offset from the wrong side of a clock change, or old time zone data. The fix: the model passes a local date, a local time and nothing else, and your code adds the zone from up-to-date data. Then compare what the calendar saved with what the caller said.
 
@@ -991,7 +991,7 @@ Full text: https://narun.in/notes/ai-booking-agent-wrong-hour-timezone-clock-cha
 ## Note: Event loop is closed on every second LLM call, but the request was usually sent
 
 URL: https://narun.in/notes/event-loop-is-closed-asyncopenai-asyncanthropic-second-call
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 `asyncio.run()` closes its event loop, but your shared client keeps the connection it opened. The next run picks up that dead connection, writes your request to it, then crashes reading the answer. So the server usually got the request, and you lost the reply. In my test the OpenAI SDK raised the error on every second call. The Anthropic SDK hid it by retrying: 6 calls, no errors, 11 requests. Use one loop per process, or one client per run.
 
@@ -1000,7 +1000,7 @@ Full text: https://narun.in/notes/event-loop-is-closed-asyncopenai-asyncanthropi
 ## Note: How long do you have to keep AI agent call recordings, transcripts and logs?
 
 URL: https://narun.in/notes/how-long-to-keep-ai-agent-call-recordings-transcripts-logs
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 It depends on what the call was for. US telemarketing records: at least 5 years. US debt collection recordings: at least 3 years after the call. Logs of high-risk AI in the EU: at least six months, starting December 2027. For an ordinary support call, none of the texts I read sets a minimum, and GDPR says to delete it once you no longer need it. Card security codes have to go once the payment is authorised.
 
@@ -1009,7 +1009,7 @@ Full text: https://narun.in/notes/how-long-to-keep-ai-agent-call-recordings-tran
 ## Note: If a person approves every AI answer, does it still save time, and how many mistakes get through?
 
 URL: https://narun.in/notes/human-checks-every-ai-answer-time-saved-mistakes-missed
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Usually yes, it saves time. Say writing an answer takes 4 minutes, 5% of AI drafts are wrong, and the checker stops 70% of those plus 5% of the good ones. If every stopped draft is rewritten from scratch, checking wins when it takes under about 3 minutes 40 seconds. But 15 wrong answers per 1,000 still go out. That 70% is my example. Measure yours with about 100 planted mistakes.
 
@@ -1018,7 +1018,7 @@ Full text: https://narun.in/notes/human-checks-every-ai-answer-time-saved-mistak
 ## Note: If a user closes the chat, does the AI agent keep running?
 
 URL: https://narun.in/notes/user-closes-chat-does-ai-agent-keep-running
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 It depends on how your server sends the answer. In my tests an async stream in Starlette stopped at once, even halfway through a refund. A JSON endpoint, a background task and a plain Node `res.write` loop all ran to the end with nobody watching. So decide it yourself: run the agent apart from the connection, let tools that write finish, and choose whether leaving means stop or carry on.
 
@@ -1027,7 +1027,7 @@ Full text: https://narun.in/notes/user-closes-chat-does-ai-agent-keep-running.md
 ## Note: Why Claude stops mid-sentence when you never set max_tokens
 
 URL: https://narun.in/notes/claude-reply-cut-off-default-max-tokens-by-framework
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Your framework set a limit for you. Claude's API requires `max_tokens`, so libraries fill it in when you don't. For current Claude models LangChain, LiteLLM and Pydantic AI send the model's maximum, 128,000 on the newest. For a model name they don't know, LangChain sends 4,096, Pydantic AI 16,384 and LiteLLM 128,000. Instructor sends 4,096 for everything. When Claude hits the limit you usually get half an answer and no error. Set the number yourself and check the stop reason.
 
@@ -1036,7 +1036,7 @@ Full text: https://narun.in/notes/claude-reply-cut-off-default-max-tokens-by-fra
 ## Note: What the model sees when your tool returns a datetime, None or an empty list
 
 URL: https://narun.in/notes/agent-tool-return-value-python-repr-instead-of-json
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 It depends on the framework. In LangChain, one `datetime` or `Decimal` inside a dict turns the whole result from JSON into Python repr, like `{'due': datetime.datetime(2026, 12, 25, 9, 30)}`. The OpenAI Agents SDK sends Python text even for a plain dict. Pydantic AI and the MCP Python SDK send JSON. An empty list reaches the model as no text at all in LangChain and Pydantic AI. The safe move is to return a JSON string yourself.
 
@@ -1045,7 +1045,7 @@ Full text: https://narun.in/notes/agent-tool-return-value-python-repr-instead-of
 ## Note: Can I let an AI agent draft emails but make it impossible to send them?
 
 URL: https://narun.in/notes/ai-agent-draft-emails-but-not-send-permissions
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Yes, with the right permission. In Outlook, grant `Mail.ReadWrite` and leave out `Mail.Send`. In Gmail, the usual draft permission, `gmail.compose`, can also send. Google now documents a narrower one, `gmail.drafts.create`, that only creates drafts, but it's missing from Google's main scopes page and I haven't tested it on a real account. If you can't get it, put a small gateway in front that has no way to send.
 
@@ -1054,7 +1054,7 @@ Full text: https://narun.in/notes/ai-agent-draft-emails-but-not-send-permissions
 ## Note: Can you cap how much money an AI agent can refund?
 
 URL: https://narun.in/notes/ai-agent-refund-limit-what-api-keys-can-restrict
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Yes, but don't expect the API key to do it. In the official docs of six payment providers I found permissions that say whether a key may refund, and none that say how much. Stripe comes closest with approval rules, set next to the key. They can check the amount of one refund and the number of requests. None of the six shows a daily total in money. That part goes in your own code, and the simple version leaks.
 
@@ -1063,7 +1063,7 @@ Full text: https://narun.in/notes/ai-agent-refund-limit-what-api-keys-can-restri
 ## Note: Why your AI agent blanks out fields nobody asked it to change
 
 URL: https://narun.in/notes/ai-agent-overwrites-fields-with-null-strict-mode-optional-arguments
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Your update tool probably writes every argument it gets, where `None` means two things: "not mentioned" and "clear this". OpenAI's strict mode makes that worse. It marks every optional argument as required, so the model has to send something, often null or an empty string, for fields nobody talked about. Turning strict off isn't enough if your defaults are `None`. Ignore nulls and blanks, and let the model clear a field only by naming it in a separate `clear_fields` list.
 
@@ -1072,7 +1072,7 @@ Full text: https://narun.in/notes/ai-agent-overwrites-fields-with-null-strict-mo
 ## Note: A person took over the chat. Why did the bot still reply?
 
 URL: https://narun.in/notes/bot-still-replies-after-human-takes-over-chat
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Because the bot checked for a human when the customer's message came in, and the person took over while the model was still writing. Nobody checked again. With a 6 second reply and 30 seconds of silence between messages, that hits about 17% of takeovers at a random moment. Check again before every send and it's about 0.6%. To know when the bot is really quiet, put takeover and send behind the same lock.
 
@@ -1081,7 +1081,7 @@ Full text: https://narun.in/notes/bot-still-replies-after-human-takes-over-chat.
 ## Note: If our AI agent gets worse overnight, how many days until the numbers show it?
 
 URL: https://narun.in/notes/ai-agent-got-worse-how-many-days-to-notice
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Say 80% of chats normally go well and that drops to 70% overnight. At 50 labelled chats a day, an alert tuned for one false alarm a year fires within 3 days half the time and within 6 days in 9 cases out of 10. At 20 a day it's 6 and 14 days. At 200 it's 1 and 2. A small drop, 80% to 77%, takes weeks unless you have hundreds of chats a day.
 
@@ -1090,7 +1090,7 @@ Full text: https://narun.in/notes/ai-agent-got-worse-how-many-days-to-notice.md
 ## Note: We updated our help article. Why is the AI agent still giving the old answer?
 
 URL: https://narun.in/notes/ai-agent-still-gives-old-answer-after-help-article-update
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Most agents answer from a copy of your article, and the copy updates on its own schedule. Depending on the platform and the source, the docs say anything from immediately to every 14 days, or monthly if somebody picked that, and some sources wait until you do it by hand. If that time has passed, look for a second copy of the old text, an old chat, a saved answer, or a cached page, in that order.
 
@@ -1099,7 +1099,7 @@ Full text: https://narun.in/notes/ai-agent-still-gives-old-answer-after-help-art
 ## Note: Does the model see the Args section of your tool's docstring?
 
 URL: https://narun.in/notes/tool-docstring-args-description-sent-to-model-by-framework
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Yes, in all 11 setups I tested, if it's a clean Google-style docstring. What changes is where it lands. OpenAI Agents, Pydantic AI, LiveKit and Anthropic's helper put each line on its parameter. MCP, google-genai and LangChain's `@tool` leave it inside the tool description. The text you should worry about is whatever comes after `Args`: in 5 of the 11 setups, a rule written down there never reached the model.
 
@@ -1108,7 +1108,7 @@ Full text: https://narun.in/notes/tool-docstring-args-description-sent-to-model-
 ## Note: A customer replied CANCEL to an appointment text and now gets nothing from you
 
 URL: https://narun.in/notes/customer-replied-cancel-appointment-text-unsubscribed-opt-out-words
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 They meant the appointment. Your SMS service heard "stop texting me". CANCEL is an opt-out word on 13 of the 15 services I checked, usually next to STOP, END, QUIT and UNSUBSCRIBE, so your texts to that person are now blocked. Leave the block alone. Cancel the visit, call or email them, and if they want texts again, they send START to the same number. Then take CANCEL out of your reminder.
 
@@ -1117,7 +1117,7 @@ Full text: https://narun.in/notes/customer-replied-cancel-appointment-text-unsub
 ## Note: If your AI agent changes the wrong records, can you undo it?
 
 URL: https://narun.in/notes/undo-ai-agent-changes-crm-records-restore-window
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Deleted records, usually yes. Overwritten fields, often not. I read the official docs of 12 tools that agents write to. Nine keep deleted records for a stated time, from 7 to 90 days. Only two describe a way to put an old value back into the live record: HubSpot, for 14 days, and Google Sheets, by rolling back the whole file. So save the old value yourself before every write.
 
@@ -1126,7 +1126,7 @@ Full text: https://narun.in/notes/undo-ai-agent-changes-crm-records-restore-wind
 ## Note: Why does our AI phone agent keep creating duplicate contacts in the CRM?
 
 URL: https://narun.in/notes/ai-phone-agent-duplicate-contacts-crm-phone-number-match
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 Because the caller gives you a phone number and no email, and several CRMs only spot duplicates by email. So the agent has to search by phone first, and that search misses when the number is stored in another format, or when the contact was created seconds ago. Put every number in one format, let one call at a time decide per number, and compare names before you attach or create anything.
 
@@ -1135,10 +1135,46 @@ Full text: https://narun.in/notes/ai-phone-agent-duplicate-contacts-crm-phone-nu
 ## Note: Your agent's tool returns a screenshot: does the model see an image, base64 text or nothing?
 
 URL: https://narun.in/notes/agent-tool-returns-image-base64-text-or-omitted-by-framework
-Updated: 2026-12-25
+Updated: 2026-12-26
 
 If your tool returns a base64 string or a data URL, the model gets text in every framework I tested. My 236 KB screenshot became about 213,000 tokens. To send a real image you need the framework's own image type, and even that isn't always enough: the OpenAI Agents SDK drops it on Chat Completions, LiveKit Agents refuses it, and google-genai's automatic function calling turns it back into text.
 
 Full text: https://narun.in/notes/agent-tool-returns-image-base64-text-or-omitted-by-framework.md
+
+## Note: The person who connected our AI agent is leaving. What stops working when we turn off their account?
+
+URL: https://narun.in/notes/employee-leaves-ai-agent-automation-connections-stop-working
+Updated: 2026-12-26
+
+Most things that sign in as that person stop: their Google and Microsoft logins, personal API keys, Zoho Flow connections. Things that sign in as themselves keep running: Slack bots and webhooks, service accounts, GitHub deploy keys, old Claude workspace keys. The second group is a security problem, because the leaver may still have the key. So move the first group before you turn the account off, and change the keys in the second group right after.
+
+Full text: https://narun.in/notes/employee-leaves-ai-agent-automation-connections-stop-working.md
+
+## Note: Why AI misreads the small print on scanned invoices, and what scan DPI can fix
+
+URL: https://narun.in/notes/ai-misreads-small-print-scanned-invoice-dpi-after-resizing
+Updated: 2026-12-26
+
+One cause you can check is that the AI API shrinks your page before the model sees it. Send a whole A4 scan to a Claude model older than 4.7 and about 112 DPI is left, whether you scanned at 150, 300 or 600. Some older OpenAI models get about 93. Scanning higher can't fix that. Scan at 300 DPI, pick the most detailed image setting, and cut the page into overlapping parts when the small print matters.
+
+Full text: https://narun.in/notes/ai-misreads-small-print-scanned-invoice-dpi-after-resizing.md
+
+## Note: The vendor says 98% extraction accuracy. How many documents still need a person?
+
+URL: https://narun.in/notes/98-percent-field-accuracy-how-many-documents-need-review
+Updated: 2026-12-26
+
+At 98% per field and 20 fields per document, between 2 and 40 of every 100 documents have at least one wrong field. That one number can't narrow it down. The usual formula says 33. And those are only the documents that are wrong: if the system can't point at them, a person has to open all 100. Ask for the share of documents with zero errors instead.
+
+Full text: https://narun.in/notes/98-percent-field-accuracy-how-many-documents-need-review.md
+
+## Note: Why LangChain's with_structured_output returns None with no error
+
+URL: https://narun.in/notes/langchain-with-structured-output-returns-none-no-error
+Updated: 2026-12-26
+
+You're most likely on `method="function_calling"`, and the reply had no usable tool call in it. The model answered in plain text, said nothing, hit the token limit, or wrote broken JSON. LangChain's parser treats all of those as "no tool call" and returns `None`. With a dict or `TypedDict` schema, a wrong tool name does it too. Pass `include_raw=True` and look at `finish_reason`, `tool_calls` and `invalid_tool_calls` to see which one you have.
+
+Full text: https://narun.in/notes/langchain-with-structured-output-returns-none-no-error.md
 
 _Last updated 2026-12-23._
