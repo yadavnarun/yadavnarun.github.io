@@ -1,10 +1,10 @@
 {
-  "/": 2964,
+  "/": 3270,
   "/services": 403,
   "/industries": 75,
   "/work": 199,
-  "/notes": 4085,
-  "/about": 1922,
+  "/notes": 4618,
+  "/about": 2190,
   "/services/ai-automation": 683,
   "/services/voice-ai-agents": 714,
   "/services/ai-sales-outreach-agents": 593,
@@ -45,5 +45,9 @@
   "/notes/json-repair-truncated-output-wrong-values": 3422,
   "/notes/parse-spoken-phone-number-double-triple-hindi": 3688,
   "/notes/voice-agent-sentence-splitter-test": 4429,
-  "/notes/pydantic-dict-field-empty-structured-output": 3666
+  "/notes/pydantic-dict-field-empty-structured-output": 3666,
+  "/notes/voice-agent-end-of-turn-defaults": 4931,
+  "/notes/ai-voice-agent-uptime-sla-what-vendors-commit-to": 6232,
+  "/notes/customer-service-ai-statistics-checked": 4618,
+  "/notes/what-counts-as-resolved-ai-agent-same-logs": 4433
 }

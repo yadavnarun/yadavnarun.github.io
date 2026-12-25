@@ -673,4 +673,40 @@ A `dict` field has no fixed keys, and strict structured output only allows keys 
 
 Full text: https://narun.in/notes/pydantic-dict-field-empty-structured-output.md
 
+## Note: How long each voice stack waits before it decides you're done talking
+
+URL: https://narun.in/notes/voice-agent-end-of-turn-defaults
+Updated: 2026-12-25
+
+By default, OpenAI Realtime ends a turn after 500 ms of silence and Gemini Live after roughly 800 ms. LiveKit Agents 1.9.7 waits 0.3 seconds if its turn model says you're done and 2.5 if it doesn't. Pipecat 1.19.0 asks its model after 0.2 seconds and ends the turn anyway at about 3.2. Deepgram's famous 10 ms only closes a piece of transcript. ElevenLabs Agents and Retell don't document a number for their own turn decision.
+
+Full text: https://narun.in/notes/voice-agent-end-of-turn-defaults.md
+
+## Note: AI voice agent uptime: what the vendors commit to in writing, and what you can promise
+
+URL: https://narun.in/notes/ai-voice-agent-uptime-sla-what-vendors-commit-to
+Updated: 2026-12-25
+
+Chain five layers that each keep a typical written number and the whole call comes out at 99.15% to 99.5% a month. That's roughly 3.6 to 6 hours of allowed downtime. A perfect LLM backup gets my example to 99.65%. Plenty of vendors publish less than you'd think: of 23 services I checked on 25 December 2026, I found both an uptime number and a credit percentage for 11. None of those 11 is an agent platform.
+
+Full text: https://narun.in/notes/ai-voice-agent-uptime-sla-what-vendors-commit-to.md
+
+## Note: 20 customer service AI statistics, traced to the original
+
+URL: https://narun.in/notes/customer-service-ai-statistics-checked
+Updated: 2026-12-25
+
+Of 20 popular customer service AI numbers I traced, two were measured, five came from surveys and ten were forecasts. IBM's "80% of routine questions" is a line in a 2017 blog post, and I found no study behind it. Nine of the forecasts are due by the end of 2026: two missed, one probably held, and six can't be checked, including Gartner's $80 billion.
+
+Full text: https://narun.in/notes/customer-service-ai-statistics-checked.md
+
+## Note: What counts as "resolved"? Same conversations, eight different rates
+
+URL: https://narun.in/notes/what-counts-as-resolved-ai-agent-same-logs
+Updated: 2026-12-25
+
+There's no shared definition of "resolved", so ask for the rule before you trust the rate. I scored one log of 1,000 made-up conversations with six vendors' published rules and got anything from 37.5% to 68.8%. The bot had really solved 31.2%. What matters most is whether a customer who goes quiet counts as a yes. There's a definition to paste into your scope document below.
+
+Full text: https://narun.in/notes/what-counts-as-resolved-ai-agent-same-logs.md
+
 _Last updated 2026-12-23._

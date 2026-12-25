@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 26
 group: Reference
 services: ai-automation, voice-ai-agents, whatsapp-telegram-bots, mvp-development
-related: questions-to-ask-ai-consultant, voice-agent-rollback-calls-in-progress, ai-agent-test-cases
+related: questions-to-ask-ai-consultant, voice-agent-rollback-calls-in-progress, ai-agent-test-cases, ai-voice-agent-uptime-sla-what-vendors-commit-to
 ---
 
 Code repos, Vercel and Supabase projects and Telegram bots change owner cleanly. Voice agents and workflows move as copies, usually without their saved logins. Twilio numbers go through support if the two accounts aren't related. A WhatsApp number can't move to another Meta business portfolio at all, and OpenAI files can't move between projects. So before anything else, find out whose Meta portfolio holds your WhatsApp number.

@@ -10,7 +10,7 @@ updated: 2026-12-23
 order: 11
 group: Engineering
 services: llm-application-development, voice-ai-agents, ai-automation
-related: agent-tests-that-pass-without-testing, how-many-eval-runs, extraction-accuracy-fresh-samples
+related: agent-tests-that-pass-without-testing, how-many-eval-runs, extraction-accuracy-fresh-samples, what-counts-as-resolved-ai-agent-same-logs
 ---
 
 Group your past conversations by similarity, turn one from each group into a test, then add the rare, expensive cases by hand. I tried it on 10,042 public customer-service chats. With 100 tests, grouping covered 68 of 96 narrow issue types and random picking covered 53. On broader intents the lead shrank to 46 against 43, out of 56. But that's a set for finding bugs. If you want to know how often your agent fails, keep a second set, picked at random.

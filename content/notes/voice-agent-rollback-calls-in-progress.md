@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 25
 group: Engineering
 services: voice-ai-agents, architecture-review, ai-automation
-related: voice-agent-call-drops-after-exact-seconds, ai-agent-handover-what-can-be-transferred, ai-voice-agent-card-payments
+related: voice-agent-call-drops-after-exact-seconds, ai-agent-handover-what-can-be-transferred, ai-voice-agent-card-payments, ai-voice-agent-uptime-sla-what-vendors-commit-to
 ---
 
 Plan for calls already in progress to stay on the bad version until they end. Cartesia, Lyzr and Salesforce say so outright, Retell and Vapi say it about a closely related change, and LiveKit Cloud gives old instances up to an hour to finish. For Bland and ElevenLabs I found no statement either way. A rollback protects the next caller. People already on the line need a second move: transfer them, end the call, or block the harmful tool.

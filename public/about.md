@@ -34,6 +34,10 @@ Narun Yadav is an AI consultant and engineer. As founding engineer at Rifa he bu
 - [Spoken digits to a phone number](https://narun.in/notes/parse-spoken-phone-number-double-triple-hindi): One Python file that reads "oh double seven" and "शून्य डबल सात" out of a transcript, and asks again when it can't be sure. With 96 test phrases as a CSV.
 - [The splitter that pauses at "Shri."](https://narun.in/notes/voice-agent-sentence-splitter-test): I fed 72 phone replies to the sentence splitters in LiveKit, OpenAI's voice SDK and Pipecat, token by token, and counted every cut in the wrong place.
 - [The dict field that's always empty](https://narun.in/notes/pydantic-dict-field-empty-structured-output): One Pydantic model, six Python libraries, and the schema each one really sends. In some of them a dict field can only be {}.
+- [End-of-turn defaults, all in one place](https://narun.in/notes/voice-agent-end-of-turn-defaults): How long LiveKit, Pipecat, OpenAI Realtime, Deepgram, Vapi and others wait by default before they decide the caller is done. Read from source, with the waits that add up kept apart from the ones that don't.
+- [Uptime promises for voice agents](https://narun.in/notes/ai-voice-agent-uptime-sla-what-vendors-commit-to): What 23 LLM, speech, phone and agent platform services put in writing about uptime, and what that adds up to for one phone call.
+- [Customer service AI statistics, checked](https://narun.in/notes/customer-service-ai-statistics-checked): I traced 20 popular chatbot and customer service AI numbers to their original documents. Two were measured. Half are forecasts, and most of the ones now due can't be checked.
+- [What counts as resolved](https://narun.in/notes/what-counts-as-resolved-ai-agent-same-logs): One made-up log of 1,000 conversations, scored with six vendors' published rules. The rate went from 37.5% to 68.8% and only the wording changed.
 
 ## Profiles
 

@@ -454,5 +454,67 @@
   "services": [
    "llm-application-development"
   ]
+ },
+ {
+  "slug": "voice-agent-end-of-turn-defaults",
+  "name": "End-of-turn defaults, all in one place",
+  "kind": "Rules",
+  "short": "How long LiveKit, Pipecat, OpenAI Realtime, Deepgram, Vapi and others wait by default before they decide the caller is done. Read from source, with the waits that add up kept apart from the ones that don't.",
+  "h1": "How long each voice stack waits before it decides you're done talking",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 31,
+  "group": "Engineering",
+  "services": [
+   "voice-ai-agents"
+  ]
+ },
+ {
+  "slug": "ai-voice-agent-uptime-sla-what-vendors-commit-to",
+  "name": "Uptime promises for voice agents",
+  "kind": "Rules",
+  "short": "What 23 LLM, speech, phone and agent platform services put in writing about uptime, and what that adds up to for one phone call.",
+  "h1": "AI voice agent uptime: what the vendors commit to in writing, and what you can promise",
+  "updated": "2026-12-25",
+  "minutes": 14,
+  "order": 32,
+  "group": "Reference",
+  "services": [
+   "voice-ai-agents",
+   "architecture-review",
+   "ai-automation"
+  ]
+ },
+ {
+  "slug": "customer-service-ai-statistics-checked",
+  "name": "Customer service AI statistics, checked",
+  "kind": "Method",
+  "short": "I traced 20 popular chatbot and customer service AI numbers to their original documents. Two were measured. Half are forecasts, and most of the ones now due can't be checked.",
+  "h1": "20 customer service AI statistics, traced to the original",
+  "updated": "2026-12-25",
+  "minutes": 11,
+  "order": 33,
+  "group": "Reference",
+  "services": [
+   "ai-automation",
+   "voice-ai-agents",
+   "whatsapp-telegram-bots"
+  ]
+ },
+ {
+  "slug": "what-counts-as-resolved-ai-agent-same-logs",
+  "name": "What counts as resolved",
+  "kind": "Experiment",
+  "short": "One made-up log of 1,000 conversations, scored with six vendors' published rules. The rate went from 37.5% to 68.8% and only the wording changed.",
+  "h1": "What counts as \"resolved\"? Same conversations, eight different rates",
+  "updated": "2026-12-25",
+  "minutes": 10,
+  "order": 34,
+  "group": "Engineering",
+  "services": [
+   "ai-automation",
+   "voice-ai-agents",
+   "architecture-review"
+  ]
  }
 ]

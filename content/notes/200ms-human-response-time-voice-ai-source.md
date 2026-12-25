@@ -10,7 +10,7 @@ updated: 2026-12-25
 order: 24
 group: Reference
 services: voice-ai-agents
-related: voice-agent-latency-wrong-span, phone-audio-sounds-wrong-voice-agent, voice-agent-call-drops-after-exact-seconds
+related: voice-agent-latency-wrong-span, phone-audio-sounds-wrong-voice-agent, voice-agent-call-drops-after-exact-seconds, voice-agent-end-of-turn-defaults, customer-service-ai-statistics-checked
 ---
 
 The 200 ms figure comes from Stivers et al., PNAS 2009. It's a mean of 208 ms for how fast people responded to yes/no questions in informal chat, across ten languages. The median was 100 ms. Nobody in it talked to a machine. Nothing I could read backs 300 or 500 ms as a limit for voice agents. 800 ms has a real experiment near it, about people judging people.

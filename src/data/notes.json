@@ -809,7 +809,8 @@
   "related": [
    "agent-tests-that-pass-without-testing",
    "ai-agent-test-cases",
-   "extraction-accuracy-fresh-samples"
+   "extraction-accuracy-fresh-samples",
+   "what-counts-as-resolved-ai-agent-same-logs"
   ]
  },
  {
@@ -1559,7 +1560,8 @@
    "llm-sdk-default-timeouts-retries",
    "llm-stream-cut-off-no-error",
    "voice-agent-latency-wrong-span",
-   "agent-tests-that-pass-without-testing"
+   "agent-tests-that-pass-without-testing",
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to"
   ]
  },
  {
@@ -1857,7 +1859,8 @@
    "200ms-human-response-time-voice-ai-source",
    "voice-agent-sentence-splitter-test",
    "asyncio-event-loop-blocked",
-   "voice-agent-call-drops-after-exact-seconds"
+   "voice-agent-call-drops-after-exact-seconds",
+   "voice-agent-end-of-turn-defaults"
   ]
  },
  {
@@ -3940,7 +3943,8 @@
   "related": [
    "agent-tests-that-pass-without-testing",
    "how-many-eval-runs",
-   "extraction-accuracy-fresh-samples"
+   "extraction-accuracy-fresh-samples",
+   "what-counts-as-resolved-ai-agent-same-logs"
   ]
  },
  {
@@ -4600,7 +4604,9 @@
   "related": [
    "ai-agent-handover-what-can-be-transferred",
    "ai-agent-test-cases",
-   "ai-voice-agent-card-payments"
+   "ai-voice-agent-card-payments",
+   "what-counts-as-resolved-ai-agent-same-logs",
+   "customer-service-ai-statistics-checked"
   ]
  },
  {
@@ -9144,7 +9150,9 @@
   "related": [
    "voice-agent-latency-wrong-span",
    "phone-audio-sounds-wrong-voice-agent",
-   "voice-agent-call-drops-after-exact-seconds"
+   "voice-agent-call-drops-after-exact-seconds",
+   "voice-agent-end-of-turn-defaults",
+   "customer-service-ai-statistics-checked"
   ]
  },
  {
@@ -9598,7 +9606,8 @@
   "related": [
    "voice-agent-call-drops-after-exact-seconds",
    "ai-agent-handover-what-can-be-transferred",
-   "ai-voice-agent-card-payments"
+   "ai-voice-agent-card-payments",
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to"
   ]
  },
  {
@@ -10040,7 +10049,8 @@
   "related": [
    "questions-to-ask-ai-consultant",
    "voice-agent-rollback-calls-in-progress",
-   "ai-agent-test-cases"
+   "ai-agent-test-cases",
+   "ai-voice-agent-uptime-sla-what-vendors-commit-to"
   ]
  },
  {
@@ -11419,7 +11429,8 @@
   "related": [
    "voice-agent-latency-wrong-span",
    "phone-audio-sounds-wrong-voice-agent",
-   "hindi-text-breaks-python-search-libraries"
+   "hindi-text-breaks-python-search-libraries",
+   "voice-agent-end-of-turn-defaults"
   ]
  },
  {
@@ -11815,6 +11826,2140 @@
    "extraction-accuracy-fresh-samples",
    "llm-stream-cut-off-no-error",
    "agent-tests-that-pass-without-testing"
+  ]
+ },
+ {
+  "slug": "voice-agent-end-of-turn-defaults",
+  "name": "End-of-turn defaults, all in one place",
+  "kind": "Rules",
+  "short": "How long LiveKit, Pipecat, OpenAI Realtime, Deepgram, Vapi and others wait by default before they decide the caller is done. Read from source, with the waits that add up kept apart from the ones that don't.",
+  "metaTitle": "Voice Agent End-of-Turn Defaults: LiveKit, Pipecat, Vapi",
+  "metaDesc": "Default silence and end-of-turn settings for nine voice stacks, read from source and API docs. What starts each clock, what adds up, and a replay script.",
+  "h1": "How long each voice stack waits before it decides you're done talking",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 31,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "By default, OpenAI Realtime ends a turn after 500 ms of silence and Gemini Live after roughly 800 ms. LiveKit Agents 1.9.7 waits 0.3 seconds if its turn model says you're done and 2.5 if it doesn't. Pipecat 1.19.0 asks its model after 0.2 seconds and ends the turn anyway at about 3.2. Deepgram's famous 10 ms only closes a piece of transcript. ElevenLabs Agents and Retell don't document a number for their own turn decision.",
+  "sections": [
+   {
+    "id": "silence-timers",
+    "h": "Silence timers",
+    "blocks": [
+     {
+      "p": "These count quiet time and don't care what you said."
+     },
+     {
+      "table": {
+       "caption": "Settings where silence, or a fixed wait after the transcript, is the only input",
+       "head": [
+        "Stack",
+        "Setting",
+        "Default",
+        "Clock starts at",
+        "Stacks with",
+        "Source"
+       ],
+       "rows": [
+        [
+         "Deepgram Nova",
+         "`endpointing`",
+         "10 ms",
+         "Start of a pause, by its voice detector",
+         "Whatever ends the turn in your code",
+         "[API reference](https://developers.deepgram.com/reference/speech-to-text/listen-streaming), [docs](https://developers.deepgram.com/docs/endpointing)"
+        ],
+        [
+         "Deepgram Nova",
+         "`utterance_end_ms`",
+         "Off. Minimum 1,000 ms",
+         "End time of the last finalized word",
+         "Runs next to `endpointing`",
+         "[Docs](https://developers.deepgram.com/docs/utterance-end)"
+        ],
+        [
+         "Gemini Live",
+         "`silenceDurationMs`",
+         "\"approximately 800ms\" in the guide, no number in the API reference",
+         "Detected non-speech",
+         "Not documented",
+         "[Guide](https://ai.google.dev/gemini-api/docs/live-guide), [reference](https://ai.google.dev/api/live)"
+        ],
+        [
+         "LiveKit Agents 1.9.7",
+         "`min_silence_duration` (voice detector)",
+         "0.25 s built in, 0.55 s in the Silero plugin",
+         "Detector stops hearing speech",
+         "Overlaps with `min_delay`",
+         "[vad.py line 64](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/inference/vad.py#L64), [plugin line 64](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-plugins/livekit-plugins-silero/livekit/plugins/silero/vad.py#L64)"
+        ],
+        [
+         "LiveKit Agents 1.9.7",
+         "`min_delay`",
+         "0.3 s in a default session, 0.5 s without the audio turn model",
+         "End of speech, backdated",
+         "Overlaps with the voice detector",
+         "[turn.py lines 155 to 167](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/voice/turn.py#L155-L167)"
+        ],
+        [
+         "OpenAI Realtime, `server_vad`",
+         "`silence_duration_ms`",
+         "500 ms",
+         "Silence",
+         "Not documented",
+         "[Python SDK 3.76.1, line 68](https://github.com/openai/openai-python/blob/v3.76.1/src/openai/types/realtime/realtime_audio_input_turn_detection.py#L68)"
+        ],
+        [
+         "Pipecat 1.19.0",
+         "`VADParams.stop_secs`",
+         "0.2 s",
+         "Detector stops hearing speech",
+         "Runs first, the rest comes after",
+         "[vad_analyzer.py line 27](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/audio/vad/vad_analyzer.py#L27)"
+        ],
+        [
+         "Pipecat 1.19.0, speech timeout strategy (opt-in)",
+         "`user_speech_timeout`",
+         "0.6 s",
+         "When `stop_secs` has passed",
+         "Adds to `stop_secs`",
+         "[strategy, line 52](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/turns/user_stop/speech_timeout_user_turn_stop_strategy.py#L52)"
+        ],
+        [
+         "Retell",
+         "`responsiveness`",
+         "1, which means no minimum wait",
+         "Caller stops",
+         "It's a floor on the whole response time. Retell's own turn decision has no documented timing",
+         "[Settings](https://docs.retellai.com/build/conversation-flow/global-setting)"
+        ],
+        [
+         "Retell, custom transcription only",
+         "`endpointing_ms`",
+         "1,000 ms for Deepgram and Azure, 1,500 for Soniox and AssemblyAI. Not documented for the presets",
+         "Not documented",
+         "Separate from `responsiveness`",
+         "[Transcription modes](https://docs.retellai.com/build/transcription-mode)"
+        ],
+        [
+         "Vapi",
+         "`transcriptionEndpointingPlan`",
+         "0.1 s after punctuation, 0.5 after a number, 1.5 after neither",
+         "The transcript",
+         "Transcript delay before, LLM and voice after",
+         "[API schema](https://api.vapi.ai/api-json), [guide](https://docs.vapi.ai/customization/voice-pipeline-configuration)"
+        ],
+        [
+         "Vapi",
+         "`waitSeconds`",
+         "0.4 s",
+         "The two docs disagree, see below",
+         "Comes after the turn has ended",
+         "Same two"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Vapi's plan only applies if the transcriber has no turn detection of its own and you haven't picked a smart endpointing plan."
+     }
+    ]
+   },
+   {
+    "id": "models-with-a-time-limit",
+    "h": "Models with a time limit",
+    "blocks": [
+     {
+      "p": "Here a model guesses whether you're finished. The big number is what happens when it keeps saying \"not yet\"."
+     },
+     {
+      "table": {
+       "caption": "Settings where a model decides and a timer is the backstop",
+       "head": [
+        "Stack",
+        "Setting",
+        "Default",
+        "Clock starts at",
+        "Stacks with",
+        "Source"
+       ],
+       "rows": [
+        [
+         "AssemblyAI streaming, `balanced`",
+         "`min_turn_silence`, `max_turn_silence`",
+         "First check at 128 ms, forced end at 1,280",
+         "Silence",
+         "Same silence, not one after the other",
+         "[Turn detection](https://www.assemblyai.com/docs/streaming/turn-detection)"
+        ],
+        [
+         "Deepgram Flux",
+         "`eot_threshold`, `eot_timeout_ms`",
+         "Confidence 0.7, forced end at 5,000 ms. Earliest end not documented",
+         "Silence, resets on new speech",
+         "Not documented",
+         "[Flux settings](https://developers.deepgram.com/docs/flux/configuration)"
+        ],
+        [
+         "ElevenLabs Agents",
+         "`turn_eagerness`",
+         "`normal`. In seconds: not documented",
+         "Not documented",
+         "Not documented",
+         "[API schema](https://api.elevenlabs.io/openapi.json)"
+        ],
+        [
+         "LiveKit Agents 1.9.7",
+         "`max_delay`",
+         "2.5 s in a default session, 3.0 s without the audio turn model",
+         "End of speech, backdated",
+         "Replaces `min_delay`, doesn't add",
+         "[turn.py lines 155 to 167](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/voice/turn.py#L155-L167)"
+        ],
+        [
+         "OpenAI Realtime, `semantic_vad` (opt-in)",
+         "`eagerness`",
+         "`auto`, same as `medium`: at most 4 s. Earliest end not documented",
+         "Not documented",
+         "Not documented",
+         "[Python SDK 3.76.1, lines 96 to 103](https://github.com/openai/openai-python/blob/v3.76.1/src/openai/types/realtime/realtime_audio_input_turn_detection.py#L96-L103)"
+        ],
+        [
+         "Pipecat 1.19.0, default strategy",
+         "`SmartTurnParams.stop_secs`",
+         "3 s",
+         "When the voice detector's 0.2 s have passed",
+         "Adds to those 0.2 s",
+         "[base_smart_turn.py line 27](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/audio/turn/smart_turn/base_smart_turn.py#L27)"
+        ],
+        [
+         "Vapi, with the LiveKit plan (opt-in)",
+         "`waitFunction`",
+         "`20 + 500 * sqrt(x) + 2500 * x^3`, so 20 to 3,020 ms",
+         "Not documented",
+         "LLM and voice after",
+         "[API schema](https://api.vapi.ai/api-json)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Three traps in there:"
+     },
+     {
+      "list": [
+       "**Pipecat has two settings called `stop_secs`.** One is 0.2 and belongs to the voice detector, the other is 3 and belongs to the turn model.",
+       "**ElevenLabs' `turn_timeout` of 7 seconds isn't this.** It's how long the agent waits for a reply before it speaks up again.",
+       "**AssemblyAI's numbers move with `mode`.** `max_accuracy` checks at 512 ms, `min_latency` forces the end at 640, and speaker labels change both."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "do-the-waits-add-up",
+    "h": "Do the waits add up?",
+    "blocks": [
+     {
+      "p": "It depends on the framework. Two setups, both on plain silence with no turn model:"
+     },
+     {
+      "diagram": {
+       "caption": "Two short waits in a row, two different answers",
+       "text": " LiveKit, Silero plugin 0.55 + min_delay 0.5       both clocks start at 0\n caller stops ├──── detector 0.55 ─────┤\n              ├──── min_delay 0.5 ───┤\n              └────────────────────────► turn ends at about 0.55\n\n Pipecat, stop_secs 0.2 + user_speech_timeout 0.6  second clock waits for the first\n caller stops ├─ 0.2 ─┤\n                      ├──── timeout 0.6 ────┤\n                      └─────────────────────► turn ends at 0.8"
+      }
+     },
+     {
+      "p": "Add up LiveKit's numbers and you get 1.05 seconds, which is wrong. The code [subtracts the time that has already passed](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/voice/audio_recognition.py#L1962-L1964), and [LiveKit's docs](https://docs.livekit.io/agents/logic/turns/tuning/) say the same: `max(VAD silence, min_delay)`. I didn't want to trust my reading, so I fed made-up voice events into the real class and timed it:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "livekit-turn-timer-check.py, LiveKit Agents 1.9.7",
+       "text": "livekit-agents 1.9.7\nAgentSession() with nothing set: VAD 0.25 min_delay 0.3 max_delay 2.5\n\n                                    min   max   turn ended after\nVAD 0.25, model says done           0.3   2.5   0.30 s\nVAD 0.25, model says not done       0.3   2.5   2.50 s\nVAD 0.25, turn_detection='vad'      0.5   3.0   0.50 s\nVAD 0.55, turn_detection='vad'      0.5   3.0   0.58 s\nSTT signal at 0.50, no end time     0.5   3.0   1.00 s\nSTT signal at 0.50, with end time   0.5   3.0   0.50 s"
+      }
+     },
+     {
+      "p": "It's 0.58 and not 0.55 because the voice detector works in 32 ms steps. The last digit can move by one between runs. The turn model here is a stand-in with a fixed answer, so this shows the timers and says nothing about how good the model is."
+     },
+     {
+      "p": "Look at the last two lines. With `turn_detection=\"stt\"`, the wait does add to the transcriber's own delay, unless the plugin also sends the time you stopped talking. Same setting, half a second apart."
+     },
+     {
+      "p": "Pipecat I only read, I didn't run it. Its [docs](https://docs.pipecat.ai/api-reference/server/utilities/turn-management/user-turn-strategies) give the same 0.8 seconds for that setup."
+     },
+     {
+      "h3": "One full setup, start to finish"
+     },
+     {
+      "p": "Pipecat with nothing changed, plus its Deepgram Nova service. Zero is the moment the caller goes quiet:"
+     },
+     {
+      "steps": [
+       "**0.2 s:** the voice detector reports the stop. Only now does Smart Turn look at the audio.",
+       "**Model says done:** the turn ends as soon as the final transcript is in. If nothing is marked final, Pipecat goes ahead with the text it has [0.35 seconds](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/services/stt_latency.py#L45) after the caller stopped. That budget overlaps with the 0.2.",
+       "**Model says not done:** another 3 seconds have to pass, so 0.2 + 3.0 = 3.2 s. That sum is my reading of the code, not a measurement.",
+       "**Then** the LLM and the voice start. None of that is in this table, and your dashboard may not show the first three steps at all. I wrote about that in [the latency note](/notes/voice-agent-latency-wrong-span)."
+      ]
+     },
+     {
+      "p": "So one setup has two very different waits, and a single average hides both. Log them separately."
+     },
+     {
+      "h3": "Where Vapi's docs disagree"
+     },
+     {
+      "p": "`waitSeconds` is 0.4 in both places. The API schema calls it a minimum that a slow pipeline already uses up. The guide draws it as a delay added after the voice is ready, 0.4 seconds on top. I can't run their backend, so time it on your own call before you count it. The schema also says `onNumberSeconds` \"defaults to 0.4\" and marks it as 0.5 a few lines later. The guide says 0.5."
+     }
+    ]
+   },
+   {
+    "id": "the-wrapper-changes-the-default",
+    "h": "The wrapper changes the default",
+    "blocks": [
+     {
+      "p": "Same service, different number, depending on who calls it:"
+     },
+     {
+      "table": {
+       "caption": "What you get if you set nothing. LiveKit 1.9.7 plugins and Pipecat 1.19.0 services from source, Retell and Vapi from their docs.",
+       "head": [
+        "Service",
+        "Called directly",
+        "LiveKit",
+        "Pipecat",
+        "Retell",
+        "Vapi"
+       ],
+       "rows": [
+        [
+         "AssemblyAI",
+         "128 / 1,280 ms",
+         "[100 / 100 ms](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-plugins/livekit-plugins-assemblyai/livekit/plugins/assemblyai/stt.py#L894-L909) with its default model",
+         "[Turn detection off](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/services/assemblyai/stt.py#L387-L390), Pipecat ends the turn",
+         "1,500 ms, custom mode",
+         "160 / 400 ms"
+        ],
+        [
+         "Deepgram Nova `endpointing`",
+         "10 ms",
+         "[25 ms](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-plugins/livekit-plugins-deepgram/livekit/plugins/deepgram/stt.py#L95)",
+         "Not sent, so Deepgram's 10",
+         "1,000 ms, custom mode",
+         "10 ms"
+        ],
+        [
+         "OpenAI Realtime",
+         "`server_vad`, 500 ms",
+         "[`semantic_vad`, medium](https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/llm/_realtime/openai_utils.py#L36-L41)",
+         "Not sent, so OpenAI's own",
+         "Didn't check",
+         "Didn't check"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "So \"we use Deepgram\" doesn't tell you the pause length, and neither does copying a number from the vendor's page into a different wrapper."
+     },
+     {
+      "p": "Examples in docs can also undo a default. LiveKit's recommended config uses the turn model and sets 0.5 and 3.0 by hand, which is slower than the 0.3 and 2.5 you'd get by leaving them out. Google's sample config sets `silence_duration_ms` to 100, and the same page later lists 100 to 200 ms as too low."
+     }
+    ]
+   },
+   {
+    "id": "which-pauses-get-cut-off",
+    "h": "Which pauses get cut off",
+    "blocks": [
+     {
+      "p": "[eot-default-replay.py](/notes/eot-default-replay.py) takes pauses in the middle of a sentence and checks them against the defaults. **The pauses below are made up.** I spread them so they cover the three groups from [a study of about 6,000 pauses in five languages](https://www.isca-archive.org/speechprosody_2002/campione02_speechprosody.html) (I only read the abstract): brief (under 200 ms), medium (200 to 1,000) and long (over 1,000). The long ones only showed up in spontaneous speech, and that's what most phone calls are."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "python3 eot-default-replay.py",
+       "text": "Pauses in seconds, made up\n\nSILENCE TIMERS\n                                  0.15   0.3   0.5   0.7   0.9   1.4   2.2   3.4   5.5\nDeepgram Nova endpointing **       CUT   CUT   CUT   CUT   CUT   CUT   CUT   CUT   CUT\nGemini Live, 'approximately' 0.8     .     .     .     .   CUT   CUT   CUT   CUT   CUT\nLiveKit, turn_detection='vad'        .     .   CUT   CUT   CUT   CUT   CUT   CUT   CUT\nOpenAI Realtime, server_vad          .     .   CUT   CUT   CUT   CUT   CUT   CUT   CUT\nPipecat, speech timeout strategy     .     .     .   CUT   CUT   CUT   CUT   CUT   CUT\nVapi, ends in a number *             .     .   CUT   CUT   CUT   CUT   CUT   CUT   CUT\nVapi, no punctuation *               .     .     .     .     .     .   CUT   CUT   CUT\nVapi, punctuation *                CUT   CUT   CUT   CUT   CUT   CUT   CUT   CUT   CUT\n\nMODEL PLUS A LIMIT\n                                  0.15   0.3   0.5   0.7   0.9   1.4   2.2   3.4   5.5\nAssemblyAI, balanced                 ?     ?     ?     ?     ?   CUT   CUT   CUT   CUT\nDeepgram Flux                        ?     ?     ?     ?     ?     ?     ?     ?   CUT\nLiveKit, default session             .     ?     ?     ?     ?     ?     ?   CUT   CUT\nOpenAI Realtime, semantic_vad        ?     ?     ?     ?     ?     ?     ?     ?   CUT\nPipecat, default Smart Turn          .     ?     ?     ?     ?     ?     ?   CUT   CUT\n\n.    turn stays open        CUT  turn ends, caller wasn't finished\n?    depends on the model: cut if it wrongly says 'done'\n*    clock starts at the transcript, so the real pause is a bit longer\n**   closes a chunk of transcript. Only a cut-off if you treat it as the turn end\nNo number documented, so not here: ElevenLabs Agents, Retell"
+      }
+     },
+     {
+      "p": "**This is no ranking.** A longer wait cuts fewer people off and makes everyone else wait longer. The question marks are where a model earns its place or doesn't, and only a test on your own calls can tell you."
+     },
+     {
+      "p": "One detail surprised me. You have to start talking again a bit before the timer runs out, because the voice detector needs a moment to believe you. Pipecat's needs [0.2 seconds](https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/audio/vad/vad_analyzer.py#L26), so going by the code its 0.8 is safe only up to a pause of about 0.6. LiveKit's setting is 0.05. In a separate check with the same fake events, not part of the download, a 0.42 second pause survived its 0.5 second timer and 0.45 didn't. The script includes this for those two. For the others it isn't documented, so their rows may be slightly kind."
+     }
+    ]
+   },
+   {
+    "id": "what-id-do-with-this",
+    "h": "What I'd do with this",
+    "blocks": [
+     {
+      "steps": [
+       "**Write down every wait in your own stack:** voice detector, transcriber, turn model limit, extra delay. For each one, note which event starts it.",
+       "**Set the values yourself,** even if you like the defaults. LiveKit already has two sets of them, depending on the detector.",
+       "**Run your own pauses through the script.** `python3 eot-default-replay.py 0.4 0.75 1.2` works, and the settings are plain lists at the top.",
+       "**Raise the wait only where people need it.** Reading out a card or phone number has long gaps in it. AssemblyAI and LiveKit both document changing the values in the middle of a session.",
+       "**Don't aim for 200 ms.** That figure is about people answering yes/no questions, and [its source](/notes/200ms-human-response-time-voice-ai-source) doesn't say what it's usually quoted for."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "what-i-didnt-check",
+    "h": "What I didn't check",
+    "blocks": [
+     {
+      "list": [
+       "I ran LiveKit's timer code and my own script. Everything else is read from source or docs. No real calls, no audio, no turn models.",
+       "With a transcriber connected, LiveKit and Pipecat also wait for text. A late transcript makes any of these numbers longer.",
+       "I didn't look at what each stack does after a cut-off, when the caller keeps talking over the reply.",
+       "LiveKit is the Python version. Its Node.js one uses milliseconds and I didn't read that source.",
+       "These change often. Check the version before you trust a row."
+      ]
+     },
+     {
+      "p": "[livekit-turn-timer-check.py](/notes/livekit-turn-timer-check.py) is the LiveKit check: `uv run --python 3.12 --with livekit-agents==1.9.7 livekit-turn-timer-check.py`."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Is Deepgram's 10 ms endpointing why my agent interrupts people?",
+    "a": "Only if your code treats `speech_final` as the end of the turn. The 10 ms closes a piece of transcript. If a framework or a turn model sits on top, look at its wait first."
+   },
+   {
+    "q": "What is LiveKit's default min_delay, 0.3 or 0.5?",
+    "a": "Both. In Python 1.9.7 a session with nothing set uses the audio turn model and gets 0.3 and 2.5 seconds. If you switch to `\"vad\"` or `\"stt\"`, you get 0.5 and 3.0."
+   },
+   {
+    "q": "How do I stop my voice agent from cutting callers off?",
+    "a": "Find out which timer fired, then raise that one. With a silence timer, set it above the pauses your callers really make. With a turn model, check how often it wrongly says \"done\", because raising the time limit won't fix that."
+   }
+  ],
+  "sources": [
+   [
+    "LiveKit Agents 1.9.7: turn.py",
+    "https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/voice/turn.py"
+   ],
+   [
+    "LiveKit Agents 1.9.7: audio_recognition.py",
+    "https://github.com/livekit/agents/blob/livekit-agents@1.9.7/livekit-agents/livekit/agents/voice/audio_recognition.py"
+   ],
+   [
+    "LiveKit docs: turn-taking tuning",
+    "https://docs.livekit.io/agents/logic/turns/tuning/"
+   ],
+   [
+    "LiveKit docs: turn handling options",
+    "https://docs.livekit.io/reference/agents/turn-handling-options"
+   ],
+   [
+    "Pipecat 1.19.0: default strategies",
+    "https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/turns/user_turn_strategies.py#L425-L433"
+   ],
+   [
+    "Pipecat 1.19.0: turn analyzer stop strategy",
+    "https://github.com/pipecat-ai/pipecat/blob/v1.19.0/src/pipecat/turns/user_stop/turn_analyzer_user_turn_stop_strategy.py"
+   ],
+   [
+    "Pipecat docs: user turn strategies",
+    "https://docs.pipecat.ai/api-reference/server/utilities/turn-management/user-turn-strategies"
+   ],
+   [
+    "OpenAI: voice activity detection guide",
+    "https://developers.openai.com/api/docs/guides/realtime-vad"
+   ],
+   [
+    "Google: Gemini Live guide",
+    "https://ai.google.dev/gemini-api/docs/live-guide"
+   ],
+   [
+    "Deepgram: endpointing",
+    "https://developers.deepgram.com/docs/endpointing"
+   ],
+   [
+    "Deepgram: Flux end-of-turn settings",
+    "https://developers.deepgram.com/docs/flux/configuration"
+   ],
+   [
+    "AssemblyAI: turn detection",
+    "https://www.assemblyai.com/docs/streaming/turn-detection"
+   ],
+   [
+    "ElevenLabs: conversation flow",
+    "https://elevenlabs.io/docs/eleven-agents/customization/conversation-flow"
+   ],
+   [
+    "Vapi: voice pipeline configuration",
+    "https://docs.vapi.ai/customization/voice-pipeline-configuration"
+   ],
+   [
+    "Retell: transcription modes",
+    "https://docs.retellai.com/build/transcription-mode"
+   ],
+   [
+    "Retell: create agent API",
+    "https://docs.retellai.com/api-references/create-agent"
+   ],
+   [
+    "Campione and Véronis, A large-scale multilingual study of silent pause duration, 2002",
+    "https://www.isca-archive.org/speechprosody_2002/campione02_speechprosody.html"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents"
+  ],
+  "related": [
+   "voice-agent-latency-wrong-span",
+   "200ms-human-response-time-voice-ai-source",
+   "voice-agent-sentence-splitter-test"
+  ]
+ },
+ {
+  "slug": "ai-voice-agent-uptime-sla-what-vendors-commit-to",
+  "name": "Uptime promises for voice agents",
+  "kind": "Rules",
+  "short": "What 23 LLM, speech, phone and agent platform services put in writing about uptime, and what that adds up to for one phone call.",
+  "metaTitle": "AI Voice Agent Uptime SLA: What Vendors Put in Writing",
+  "metaDesc": "Uptime numbers, downtime rules and credit caps for 23 LLM, speech, phone and agent platform services, quoted from their own pages. Plus a calculator.",
+  "h1": "AI voice agent uptime: what the vendors commit to in writing, and what you can promise",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 32,
+  "group": "Reference",
+  "minutes": 14,
+  "answer": "Chain five layers that each keep a typical written number and the whole call comes out at 99.15% to 99.5% a month. That's roughly 3.6 to 6 hours of allowed downtime. A perfect LLM backup gets my example to 99.65%. Plenty of vendors publish less than you'd think: of 23 services I checked on 25 December 2026, I found both an uptime number and a credit percentage for 11. None of those 11 is an agent platform.",
+  "sections": [
+   {
+    "id": "what-each-vendor-has-in-writing",
+    "h": "What each vendor has in writing",
+    "blocks": [
+     {
+      "p": "I read the SLA, the terms and, where those had no number, the vendor's own product or plans page. \"No public SLA found\" and \"Not found\" mean exactly that: I looked on the public pages and didn't see it. Enterprise customers can have private terms I can't see. Rows are alphabetical, and this isn't legal advice."
+     },
+     {
+      "h3": "The LLM"
+     },
+     {
+      "table": {
+       "caption": "LLM services, checked 25 December 2026. Quotes link to the page they come from.",
+       "head": [
+        "Service",
+        "Written number",
+        "Who and what it covers",
+        "What counts as down",
+        "What's left out",
+        "Most you get back",
+        "In their words"
+       ],
+       "rows": [
+        [
+         "Amazon Bedrock",
+         "99.9% a month, per region",
+         "Bedrock APIs. No plan named",
+         "Each 5-minute slot is scored by its share of requests that didn't return a 500, then averaged",
+         "Causes outside AWS's control, your own config, software that makes the model crash repeatedly",
+         "100% (below 95%). First step is 10%",
+         "\"[any Request that returns a 500 error code](https://aws.amazon.com/bedrock/sla/)\". Dated 4 October 2023"
+        ],
+        [
+         "Anthropic Claude API",
+         "No public SLA found. Old Priority Tier: a 99.5% target",
+         "Priority Tier is no longer sold. Standard gets \"best-effort availability\"",
+         "Not found",
+         "Not found",
+         "Not found",
+         "\"[Priority Tier targets 99.5 percent uptime](https://platform.claude.com/docs/en/api/service-tiers)\""
+        ],
+        [
+         "Google Gemini on Google Cloud",
+         "99.5% a month, or **95%** for models on the short-term list",
+         "`generateContent` and `streamGenerateContent`",
+         "More than 5% of valid requests return a 5xx, for 5 minutes or more in a row",
+         "Pre-release features, requests grounded with Google Search, quota errors, deadlines shorter than the default",
+         "50%",
+         "\"[the SLO’s Uptime Percentage will be 95%](https://cloud.google.com/vertex-ai/generative-ai/sla)\". Dated 7 December 2026"
+        ],
+        [
+         "Microsoft Foundry Models",
+         "99.9% a month",
+         "Models sold by Azure, which [includes all Azure OpenAI models](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure). Not the Developer tier",
+         "Share of requests that return an error code, worked out per minute, then averaged",
+         "Previews, going over quota, third-party software, network trouble outside their data centres, a monthly maintenance window",
+         "25% (below 99%)",
+         "\"[The Developer tier of the Foundry Models service is not covered by this SLA](https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services)\". Dated December 2026"
+        ],
+        [
+         "OpenAI API",
+         "99.9% on Scale Tier and [Fast mode](https://openai.com/api-fast-mode/). Standard: no public number found",
+         "Enterprise customers. Fast mode is the old Priority processing",
+         "Not found",
+         "Not found. Fast mode traffic that gets downgraded to Standard isn't eligible",
+         "Credits exist, percentage not found",
+         "\"[Scale Tier traffic offers a 99.9% uptime SLA](https://openai.com/api-scale-tier/)\""
+        ]
+       ]
+      }
+     },
+     {
+      "h3": "Speech"
+     },
+     {
+      "table": {
+       "caption": "Speech-to-text and text-to-speech, checked 25 December 2026.",
+       "head": [
+        "Service",
+        "Written number",
+        "Who and what it covers",
+        "What counts as down",
+        "What's left out",
+        "Most you get back",
+        "In their words"
+       ],
+       "rows": [
+        [
+         "Amazon Polly and Transcribe",
+         "99.9% a month, per region",
+         "Each service's API. No plan named",
+         "Each 5-minute slot is scored by its share of requests without a 5xx, then averaged",
+         "Causes outside AWS's control, your own config or inputs",
+         "100% (below 95%). First step is 10%",
+         "\"[any Request that returns an error code in the 5xx range](https://aws.amazon.com/ai/services/language-sla/)\". Dated 28 November 2023"
+        ],
+        [
+         "AssemblyAI",
+         "99.9% a month",
+         "Customers with an order form",
+         "Not defined in the SLA. The FAQ says when \"a significant number of requests\" fail. Credits count whole hours",
+         "Announced maintenance, their regular maintenance windows, third-party connections",
+         "10% (1% per full hour)",
+         "\"[up to a maximum of ten (10) Service Credits in a given calendar month](https://www.assemblyai.com/legal/service-level-agreement)\". Dated 13 April 2026"
+        ],
+        [
+         "Cartesia",
+         "No public SLA found. Product page says 99.9%",
+         "The page doesn't say which plan",
+         "Not found",
+         "Not found. The terms are \"as is\" and \"as available\"",
+         "Not found",
+         "\"[A 99.9% uptime SLA.](https://www.cartesia.ai/learn/cartesia-sonic)\""
+        ],
+        [
+         "Deepgram",
+         "No public SLA found. Product pages say 99.9% and [99.99%](https://deepgram.com/platform)",
+         "Deepgram Dedicated, the single-tenant product",
+         "Not found",
+         "Not found. The [terms](https://deepgram.com/terms) are \"as is\" and \"as available\"",
+         "Not found",
+         "\"[99.9% uptime, backed by enterprise-grade SLAs](https://deepgram.com/dedicated)\""
+        ],
+        [
+         "ElevenLabs speech API",
+         "No public SLA found",
+         "Enterprise gets custom terms",
+         "Not found",
+         "Not found. The [terms](https://elevenlabs.io/terms-of-use) are \"as is\" and \"as available\"",
+         "Not found",
+         "\"[Custom terms & assurance around DPA/SLAs](https://elevenlabs.io/pricing)\""
+        ],
+        [
+         "Google Speech-to-Text and [Text-to-Speech](https://cloud.google.com/text-to-speech/sla)",
+         "99.9% a month, each",
+         "Each service. No plan named",
+         "More than 5% of valid requests return an HTTP 500, for 1 minute or more",
+         "Alpha and beta features, quota errors, third-party software",
+         "50%",
+         "\"[a period of one or more consecutive minutes of Downtime](https://cloud.google.com/speech-to-text/sla)\". Dated 9 January 2020 (Speech-to-Text)"
+        ],
+        [
+         "Microsoft Azure AI Services",
+         "99.9% a month",
+         "Foundry Tools APIs. The section doesn't list Speech by name, so check",
+         "Failed requests divided by all requests. Repeats within 5 minutes of an error don't count",
+         "Previews, going over quota, third-party software, network trouble outside their data centres, a monthly maintenance window",
+         "25% (below 99%)",
+         "\"[Total Transaction Attempts less Failed Transactions divided by Total Transaction Attempts](https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services)\". Dated December 2026"
+        ]
+       ]
+      }
+     },
+     {
+      "h3": "The phone line"
+     },
+     {
+      "table": {
+       "caption": "Phone and calling services, checked 25 December 2026.",
+       "head": [
+        "Service",
+        "Written number",
+        "Who and what it covers",
+        "What counts as down",
+        "What's left out",
+        "Most you get back",
+        "In their words"
+       ],
+       "rows": [
+        [
+         "Amazon Connect Customer",
+         "99.99% a month, per region",
+         "Credits need Enterprise Support and a Well-Architected Review",
+         "A 5-minute slot where every contact flow fails, in all your instances",
+         "Phone carriers, internet, your own config and load tests",
+         "100% (below 95%). First step is 5%",
+         "\"[all contact flows fail to execute for inbound and outbound calls](https://aws.amazon.com/connect/sla/)\". Dated 28 April 2026"
+        ],
+        [
+         "Plivo",
+         "The [SLA page](https://www.plivo.com/legal/sla/) has no uptime number. Sales page says 99.99%",
+         "The sales page says \"available\", without a plan",
+         "Not found",
+         "Phone carriers and third-party services, for support",
+         "Not found",
+         "\"[We offer a 99.99% uptime SLA](https://www.plivo.com/twilio-alternative/)\". Dated 20 December 2024 (SLA page)"
+        ],
+        [
+         "SignalWire Cloud",
+         "99.95% a month",
+         "Each account",
+         "5-minute periods marked unavailable by SignalWire's own monitoring",
+         "Carriers, scheduled maintenance, beta features, single failed calls",
+         "10%",
+         "\"[an isolated incident/failure (e.g., a single failed call)](https://share.signalwire.com/hubfs/PDFs/Service-Level-Agreement.pdf)\". Dated 1 January 2026"
+        ],
+        [
+         "Sinch",
+         "99.95% a month",
+         "Messaging, voice, video and verification, on an order form",
+         "1 minute or more of not answering requests or not placing calls",
+         "Announced maintenance, congestion or failure in other networks",
+         "No credit in the document",
+         "\"[Sinch will use reasonable endeavours that the Service will be available](https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/messaging-service-level-agreement-sla/)\". Dated 16 December 2026"
+        ],
+        [
+         "Telnyx",
+         "99.99% on a summary page. The [terms](https://telnyx.com/terms-and-conditions-of-service) have no number",
+         "Core voice and messaging",
+         "Monthly minutes, but \"downtime\" isn't defined",
+         "Maintenance with 72 hours' notice, internet routing outside Telnyx",
+         "50% (below 99%)",
+         "\"[99.99% uptime SLA for core voice and messaging services](https://telnyx.com/ai/sla.md)\". Dated 21 April 2026"
+        ],
+        [
+         "Twilio APIs",
+         "99.95% a month. 99.99% with Enterprise Edition",
+         "All APIs branded Twilio",
+         "Minutes the API is \"unavailable for use\"",
+         "Anything under 5 minutes, carriers, announced and emergency maintenance, beta",
+         "10%, not counting carrier fees",
+         "\"[is less than five (5) minutes of continuous unavailability](https://www.twilio.com/en-us/legal/service-level-agreement/twilio-apis)\". Dated 9 April 2026"
+        ]
+       ]
+      }
+     },
+     {
+      "h3": "The agent platform"
+     },
+     {
+      "table": {
+       "caption": "Voice agent platforms, checked 25 December 2026.",
+       "head": [
+        "Service",
+        "Written number",
+        "Who and what it covers",
+        "What counts as down",
+        "What's left out",
+        "Most you get back",
+        "In their words"
+       ],
+       "rows": [
+        [
+         "Bland",
+         "99.9% on the [plans page](https://www.bland.ai/pricing). The terms have no number",
+         "All three plans on that page",
+         "Not found",
+         "Not found",
+         "Not found",
+         "\"[PROVIDED \"AS IS\" WITHOUT WARRANTIES OF ANY KIND](https://www.bland.ai/legal/terms)\". Dated 30 November 2026 (terms)"
+        ],
+        [
+         "ElevenAgents (ElevenLabs)",
+         "No public SLA found",
+         "The terms mention commitments, \"if any\"",
+         "Not found",
+         "Phone connectivity, and any system you plug in yourself",
+         "Not found",
+         "\"[service level commitments do not apply to telecommunications connectivity](https://elevenlabs.io/agents-terms)\". Dated 9 October 2026"
+        ],
+        [
+         "LiveKit Cloud",
+         "99.99% on the [plans page](https://livekit.com/pricing), as an objective",
+         "LiveKit's realtime network, on all four plans",
+         "Not found",
+         "Not found",
+         "None, unless you have a separate Enterprise agreement",
+         "\"[service objectives only and do not entitle Customer to service credits](https://livekit.com/legal/terms-of-service)\". Dated 19 November 2026 (terms)"
+        ],
+        [
+         "Retell AI",
+         "99.5% in the terms. The [docs](https://docs.retellai.com/reliability/reliability-overview) say over 99.9%",
+         "Everyone on the standard terms",
+         "Not defined",
+         "Up to 6 hours of maintenance a month, force majeure",
+         "No credit in the terms",
+         "\"[commercially reasonable efforts to maintain at least 99.5% uptime](https://www.retellai.com/legal/terms-of-service)\". Dated 25 October 2026 (terms)"
+        ],
+        [
+         "Vapi",
+         "99% or 99.9%, on the [plans page](https://vapi.ai/pricing)",
+         "99% with Pro, 99.9% with Premier. No number on the others",
+         "Not found",
+         "The terms point to a separate SLA, which I couldn't find in public. Third-party providers you turn on or bring yourself are out",
+         "Not found",
+         "\"[Except as provided under a service level agreement](https://vapi.ai/terms-of-service)\". Dated 14 September 2026 (terms)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "All 23 rows are in [voice-agent-sla-table.csv](/notes/voice-agent-sla-table.csv), with the check date and the quote for each. Bandwidth and Vonage aren't in there because their legal pages returned a 403 to me."
+     }
+    ]
+   },
+   {
+    "id": "four-things-to-check-before-you-copy-a-number",
+    "h": "Four things to check before you copy a number",
+    "blocks": [
+     {
+      "p": "**Which model.** Google's SLA has a footnote: models on its short-term list get 95%, which allows 36 hours of downtime a month. On the day I checked, [that list](https://docs.cloud.google.com/gemini/platform/models/model-versions) included `gemini-4-hydrogen`, `gemini-3.7-flash` and `gemini-3.6-flash`. `gemini-3.8-flash` was on the longer list, so it gets 99.5%."
+     },
+     {
+      "p": "**Whether speech-to-speech is covered at all.** Google's SLA names two methods, `generateContent` and `streamGenerateContent`. The [Live API](https://docs.cloud.google.com/gemini-enterprise-agent-platform/reference/models/live-api), the one you'd use for a realtime voice agent, runs over a WebSocket with different messages, and the SLA doesn't mention it. OpenAI's Scale Tier and Fast mode pages don't mention Realtime models either. They could still be covered somewhere I didn't find, so ask in writing."
+     },
+     {
+      "p": "**Which page wins.** Retell's docs say over 99.9%, its terms say 99.5%, and the terms say they control if there's a conflict with an order form or SLA, unless that document says otherwise. AssemblyAI's SLA measures by month, while its [FAQ](https://www.assemblyai.com/docs/faq/what-is-your-api-uptime-sla) says uptime is measured by year. A bad day that breaks a monthly 99.9% can fit inside a yearly one."
+     },
+     {
+      "p": "**What maintenance does to it.** 99.5% with up to six hours of maintenance left out really allows 574 minutes off in a 30-day month. That's 98.67%, if the percentage only applies to the time that counts."
+     }
+    ]
+   },
+   {
+    "id": "the-same-month-scored-four-ways",
+    "h": "The same month, scored four ways",
+    "blocks": [
+     {
+      "p": "The definition of downtime matters as much as the number. I made up one bad month: a 4-minute blip every day, one 30-minute outage, and six hours where 4% of requests fail. Then I scored it with rules of the kinds these SLAs use, assuming even traffic and that every failure returns an error code the rule counts."
+     },
+     {
+      "table": {
+       "caption": "One made-up 30-day month under four counting rules",
+       "head": [
+        "How downtime is counted",
+        "Rule used by",
+        "Reported uptime",
+        "Keeps a 99.9% promise?"
+       ],
+       "rows": [
+        [
+         "Runs of 5+ minutes above 5% errors",
+         "Google Gemini",
+         "99.931%",
+         "yes"
+        ],
+        [
+         "Runs of 1+ minute above 5% errors",
+         "Google speech",
+         "99.653%",
+         "no"
+        ],
+        [
+         "Average of 5-minute success rates",
+         "Amazon Bedrock, Polly, Transcribe",
+         "99.619%",
+         "no"
+        ],
+        [
+         "Average of 1-minute error rates",
+         "Microsoft Foundry Models",
+         "99.619%",
+         "no"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Requests really failed 0.381% of the time. The first rule sees 30 minutes of trouble out of the 150 where everything was down. Twilio also ignores anything under five minutes, though it doesn't publish an error threshold."
+     },
+     {
+      "p": "Slow answers don't count as down under any of these four rules, only errors do. Google, Microsoft and [OpenAI](https://openai.com/api-fast-mode/) have separate speed promises for some paid tiers, measured in tokens per second. Ask about those too, because a caller hears a slow agent as a broken one."
+     },
+     {
+      "p": "Four dead minutes can drop every live call. So keep your own per-minute log, because a vendor's number can be perfectly true and still leave those minutes out."
+     }
+    ]
+   },
+   {
+    "id": "the-number-for-the-whole-call",
+    "h": "The number for the whole call",
+    "blocks": [
+     {
+      "p": "A call needs every layer at once, so you multiply:"
+     },
+     {
+      "diagram": {
+       "caption": "One call, five layers, and a backup for one of them",
+       "text": " caller ─► phone ─► speech-to-text ─► LLM ─► text-to-speech ─► caller\n           99.95%       99.9%        99.5%        99.9%\n                                       │\n                                       └─ main down? ─► backup LLM 99.9%\n\n the agent platform runs all of it: 99.9%"
+      }
+     },
+     {
+      "table": {
+       "caption": "The example chain over a 30-day month. Values are typical ones from the tables, not a real stack.",
+       "head": [
+        "Setup",
+        "Uptime",
+        "Allowed downtime"
+       ],
+       "rows": [
+        [
+         "No backup",
+         "99.152%",
+         "366 min"
+        ],
+        [
+         "LLM backup catches 50% of failures",
+         "99.401%",
+         "259 min"
+        ],
+        [
+         "LLM backup catches 90%",
+         "99.600%",
+         "173 min"
+        ],
+        [
+         "LLM backup catches 100%",
+         "99.650%",
+         "151 min"
+        ],
+        [
+         "Five layers at 99.9%, no backup",
+         "99.501%",
+         "216 min"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The formulas, if you'd rather do it in a sheet:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "the maths",
+       "text": "chain          = layer1 x layer2 x layer3 ...\nmain + backup  = main + (1 - main) x catch x backup\nallowed down   = (1 - chain) x 43,200 minutes"
+      }
+     },
+     {
+      "p": "**The assumption.** Multiplying treats outages in different layers as independent. They aren't: two of your vendors may sit in the same cloud region. What that does depends on where it happens."
+     },
+     {
+      "list": [
+       "**In the chain, overlap helps you.** If two layers are down in the same minute, you lose that minute once. With the layer numbers held fixed, my example goes from 99.150% if outages never overlap to 99.500% if they always do. The product sits almost at the bottom of that range, so it's a careful number to use.",
+       "**In a backup pair, overlap hurts you.** If the same thing takes out both, the backup is worth nothing for that outage. That's the `catch` value. It also has to cover slow detection, calls lost during the switch, and a backup that [answers but drops tool calls](/notes/llm-failover-lost-tool-calls)."
+      ]
+     },
+     {
+      "p": "The 100% row is a ceiling. I'd plan with 50% to 90% until you've tested the switch, and that range is my guess, not data. Also, one backup only fixes one layer. After it, the other four still cost you about 151 minutes."
+     },
+     {
+      "p": "If your platform's number already includes speech or the LLM, don't count that layer twice. Ask which parts it covers, because most of the pages above don't say."
+     },
+     {
+      "h3": "Run it with your own numbers"
+     },
+     {
+      "p": "[voice-uptime-calculator.py](/notes/voice-uptime-calculator.py) is one file, standard library only:"
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "use it",
+       "text": "python3 voice-uptime-calculator.py phone=99.95 speech=99.9 \"llm=99.5|99.9\" platform=99.9"
+      }
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "output",
+       "text": "one 30-day month                                uptime     down\n  phone                                         99.950%     21.6 min\n  speech                                        99.900%     43.2 min\n  llm                                           99.500%    216.0 min\n  platform                                      99.900%     43.2 min\n  whole call, no backup                         99.251%    323.4 min\n    if outages never overlap                    99.250%    324.0 min\n    if outages always overlap                   99.500%    216.0 min\n  whole call, backup catches 50%                99.501%    215.8 min\n  whole call, backup catches 90%                99.700%    129.7 min\n  whole call, backup catches 100%               99.750%    108.1 min"
+      }
+     },
+     {
+      "p": "`\"llm=99.5|99.9\"` is a main provider and a backup. `--maintenance 360` takes off minutes the contract doesn't count. `--rules` prints the four-way scoring from above."
+     }
+    ]
+   },
+   {
+    "id": "a-miss-doesnt-pay-for-your-lost-calls",
+    "h": "A miss doesn't pay for your lost calls",
+    "blocks": [
+     {
+      "p": "The credit is a share of what you paid that one vendor. The [AWS](https://aws.amazon.com/bedrock/sla/), [Google speech](https://cloud.google.com/speech-to-text/sla), [Microsoft](https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services), [Twilio](https://www.twilio.com/en-us/legal/service-level-agreement/twilio-apis) and [AssemblyAI](https://www.assemblyai.com/legal/service-level-agreement) documents all call it your only remedy, in one wording or another. If your LLM is down and you promised your client a credit on the whole service, the gap is yours."
+     },
+     {
+      "p": "You also have to ask for it. AssemblyAI gives you 10 days after the month ends. Twilio and SignalWire give you 30. Google gives you 30 days from when you become eligible, and Microsoft gives Azure customers 60 days from the incident. AWS wants it by the end of the second billing cycle after the incident, with request logs. So log every failed request with its time and error code from day one."
+     }
+    ]
+   },
+   {
+    "id": "a-clause-idea-you-can-adapt",
+    "h": "A clause idea you can adapt",
+    "blocks": [
+     {
+      "p": "This works from either side of the table. It's a starting point for your lawyer, and I'm not one. Fill in the brackets."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "uptime-clause.txt",
+       "text": "1. Commitment. The Voice Agent will be Available for at least [99.0]% of\n   the minutes in each calendar month.\n\n2. Available. A minute counts as Available if a test call placed from\n   outside the system is answered, hears a greeting within [5] seconds, and\n   gets a relevant spoken reply to one fixed question. Test calls run every\n   [1] minute. A failed test is repeated once, straight away, before the\n   minute counts as down.\n\n3. No minimum length. Every down minute counts, however short the outage.\n\n4. Partial failure. If more than [5]% of real calls in a [5]-minute period\n   fail because of the system, those minutes count as down.\n\n5. Upstream vendors. The vendors in Schedule A are part of the Voice Agent.\n   Their outages count as down, except for a layer marked \"no backup\" in\n   Schedule A, where they are reported separately.\n\n6. Not counted. Maintenance announced [72] hours ahead, up to [2] hours a\n   month, outside [business hours]. Failures in the client's own systems.\n\n7. Backup. The backup for each layer that has one is tested with live\n   traffic or test calls every [month], and the result is shared.\n\n8. Report. By day [5] of each month the provider sends the minute-by-minute\n   log, the uptime figure and the cause of each outage.\n\n9. Credit. [x]% of that month's fee for each full [0.1]% below the\n   commitment, up to [y]%. Applied automatically, no claim needed.\n\nSchedule A: layer | vendor | written uptime | link and date checked | backup"
+      }
+     },
+     {
+      "p": "Line 5 is the one to argue about. A buyer wants every vendor inside. A builder can only carry a layer with no backup if the price of a bad month is survivable. Marking it openly beats finding it in an exclusions list later."
+     },
+     {
+      "p": "For the number in line 1, run the calculator, then go lower than it says. The written numbers leave out maintenance and short outages, and your own bugs aren't in them at all. If you have three months of your own test-call logs, use those instead."
+     }
+    ]
+   },
+   {
+    "id": "how-i-checked-and-whats-missing",
+    "h": "How I checked, and what's missing",
+    "blocks": [
+     {
+      "list": [
+       "I opened every page in the tables on 25 December 2026. In the SLAs I read the uptime, credit and exclusion sections. In the long terms of service I searched for uptime, service levels, availability and credits instead of reading every clause.",
+       "I matched the quotes word for word against the live pages, or against the published document for Microsoft and SignalWire.",
+       "These are promises. I didn't measure anyone's real uptime, and a high number here doesn't mean a service is up more.",
+       "Where a sales page has a number and the legal page doesn't, I wrote down both. I can't tell you which one a court would pick.",
+       "Private enterprise agreements can be better or worse than all of this.",
+       "Vendors edit these pages. Google's Gemini SLA alone lists five earlier versions, four of them from 2026. Save a copy with the date when you sign."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Does OpenAI have an uptime SLA for the API?",
+    "a": "Yes for some traffic. OpenAI lists 99.9% for Scale Tier and for Fast mode, the renamed Priority processing, and says the Fast mode SLA applies to Enterprise customers only. I found no public number for Standard processing. The credit percentage isn't on those pages. Scale Tier stops before GPT-5.6. Newer models use [Reserved Tier](https://openai.com/api-reserved-tier/), where the SLA is the one for the processing mode you pick."
+   },
+   {
+    "q": "Does Anthropic have an uptime SLA for the Claude API?",
+    "a": "I found no public one. The docs say Priority Tier targets 99.5%, but that tier is no longer sold, and Standard gets best-effort availability. Anthropic's changelog [mentions customer SLAs](https://claude.com/changelog/status-page-uptime-from-requests), so private terms do exist. Ask for yours."
+   },
+   {
+    "q": "Can I promise 99.9% uptime for an AI voice agent?",
+    "a": "Not from the written numbers alone. Five layers at 99.9% multiply to about 99.5%. To get near 99.9% you'd need a tested backup for nearly every layer, including the phone line and the platform."
+   }
+  ],
+  "sources": [
+   [
+    "Amazon Bedrock SLA",
+    "https://aws.amazon.com/bedrock/sla/"
+   ],
+   [
+    "Amazon Connect Customer SLA",
+    "https://aws.amazon.com/connect/sla/"
+   ],
+   [
+    "Amazon ML Language Services SLA (Polly, Transcribe)",
+    "https://aws.amazon.com/ai/services/language-sla/"
+   ],
+   [
+    "Anthropic: service tiers",
+    "https://platform.claude.com/docs/en/api/service-tiers"
+   ],
+   [
+    "AssemblyAI SLA",
+    "https://www.assemblyai.com/legal/service-level-agreement"
+   ],
+   [
+    "Bland terms",
+    "https://www.bland.ai/legal/terms"
+   ],
+   [
+    "Cartesia terms",
+    "https://www.cartesia.ai/legal/terms"
+   ],
+   [
+    "Deepgram terms",
+    "https://deepgram.com/terms"
+   ],
+   [
+    "ElevenLabs: ElevenAgents terms",
+    "https://elevenlabs.io/agents-terms"
+   ],
+   [
+    "Google Cloud: Gemini SLA",
+    "https://cloud.google.com/vertex-ai/generative-ai/sla"
+   ],
+   [
+    "Google Cloud: Speech-to-Text SLA",
+    "https://cloud.google.com/speech-to-text/sla"
+   ],
+   [
+    "Google Cloud: Text-to-Speech SLA",
+    "https://cloud.google.com/text-to-speech/sla"
+   ],
+   [
+    "LiveKit terms",
+    "https://livekit.com/legal/terms-of-service"
+   ],
+   [
+    "Microsoft: SLA for Online Services, December 2026",
+    "https://www.microsoft.com/licensing/docs/view/Service-Level-Agreements-SLA-for-Online-Services"
+   ],
+   [
+    "OpenAI: Fast mode",
+    "https://openai.com/api-fast-mode/"
+   ],
+   [
+    "OpenAI: Scale Tier",
+    "https://openai.com/api-scale-tier/"
+   ],
+   [
+    "Plivo service levels",
+    "https://www.plivo.com/legal/sla/"
+   ],
+   [
+    "Retell AI terms",
+    "https://www.retellai.com/legal/terms-of-service"
+   ],
+   [
+    "SignalWire Cloud SLA",
+    "https://share.signalwire.com/hubfs/PDFs/Service-Level-Agreement.pdf"
+   ],
+   [
+    "Sinch SLA",
+    "https://sinch.com/legal/terms-and-conditions/other-sinch-terms-conditions/messaging-service-level-agreement-sla/"
+   ],
+   [
+    "Telnyx SLA summary",
+    "https://telnyx.com/ai/sla.md"
+   ],
+   [
+    "Twilio APIs SLA",
+    "https://www.twilio.com/en-us/legal/service-level-agreement/twilio-apis"
+   ],
+   [
+    "Vapi terms",
+    "https://vapi.ai/terms-of-service"
+   ]
+  ],
+  "services": [
+   "voice-ai-agents",
+   "architecture-review",
+   "ai-automation"
+  ],
+  "related": [
+   "llm-failover-lost-tool-calls",
+   "voice-agent-rollback-calls-in-progress",
+   "questions-to-ask-ai-consultant"
+  ]
+ },
+ {
+  "slug": "customer-service-ai-statistics-checked",
+  "name": "Customer service AI statistics, checked",
+  "kind": "Method",
+  "short": "I traced 20 popular chatbot and customer service AI numbers to their original documents. Two were measured. Half are forecasts, and most of the ones now due can't be checked.",
+  "metaTitle": "Chatbot Statistics Checked: IBM 80%, Gartner $80 Billion",
+  "metaDesc": "Where 20 popular customer service AI statistics come from, which were measured, which were forecasts, and what happened when the deadline passed.",
+  "h1": "20 customer service AI statistics, traced to the original",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 33,
+  "group": "Reference",
+  "minutes": 11,
+  "answer": "Of 20 popular customer service AI numbers I traced, two were measured, five came from surveys and ten were forecasts. IBM's \"80% of routine questions\" is a line in a 2017 blog post, and I found no study behind it. Nine of the forecasts are due by the end of 2026: two missed, one probably held, and six can't be checked, including Gartner's $80 billion.",
+  "sections": [
+   {
+    "id": "all-20-with-the-original",
+    "h": "All 20, with the original",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Checked on 25 December 2026, in alphabetical order of source. \"Copy\" means I read the press release or its key lines on another site, because the publisher's own page refused my request.",
+       "head": [
+        "Source and year",
+        "The number people repeat",
+        "Sample",
+        "Type",
+        "What I found"
+       ],
+       "rows": [
+        [
+         "[Brynjolfsson, Li and Raymond, 2025](https://arxiv.org/abs/2304.11771) (abstract)",
+         "AI makes agents 15% more productive",
+         "5,172 agents",
+         "Measured",
+         "Holds up. It's about AI helping humans"
+        ],
+        [
+         "[Gartner, 2011](https://www.gartner.com/imagesrv/summits/docs/na/customer-360/C360_2011_brochure_FINAL.pdf)",
+         "85% of service without a human by 2020",
+         "None given",
+         "Forecast",
+         "A line in an event brochure"
+        ],
+        [
+         "[Gartner, 2018](https://iconnect007.com/article/109094/25-of-customer-service-operations-will-use-virtual-customer-assistants-by-2020/109097/ein) (copy)",
+         "25% of service operations use chatbots by 2020",
+         "None given",
+         "Forecast",
+         "Up from under 2% in 2017"
+        ],
+        [
+         "[Gartner, 2020](https://www.bizcommunity.com/Article/196/726/201326.html) (copy)",
+         "70% of interactions involve new tech by 2022",
+         "None given",
+         "Forecast",
+         "Counts mobile messaging too"
+        ],
+        [
+         "[Gartner, 2022](https://www.zawya.com/en/press-release/research-and-studies/gartner-predicts-conversational-ai-will-reduce-contact-center-agent-labor-costs-by-80bln-in-2026-xkjrdwjr) (copy)",
+         "$80 billion of agent labour saved by 2026",
+         "None given",
+         "Forecast",
+         "The report behind it is for Gartner clients. I haven't read it"
+        ],
+        [
+         "Gartner, 2022, same release",
+         "1 in 10 agent interactions automated by 2026",
+         "None given",
+         "Forecast",
+         "Up from an estimated 1.6%"
+        ],
+        [
+         "[Gartner, 2023](https://futurecio.tech/technologies-transforming-customer-service-by-2028/) (copy)",
+         "80% of service teams use generative AI by 2025",
+         "None given",
+         "Forecast",
+         "\"In some form\""
+        ],
+        [
+         "[Gartner, 2024](https://futurism.com/the-byte/people-hate-ai-customer-service) (press coverage)",
+         "64% of customers don't want AI in service",
+         "Over 5,700 customers",
+         "Survey",
+         "Holds up. Asked in December 2023"
+        ],
+        [
+         "[Gartner, 2025](https://www.digit.fyi/gartner-agentic-ai-set-to-transform-customer-service-with-automation/) (copy)",
+         "AI will handle 80% of customer service",
+         "None given",
+         "Forecast",
+         "It says 80% of *common* issues, by 2029"
+        ],
+        [
+         "[IBM, 2017](https://web.archive.org/web/20190128215150/https://www.ibm.com/blogs/watson/2017/10/how-chatbots-reduce-customer-service-costs-by-30-percent/) (archived)",
+         "Chatbots answer 80% of routine questions",
+         "None given",
+         "Marketing line",
+         "\"Up to\". No study named"
+        ],
+        [
+         "IBM, 2017, same post",
+         "Chatbots cut service costs by 30%",
+         "None given",
+         "Marketing line",
+         "Goes back to a claim about tasks"
+        ],
+        [
+         "IBM, 2017, same post",
+         "$1.3 trillion spent on 265 billion calls a year",
+         "None given",
+         "No source found",
+         "Stated with no link"
+        ],
+        [
+         "[Juniper Research, 2017](https://www.juniperresearch.com/press/chatbots-a-game-changer-for-banking-healthcare)",
+         "Chatbots save $8 billion a year",
+         "None given",
+         "Forecast",
+         "For 2022. The report is paid, not read"
+        ],
+        [
+         "[Juniper Research, 2018](https://www.juniperresearch.com/press/chatbots-to-deliver-11bn-cost-savings-2023)",
+         "$11 billion and 2.5 billion hours saved",
+         "None given",
+         "Forecast",
+         "For 2023. The report is paid, not read"
+        ],
+        [
+         "[Klarna, 2024](https://www.klarna.com/international/press/klarna-ai-assistant-handles-two-thirds-of-customer-service-chats-in-its-first-month/)",
+         "AI does two-thirds of chats, the work of 700 agents",
+         "One company, one month",
+         "Measured",
+         "Its own count. No method shown for the 700"
+        ],
+        [
+         "[MIT Technology Review Insights, 2018](https://resources.martechseries.com/whitepapers/mit-report-humans-and-bots.pdf)",
+         "90% resolve complaints faster with chatbots",
+         "599 executives",
+         "Survey",
+         "\"Nearly 90%\", and about AI in general. Sponsored by Genesys"
+        ],
+        [
+         "[Oracle, 2016](https://www.oracle.com/webfolder/s/delivery_production/docs/FY16h1/doc35/CXResearchVirtualExperiences.pdf)",
+         "80% of businesses use chatbots by 2020",
+         "800 marketing and sales seniors, 4 countries",
+         "Survey",
+         "36% had them, 44% planned to"
+        ],
+        [
+         "[Salesforce, 2025](https://www.salesforce.com/news/stories/state-of-service-report-announcement-2025/)",
+         "AI handles 30% of cases, 50% by 2027",
+         "6,500 service staff, 40 countries",
+         "Survey",
+         "Staff estimates, not logs"
+        ],
+        [
+         "[Servion, 2017](https://financialit.net/news/it-innovations/ai-will-power-95-customer-interactions-2025) (copy)",
+         "95% of interactions powered by AI by 2025",
+         "None given",
+         "Forecast",
+         "A press release with no method"
+        ],
+        [
+         "[State of Chatbots, 2018](https://web.archive.org/web/20190107091834/https://www.drift.com/blog/chatbots-report/) (archived)",
+         "64% love 24/7 service, 69% want quick answers",
+         "1,051 US adults",
+         "Survey",
+         "What people expected, not what they got"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "\"None given\" means none in the public document. The paid reports may explain more."
+     }
+    ]
+   },
+   {
+    "id": "the-forecasts-that-are-now-due",
+    "h": "The forecasts that are now due",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Nine forecasts with a deadline from 2020 to 2026. The verdicts are mine.",
+       "head": [
+        "Forecast",
+        "Due",
+        "Verdict",
+        "Closest evidence I could open"
+       ],
+       "rows": [
+        [
+         "Customers manage 85% of the relationship without a human",
+         "2020",
+         "**Missed** as usually quoted",
+         "In a December 2023 survey of 5,728 customers, [14% of service issues](https://www.digit.fyi/only-14-of-customer-service-issues-are-resolved-in-self-service/) were fully resolved in self-service"
+        ],
+        [
+         "25% of service operations use chatbots",
+         "2020",
+         "**Probably held**, loosely",
+         "[37% of 452 leaders](https://www.biztechreports.com/news-archive/2019/3/13/gartner-survey-shows-37-percent-of-service-leaders-are-piloting-or-using-artificial-intelligence-bots-and-virtual-customer-assistants) were piloting or using them by March 2019. In early 2022, [54% of 50](https://futurecio.tech/chatbots-to-become-the-primary-customer-service-channel/) used some form"
+        ],
+        [
+         "70% of interactions involve new tech",
+         "2022",
+         "**Cannot be checked**",
+         "If mobile messaging counts, almost anything can"
+        ],
+        [
+         "$8 billion a year saved",
+         "2022",
+         "**Cannot be checked**",
+         "I found no published count"
+        ],
+        [
+         "$11 billion a year and 2.5 billion hours saved",
+         "2023",
+         "**Cannot be checked**",
+         "Same. The hours include the customers' own time"
+        ],
+        [
+         "AI powers 95% of interactions",
+         "2025",
+         "**Missed**",
+         "Service teams' own guess in mid-2025 was [30% of cases](https://www.salesforce.com/news/stories/state-of-service-report-announcement-2025/)"
+        ],
+        [
+         "80% of service teams use generative AI",
+         "2025",
+         "**Cannot be checked**",
+         "US figures reported in 2026 run from [21% to nearly 50%](https://www.nojitter.com/contact-centers/5-numbers-showing-how-contact-centers-use-ai) depending on the use. The top one is for chatbots, which may not be generative, and none asks about \"some form\""
+        ],
+        [
+         "$80 billion of agent labour saved",
+         "2026",
+         "**Cannot be checked**",
+         "In mid-2026, [21% of 275 leaders](https://cxm.world/employee-experience/ai-impact-customer-service-headcount-gartner-rehire/) said they had cut agents because of AI. It was [20% of 321](https://www.callcentrehelper.com/gartner-survey-ai-customer-service-269041.htm) in October 2025"
+        ],
+        [
+         "1 in 10 agent interactions automated",
+         "2026",
+         "**Cannot be checked**",
+         "Staff guess 30% of cases. Only [7% of customers](https://www.destinationcrm.com/Articles/ReadArticle.aspx?ArticleID=177055) say they used a chatbot last time"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "The 85% verdict is for the version in circulation. The brochure's \"manage their relationship\" is vaguer, and you could argue browsing a website counts."
+     },
+     {
+      "p": "Juniper's 2017 release also expected bots in banking to finish over 90% of interactions without a human in 2022. The nearest data I found is a Gartner survey of 497 customers from that winter: people who used a chatbot got [17% of billing disputes and up to 58% of returns](https://www.digit.fyi/gartner-only-8-of-customers-using-customer-service-chatbots/) resolved. Different measure, but nowhere near 90%."
+     },
+     {
+      "p": "Gartner's 2026 survey of 3,500-plus customers found that use of company chatbots [hasn't statistically increased since 2022](https://www.retaildive.com/news/customer-service-third-party-generative-ai-tools-brand-chatbots/825032/). It doesn't settle the money forecasts, but I'd have expected a rise if they were on track."
+     },
+     {
+      "p": "Not due yet: chatbots as the main channel for [about a quarter of organisations](https://futurecio.tech/chatbots-to-become-the-primary-customer-service-channel/) by 2027, half of cases handled by AI by 2027, and 80% of common issues resolved by 2029."
+     }
+    ]
+   },
+   {
+    "id": "where-ibms-80-and-30-come-from",
+    "h": "Where IBM's 80% and 30% come from",
+    "blocks": [
+     {
+      "p": "The oldest IBM version I found is a blog post from 17 October 2017. Its summary says chatbots help by \"answering up to 80% of routine questions\". Further down it becomes: \"Studies show that it's realistic to aim to deflect between 40% – 80% of common customer service inquiries to chatbots.\" No study is named or linked. So even the page itself has a range, and only the top of it survived."
+     },
+     {
+      "p": "A [2018 IBM ebook](https://www.ibm.com/downloads/documents/us-en/107a02e94d48f8d8) for energy companies then says it flat: \"80% of routine customer questions can be handled by chatbots.\" The ebook has 18 footnotes, and that line doesn't get one."
+     },
+     {
+      "p": "The 30% has an actual trail:"
+     },
+     {
+      "diagram": {
+       "caption": "How \"30% of tasks\" became \"30% of costs\"",
+       "text": " 2016  BI Intelligence report (I couldn't open it)\n       chatbots could automate 30% more of the tasks\n       done by contact centre staff\n                     │\n                     ▼\n Apr 2017  Chatbots Magazine, written by a bot developer\n           \"can save up to 30% in customer support services\"\n                     │\n                     ▼\n Oct 2017  IBM blog, citing Chatbots Magazine\n           \"reduce customer service costs by up to 30%\"\n                     │\n                     ▼\n Today     \"IBM says chatbots cut costs by 30%\""
+      }
+     },
+     {
+      "p": "The [middle article](https://web.archive.org/web/20180512052241/https://chatbotsmagazine.com/how-with-the-help-of-chatbots-customer-service-costs-could-be-reduced-up-to-30-b9266a369945) is where tasks turn into savings. A share of work a bot *might* do isn't a cut in your bill."
+     },
+     {
+      "p": "IBM's old post now redirects to a general products page, which helps explain why so few people link to it. I looked at seven statistics pages that repeat the 80%. None linked to the 2017 post. One linked to IBM's homepage, one to another statistics page, one to the ebook."
+     }
+    ]
+   },
+   {
+    "id": "how-the-wording-drifts",
+    "h": "How the wording drifts",
+    "blocks": [
+     {
+      "p": "The number usually gets copied correctly. The year, the sample and the word \"forecast\" go missing."
+     },
+     {
+      "table": {
+       "caption": "Original wording against a version I found live on 25 December 2026.",
+       "head": [
+        "Original",
+        "What it turned into"
+       ],
+       "rows": [
+        [
+         "$11 billion a year **by 2023**, forecast in 2018",
+         "\"In 2022, the total cost savings from using chatbots [reached $11 billion](https://learn.g2.com/chatbot-statistics)\""
+        ],
+        [
+         "$8 billion a year by **2022**",
+         "The [IBM ebook](https://www.ibm.com/downloads/documents/us-en/107a02e94d48f8d8) says by **2020**"
+        ],
+        [
+         "80% of **common** issues **by 2029**",
+         "\"80% of customer service interactions [will be handled by AI-powered bots](https://www.zoho.com/salesiq/chatbot/statistics.html)\", no year"
+        ],
+        [
+         "64% **would expect** 24-hour service if chatbots worked well",
+         "64% find 24/7 availability [the most helpful feature](https://www.chatbot.com/blog/chatbot-statistics/)"
+        ],
+        [
+         "**Nearly 90% of executives** saw faster complaint handling with AI",
+         "\"90% of complaints [are tackled using chatbots instantly](https://www.demandsage.com/chatbot-statistics/)\""
+        ]
+       ]
+      }
+     },
+     {
+      "p": "In the first row a prediction turned into a result, dated a year before it was even due."
+     },
+     {
+      "p": "In the 64% survey, [15% of people](https://www.surveymonkey.com/curiosity/consumers-see-great-value-in-chatbots/) had used a chatbot with a business in the past year. Most were imagining one."
+     }
+    ]
+   },
+   {
+    "id": "two-bits-of-arithmetic",
+    "h": "Two bits of arithmetic",
+    "blocks": [
+     {
+      "p": "These are my sums on the published numbers."
+     },
+     {
+      "p": "**$80 billion.** The same release says there are about 17 million agents worldwide. That's a saving of roughly $4,700 for each of them. If all of it came from automating 1 in 10 interactions, and cost follows interactions, the full wage bill would be $800 billion, or about $47,000 per agent, worldwide. The median US customer service rep earned [$44,770 in 2025](https://www.bls.gov/ooh/office-and-administrative-support/customer-service-representatives.htm). The release also counts partly automated calls, and labour costs more than wages, so this doesn't prove it wrong. I just can't rebuild it from what's public."
+     },
+     {
+      "p": "**$8 billion.** The 2017 release put chatbot savings at $20 million that year. Juniper's 2018 release put them at $6 billion for 2018. That's 300 times more in one year. The two reports may count different things, and the public pages don't say. I wouldn't use either as a baseline."
+     }
+    ]
+   },
+   {
+    "id": "sentences-you-can-safely-use",
+    "h": "Sentences you can safely use",
+    "blocks": [
+     {
+      "p": "For the numbers that hold up, keep who, when and how many attached:"
+     },
+     {
+      "list": [
+       "**15%:** A study of 5,172 support agents found that access to an AI assistant raised issues resolved per hour by 15% on average, with the biggest gains for less experienced agents. (The 2023 version said 14%. Use 15%.)",
+       "**30% of cases:** In a 2025 Salesforce survey of 6,500 service professionals, teams estimated that AI handled about 30% of their cases.",
+       "**64% on AI:** In a December 2023 Gartner survey of more than 5,700 customers, 64% said they would prefer that companies didn't use AI in customer service.",
+       "**64% on 24/7:** In a 2017 US survey of 1,051 adults, 64% named 24-hour service as a benefit they would expect from chatbots.",
+       "**80% by 2020:** In an October 2016 Oracle survey of 800 senior marketing and sales staff in four countries, 36% said they had implemented chatbots and another 44% planned to by 2020.",
+       "**90%:** In a 2018 MIT Technology Review Insights survey of 599 customer experience executives, sponsored by Genesys, nearly 90% said AI had measurably sped up complaint resolution.",
+       "**Two-thirds of chats:** Klarna reported in February 2024 that its AI assistant handled two-thirds of its own customer service chats in its first month."
+      ]
+     },
+     {
+      "p": "One forecast is fine too, as a forecast: Gartner predicted in March 2025 that agentic AI would resolve 80% of common customer service issues without a human by 2029."
+     },
+     {
+      "p": "Everything else on the list I'd leave out. If you want a number for your own business case, take last month's conversations, pick a couple of hundred [at random](/notes/ai-agent-test-cases), label them by hand and count what a bot could have finished."
+     }
+    ]
+   },
+   {
+    "id": "what-i-couldnt-check",
+    "h": "What I couldn't check",
+    "blocks": [
+     {
+      "list": [
+       "Gartner's site refused my automated requests, apart from the 2011 brochure. I read its releases as republished on other sites, and the surveys through press coverage.",
+       "I read no paid report. Method details may be in there.",
+       "\"No source found\" means I didn't find one, and someone else might.",
+       "The evidence in the scoreboard rarely measures the same thing as the forecast. That's why six of nine say \"cannot be checked\".",
+       "Econsultancy published [a round-up of predictions due in 2020](https://econsultancy.com/2020-stats-predictions-marketing-technology-accurate/). That link now lands on a different site, so I couldn't read it."
+      ]
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "Where does the IBM 80% chatbot statistic come from?",
+    "a": "The oldest IBM version I found is a Watson blog post from 17 October 2017, which says chatbots help by \"answering up to 80% of routine questions\". The same post gives a range of 40% to 80% and names no study. Treat it as a marketing line."
+   },
+   {
+    "q": "Did chatbots save $80 billion in contact centre labour in 2026?",
+    "a": "Nobody has published a count that I could find. Gartner forecast it in August 2022. In July and August 2026, 21% of 275 service leaders told Gartner they had cut agent headcount because of AI. The forecast can't be confirmed or ruled out from public numbers."
+   },
+   {
+    "q": "Did chatbots save businesses $11 billion?",
+    "a": "That was a 2018 Juniper Research forecast for 2023, covering retail, banking and healthcare. Pages that say savings \"reached\" $11 billion in 2022 are quoting a forecast as if it were a result."
+   }
+  ],
+  "sources": [
+   [
+    "Generative AI at Work, abstract (arXiv, 2024 version)",
+    "https://arxiv.org/abs/2304.11771"
+   ],
+   [
+    "Gartner Customer 360 Summit brochure, 2011",
+    "https://www.gartner.com/imagesrv/summits/docs/na/customer-360/C360_2011_brochure_FINAL.pdf"
+   ],
+   [
+    "Gartner on $80 billion and 1 in 10, 2022, on Zawya",
+    "https://www.zawya.com/en/press-release/research-and-studies/gartner-predicts-conversational-ai-will-reduce-contact-center-agent-labor-costs-by-80bln-in-2026-xkjrdwjr"
+   ],
+   [
+    "Gartner on chatbot use since 2022, in Retail Dive, July 2026",
+    "https://www.retaildive.com/news/customer-service-third-party-generative-ai-tools-brand-chatbots/825032/"
+   ],
+   [
+    "IBM: How chatbots can help reduce customer service costs by 30%, 2017, archived",
+    "https://web.archive.org/web/20190128215150/https://www.ibm.com/blogs/watson/2017/10/how-chatbots-reduce-customer-service-costs-by-30-percent/"
+   ],
+   [
+    "IBM: Digital customer care in the age of AI, 2018",
+    "https://www.ibm.com/downloads/documents/us-en/107a02e94d48f8d8"
+   ],
+   [
+    "Chatbots Magazine on the 30%, 2017, archived",
+    "https://web.archive.org/web/20180512052241/https://chatbotsmagazine.com/how-with-the-help-of-chatbots-customer-service-costs-could-be-reduced-up-to-30-b9266a369945"
+   ],
+   [
+    "Juniper Research, May 2017",
+    "https://www.juniperresearch.com/press/chatbots-a-game-changer-for-banking-healthcare"
+   ],
+   [
+    "Juniper Research, July 2018",
+    "https://www.juniperresearch.com/press/chatbots-to-deliver-11bn-cost-savings-2023"
+   ],
+   [
+    "MIT Technology Review Insights: Humans + bots, 2018",
+    "https://resources.martechseries.com/whitepapers/mit-report-humans-and-bots.pdf"
+   ],
+   [
+    "Oracle: Can Virtual Experiences Replace Reality?, 2016",
+    "https://www.oracle.com/webfolder/s/delivery_production/docs/FY16h1/doc35/CXResearchVirtualExperiences.pdf"
+   ],
+   [
+    "Salesforce State of Service, 2025",
+    "https://www.salesforce.com/news/stories/state-of-service-report-announcement-2025/"
+   ],
+   [
+    "US Bureau of Labor Statistics: customer service representatives",
+    "https://www.bls.gov/ooh/office-and-administrative-support/customer-service-representatives.htm"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "voice-ai-agents",
+   "whatsapp-telegram-bots"
+  ],
+  "related": [
+   "200ms-human-response-time-voice-ai-source",
+   "questions-to-ask-ai-consultant",
+   "ai-agent-test-cases"
+  ]
+ },
+ {
+  "slug": "what-counts-as-resolved-ai-agent-same-logs",
+  "name": "What counts as resolved",
+  "kind": "Experiment",
+  "short": "One made-up log of 1,000 conversations, scored with six vendors' published rules. The rate went from 37.5% to 68.8% and only the wording changed.",
+  "metaTitle": "What Counts as Resolved for an AI Agent? 8 Rates, 1 Log",
+  "metaDesc": "I scored 1,000 made-up conversations with six vendors' definitions of resolved. Rates ran from 37.5% to 68.8%. Script, log and a definition to copy.",
+  "h1": "What counts as \"resolved\"? Same conversations, eight different rates",
+  "published": "2026-12-25",
+  "updated": "2026-12-25",
+  "order": 34,
+  "group": "Engineering",
+  "minutes": 10,
+  "answer": "There's no shared definition of \"resolved\", so ask for the rule before you trust the rate. I scored one log of 1,000 made-up conversations with six vendors' published rules and got anything from 37.5% to 68.8%. The bot had really solved 31.2%. What matters most is whether a customer who goes quiet counts as a yes. There's a definition to paste into your scope document below.",
+  "sections": [
+   {
+    "id": "same-log-eight-rates",
+    "h": "Same log, eight rates",
+    "blocks": [
+     {
+      "p": "Each column is 1,000 conversations from my generator. \"Simple\" is mostly easy questions, \"account\" is people with account problems, \"dropout\" has lots of people walking away."
+     },
+     {
+      "table": {
+       "caption": "Share of conversations counted as resolved. Synthetic data, my reading of each public rule on 25 December 2026. Alphabetical order. This says nothing about how good any product is.",
+       "head": [
+        "Rule",
+        "Simple",
+        "Account",
+        "Dropout"
+       ],
+       "rows": [
+        [
+         "Ada, automated resolution",
+         "65.7%",
+         "40.3%",
+         "41.4%"
+        ],
+        [
+         "Gorgias, automation rate",
+         "80.9%",
+         "58.3%",
+         "75.8%"
+        ],
+        [
+         "HubSpot, resolution rate",
+         "77.2%",
+         "56.5%",
+         "59.6%"
+        ],
+        [
+         "Intercom Fin, resolution rate",
+         "82.2%",
+         "61.4%",
+         "63.7%"
+        ],
+        [
+         "Intercom Fin, automation rate",
+         "75.6%",
+         "52.8%",
+         "54.8%"
+        ],
+        [
+         "Microsoft Copilot Studio, resolved",
+         "85.4%",
+         "68.8%",
+         "73.3%"
+        ],
+        [
+         "Zendesk, contained + verified",
+         "73.2%",
+         "48.5%",
+         "52.6%"
+        ],
+        [
+         "Zendesk, verified only",
+         "62.6%",
+         "37.5%",
+         "36.6%"
+        ],
+        [
+         "**What the bot really solved**",
+         "62.5%",
+         "31.2%",
+         "27.8%"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "I can print that last row because I made the data, so I know which answers were wrong. With real logs you don't get that row for free."
+     },
+     {
+      "p": "Three mixes I picked myself prove little, so the script also makes 300 random ones. Each kind of conversation gets up to three times rarer or more common, and I vary how fast people come back and how strict the reviewer is."
+     },
+     {
+      "list": [
+       "The gap between the highest and lowest rate was 32 points in the middle case, and between 16 and 51 in 90% of the mixes. The smallest was 12.",
+       "Copilot Studio's rule closes after 30 minutes, and two rules use a reviewer I had to fake. Without those three, the middle gap is still about 14 points.",
+       "I paired the mixes up as if they were two bots. In 45 of 150 pairs, one rule put bot A ahead by 3 points or more while another put bot B ahead by 3 or more.",
+       "Four more random seeds gave the same picture: a middle gap of 30 to 32 points, and 41 to 45 pairs out of 150."
+      ]
+     },
+     {
+      "p": "So changing the rule can change which bot looks better."
+     }
+    ]
+   },
+   {
+    "id": "what-the-docs-say",
+    "h": "What the docs say",
+    "blocks": [
+     {
+      "table": {
+       "caption": "Published definitions, read on 25 December 2026. Alphabetical order.",
+       "head": [
+        "Vendor",
+        "Counted as resolved when",
+        "Clock",
+        "Divided by"
+       ],
+       "rows": [
+        [
+         "[Ada](https://docs.ada.cx/docs/optimization/conversations/resolution-rate-optimization)",
+         "An AI review finds it relevant, accurate, safe and never handed off",
+         "Ends after 24 idle hours in web chat and social, 72 in email",
+         "[Resolved plus not resolved](https://docs.ada.cx/docs/optimization/performance/reports/performance-reports). With its new assessment, spam and bare greetings are left out"
+        ],
+        [
+         "[Gorgias](https://docs.gorgias.com/en-US/5666070-510391b5092b4ac3afaf46a531bb86dc)",
+         "Handled start to finish with no human",
+         "[72 hours](https://docs.gorgias.com/en-US/billable-tickets-199385) without needing a human",
+         "Automated interactions plus human-handled tickets, no spam"
+        ],
+        [
+         "[HubSpot](https://knowledge.hubspot.com/customer-agent/analyze-your-customer-agents-performance)",
+         "The agent shared a source or did an action, and the visitor didn't trigger a handoff",
+         "72 hours after the visitor's last reply",
+         "\"Percentage of conversations\""
+        ],
+        [
+         "[Intercom Fin](https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes)",
+         "The customer confirms, or leaves without asking for more",
+         "Final 48 hours after Fin's first answer",
+         "Resolution rate: chats Fin [could answer](https://www.intercom.com/help/en/articles/15599377-update-to-fin-performance-metrics). Automation rate: [all of them](https://www.intercom.com/help/en/articles/13533623-fin-ai-agent-automation-rate)"
+        ],
+        [
+         "[Microsoft Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-improve-agent-effectiveness)",
+         "The user confirms, or the session times out with nothing waiting on them",
+         "30 minutes",
+         "Outcomes are for engaged sessions"
+        ],
+        [
+         "[Zendesk](https://support.zendesk.com/hc/en-us/articles/9570369117338)",
+         "Contained: answered, no further request. Verified: an LLM review also agrees",
+         "72 hours after the first message",
+         "All AI agent conversations, per [Macha](https://www.getmacha.com/blog/automated-resolution-vs-deflection) and [eesel](https://eesel.ai/blog/zendesk-ai-agent-metrics-resolution-rate)"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "A forum post I found still gives [24 hours of silence](https://community.intercom.com/fin-product-feedback-member-group-49/fin-s-flawed-resolution-assumption-10516) for Fin. The help page now says 48 hours from the first answer, so read the page and not the forum."
+     },
+     {
+      "p": "These rules also moved this year. Zendesk brought in its tiers on 18 May 2026. Intercom changed which chats count as \"involved\", and its own example goes [from 33% to 50%](https://www.intercom.com/help/en/articles/15599377-update-to-fin-performance-metrics) with the same 250 resolved chats. Ada says its rate [may go up or down](https://docs.ada.cx/docs/optimization/conversations/resolution-rate-optimization) as it rolls out a new assessment from 10 November. If your chart jumped in 2026, check the definition before you thank the bot."
+     },
+     {
+      "h3": "On phone calls the clock is zero"
+     },
+     {
+      "p": "Zendesk ends a voice conversation at hangup. Fin's voice version counts a resolution when the caller got at least one answer and then disconnects, or the call is [\"disconnected for any reason\"](https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes). A caller who hangs up angry and one who hangs up happy can look the same. For a voice agent, the repeat call is the signal to track."
+     }
+    ]
+   },
+   {
+    "id": "where-the-rules-disagree",
+    "h": "Where the rules disagree",
+    "blocks": [
+     {
+      "p": "The rules mostly agree on the easy cases, like a customer who says thanks or asks for a person right away. Here are five endings where they split:"
+     },
+     {
+      "table": {
+       "caption": "How my script scores five awkward endings. Reviewer means the AI review decides.",
+       "head": [
+        "Rule",
+        "Wrong answer, customer goes quiet",
+        "\"That didn't help\", then gone",
+        "Bot asks something, customer gone",
+        "A colleague jumps in unasked",
+        "Back after 60 hours, wants a person"
+       ],
+       "rows": [
+        [
+         "Ada",
+         "Reviewer",
+         "Reviewer",
+         "Reviewer",
+         "No",
+         "Reviewer"
+        ],
+        [
+         "Gorgias",
+         "Yes",
+         "Yes",
+         "Left out",
+         "No",
+         "No"
+        ],
+        [
+         "HubSpot",
+         "Yes",
+         "Yes",
+         "No",
+         "Yes",
+         "No"
+        ],
+        [
+         "Intercom Fin",
+         "Yes",
+         "No",
+         "No",
+         "Yes",
+         "Yes"
+        ],
+        [
+         "Microsoft Copilot Studio",
+         "Yes",
+         "Yes",
+         "No",
+         "Yes",
+         "Yes"
+        ],
+        [
+         "Zendesk, contained + verified",
+         "Yes",
+         "No",
+         "No",
+         "No",
+         "No"
+        ],
+        [
+         "Zendesk, verified only",
+         "Reviewer",
+         "No",
+         "No",
+         "No",
+         "No"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "Look at the first column. Without a reviewer, a wrong answer followed by silence is a win everywhere. It isn't a bug in one product. A log can't tell you why somebody left."
+     },
+     {
+      "p": "The docs don't settle every cell. Where I had to choose:"
+     },
+     {
+      "list": [
+       "The HubSpot and Gorgias rules I read only mention people getting involved, so a \"that didn't help\" with no handoff counts as resolved. I took them literally.",
+       "Ada and Zendesk don't spell out a colleague stepping in unasked. I said not resolved.",
+       "Intercom's [outcomes page](https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes) still counts a chat when a teammate joins after Fin's answer and the customer hadn't asked for more. Its [automation rate page](https://www.intercom.com/help/en/articles/13533623-fin-ai-agent-automation-rate) says \"Take over from Fin\" counts as escalated. I followed the first one.",
+       "For a chat that dies on a Fin question, Intercom's [metrics glossary](https://fin.ai/help/en/articles/13975807-reporting-metrics-attributes) counts it as involved, but its [August update](https://www.intercom.com/help/en/articles/15599377-update-to-fin-performance-metrics) leaves out people who go idle after their first message. I kept it in. Leaving it out lifts Fin's resolution rate from 61.4% to 66.0% in the account log.",
+       "Gorgias doesn't say where a chat goes if the bot asked something and nobody replied. I left it out.",
+       "HubSpot doesn't say if bare greetings are in the base. I kept them in.",
+       "Zendesk's announcement with the rate formula wants a login, so that formula comes from the two blogs linked above.",
+       "For Copilot Studio I used its generative mode, and scored only the first session."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "which-clause-moves-the-number",
+    "h": "Which clause moves the number",
+    "blocks": [
+     {
+      "p": "Now the useful bit. I wrote my own definition, then changed one clause at a time on the same 300 random mixes."
+     },
+     {
+      "table": {
+       "caption": "Points added to or taken from the rate by changing one clause. 300 random synthetic mixes.",
+       "head": [
+        "Change",
+        "Middle case",
+        "90% of mixes"
+       ],
+       "rows": [
+        [
+         "Silence doesn't count, only a clear yes",
+         "-44.7",
+         "-71.8 to -21.1"
+        ],
+        [
+         "Window of 30 minutes instead of 7 days",
+         "+17.3",
+         "+7.3 to +31.0"
+        ],
+        [
+         "Divide only by chats the bot answered",
+         "+7.5",
+         "+2.6 to +15.7"
+        ],
+        [
+         "Ignore people who come back on another channel",
+         "+5.5",
+         "+1.5 to +15.3"
+        ],
+        [
+         "Window of 24 hours",
+         "+4.8",
+         "+1.7 to +9.3"
+        ],
+        [
+         "Divide by everything, spam included",
+         "-2.5",
+         "-7.6 to -0.6"
+        ],
+        [
+         "A colleague stepping in is fine",
+         "+2.3",
+         "+0.8 to +8.1"
+        ],
+        [
+         "Window of 72 hours",
+         "+1.9",
+         "+0.5 to +4.2"
+        ]
+       ]
+      }
+     },
+     {
+      "p": "People argue about 24 or 72 hours. In my data that was one of the smaller choices. Silence and the denominator were bigger. That depends on how fast people come back, which I made up, so run it on your own log before you quote it."
+     },
+     {
+      "p": "My definition isn't the truth either. It came out above what the bot really solved in all 300 mixes, by 13 points in the middle case. No window fixes that, because the missing piece is the customer who got a wrong answer and never said so. You have to read some of those."
+     }
+    ]
+   },
+   {
+    "id": "a-definition-you-can-paste",
+    "h": "A definition you can paste",
+    "blocks": [
+     {
+      "p": "Change the numbers if you like. Don't leave one out."
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "scope-definition.txt",
+       "text": "RESOLVED BY THE AI AGENT\n\nUnit. One conversation: a chat thread, an email thread or a phone call.\n\nDenominator. Every conversation where the customer asked for something,\nincluding ones the agent never answered or handed over at once. Spam, tests and\ngreetings with no request are left out, and we report how many.\n\nResolved. The agent gave an answer or finished the task, and none of the\nfollowing happened within the silence window.\n\nSilence window. 7 days from the customer's first message. Until then the\nconversation is \"pending\" and isn't in any rate.\n\nReopen rule. If the customer says it didn't help, or comes back about the same\nissue on any channel we can match, it's not resolved. After 7 days the result is\nfinal and a new contact is a new conversation.\n\nHandoff rule. If a person replies or takes over for any reason, or the customer\nasks for one, it's not resolved by the agent. It stays in the denominator.\nHandoffs we designed on purpose get their own line, so they don't read as\nfailures.\n\nSilence. Report \"customer confirmed\" and \"customer went quiet\" separately, next\nto the total. Each month a person reads 100 randomly picked quiet ones and we\nreport how many were actually right.\n\nChanges. If this wording changes, we show at least one month under both versions."
+      }
+     },
+     {
+      "p": "The 7 days start at the first message so there's one clear end date. For slow email threads, start from the agent's last answer."
+     },
+     {
+      "p": "Reading 100 quiet chats gives you a share that's good to about 10 points either way, at 95% confidence. Rough, but enough to see if a third of your quiet pile is wrong. [This note](/notes/how-many-eval-runs) has the maths if you want it tighter, and [this one](/notes/ai-agent-test-cases) is about how to pick conversations."
+     },
+     {
+      "p": "If you get quoted a rate, ask for the count of each: confirmed, quiet, handed over, pending, left out. Those five counts tell you a lot more than one percentage."
+     }
+    ]
+   },
+   {
+    "id": "run-it-on-your-own-log",
+    "h": "Run it on your own log",
+    "blocks": [
+     {
+      "p": "It's one file, [resolved-rules.py](/notes/resolved-rules.py), plain Python 3.9+, nothing to install. The account log from the table is [here as a CSV](/notes/resolved-rules-log.csv)."
+     },
+     {
+      "code": {
+       "lang": "bash",
+       "title": "",
+       "text": "python3 resolved-rules.py                             # all the tables above\npython3 resolved-rules.py --grid                      # each rule against each kind of ending\npython3 resolved-rules.py --log resolved-rules-log.csv"
+      }
+     },
+     {
+      "p": "Your export needs one row per conversation. Times are hours since the first message:"
+     },
+     {
+      "code": {
+       "lang": "text",
+       "title": "your-log.csv",
+       "text": "id,kind,solved,judge,events\nc1,,,,0 customer ask|0.01 bot answer|0.05 customer thanks\nc2,,,,0 customer ask|0.01 bot answer|36.3 customer human|36.32 bot handoff"
+      }
+     },
+     {
+      "p": "Leave `solved` and `judge` empty if you don't have them. The two rules that need a reviewer then say \"needs judge\", and everything else still works."
+     }
+    ]
+   },
+   {
+    "id": "what-this-doesnt-show",
+    "h": "What this doesn't show",
+    "blocks": [
+     {
+      "list": [
+       "The conversations are generated. The shares, the return times and the reviewer that passes half of the wrong answers are my guesses. The ranges are more useful than any single number.",
+       "The rules are my reading of public pages. No vendor's code ran here, and their dashboards may treat edge cases differently.",
+       "Every made-up conversation is short, one question and one answer. Nobody comes back in the first 36 minutes, so Copilot Studio's 30-minute rule never sees a return.",
+       "I scored text rules only. Things like HubSpot's lead qualification or Fin's planned handoffs aren't in the log."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "who-already-did-part-of-this",
+    "h": "Who already did part of this",
+    "blocks": [
+     {
+      "p": "[Chatbase](https://www.chatbase.co/blog/deflection-vs-resolution) and [Macha](https://www.getmacha.com/blog/automated-resolution-vs-deflection) both have good tables of what vendors count. [Richpanel](https://www.richpanel.com/learn/ai-resolution-rate-benchmark-2026) makes the case for a stated denominator and a 7-day reopen window. [Drag](https://www.dragapp.com/blog/ai-support-agent-resolution-rates/) says one queue measured four ways can span thirty points. [eesel](https://www.eesel.ai/blog/deflection-vs-resolution-rate) goes through nine helpdesks and has a calculator. I didn't find anyone who had scored one log with several vendors' rules and published both the log and the script, so that's what I added."
+     }
+    ]
+   }
+  ],
+  "faqs": [
+   {
+    "q": "What counts as a resolved conversation for an AI agent?",
+    "a": "It depends on who's counting. Some rules need an AI reviewer to agree, others count any chat where the customer got an answer and went quiet. Write down four things: how long you wait, what happens on a return, what happens on a handoff, and what you divide by."
+   },
+   {
+    "q": "Is resolution rate the same as containment or deflection?",
+    "a": "No. Containment says no person joined. It doesn't say the problem got solved. In my account log 60.0% of conversations never had a person in the thread, and the bot had solved 31.2% of the real requests."
+   },
+   {
+    "q": "How long should you wait before calling a conversation resolved?",
+    "a": "I'd use 7 days and call it pending until then. The published clocks I read run from 30 minutes to 72 hours for chat. In my made-up data, going from 7 days to 72 hours added about 2 points, and going down to 30 minutes added about 17."
+   },
+   {
+    "q": "Should a customer who goes silent count as resolved?",
+    "a": "Count them, but on their own line, and read a random sample every month. If you only count a clear yes you throw out good answers too. In my account log, 8.0% of customers said thanks and the bot had solved far more than that. If you count all silence you also count people who gave up."
+   }
+  ],
+  "sources": [
+   [
+    "Ada: resolution rate optimization",
+    "https://docs.ada.cx/docs/optimization/conversations/resolution-rate-optimization"
+   ],
+   [
+    "Ada: performance reports, with the rate formula",
+    "https://docs.ada.cx/docs/optimization/performance/reports/performance-reports"
+   ],
+   [
+    "Gorgias: how AI and automation metrics are calculated",
+    "https://docs.gorgias.com/en-US/5666070-510391b5092b4ac3afaf46a531bb86dc"
+   ],
+   [
+    "Gorgias: billable events, with the 72-hour rule",
+    "https://docs.gorgias.com/en-US/billable-tickets-199385"
+   ],
+   [
+    "HubSpot: analyze your customer agent's performance (2 December 2026)",
+    "https://knowledge.hubspot.com/customer-agent/analyze-your-customer-agents-performance"
+   ],
+   [
+    "Intercom: Fin AI Agent outcomes",
+    "https://www.intercom.com/help/en/articles/8205718-fin-ai-agent-outcomes"
+   ],
+   [
+    "Intercom: update to Fin performance metrics (31 August 2026)",
+    "https://www.intercom.com/help/en/articles/15599377-update-to-fin-performance-metrics"
+   ],
+   [
+    "Intercom: reporting metrics glossary",
+    "https://fin.ai/help/en/articles/13975807-reporting-metrics-attributes"
+   ],
+   [
+    "Intercom: Fin automation rate (9 November 2026)",
+    "https://www.intercom.com/help/en/articles/13533623-fin-ai-agent-automation-rate"
+   ],
+   [
+    "Microsoft: Copilot Studio agent effectiveness (4 November 2026)",
+    "https://learn.microsoft.com/en-us/microsoft-copilot-studio/analytics-improve-agent-effectiveness"
+   ],
+   [
+    "Zendesk: automated resolution tiers",
+    "https://support.zendesk.com/hc/en-us/articles/9570369117338"
+   ],
+   [
+    "Intercom community: Fin's resolution assumption",
+    "https://community.intercom.com/fin-product-feedback-member-group-49/fin-s-flawed-resolution-assumption-10516"
+   ],
+   [
+    "Macha: deflection against automated resolution",
+    "https://www.getmacha.com/blog/automated-resolution-vs-deflection"
+   ],
+   [
+    "eesel: reading Zendesk's new rate",
+    "https://eesel.ai/blog/zendesk-ai-agent-metrics-resolution-rate"
+   ],
+   [
+    "eesel: how nine helpdesks count AI success",
+    "https://www.eesel.ai/blog/deflection-vs-resolution-rate"
+   ],
+   [
+    "Chatbase: deflection vs resolution",
+    "https://www.chatbase.co/blog/deflection-vs-resolution"
+   ],
+   [
+    "Richpanel: resolution rate methodology",
+    "https://www.richpanel.com/learn/ai-resolution-rate-benchmark-2026"
+   ],
+   [
+    "Drag: AI support agent resolution rates",
+    "https://www.dragapp.com/blog/ai-support-agent-resolution-rates/"
+   ]
+  ],
+  "services": [
+   "ai-automation",
+   "voice-ai-agents",
+   "architecture-review"
+  ],
+  "related": [
+   "questions-to-ask-ai-consultant",
+   "how-many-eval-runs",
+   "ai-agent-test-cases"
   ]
  }
 ]

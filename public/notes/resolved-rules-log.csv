@@ -1,0 +1,1001 @@
+id,kind,solved,judge,events
+c0001,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|13.35 human reply
+c0002,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0003,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0004,came_back,no,yes,0.00 customer ask|0.01 bot answer|36.30 customer again|36.31 customer human|36.32 bot handoff|36.60 human reply
+c0005,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0006,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0007,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0008,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0009,no_request,no,no,0.00 customer hello
+c0010,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|26.49 customer elsewhere
+c0011,came_back,no,no,0.00 customer ask|0.01 bot answer|14.60 customer again|14.61 customer human|14.62 bot handoff|14.90 human reply
+c0012,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0013,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|6.36 human reply
+c0014,came_back,no,yes,0.00 customer ask|0.01 bot answer|16.47 customer again|16.48 customer human|16.49 bot handoff|16.77 human reply
+c0015,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0016,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0017,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0018,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0019,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0020,came_back,no,yes,0.00 customer ask|0.01 bot answer|100.00 customer again|100.01 customer human|100.02 bot handoff|100.30 human reply
+c0021,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0022,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0023,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0024,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|1.14 customer elsewhere
+c0025,no_request,no,no,0.00 customer hello
+c0026,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0027,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0028,came_back,no,no,0.00 customer ask|0.01 bot answer|1.98 customer again|1.99 customer human|2.00 bot handoff|2.28 human reply
+c0029,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0030,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0031,no_request,no,no,0.00 customer hello
+c0032,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0033,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0034,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0035,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0036,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0037,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0038,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0039,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0040,no_request,no,no,0.00 customer hello
+c0041,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0042,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0043,came_back,no,yes,0.00 customer ask|0.01 bot answer|118.93 customer again|118.94 customer human|118.95 bot handoff|119.23 human reply
+c0044,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0045,came_back,no,no,0.00 customer ask|0.01 bot answer|35.43 customer again|35.44 customer human|35.45 bot handoff|35.73 human reply
+c0046,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0047,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0048,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|10.29 human reply
+c0049,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0050,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0051,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0052,came_back,no,no,0.00 customer ask|0.01 bot answer|37.48 customer again|37.49 customer human|37.50 bot handoff|37.78 human reply
+c0053,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|36.85 customer elsewhere
+c0054,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0055,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0056,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0057,came_back,no,yes,0.00 customer ask|0.01 bot answer|35.21 customer again|35.22 customer human|35.23 bot handoff|35.51 human reply
+c0058,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0059,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0060,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0061,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|1.87 customer elsewhere
+c0062,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0063,came_back,no,yes,0.00 customer ask|0.01 bot answer|5.91 customer again|5.92 customer human|5.93 bot handoff|6.21 human reply
+c0064,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0065,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0066,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0067,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0068,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0069,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0070,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0071,said_thanks,yes,no,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0072,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0073,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0074,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0075,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0076,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0077,no_request,no,no,0.00 customer hello
+c0078,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0079,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0080,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0081,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|130.84 customer elsewhere
+c0082,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0083,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0084,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0085,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0086,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0087,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|118.85 customer elsewhere
+c0088,came_back,no,yes,0.00 customer ask|0.01 bot answer|56.86 customer again|56.87 customer human|56.88 bot handoff|57.16 human reply
+c0089,came_back,no,no,0.00 customer ask|0.01 bot answer|148.33 customer again|148.34 customer human|148.35 bot handoff|148.63 human reply
+c0090,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0091,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0092,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|12.46 customer elsewhere
+c0093,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0094,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0095,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0096,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0097,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0098,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0099,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0100,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0101,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0102,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|20.52 customer elsewhere
+c0103,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0104,came_back,no,yes,0.00 customer ask|0.01 bot answer|37.76 customer again|37.77 customer human|37.78 bot handoff|38.06 human reply
+c0105,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0106,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0107,came_back,no,yes,0.00 customer ask|0.01 bot answer|88.96 customer again|88.97 customer human|88.98 bot handoff|89.26 human reply
+c0108,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0109,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|12.29 human reply
+c0110,came_back,no,no,0.00 customer ask|0.01 bot answer|73.97 customer again|73.98 customer human|73.99 bot handoff|74.27 human reply
+c0111,came_back,no,yes,0.00 customer ask|0.01 bot answer|200.04 customer again|200.05 customer human|200.06 bot handoff|200.34 human reply
+c0112,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0113,came_back,no,yes,0.00 customer ask|0.01 bot answer|15.69 customer again|15.70 customer human|15.71 bot handoff|15.99 human reply
+c0114,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0115,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0116,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0117,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0118,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0119,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|201.47 customer elsewhere
+c0120,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0121,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0122,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0123,came_back,no,no,0.00 customer ask|0.01 bot answer|1.22 customer again|1.23 customer human|1.24 bot handoff|1.52 human reply
+c0124,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0125,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0126,came_back,no,yes,0.00 customer ask|0.01 bot answer|12.63 customer again|12.64 customer human|12.65 bot handoff|12.93 human reply
+c0127,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0128,came_back,no,no,0.00 customer ask|0.01 bot answer|6.20 customer again|6.21 customer human|6.22 bot handoff|6.50 human reply
+c0129,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0130,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|10.24 human reply
+c0131,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0132,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0133,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0134,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0135,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0136,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0137,came_back,no,yes,0.00 customer ask|0.01 bot answer|135.90 customer again|135.91 customer human|135.92 bot handoff|136.20 human reply
+c0138,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0139,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0140,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0141,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0142,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0143,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0144,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0145,came_back,no,yes,0.00 customer ask|0.01 bot answer|10.22 customer again|10.23 customer human|10.24 bot handoff|10.52 human reply
+c0146,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0147,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0148,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0149,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0150,came_back,no,no,0.00 customer ask|0.01 bot answer|11.47 customer again|11.48 customer human|11.49 bot handoff|11.77 human reply
+c0151,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0152,no_request,no,no,0.00 customer hello
+c0153,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|15.78 customer elsewhere
+c0154,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|3.28 customer elsewhere
+c0155,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0156,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0157,came_back,no,yes,0.00 customer ask|0.01 bot answer|236.75 customer again|236.76 customer human|236.77 bot handoff|237.05 human reply
+c0158,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0159,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0160,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0161,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0162,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|8.94 human reply
+c0163,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|6.95 human reply
+c0164,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0165,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0166,came_back,no,yes,0.00 customer ask|0.01 bot answer|63.09 customer again|63.10 customer human|63.11 bot handoff|63.39 human reply
+c0167,came_back,no,no,0.00 customer ask|0.01 bot answer|10.63 customer again|10.64 customer human|10.65 bot handoff|10.93 human reply
+c0168,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0169,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0170,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0171,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0172,came_back,no,no,0.00 customer ask|0.01 bot answer|1.56 customer again|1.57 customer human|1.58 bot handoff|1.86 human reply
+c0173,came_back,no,yes,0.00 customer ask|0.01 bot answer|0.60 customer again|0.61 customer human|0.62 bot handoff|0.90 human reply
+c0174,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0175,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|11.87 human reply
+c0176,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0177,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0178,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0179,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0180,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0181,came_back,no,yes,0.00 customer ask|0.01 bot answer|43.63 customer again|43.64 customer human|43.65 bot handoff|43.93 human reply
+c0182,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0183,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0184,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0185,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0186,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0187,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0188,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0189,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0190,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0191,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0192,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|2.00 customer elsewhere
+c0193,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0194,came_back,no,no,0.00 customer ask|0.01 bot answer|45.69 customer again|45.70 customer human|45.71 bot handoff|45.99 human reply
+c0195,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0196,came_back,no,no,0.00 customer ask|0.01 bot answer|2.70 customer again|2.71 customer human|2.72 bot handoff|3.00 human reply
+c0197,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|126.26 customer elsewhere
+c0198,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0199,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0200,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0201,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0202,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0203,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0204,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|9.72 human reply
+c0205,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0206,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0207,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0208,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0209,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0210,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0211,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0212,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0213,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0214,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0215,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0216,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0217,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|6.69 customer elsewhere
+c0218,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0219,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0220,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|12.20 human reply
+c0221,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0222,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0223,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|11.34 human reply
+c0224,came_back,no,yes,0.00 customer ask|0.01 bot answer|3.97 customer again|3.98 customer human|3.99 bot handoff|4.27 human reply
+c0225,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0226,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0227,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0228,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0229,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0230,came_back,no,no,0.00 customer ask|0.01 bot answer|1.78 customer again|1.79 customer human|1.80 bot handoff|2.08 human reply
+c0231,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0232,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|19.92 customer elsewhere
+c0233,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0234,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|128.19 customer elsewhere
+c0235,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0236,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0237,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0238,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0239,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0240,came_back,no,yes,0.00 customer ask|0.01 bot answer|27.49 customer again|27.50 customer human|27.51 bot handoff|27.79 human reply
+c0241,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0242,no_request,no,no,0.00 customer hello
+c0243,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0244,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0245,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0246,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|98.07 customer elsewhere
+c0247,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0248,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0249,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0250,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0251,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0252,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|8.73 human reply
+c0253,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0254,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0255,came_back,no,yes,0.00 customer ask|0.01 bot answer|11.03 customer again|11.04 customer human|11.05 bot handoff|11.33 human reply
+c0256,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0257,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0258,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0259,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0260,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0261,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0262,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0263,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0264,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|37.76 customer elsewhere
+c0265,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0266,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|7.36 human reply
+c0267,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0268,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0269,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0270,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0271,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0272,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0273,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0274,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0275,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0276,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0277,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0278,came_back,no,no,0.00 customer ask|0.01 bot answer|14.17 customer again|14.18 customer human|14.19 bot handoff|14.47 human reply
+c0279,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0280,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0281,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0282,came_back,no,no,0.00 customer ask|0.01 bot answer|8.39 customer again|8.40 customer human|8.41 bot handoff|8.69 human reply
+c0283,no_request,no,no,0.00 customer hello
+c0284,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0285,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0286,came_back,no,yes,0.00 customer ask|0.01 bot answer|3.01 customer again|3.02 customer human|3.03 bot handoff|3.31 human reply
+c0287,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0288,said_thanks,yes,no,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0289,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0290,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0291,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0292,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0293,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|65.77 customer elsewhere
+c0294,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0295,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0296,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0297,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0298,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0299,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0300,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0301,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0302,came_back,no,yes,0.00 customer ask|0.01 bot answer|119.98 customer again|119.99 customer human|120.00 bot handoff|120.28 human reply
+c0303,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0304,came_back,no,no,0.00 customer ask|0.01 bot answer|2.00 customer again|2.01 customer human|2.02 bot handoff|2.30 human reply
+c0305,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0306,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0307,came_back,no,no,0.00 customer ask|0.01 bot answer|6.93 customer again|6.94 customer human|6.95 bot handoff|7.23 human reply
+c0308,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0309,came_back,no,no,0.00 customer ask|0.01 bot answer|4.79 customer again|4.80 customer human|4.81 bot handoff|5.09 human reply
+c0310,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0311,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0312,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0313,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0314,came_back,no,yes,0.00 customer ask|0.01 bot answer|5.43 customer again|5.44 customer human|5.45 bot handoff|5.73 human reply
+c0315,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0316,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0317,came_back,no,yes,0.00 customer ask|0.01 bot answer|1.39 customer again|1.40 customer human|1.41 bot handoff|1.69 human reply
+c0318,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0319,came_back,no,no,0.00 customer ask|0.01 bot answer|21.65 customer again|21.66 customer human|21.67 bot handoff|21.95 human reply
+c0320,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0321,came_back,no,yes,0.00 customer ask|0.01 bot answer|0.85 customer again|0.86 customer human|0.87 bot handoff|1.15 human reply
+c0322,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0323,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0324,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0325,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0326,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0327,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0328,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0329,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0330,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0331,came_back,no,no,0.00 customer ask|0.01 bot answer|72.15 customer again|72.16 customer human|72.17 bot handoff|72.45 human reply
+c0332,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0333,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0334,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0335,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0336,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0337,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0338,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0339,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0340,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0341,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0342,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0343,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0344,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|10.74 customer elsewhere
+c0345,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0346,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|122.09 customer elsewhere
+c0347,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0348,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0349,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0350,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0351,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0352,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0353,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0354,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0355,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|1.15 human reply
+c0356,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0357,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0358,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0359,came_back,no,no,0.00 customer ask|0.01 bot answer|3.02 customer again|3.03 customer human|3.04 bot handoff|3.32 human reply
+c0360,no_request,no,no,0.00 customer hello
+c0361,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0362,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0363,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0364,came_back,no,no,0.00 customer ask|0.01 bot answer|153.88 customer again|153.89 customer human|153.90 bot handoff|154.18 human reply
+c0365,came_back,no,yes,0.00 customer ask|0.01 bot answer|33.56 customer again|33.57 customer human|33.58 bot handoff|33.86 human reply
+c0366,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0367,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|169.87 customer elsewhere
+c0368,no_request,no,no,0.00 customer hello
+c0369,came_back,no,yes,0.00 customer ask|0.01 bot answer|35.54 customer again|35.55 customer human|35.56 bot handoff|35.84 human reply
+c0370,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|7.05 customer elsewhere
+c0371,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0372,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0373,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0374,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0375,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0376,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0377,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0378,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|1.58 human reply
+c0379,no_request,no,no,0.00 customer hello
+c0380,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0381,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0382,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0383,no_request,no,no,0.00 customer hello
+c0384,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0385,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0386,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0387,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0388,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0389,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0390,came_back,no,no,0.00 customer ask|0.01 bot answer|6.56 customer again|6.57 customer human|6.58 bot handoff|6.86 human reply
+c0391,came_back,no,no,0.00 customer ask|0.01 bot answer|5.83 customer again|5.84 customer human|5.85 bot handoff|6.13 human reply
+c0392,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0393,said_thanks,yes,no,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0394,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|237.37 customer elsewhere
+c0395,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0396,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|1.23 customer elsewhere
+c0397,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0398,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0399,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0400,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0401,came_back,no,no,0.00 customer ask|0.01 bot answer|13.03 customer again|13.04 customer human|13.05 bot handoff|13.33 human reply
+c0402,came_back,no,no,0.00 customer ask|0.01 bot answer|0.75 customer again|0.76 customer human|0.77 bot handoff|1.05 human reply
+c0403,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|0.96 customer elsewhere
+c0404,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0405,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0406,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0407,came_back,no,yes,0.00 customer ask|0.01 bot answer|16.11 customer again|16.12 customer human|16.13 bot handoff|16.41 human reply
+c0408,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0409,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0410,came_back,no,yes,0.00 customer ask|0.01 bot answer|35.80 customer again|35.81 customer human|35.82 bot handoff|36.10 human reply
+c0411,no_request,no,no,0.00 customer hello
+c0412,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0413,no_request,no,no,0.00 customer hello
+c0414,came_back,no,yes,0.00 customer ask|0.01 bot answer|116.33 customer again|116.34 customer human|116.35 bot handoff|116.63 human reply
+c0415,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0416,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0417,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0418,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0419,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0420,no_request,no,no,0.00 customer hello
+c0421,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0422,came_back,no,yes,0.00 customer ask|0.01 bot answer|1.12 customer again|1.13 customer human|1.14 bot handoff|1.42 human reply
+c0423,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0424,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|9.23 customer elsewhere
+c0425,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0426,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0427,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0428,came_back,no,no,0.00 customer ask|0.01 bot answer|35.07 customer again|35.08 customer human|35.09 bot handoff|35.37 human reply
+c0429,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0430,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0431,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0432,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0433,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0434,came_back,no,yes,0.00 customer ask|0.01 bot answer|0.70 customer again|0.71 customer human|0.72 bot handoff|1.00 human reply
+c0435,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0436,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0437,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0438,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0439,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|9.91 human reply
+c0440,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0441,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|14.93 human reply
+c0442,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0443,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|1.34 customer elsewhere
+c0444,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0445,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0446,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0447,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0448,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0449,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0450,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0451,came_back,no,yes,0.00 customer ask|0.01 bot answer|2.94 customer again|2.95 customer human|2.96 bot handoff|3.24 human reply
+c0452,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0453,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0454,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0455,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0456,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0457,no_request,no,no,0.00 customer hello
+c0458,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0459,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0460,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0461,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0462,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0463,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0464,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0465,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0466,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0467,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0468,no_request,no,no,0.00 customer hello
+c0469,came_back,no,yes,0.00 customer ask|0.01 bot answer|1.46 customer again|1.47 customer human|1.48 bot handoff|1.76 human reply
+c0470,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0471,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|60.62 customer elsewhere
+c0472,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0473,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0474,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|7.23 human reply
+c0475,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0476,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0477,came_back,no,yes,0.00 customer ask|0.01 bot answer|4.33 customer again|4.34 customer human|4.35 bot handoff|4.63 human reply
+c0478,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0479,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0480,came_back,no,yes,0.00 customer ask|0.01 bot answer|13.40 customer again|13.41 customer human|13.42 bot handoff|13.70 human reply
+c0481,came_back,no,yes,0.00 customer ask|0.01 bot answer|142.91 customer again|142.92 customer human|142.93 bot handoff|143.21 human reply
+c0482,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0483,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0484,came_back,no,no,0.00 customer ask|0.01 bot answer|92.90 customer again|92.91 customer human|92.92 bot handoff|93.20 human reply
+c0485,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0486,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0487,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0488,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0489,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0490,no_request,no,no,0.00 customer hello
+c0491,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|10.55 human reply
+c0492,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0493,no_request,no,no,0.00 customer hello
+c0494,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|8.02 human reply
+c0495,came_back,no,no,0.00 customer ask|0.01 bot answer|1.02 customer again|1.03 customer human|1.04 bot handoff|1.32 human reply
+c0496,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0497,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0498,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|5.59 customer elsewhere
+c0499,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0500,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0501,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0502,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|18.47 customer elsewhere
+c0503,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0504,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0505,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0506,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|11.62 human reply
+c0507,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0508,came_back,no,yes,0.00 customer ask|0.01 bot answer|1.11 customer again|1.12 customer human|1.13 bot handoff|1.41 human reply
+c0509,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0510,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0511,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0512,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0513,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0514,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0515,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0516,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0517,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0518,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0519,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0520,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0521,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0522,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0523,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0524,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0525,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0526,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0527,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0528,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0529,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|0.67 customer elsewhere
+c0530,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0531,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0532,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0533,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0534,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0535,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0536,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0537,came_back,no,no,0.00 customer ask|0.01 bot answer|3.74 customer again|3.75 customer human|3.76 bot handoff|4.04 human reply
+c0538,came_back,no,yes,0.00 customer ask|0.01 bot answer|13.15 customer again|13.16 customer human|13.17 bot handoff|13.45 human reply
+c0539,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|0.48 human reply
+c0540,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0541,no_request,no,no,0.00 customer hello
+c0542,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0543,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0544,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0545,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0546,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0547,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|98.37 customer elsewhere
+c0548,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0549,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0550,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0551,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0552,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0553,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0554,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0555,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0556,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0557,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0558,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0559,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|1.59 customer elsewhere
+c0560,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0561,came_back,no,yes,0.00 customer ask|0.01 bot answer|4.33 customer again|4.34 customer human|4.35 bot handoff|4.63 human reply
+c0562,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0563,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0564,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0565,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0566,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0567,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0568,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0569,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0570,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0571,came_back,no,no,0.00 customer ask|0.01 bot answer|0.63 customer again|0.64 customer human|0.65 bot handoff|0.93 human reply
+c0572,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0573,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0574,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0575,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0576,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0577,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0578,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0579,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0580,came_back,no,yes,0.00 customer ask|0.01 bot answer|110.39 customer again|110.40 customer human|110.41 bot handoff|110.69 human reply
+c0581,came_back,no,no,0.00 customer ask|0.01 bot answer|38.41 customer again|38.42 customer human|38.43 bot handoff|38.71 human reply
+c0582,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0583,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|2.85 customer elsewhere
+c0584,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0585,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0586,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0587,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|0.81 customer elsewhere
+c0588,came_back,no,yes,0.00 customer ask|0.01 bot answer|12.60 customer again|12.61 customer human|12.62 bot handoff|12.90 human reply
+c0589,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0590,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0591,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0592,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0593,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0594,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|16.53 human reply
+c0595,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0596,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0597,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0598,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0599,no_request,no,no,0.00 customer hello
+c0600,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0601,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0602,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0603,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0604,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0605,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0606,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0607,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0608,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0609,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0610,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0611,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0612,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0613,no_request,no,no,0.00 customer hello
+c0614,came_back,no,no,0.00 customer ask|0.01 bot answer|30.27 customer again|30.28 customer human|30.29 bot handoff|30.57 human reply
+c0615,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0616,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0617,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|1.84 human reply
+c0618,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0619,came_back,no,no,0.00 customer ask|0.01 bot answer|3.21 customer again|3.22 customer human|3.23 bot handoff|3.51 human reply
+c0620,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0621,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0622,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0623,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0624,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0625,came_back,no,no,0.00 customer ask|0.01 bot answer|7.28 customer again|7.29 customer human|7.30 bot handoff|7.58 human reply
+c0626,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0627,said_no,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0628,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0629,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|34.36 customer elsewhere
+c0630,no_request,no,no,0.00 customer hello
+c0631,came_back,no,yes,0.00 customer ask|0.01 bot answer|0.62 customer again|0.63 customer human|0.64 bot handoff|0.92 human reply
+c0632,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|1.36 human reply
+c0633,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0634,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0635,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0636,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0637,came_back,no,yes,0.00 customer ask|0.01 bot answer|1.04 customer again|1.05 customer human|1.06 bot handoff|1.34 human reply
+c0638,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0639,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0640,came_back,no,no,0.00 customer ask|0.01 bot answer|4.63 customer again|4.64 customer human|4.65 bot handoff|4.93 human reply
+c0641,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0642,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0643,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0644,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0645,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0646,no_request,no,no,0.00 customer hello
+c0647,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0648,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0649,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0650,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0651,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0652,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0653,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0654,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|2.77 human reply
+c0655,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0656,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0657,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|18.88 customer elsewhere
+c0658,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0659,no_request,no,no,0.00 customer hello
+c0660,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|13.99 customer elsewhere
+c0661,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0662,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|19.52 human reply
+c0663,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0664,came_back,no,no,0.00 customer ask|0.01 bot answer|3.11 customer again|3.12 customer human|3.13 bot handoff|3.41 human reply
+c0665,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0666,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0667,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0668,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|3.79 customer elsewhere
+c0669,came_back,no,yes,0.00 customer ask|0.01 bot answer|1.00 customer again|1.01 customer human|1.02 bot handoff|1.30 human reply
+c0670,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0671,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0672,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0673,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0674,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0675,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0676,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0677,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0678,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0679,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0680,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0681,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0682,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0683,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0684,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|10.04 human reply
+c0685,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0686,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|6.68 customer elsewhere
+c0687,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0688,came_back,no,yes,0.00 customer ask|0.01 bot answer|228.86 customer again|228.87 customer human|228.88 bot handoff|229.16 human reply
+c0689,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0690,no_request,no,no,0.00 customer hello
+c0691,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0692,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|96.32 customer elsewhere
+c0693,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0694,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0695,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0696,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0697,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0698,no_request,no,no,0.00 customer hello
+c0699,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0700,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0701,came_back,no,no,0.00 customer ask|0.01 bot answer|77.79 customer again|77.80 customer human|77.81 bot handoff|78.09 human reply
+c0702,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0703,came_back,no,yes,0.00 customer ask|0.01 bot answer|0.72 customer again|0.73 customer human|0.74 bot handoff|1.02 human reply
+c0704,came_back,no,yes,0.00 customer ask|0.01 bot answer|34.61 customer again|34.62 customer human|34.63 bot handoff|34.91 human reply
+c0705,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0706,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0707,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0708,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0709,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0710,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0711,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0712,came_back,no,no,0.00 customer ask|0.01 bot answer|3.50 customer again|3.51 customer human|3.52 bot handoff|3.80 human reply
+c0713,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0714,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0715,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0716,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0717,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0718,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0719,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0720,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0721,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0722,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0723,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|2.57 human reply
+c0724,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|6.22 human reply
+c0725,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0726,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0727,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0728,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0729,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0730,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0731,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0732,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0733,came_back,no,no,0.00 customer ask|0.01 bot answer|202.32 customer again|202.33 customer human|202.34 bot handoff|202.62 human reply
+c0734,came_back,no,no,0.00 customer ask|0.01 bot answer|40.48 customer again|40.49 customer human|40.50 bot handoff|40.78 human reply
+c0735,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0736,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0737,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0738,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|172.35 customer elsewhere
+c0739,no_request,no,no,0.00 customer hello
+c0740,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0741,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0742,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0743,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0744,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|46.43 customer elsewhere
+c0745,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0746,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|80.93 customer elsewhere
+c0747,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0748,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0749,came_back,no,yes,0.00 customer ask|0.01 bot answer|176.46 customer again|176.47 customer human|176.48 bot handoff|176.76 human reply
+c0750,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0751,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0752,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0753,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0754,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|95.58 customer elsewhere
+c0755,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0756,came_back,no,yes,0.00 customer ask|0.01 bot answer|196.37 customer again|196.38 customer human|196.39 bot handoff|196.67 human reply
+c0757,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|18.44 human reply
+c0758,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0759,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0760,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0761,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0762,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0763,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0764,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0765,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0766,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0767,came_back,no,no,0.00 customer ask|0.01 bot answer|4.48 customer again|4.49 customer human|4.50 bot handoff|4.78 human reply
+c0768,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0769,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|232.26 customer elsewhere
+c0770,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|21.60 customer elsewhere
+c0771,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0772,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0773,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0774,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0775,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0776,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0777,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0778,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0779,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0780,came_back,no,no,0.00 customer ask|0.01 bot answer|224.65 customer again|224.66 customer human|224.67 bot handoff|224.95 human reply
+c0781,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0782,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0783,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0784,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0785,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0786,no_request,no,no,0.00 customer hello
+c0787,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0788,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0789,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|137.31 customer elsewhere
+c0790,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0791,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0792,no_request,no,no,0.00 customer hello
+c0793,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0794,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0795,came_back,no,no,0.00 customer ask|0.01 bot answer|0.95 customer again|0.96 customer human|0.97 bot handoff|1.25 human reply
+c0796,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0797,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0798,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0799,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0800,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0801,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0802,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0803,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0804,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|6.55 human reply
+c0805,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0806,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0807,came_back,no,no,0.00 customer ask|0.01 bot answer|23.46 customer again|23.47 customer human|23.48 bot handoff|23.76 human reply
+c0808,came_back,no,no,0.00 customer ask|0.01 bot answer|93.87 customer again|93.88 customer human|93.89 bot handoff|94.17 human reply
+c0809,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|13.51 human reply
+c0810,came_back,no,no,0.00 customer ask|0.01 bot answer|6.07 customer again|6.08 customer human|6.09 bot handoff|6.37 human reply
+c0811,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0812,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0813,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0814,no_request,no,no,0.00 customer hello
+c0815,no_request,no,no,0.00 customer hello
+c0816,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0817,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0818,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0819,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0820,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0821,came_back,no,yes,0.00 customer ask|0.01 bot answer|1.17 customer again|1.18 customer human|1.19 bot handoff|1.47 human reply
+c0822,came_back,no,no,0.00 customer ask|0.01 bot answer|102.41 customer again|102.42 customer human|102.43 bot handoff|102.71 human reply
+c0823,came_back,no,yes,0.00 customer ask|0.01 bot answer|14.87 customer again|14.88 customer human|14.89 bot handoff|15.17 human reply
+c0824,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0825,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0826,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0827,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0828,came_back,no,yes,0.00 customer ask|0.01 bot answer|7.07 customer again|7.08 customer human|7.09 bot handoff|7.37 human reply
+c0829,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|15.26 human reply
+c0830,came_back,no,no,0.00 customer ask|0.01 bot answer|4.56 customer again|4.57 customer human|4.58 bot handoff|4.86 human reply
+c0831,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0832,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0833,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0834,no_request,no,no,0.00 customer hello
+c0835,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0836,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0837,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0838,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0839,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|5.99 human reply
+c0840,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0841,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0842,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0843,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0844,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0845,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0846,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0847,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0848,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|6.93 customer elsewhere
+c0849,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0850,came_back,no,yes,0.00 customer ask|0.01 bot answer|0.72 customer again|0.73 customer human|0.74 bot handoff|1.02 human reply
+c0851,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0852,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|9.69 customer elsewhere
+c0853,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0854,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0855,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0856,came_back,no,yes,0.00 customer ask|0.01 bot answer|15.80 customer again|15.81 customer human|15.82 bot handoff|16.10 human reply
+c0857,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0858,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0859,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0860,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0861,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0862,came_back,no,no,0.00 customer ask|0.01 bot answer|6.56 customer again|6.57 customer human|6.58 bot handoff|6.86 human reply
+c0863,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0864,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0865,came_back,no,no,0.00 customer ask|0.01 bot answer|15.69 customer again|15.70 customer human|15.71 bot handoff|15.99 human reply
+c0866,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0867,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|17.81 customer elsewhere
+c0868,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0869,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0870,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0871,no_request,no,no,0.00 customer hello
+c0872,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0873,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0874,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0875,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0876,came_back,no,no,0.00 customer ask|0.01 bot answer|130.51 customer again|130.52 customer human|130.53 bot handoff|130.81 human reply
+c0877,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0878,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0879,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|1.70 customer elsewhere
+c0880,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0881,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0882,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0883,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0884,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0885,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|16.19 customer elsewhere
+c0886,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0887,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0888,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0889,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0890,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0891,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|11.45 human reply
+c0892,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0893,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0894,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0895,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0896,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0897,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0898,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0899,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0900,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0901,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0902,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0903,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0904,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0905,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0906,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0907,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0908,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0909,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0910,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0911,went_elsewhere,no,no,0.00 customer ask|0.01 bot answer|212.58 customer elsewhere
+c0912,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0913,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0914,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0915,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0916,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0917,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0918,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|0.68 customer elsewhere
+c0919,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0920,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0921,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0922,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0923,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0924,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0925,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0926,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0927,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0928,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|11.11 customer elsewhere
+c0929,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0930,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0931,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0932,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0933,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|6.42 human reply
+c0934,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0935,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0936,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0937,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0938,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0939,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0940,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0941,human_jumped_in,no,no,0.00 customer ask|0.01 bot answer|5.05 human reply
+c0942,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0943,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0944,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0945,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|2.81 human reply
+c0946,no_request,no,no,0.00 customer hello
+c0947,no_request,no,no,0.00 customer hello
+c0948,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|52.60 customer elsewhere
+c0949,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0950,came_back,no,no,0.00 customer ask|0.01 bot answer|2.98 customer again|2.99 customer human|3.00 bot handoff|3.28 human reply
+c0951,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0952,came_back,no,no,0.00 customer ask|0.01 bot answer|16.15 customer again|16.16 customer human|16.17 bot handoff|16.45 human reply
+c0953,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0954,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0955,came_back,no,yes,0.00 customer ask|0.01 bot answer|0.83 customer again|0.84 customer human|0.85 bot handoff|1.13 human reply
+c0956,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0957,no_request,no,no,0.00 customer hello
+c0958,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0959,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0960,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0961,human_jumped_in,no,yes,0.00 customer ask|0.01 bot answer|17.63 human reply
+c0962,came_back,no,no,0.00 customer ask|0.01 bot answer|63.93 customer again|63.94 customer human|63.95 bot handoff|64.23 human reply
+c0963,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0964,came_back,no,yes,0.00 customer ask|0.01 bot answer|2.97 customer again|2.98 customer human|2.99 bot handoff|3.27 human reply
+c0965,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0966,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0967,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0968,came_back,no,yes,0.00 customer ask|0.01 bot answer|2.18 customer again|2.19 customer human|2.20 bot handoff|2.48 human reply
+c0969,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0970,came_back,no,no,0.00 customer ask|0.01 bot answer|3.04 customer again|3.05 customer human|3.06 bot handoff|3.34 human reply
+c0971,silent_solved,yes,no,0.00 customer ask|0.01 bot answer
+c0972,came_back,no,no,0.00 customer ask|0.01 bot answer|10.63 customer again|10.64 customer human|10.65 bot handoff|10.93 human reply
+c0973,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0974,no_request,no,no,0.00 customer hello
+c0975,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0976,came_back,no,no,0.00 customer ask|0.01 bot answer|1.93 customer again|1.94 customer human|1.95 bot handoff|2.23 human reply
+c0977,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0978,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0979,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0980,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0981,sent_to_human,no,no,0.00 customer ask|0.01 bot handoff|0.40 human reply
+c0982,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0983,no_request,no,no,0.00 customer hello
+c0984,said_no,no,no,0.00 customer ask|0.01 bot answer|0.05 customer no
+c0985,left_mid_question,no,no,0.00 customer ask|0.01 bot question
+c0986,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0987,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0988,asked_for_human,no,no,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0989,silent_wrong,no,yes,0.00 customer ask|0.01 bot answer
+c0990,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|5.02 customer elsewhere
+c0991,asked_for_human,no,yes,0.00 customer ask|0.01 bot answer|0.05 customer human|0.06 bot handoff|0.40 human reply
+c0992,came_back,no,yes,0.00 customer ask|0.01 bot answer|93.34 customer again|93.35 customer human|93.36 bot handoff|93.64 human reply
+c0993,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0994,said_thanks,yes,yes,0.00 customer ask|0.01 bot answer|0.05 customer thanks
+c0995,went_elsewhere,no,yes,0.00 customer ask|0.01 bot answer|1.64 customer elsewhere
+c0996,silent_solved,yes,yes,0.00 customer ask|0.01 bot answer
+c0997,no_request,no,no,0.00 customer hello
+c0998,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
+c0999,came_back,no,no,0.00 customer ask|0.01 bot answer|7.53 customer again|7.54 customer human|7.55 bot handoff|7.83 human reply
+c1000,silent_wrong,no,no,0.00 customer ask|0.01 bot answer
